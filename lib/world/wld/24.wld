@@ -1,0 +1,152 @@
+#2400
+Namek - Landing Pad~
+You stand before the landing pad from which you arrived.  The Namek lands were 
+wished back but, the scars of the great battle are still here.  Most of the namek's
+left but a few still remain to fight the icers that have invaded the planet.
+~
+24 268435648 4
+D2
+~
+~
+0 0 500
+D4
+~
+~
+0 0 2403
+S
+#2401
+Namek - Cave of the Nameks~
+You are in a large cave where the last nameks remain to train and spar.  To the west
+you see the town gates where a large guard stands allowing and denying access to the
+namekian city.
+~
+24 8388608 0
+D2
+~
+~
+0 0 501
+D3
+~
+~
+0 0 2402
+S
+#2402
+Namek - Cave of the Nameks~
+The cave extends this way and expands into a huge cavern.  You try to pass but the
+guard says, "The Town is closed until futher notice."
+~
+24 16777216 0
+D1
+~
+~
+0 0 2401
+S
+#2403
+Capsule Corp., Namek Launch Pad.~
+You stand at a launch pad which is owned and operated by Capsule Corporation.  
+Flashing lights surround the launch pad and a large ship is sitting in the middle of
+it.  Capsule Corp staff is helping people board the ships for their journey.
+~
+24 268435456 1
+D1
+~
+~
+0 0 1312
+D4
+~
+~
+0 0 -1
+D5
+~
+~
+0 0 2400
+S
+#2450
+Donation Room~
+You are in a large room where players can leave their scraps for the starting 
+players.  Be sure to check here often, for you may find many things here useful to 
+you but which is not useful to someone else.
+
+	&09[&11N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&00W&09]&00 &09[&00U&09]&00 * &09[&00D&09]&00 &09[&00E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+	&09[&00S&09]&00  
+~
+24 73752 0
+D0
+~
+~
+0 0 1339
+S
+#2451
+Saiyan Castle~
+You are in a large castle filled with Elite Saiyan guards.  They are all here guard-
+ing Prince Vegeta the leader of the Saiyans.  Near the northern center of the room 
+is the throne where Prince Vegeta sits.
+~
+24 80384 0
+D0
+~
+~
+0 0 2452
+D2
+~
+~
+0 0 2453
+D3
+~
+~
+0 0 458
+D5
+~
+~
+0 0 -1
+S
+#2452
+Saiyan Training~
+You are standing in a large training room made for Saiyans.  There is all sorts of
+training equipment everywhere, along with some equipment which you have never seen 
+before.  There are 2 healing tubes here along with some strengthening decives.
+~
+24 1073807360 0
+D1
+~
+~
+0 0 -1
+D2
+~
+~
+0 0 2451
+S
+#2453
+Saiyan Barracks~
+You are standing at the entrance to the Saiyan Barracks.  Beds line the room from 
+head to toe.  You see a few large ones in the back where the knights sleep for the 
+few hours that they are actually here.  Most of the time they are training on a 
+distant planet somewhere.
+~
+24 73728 0
+D0
+~
+~
+0 0 2451
+D3
+Chambers of Kolo
+~
+~
+0 0 1337
+S
+#2454
+Saiyan Merchants~
+You are in the merchant center of the castle.  Here you can buy anything from 
+Scouters to Armor.  You see a large Saiyan overlooking the project.  This must be 
+Jinks the Treasurer.
+~
+24 77824 0
+D4
+~
+~
+0 0 2451
+S
+$~

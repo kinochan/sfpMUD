@@ -1,0 +1,66 @@
+#1400
+creature body meat~
+some creature's body-meat~
+Some creature's body-meat lies here.~
+~
+19 0 1
+168 0 0 0
+0 0 0
+#1401
+lemonade fountain gargoyle~
+a large &16Gargoyle &04Fountain&00 ~
+A large &14marble &04fountain&00 with a &16gargoyle &15spitting&00 out &03lemonade&00 sits on the ground here.~
+~
+23 0 0
+2147483647 2147483647 6 0
+-2147483644 0 0
+#1402
+computer pad~
+a small computer pad~
+A small computer pad lies here.~
+~
+9 0 1
+0 0 0 0
+0 0 0
+T 601
+#1403
+space pod~
+a crashed space pod~
+A spherical space pod has crashed here, leaving a circular crater.~
+~
+13 0 0
+0 0 0 0
+0 0 0
+#1404
+transport~
+an assault transport~
+An assault transport class AR-0020 has landed here.~
+~
+0 0 1
+0 0 0 0
+0 0 0
+#1410
+clone ray~
+clone ray~
+A clone ray stuck on the 'Vegeta' setting.~
+~
+13 0 16385
+0 0 0 0
+0 0 0
+#1499
+imperial armor~
+the Imperial Armor of Sammael~
+Sammael's Imperial Armor lies here...~
+~
+9 0 9
+-100 0 0 0
+0 0 0
+A
+2 10
+A
+1 10
+A
+18 10
+A
+19 10
+$~

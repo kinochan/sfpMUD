@@ -1,0 +1,161 @@
+#500
+Cybernetic Icer~
+the cybernetic Icer~
+an Icer Guard is here.
+~
+Nothing.
+You see an Icer with certain mechanical enhancements.
+~
+2106 40 -1000 E
+100 -30 10 1d1000+2500 4d125+100
+0 0
+8 8 1
+BareHandAttack: 8
+NumAttacks: 2
+E
+T 159
+#501
+Training Icer~
+the weakling Icer~
+An Icer is here training.
+~
+   You see an Icer that looks identical to Freeza.    
+~
+170 37928 -1000 E
+100 -30 10 10d1000+1000 30d100+100
+100 100000
+8 8 1
+BareHandAttack: 8
+NumAttacks: 2
+E
+#502
+Freeza's Tail~
+Freeza's tail~
+A tail floats here in a tank full of some sort of goo.
+~
+You see a tail.  This belonged to the great Freeza before he was hit with Goku's Genki Dama (Spirit Bomb).
+~
+138 36992 0 E
+0 20 10 1d1+0 1d1+0
+0 100000
+8 8 0
+BareHandAttack: 2
+E
+#503
+Strong Clone~
+a strong 'Freeza Clone'~
+A huge Icer stands here with mechanical implants all over his body.
+~
+You see a huge Icer.  His body is covered in implants.
+~
+256058 562364 -1000 E
+1000 -30 10 30d500+500 30d50+500
+100 100000
+8 8 1
+BareHandAttack: 8
+NumAttacks: 5
+E
+T 160
+#504
+Clone Guard~
+the elevator guard~
+An icer wearing a uniform is here.
+~
+   It's uniform has a strange symbol on it.    
+~
+26682 32956 -1000 E
+75 -30 10 2d1000+500 4d125+100
+10 10000
+8 8 1
+BareHandAttack: 8
+NumAttacks: 4
+E
+T 164
+#505
+cryo~
+Cryo~
+This is it.  This is him, the Great Cryo sits on his throne in front of you.
+~
+You see an Icer in it's fifth transformation.  You can sense it has a very high powerlevel even though your powersense has been distorted in this area.
+
+~
+256058 2405564 -1000 E
+50000 -30 20 1d1000+100000000 30d127+10000
+1 1
+8 8 0
+BareHandAttack: 8
+NumAttacks: 10
+E
+T 165
+#540
+A loyal soldier of the Apocalypse~
+a loyal soldier of the Apocalypse~
+&09A loyal soldier of the Apocalypse stands here.&09
+~
+Before you stands a very tall muscular looking soldier.  His face appears determined, and you can sense that his power is very great.
+~
+204814 0 -1000 E
+8000 -30 -20 30d1000+10000000 15d100+200
+500 500
+8 8 0
+BareHandAttack: 10
+NumAttacks: 7
+E
+T 540
+#550
+Icer Scientist~
+the Icer Scientist~
+You see an Icer in a white lab coat standing here.
+~
+You see a geeky Icer with a pocket protector.
+~
+2090 40 0 E
+0 20 10 1d1+0 1d1+0
+0 0
+8 8 1
+BareHandAttack: 1
+E
+#555
+King Cold~
+King Cold~
+&15A male &12Icer&15 with &12Blue&15 eyes and black horns stands here.
+~
+You see King Cold, king of all Icers.
+~
+3610 1036 -1000 E
+500 -30 -10 30d1000+20000 8d125+50
+20000 100000
+8 8 1
+BareHandAttack: 8
+NumAttacks: 5
+E
+T 166
+#556
+Cell~
+Cell~
+&15A male Android with &13Purple&15 eyes and &10Green&15 head ornaments stands here.
+~
+You see Cell.
+~
+67644 76 -1000 E
+1000 -30 -20 30d1000+20000 16d125+200
+10 150000
+8 8 0
+BareHandAttack: 13
+NumAttacks: 8
+E
+#557
+Cell JR~
+the Cell Jr.~
+&15A miniture male Android that looks exactly like Cell is standing here.
+~
+You see a Cell Jr.
+~
+2106 76 -1000 E
+500 -30 -10 15d500+10000 8d125+150
+10 75000
+8 8 0
+BareHandAttack: 13
+NumAttacks: 4
+E
+$

@@ -1,0 +1,50 @@
+#2300
+Lady~
+a Young Lady~
+&00a Young Lady stands here, awaiting your purchase.&00
+~
+She has a slender build with long brown hair.
+~
+78 0 0 E
+0 20 10 1d1+0 1d1+0
+0 0
+8 8 2
+E
+#2301
+Scientist~
+a Scientist~
+&00A scientist stands here, waiting to help you into one of the gravity chambers.&00
+~
+Nothing.
+~
+74 0 0 E
+0 20 10 1d1+0 1d1+0
+0 100
+8 8 1
+E
+#2302
+Scientist~
+a Capsule Scientist~
+&00a Capsule Scientist stands here, tinkering with some things.
+~
+He is wearing a white coat and a pair of glasses on his face
+g
+~
+74 0 0 E
+0 20 10 1d1+0 1d1+0
+0 100
+8 8 1
+E
+#2303
+Dummy~
+Capsule Training Dummy~
+&00a Capsule Training Dummy is here, waiting to spar.
+~
+He is made of solid metal and is the most lifelike object you have ever seen.
+~
+74 0 0 E
+500 20 10 1d1+0 1d1+0
+0 0
+8 8 1
+E
+$

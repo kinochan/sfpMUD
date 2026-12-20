@@ -1,0 +1,197 @@
+#4800
+Guldo~
+Guldo, master of time~
+Guldo, a member of the Ginyu Force, is here.
+~
+   You see a short fat creature with green skin and four eyes, two protuding
+from the sides of his head.    
+~
+16426 0 -100 E
+1000 -20 20 30d1000+100 20d30+30
+0 0
+8 8 1
+BareHandAttack: 4
+E
+#4801
+Burter~
+Burter~
+Burter, a member of the Ginyu Force, is here.
+~
+   You see an ugly purple creature.    
+~
+16426 0 0 E
+0 20 10 1d1+0 1d1+0
+0 0
+8 8 1
+BareHandAttack: 8
+E
+#4802
+Jeice~
+Jeice~
+Jeice, a member of the Ginyu Force, is here.
+~
+   You see a short orange fellow with gray hair.    
+~
+16426 0 0 E
+0 20 10 1d1+0 1d1+0
+0 0
+8 8 1
+BareHandAttack: 10
+E
+#4803
+Recoom~
+Recoom~
+Recoom, a member of the Ginyu Force, is here.
+~
+   You see a large man, with an orange tuft of hair on his head.    
+~
+16682 512 0 E
+2000 -30 20 20d1000+0 30d100+50
+0 0
+8 8 1
+BareHandAttack: 6
+E
+T 43
+#4804
+Goz~
+Goz, the strong~
+Goz, the strong, is waiting here for the match to begin.
+~
+   You see a large blue skinned man, with a large tan horn on the top of his
+head, fringed with purple hair.  He is wearing funny white shorts and a shirt
+that says 'HELL'.    
+~
+16442 8 0 E
+0 20 10 1d1+0 1d1+0
+0 0
+8 8 1
+BareHandAttack: 6
+E
+#4805
+Mez~
+Mez, the incredibly fast~
+Mez, the incredibly fast, stand here waiting to spar you.
+~
+   You see a largish man, slightly smaller then Goz, and with red skin.  On his
+head are two tan horns, surrounded by nicely combed black hair.  He is wearing
+the same outfit as Goz, the funny white shorts, and white shirt with 'HELL'
+printed on it.    
+~
+16442 8 0 E
+0 20 10 1d1+0 1d1+0
+0 0
+8 8 1
+BareHandAttack: 13
+E
+#4806
+rolling rock guy~
+a condemned soul~
+A man stands here, pushing a rock up a hill.
+~
+   You see a man, who is condemned to push a huge giant rock up a monstruous
+mountain.  Once he finishes his backbreaking labor, the rock rolls back to the
+bottom, only for him to push it up again.    
+~
+40 64 0 E
+0 20 10 1d1+0 1d1+0
+0 0
+8 8 1
+BareHandAttack: 6
+E
+#4807
+weight lady~
+a tortured lady~
+A lady dragging a huge anvil of enormous proportions is here.
+~
+   You see a lady, dragging a HUGE anvil, attached by chains to her wrists and
+ankles.    
+~
+40 64 0 E
+0 20 10 1d1+0 1d1+0
+0 0
+8 8 1
+BareHandAttack: 2
+E
+#4810
+moonraper~
+Moonraper~
+Moonraper stands here.
+~
+   You see Moonraper, he is very dirty.    
+~
+40 8 0 E
+0 20 10 1d1+0 1d1+0
+0 0
+8 8 0
+BareHandAttack: 1
+E
+#4822
+Cell JR~
+a Cell JR~
+A miniture Cell stands here, ready to fight.
+~
+You see a younger looking version of Cell.
+~
+196634 1064 -1000 E
+1000 -30 -20 10d100+1000 30d50+100
+0 100000
+8 8 0
+BareHandAttack: 12
+NumAttacks: 5
+E
+#4850
+Sheer - Bah~
+Sheer Clone~
+Sheer - BAH is standing here.
+~
+   He looks like Sheer.    
+~
+6156 2360320 -1000 E
+100 -30 -20 30d1000+10000 20d127+1000
+99999999 2147483647
+8 8 1
+BareHandAttack: 13
+E
+#4866
+Kalamazuu~
+Kalamazuu~
+&15A male &13Majin&15 with black eyes and &13Purple&15 hair is standing here.
+~
+You see a pink guy.
+~
+206888 2097160 -1000 E
+1000000 -30 -20 30d1000+100000 30d127+10000
+100000 1000000
+8 8 1
+BareHandAttack: 12
+E
+T 151
+#4888
+Fifth Form Cooler~
+Cooler~
+&15A male &12Icer&15 with black eyes and no hair is standing here.
+~
+You see Cooler.  He is in his fifth form.    
+~
+56 32768 -1000 E
+1000000 -30 -20 30d1000+100000 30d127+1000
+100000 1000000
+8 8 1
+BareHandAttack: 8
+NumAttacks: 10
+E
+T 150
+#4899
+Frost, the Icer~
+Frost, the Builder~
+Frost stands here, waving his tail idoly.
+~
+You see an average sized Icer, with piercing eyes.
+~
+16394 136 1000 E
+1 20 10 1d1+500 5d30+0
+100000000 2147483647
+8 8 0
+BareHandAttack: 8
+E
+$

@@ -1,0 +1,139 @@
+#2200
+weak icer~
+a weak looking Icer~
+A weak looking Icer rushes through on some important errand.
+~
+It doesn't look like it is strong enough to serve as a warrior, so it has taken up a job with the spaceport.
+~
+10 0 0 E
+200 8 2 1d1+24999 10d30+12
+500 15000
+8 8 1
+BareHandAttack: 2
+NumAttacks: 4
+E
+#2201
+icer pilot~
+an Icer pilot~
+An Icer pilot lounges here on a couch until his ship is ready to take off.
+~
+It looks relatively average, really. It doesn't have the mental or physical skills of some Icers, but Icer pilots have an affinity for vehicles that is hard to match.
+~
+10 0 0 E
+250 0 0 1d1+29999 30d10+20
+2000 30000
+8 8 1
+BareHandAttack: 2
+NumAttacks: 3
+E
+#2202
+icer guard~
+a muscular Icer guard~
+An muscular Icer guard stands here and blocks the door.
+~
+He's big.He's mean.He's carrying the key to the door.
+~
+10 0 0 E
+2000 -10 -2 1d1+49999 30d30+30
+5000 40000
+8 8 1
+BareHandAttack: 2
+NumAttacks: 2
+E
+#2203
+chunky Icer~
+an overweight Icer~
+A big, chunky Icer sits at a table here and seems to inhale food.
+~
+Wow, you didn't think Icers could be so...round.
+~
+10 0 0 E
+3000 10 10 1d1+29999 20d40+10
+1000 15000
+8 8 1
+BareHandAttack: 13
+NumAttacks: 1
+E
+#2250
+Dorath~
+Dorath~
+Dorath stands here, holding a dragonball.
+~
+He looks strong.
+~
+8 0 -1000 E
+1000000 -30 10 1d1+9999999 30d30+50
+50000 200000
+8 8 0
+E
+#2251
+elite imperial soldier~
+an Elite Imperial Soldier~
+An Elite Imperial Soldier stands here at attention.
+~
+Part of the Emperor's personal guard, these are the most highly trained and powerful soldiers in Belial's army.
+~
+124938 0 -1000 E
+1000000 -30 -20 1d1+99999 30d20+50
+0 1000
+8 8 1
+BareHandAttack: 7
+NumAttacks: 4
+E
+#2252
+Frost~
+Frost~
+&15A huge hulking &12male icer&15 with &09red&15 eyes and no hair stands here.&00
+~
+Frost is a massive, genetically engineered Icer. A perfect soldier, a bioengineered monstrocity..
+~
+253962 0 -1000 E
+700000 -30 -20 1d1+9300000 30d100+50
+0 0
+8 8 0
+NumAttacks: 10
+E
+T 2250
+T 2251
+#2253
+oozaru Frost~
+Oozaru Frost~
+&15A gigantic ape-like creature that looks vaguely like an Icer stands here roaring.
+~
+Now would most definitely be a good time to run.
+~
+253962 0 -1000 E
+1000000 -30 -20 1d1+19000000 30d127+150
+0 0
+8 8 0
+BareHandAttack: 6
+NumAttacks: 10
+E
+#2298
+mob unfinished~
+the unfinished mob~
+An unfinished mob stands here.
+~
+It looks unfinished.
+~
+8 0 0 E
+0 20 10 1d1+0 1d1+0
+0 0
+8 8 0
+E
+T 5
+#2299
+massive rampaging beast~
+a massive rampaging alien~
+A massive rampaging beast rushes through, smashing things.
+~
+Wow.It's big.
+~
+10 128 1000 E
+10000 19 1 1d1+1 1d1+1
+0 2000000
+8 8 0
+BareHandAttack: 4
+NumAttacks: 1
+E
+$

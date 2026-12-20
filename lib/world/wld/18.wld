@@ -1,0 +1,407 @@
+#1800
+Brick sidewalk~
+The first thing you notice when walking down this brick path is how long it is.
+To the left of you is a Large sign that says "Welcome to GNGH Hostpital".  To
+the east of the brick path is large doors leading to the hospital and to the
+west is a street.    
+~
+18 134217728 0
+D1
+~
+~
+1 0 1801
+S
+#1801
+Lobby~
+You have entered the Lobby of the Hospital.  You notice how small it is but
+atleast it serves it's purpose.  To the north of you is a guard post and to the
+south is a Gift shop.  To the east is a large elevator and to the west is the
+exit.    
+~
+18 8388608 0
+D0
+~
+~
+0 0 1802
+D1
+~
+~
+0 0 1804
+D2
+~
+~
+0 0 1803
+D3
+~
+~
+1 0 1800
+S
+#1802
+Guard Post~
+This room Is small and consists of two chairs a few tv screens and a computer.
+Underpaid guards and told to sit here and watch over the hospital for any
+intruders and such.  You can see alot of the hospital on the screens.  To the
+south is the Lobby.    
+~
+18 0 0
+D2
+~
+~
+0 0 1801
+S
+#1803
+GNGH Giftshop/Snackbar~
+A old man stands behind a counter selling all kinds of gifts and treats.  From
+cookies and tea to teddys and books.  The prices are kind of expensive but
+worth it.  Shelves of out of date magazines lie on the racks and a large sign
+above it reads "Dont read the magazines unless you buy them".    
+~
+18 0 0
+D0
+~
+~
+0 0 1801
+S
+#1804
+Elevator/Stairs~
+As you reach for the Button to the elevator you notice a large sign that says
+"Out of order!  Please use Stairs" Drats!  I guess a few stairs wouldnt hurt
+~
+18 0 0
+D1
+~
+~
+0 0 1805
+D3
+~
+~
+0 0 1801
+S
+#1805
+(L)-Lobby-(L)~
+This wooden Staircase is small and creeks when you walk on it.  Your hopeing
+you dont fall through it.  Dust falls from above when people walk.  A sign on
+the wall says "UP|(2)-second-(2) and DOWN|(B)-basement-(B)"
+~
+18 0 0
+D3
+~
+~
+0 0 1804
+D4
+~
+~
+0 0 1816
+D5
+~
+~
+0 0 1806
+S
+#1806
+(B)-Basement-(B)~
+This wooden Staircase is small and creeks when you walk on it.  Your hopeing
+you dont fall through it.  Dust falls from above when people walk.  You notice
+a sign that says "UP|(L)-Lobby-(L)"
+~
+18 0 0
+D1
+~
+~
+0 0 1807
+D4
+~
+~
+0 0 1805
+S
+#1807
+Hallway~
+This long hallway has nice red carpeting all the way down it.  To the west Is a
+staircase Leeding to the Lobby.  To the south is a waiting room and to the
+North is a washroom.  To the east it a X-ray room.    
+~
+18 0 0
+D0
+~
+~
+0 0 1808
+D1
+~
+~
+0 0 1812
+D2
+~
+~
+0 0 1811
+D3
+~
+~
+0 0 1806
+S
+#1808
+Restrooms~
+You walk into a dark room with a large sign that says "Restroom".  To the East
+is the mens washroom and to the West is the womans washroom.  The first thing
+you notice is the sick smell comeing from both rooms.  It almost seems to burn
+your nose.  You get the feeling you dont want to go in there.    
+~
+18 0 0
+D1
+~
+~
+0 0 1809
+D2
+~
+~
+0 0 1807
+D3
+~
+~
+0 0 1810
+S
+#1809
+Mens Washroom~
+As you walk into this dark damp room the smell seems to hit you like a bag of
+bricks.  You notice how it looks as if this washroom hasnt been cleaned in
+years.  A rather large broken mirror is on the wall broken and pieces of glass
+are on the floor.  Handprints and boot prints cover the floors and walls.  A
+sink is here covered in dirt and glass.  You cant stand to be in here another
+minute and decide to leave while you still can.    
+~
+18 0 0
+D3
+~
+~
+0 0 1808
+S
+#1810
+Womens washroom~
+As you walk into this dark damp room the smell seems to hit you like a bag of
+bricks.  You notice how it looks as if this washroom hasnt been cleaned in
+years.  A rather large broken mirror is on the wall broken and pieces of glass
+are on the floor.  Handprints and boot prints cover the floors and walls.  A
+sink is here covered in dirt and glass.  You cant stand to be in here another
+minute and decide to leave while you still can.    
+~
+18 0 0
+D1
+~
+~
+0 0 1808
+S
+#1811
+Waiting Room~
+This small room is use as a waiting room for Patents Waiting for a X-Ray.  It
+consists of a few chairs and a small table in the middle of the room with some
+magazines.  The doctor is expected to come in and take you the the x-ray room.
+  
+~
+18 0 0
+D0
+~
+~
+0 0 1807
+S
+#1812
+Secretary's Office~
+A old smelly woman Sits here in a leather chair takeing your name and checking
+for it on a list.  She tells you to go North To change your clothes and put on
+the Hospital clothes in there for you.    
+~
+18 0 0
+D0
+~
+~
+0 0 1813
+D2
+~
+~
+0 0 1814
+D3
+~
+~
+0 0 1807
+S
+#1813
+ChangeRoom~
+You are in a small change room big enough for one or two people.  There is a
+small hospital apron on the wall for you to change into.  A box has been put
+onto the floor for you to leave your clothes.    
+~
+18 0 0
+D2
+~
+~
+0 0 1812
+S
+#1814
+X-ray room~
+This room is rather larger then the rest and Has a large metal table in the
+middle of the room.  A big Camera like thing points to the table humming
+loudly.  A control room is to the west.    
+~
+18 0 0
+D0
+~
+~
+0 0 1812
+D3
+~
+~
+0 0 1815
+S
+#1815
+ControlRoom~
+This room is small and has a large computer with a thick window showing the
+X-ray room.  A small intercom is here to talk to the people in the x-ray room.
+A large number of X-ray vests are here for the patents to wear.    
+~
+18 0 0
+D1
+~
+~
+0 0 1814
+S
+#1816
+(2)-second-(2)~
+This wooden Staircase is small and creeks when you walk on it.  Your hopeing
+you dont fall through it.  Dust falls from above when people walk.  A sign on
+the wall says "UP|(R)-Roof-(R) and DOWN|(L)-Lobby-(L)"
+~
+18 0 0
+D1
+~
+~
+0 0 1817
+D4
+~
+~
+0 0 1824
+D5
+~
+~
+0 0 1805
+S
+#1817
+Hallway~
+This long hallway is filled with patient rooms.  You notice the wooden floor
+creak loudly when you walk on it.  People are jamed in the rooms and hallway.
+A doctors office at the end of the hall.    
+~
+0 0 0
+D0
+~
+~
+0 0 1823
+D1
+~
+~
+0 0 1818
+D2
+~
+~
+0 0 1822
+D3
+~
+~
+0 0 1816
+S
+#1818
+Hallway~
+This long hallway is filled with patient rooms.  You notice the wooden floor
+creak loudly when you walk on it.  People are jamed in the rooms and hallway.
+A doctors office at the end of the hall.    
+~
+0 0 0
+D0
+~
+~
+0 0 1821
+D1
+~
+~
+0 0 1819
+D2
+~
+~
+0 0 1820
+D3
+~
+~
+0 0 1817
+S
+#1819
+Dr. Kivikorma's Office~
+The first thing you notice while being in here is the smell of latex.  A doctor
+sits in his chair here rocking back and forth listening to his radio and
+chewing on a wad of gum.  He seems to give you a really odd smile.  You notice
+a few teath are missing fr om his mouth and he clothes and dirty and smelly.  
+The is a small desk here with a few papers and a lamp on it.    
+~
+0 0 0
+D3
+~
+~
+0 0 1818
+S
+#1820
+intensive care~
+This room is rather large for the amount of people in it.  There are about six
+beds in here cramed togeather holding sick and dieing people.  A nurse is here
+checking up on the people to make sure they are still alive.    
+~
+0 0 0
+D0
+~
+~
+0 0 1818
+S
+#1821
+intensive care~
+This room is rather large for the amount of people in it.  There are about six
+beds in here cramed togeather holding sick and dieing people.  A nurse is here
+checking up on the people to make sure they are still alive.    
+~
+0 0 0
+D2
+~
+~
+0 0 1818
+S
+#1822
+intensive care~
+This room is rather large for the amount of people in it.  There are about six
+beds in here cramed togeather holding sick and dieing people.  A nurse is here
+checking up on the people to make sure they are still alive.    
+~
+0 0 0
+D0
+~
+~
+0 0 1817
+S
+#1823
+intensive care~
+This room is rather large for the amount of people in it.  There are about six
+beds in here cramed togeather holding sick and dieing people.  A nurse is here
+checking up on the people to make sure they are still alive.    
+~
+0 0 0
+D2
+~
+~
+0 0 1817
+S
+#1824
+Roof~
+This large roof is complete covered in bricks rocks and stones.  You have heard
+before of great battles that have tooken place up here.  Only the best
+survived.  You see blood here and there and when you look over the side you
+notice the drop would be instan t death.  Watch your step =)...    
+~
+0 268435456 0
+D5
+~
+~
+0 0 1816
+S
+$~

@@ -1,0 +1,141 @@
+#1320
+drinking fountain~
+a drinking fountain~
+A drinking fountain is here, mounted onto the wall.~
+There is a little button to push to make water come out.
+~
+23 0 0
+2147483647 2147483647 0 0
+2147483647 0 0
+#1321
+ship capsule corp transport~
+a Transport Ship~
+An transport ship is here transporting people to planet Vegeta.~
+Its pretty damn big.
+~
+12 2 0
+0 0 0 0
+2147483647 0 0
+T 1321
+#1322
+elevator button panel~
+a button panel~
+A button panel is mounted on the wall, waiting to be pushed.~
+There is only two buttons on it.  Type:   PUSH BUTTON
+~
+0 0 1
+0 0 0 0
+99999999 0 0
+#1351
+backpack~
+a leather backpack~
+A leather backpack is lying here.~
+The backpack can hold alot of stuff.
+~
+15 0 1025
+60 1 -1 0
+2 99 1
+#1352
+a travel bottle~
+a travel bottle~
+A travel bottle of water lies here.~
+~
+17 0 1
+5 5 0 0
+10 25 0
+#1353
+16oz Pepsi~
+a bottle of 16oz Pepsi.~
+A bottle of 16oz Pepsi is lying on the ground.~
+The liquid is black.
+~
+17 0 1
+15 15 9 0
+20 85 0
+#1354
+Flashlight~
+a flashlight~
+A flashlight is lying on the ground.~
+the flashlight gives off light.
+~
+1 0 16385
+0 0 100 0
+1 120 0
+#1355
+Piece of paper~
+a piece of paper~
+A piece of paper is lying on the ground.~
+~
+16 0 16385
+0 0 0 0
+1 30 0
+#1356
+pen~
+a pen~
+A pen in lying on the ground.~
+~
+21 0 16385
+0 0 0 0
+1 50 0
+#1370
+menu~
+a menu~
+A menu is lying on the ground.~
+Steak          - 139
+Chicken        - 110 
+Red wine       - 99
+White wine     - 100
+
+
+
+(to buy, give the amount of money to your waiter)
+( example: give <number> coins <waiter> )
+~
+16 0 1
+0 0 0 0
+0 0 0
+#1371
+steak~
+a steak~
+A steak is lying here waiting to be eaten.~
+It smells really good.
+~
+19 0 1
+5 0 0 0
+1 139 0
+#1375
+red wine~
+red wine~
+Some red wine is sitting here.~
+The wine is red.
+~
+17 1 16385
+2 2 2 0
+7 99 0
+#1376
+white wine~
+white wine~
+Some white wine is sitting here.~
+The wine is white.
+~
+17 1 16385
+2 2 2 0
+7 99 0
+#1377
+chicken~
+chicken leg~
+A chicken leg is on the ground.~
+It look's well cooked.
+~
+19 0 1
+4 0 0 0
+1 110 0
+#1390
+Police club~
+a police officer's club~
+A police officer's club is lying on the ground.~
+~
+5 0 8193
+1 3 3 7
+3 100 30
+$~

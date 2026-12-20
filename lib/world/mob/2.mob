@@ -1,0 +1,43 @@
+#200
+slave women woman~
+Sheer's hot slave~
+A hot, sexy slave stands here waiting for her master, Sheer.
+~
+   As you look at her you notice something starts to get bigger in your
+pants...  (If your a girl, this doesn't affect you)
+~
+16458 0 0 E
+1 19 20 1d1+0 1d1+1
+5000 2147483647
+8 8 2
+BareHandAttack: 4
+E
+#201
+black bear~
+a black bear~
+a large black bear is here looking for food.
+~
+He is black, and very large.  Umm, and he looks pretty scary.
+~
+83978 0 0 E
+150 0 0 1d1000+0 2d127+70
+0 40000
+8 8 1
+BareHandAttack: 8
+NumAttacks: 1
+E
+#202
+man~
+a disguised man~
+a disguised man stands here covering his face.
+~
+You cannot really see him all that well, hence he is covering his face.
+~
+123016 0 1 E
+100 -20 0 5d1000+0 3d100+30
+900 35000
+8 8 1
+BareHandAttack: 13
+NumAttacks: 2
+E
+$

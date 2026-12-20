@@ -1,0 +1,643 @@
+#2000
+Southern Tip of Kame's Lookout~
+You are standing in the southern tip of Kame's Lookout. Clouds loom in from every
+direction.  The ground is shining with brilliance and palm trees lime the path to 
+the building where the guardian lives.
+~
+20 268435456 0
+D0
+~
+~
+0 0 2001
+D5
+~
+~
+0 0 320
+S
+#2001
+Southern Part of Kame's Lookout~
+You are standing in the southern part of Kame's Lookout. Clouds loom in from every
+direction.  The ground is shining with brilliance and palm trees lime the path to 
+the building where the guardian lives.
+~
+20 268435456 0
+D0
+~
+~
+0 0 2004
+D1
+~
+~
+0 0 2003
+D2
+~
+~
+0 0 2000
+D3
+~
+~
+0 0 2002
+S
+#2002
+Southwestern Tip of Kame's Lookout~
+You are standing in the south western part of Kame's Lookout. Clouds loom in from 
+every direction.  The ground is shining with brilliance and palm trees lime the path 
+to the building where the guardian lives.
+~
+20 268435456 0
+D0
+~
+~
+0 0 2005
+D1
+~
+~
+0 0 2001
+S
+#2003
+Southeastern Tip of Kame's Lookout~
+You are standing in the south eastern part of Kame's Lookout. Clouds loom in from 
+every direction.  The ground is shining with brilliance and palm trees lime the path 
+to the building where the guardian lives.
+~
+20 268435456 0
+D0
+~
+~
+0 0 2007
+D3
+~
+~
+0 0 2001
+S
+#2004
+Center of Kame's Lookout~
+You are standing in the center part of Kame's Lookout.  Clouds loom in from every 
+direction.  The ground is shining with brilliance and palm trees line the path to
+the building where the guardian lives.
+~
+20 268435456 0
+D0
+~
+~
+0 0 2011
+D1
+~
+~
+0 0 2007
+D2
+~
+~
+0 0 2001
+D3
+~
+~
+0 0 2005
+S
+#2005
+Western Part of Kame's Lookout~
+You are standing in the western part of Kame's Lookout.  Clouds loom in from every
+direction.  The ground is shining with brilliance and palm trees line the path to
+the building where the guardian lives.
+~
+20 268435456 0
+D0
+~
+~
+0 0 2009
+D1
+~
+~
+0 0 2004
+D2
+~
+~
+0 0 2002
+D3
+~
+~
+0 0 2006
+S
+#2006
+Western tip of Kame's Lookout~
+You are standing in the western tip of Kame's Lookout.  Clouds loom in from every
+direction.  The ground is shining with brilliance and palm trees line the path to
+the building where the guardian lives.
+~
+20 268435456 0
+D1
+~
+~
+0 0 2005
+S
+#2007
+Eastern Part of Kame's lookout~
+You are standing in the eastern part of Kame's Lookout.  Clouds loom in from every
+direction.  The ground is shining with brilliance and palm trees line the path to
+the building where the guardian lives.
+~
+20 268435456 0
+D0
+~
+~
+0 0 2010
+D1
+Nothing.
+~
+~
+0 0 2008
+D2
+~
+~
+0 0 2003
+D3
+~
+~
+0 0 2004
+S
+#2008
+Eastern Tip of Kame's Lookout~
+You are standing in the eastern tip of Kame's Lookout.  Clouds loom in from every
+direction.  The ground is shining with brilliance and palm trees line the path to
+the building where the guardian lives.
+~
+20 268435456 0
+D3
+~
+~
+0 0 2007
+S
+#2009
+Northwestern Tip of Kame's Lookout~
+You are standing in the northwest tip of Kame's Lookout.  Clouds loom in from every
+direction.  The ground is shining with brilliance and palm trees line the path to 
+the building where the guardian lives.
+~
+20 0 0
+D1
+~
+~
+0 0 2011
+D2
+~
+~
+0 0 2005
+S
+#2010
+Northeastern Tip of Kame's Lookout~
+You are standing in the northeast tip of Kame's Lookout.  Clouds loom in from every
+direction.  The ground is shining with brilliance and palm trees line the path to 
+the building where the guardian lives.
+~
+20 268435456 0
+D2
+~
+~
+0 0 2007
+D3
+~
+~
+0 0 2011
+S
+#2011
+&04Entrance to Kame's House~
+You are standing before the large door that is the entrance to the lookout of the 
+Guardian of earth.  It seems aged with battle scars but still shines anew none the 
+less.  Many battles have taken place here, and many more yet to come.
+~
+20 8 0
+D0
+~
+~
+0 0 2020
+D1
+~
+~
+0 0 2010
+D2
+~
+~
+0 0 2004
+D3
+~
+~
+0 0 2009
+S
+#2012
+&15Mondane's House~
+This house is amazing.  It has anything you would ever need to train along with 
+anything you would find in a regular house.  The shelves are stocked with fighting
+trophies and plaques from various tournaments.
+~
+20 16853512 0
+D0
+~
+~
+0 0 2013
+D3
+~
+~
+0 0 454
+S
+#2013
+&15The Living Quarters~
+You are in a large living quarters with state of the art tracking equipment.  It
+looks like it maybe from the military but the equipment is way too advanced.  
+There is a large blue healing chamber in the left corner and a fighting room to the
+east.
+~
+20 67183112 0
+D1
+~
+~
+0 0 2014
+D2
+Nothing.
+~
+~
+0 0 2012
+S
+#2014
+&15Training Room&00~
+You are in a large room with a few obstacles.  This looks like a battle room at 
+first glance but upon looking more it looks like something much more advanced.
+~
+20 134554120 0
+D3
+~
+~
+0 0 2013
+S
+#2015
+Tournament of Champions~
+You are standing in an arena on a muddy mountain.  This must be the edge of the 
+earth where Kami grew up.  Cracked Craters surround it with scars of past battles.
+The ground is stained with blood from fighters of the past.
+~
+20 1073741824 5
+D3
+~
+~
+0 0 1323
+S
+#2017
+Trinks' Locker~
+Your in a Locker =)
+~
+20 8456712 0
+D2
+~
+~
+0 0 2316
+S
+#2020
+&04Kame's House~
+You are in a large room, and in the center lies Kame's Throne.  There is a room in 
+the back which looks like it is used for traning.  Could this be the Room of Time 
+and Spirit?
+~
+20 67108872 0
+D2
+~
+~
+0 0 2011
+D5
+~
+~
+0 0 2021
+S
+#2021
+The Room of Spirit/Time~
+You are standing in a dark room with a large clock hand in the middle of it.  The 
+room has a sense of battle yet is calm in more ways then one.
+~
+20 138412040 0
+D0
+~
+Door~
+1 0 2022
+D4
+~
+~
+0 0 2020
+S
+#2022
+Kitchen & Bedrooms~
+You are in a large room which contains a kitchen and a few beds.  What is this 
+place?  Loud noises and screams come from every direction and you think you hear 
+something go by this room.  
+~
+20 20971656 0
+D0
+~
+~
+0 0 2029
+D1
+~
+~
+0 0 2025
+D2
+~
+Door~
+1 0 2021
+D3
+~
+~
+0 0 2023
+S
+#2023
+&15White Room&00~
+There is nothing but white in every direction.
+~
+20 20971656 0
+D0
+~
+~
+0 0 2028
+D1
+~
+~
+0 0 2022
+D3
+~
+~
+0 0 2024
+S
+#2024
+&15White Room&00~
+There is nothing but white in every direction.
+~
+20 20971656 0
+D0
+~
+~
+0 0 2027
+D1
+~
+~
+0 0 2023
+S
+#2025
+&15White Room&00~
+There is nothing but white in every direction.
+~
+20 20971656 0
+D0
+~
+~
+0 0 2030
+D1
+~
+~
+0 0 2026
+D3
+~
+~
+0 0 2022
+S
+#2026
+&15White Room&00~
+There is nothing but white in every direction.
+~
+20 20971656 0
+D0
+~
+~
+0 0 2026
+D3
+~
+~
+0 0 2025
+S
+#2027
+&15White Room&00~
+There is nothing but white in every direction.
+~
+20 20971656 0
+D0
+~
+~
+0 0 2032
+D1
+~
+~
+0 0 2028
+D2
+~
+~
+0 0 2024
+S
+#2028
+&15White Room&00~
+There is nothing but white in every direction.
+~
+20 20971656 0
+D0
+~
+~
+0 0 2033
+D1
+~
+~
+0 0 2029
+D2
+~
+~
+0 0 2023
+D3
+~
+~
+0 0 2027
+S
+#2029
+&15White Room&00~
+There is nothing but white in every direction.
+~
+20 20971656 0
+D0
+~
+~
+0 0 2034
+D1
+~
+~
+0 0 2030
+D2
+~
+~
+0 0 2022
+D3
+~
+~
+0 0 2028
+S
+#2030
+&15White Room&00~
+There is nothing but white in every direction.
+~
+20 20971656 0
+D0
+~
+~
+0 0 2035
+D1
+~
+~
+0 0 2031
+D2
+~
+~
+0 0 2025
+D3
+~
+~
+0 0 2029
+S
+#2031
+&15White Room&00~
+There is nothing but white in every direction.
+~
+20 20971656 0
+D0
+~
+~
+0 0 2036
+D2
+~
+~
+0 0 2026
+D3
+~
+~
+0 0 2030
+S
+#2032
+&15White Room&00~
+There is nothing but white in every direction.
+~
+20 20971656 0
+D1
+Nothing.
+~
+~
+0 0 2033
+D2
+~
+~
+0 0 2027
+S
+#2033
+&15White Room&00~
+There is nothing but white in every direction.
+~
+20 20971656 0
+D1
+~
+~
+0 0 2034
+D2
+~
+~
+0 0 2028
+D3
+~
+~
+0 0 2032
+S
+#2034
+&15White Room&00~
+There is nothing but white in every direction.
+~
+20 20971656 0
+D1
+~
+~
+0 0 2035
+D2
+~
+~
+0 0 2029
+D3
+~
+~
+0 0 2033
+S
+#2035
+&15White Room&00~
+There is nothing but white in every direction.
+~
+20 20971656 0
+D1
+~
+~
+0 0 2036
+D2
+~
+~
+0 0 2030
+D3
+~
+~
+0 0 2034
+S
+#2036
+&15White Room&00~
+There is nothing but white in every direction.
+~
+20 20971656 0
+D2
+~
+~
+0 0 2031
+D3
+~
+~
+0 0 2035
+S
+#2040
+A Small Beatup House~
+You are in a small building, full of dust which is beginning to show signs of age. 
+Perhaps it is a headquarters of a very secretive warrior or something else all 
+together.  There is training equipment here and there and a large sword strapped 
+against the top of the back wall.
+~
+20 33630720 0
+D2
+~
+~
+0 0 805
+D5
+~
+~
+0 0 2042
+S
+#2041
+Jinks' Dojo~
+You are in a large dojo with weapons racks on both sides.  They contain all sorts
+of weapons from swords to ninchauks.  On the far northern wall there is a large 
+banner which reads, 'Dos katos nifin', which means, The True Destiny is the one 
+that you hold.
+~
+20 73736 0
+D1
+~
+~
+0 0 197
+D3
+~
+~
+0 0 -1
+S
+#2042
+Advanced Dojo~
+You step down into a dojo which completely blows you away.  It has a completely 
+different atmosphere than the room above.  The equipment here is so advanced you
+can't even imagine what its use may be.
+~
+20 1107369984 0
+D4
+~
+~
+0 0 2040
+S
+$~

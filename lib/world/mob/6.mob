@@ -1,0 +1,15 @@
+#602
+man camouflage mercenary~
+a camouflaged mercenary~
+A camouflaged mercenary is hiding in the trees.
+~
+He blends in very well with the forest.
+~
+10 0 0 E
+100 10 0 20d10+0 1d50+5
+1 1
+8 8 1
+NumAttacks: 1
+E
+T 600
+$

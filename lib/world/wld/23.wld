@@ -1,0 +1,362 @@
+#2300
+Entrance to Capsule Corp~
+You stand at the entrance to Capsule Corporation, one of the leading technological
+suppliers of the entire earth.  You see a total of 6 buildings here along with the
+few space ships that are stored outside.
+~
+23 268435456 1
+D0
+~
+~
+0 0 2301
+D2
+~
+~
+0 0 1085
+S
+#2301
+Capsule Corporation~
+You are surrounded by the capsule corp. buildings and a few flower boxes.  The
+flowers seem to grow faster than normal as you watch them grow in size a tad bit.
+You see the main building directly to the north.
+~
+23 268435456 1
+D0
+~
+~
+0 0 2302
+D1
+~
+~
+0 0 2306
+D2
+~
+~
+0 0 2300
+D3
+~
+~
+0 0 2312
+S
+#2302
+Capsule Corp. Main Building~
+You are in the largest room of the corporation, which houses alot of the mechanical
+work.  You see a few men working on a spaceship  right infront of you and farther
+out, you see some of the new capsule designs.
+~
+23 0 0
+D0
+~
+~
+0 0 2303
+D1
+~
+~
+0 0 2304
+D2
+~
+~
+0 0 2301
+D3
+~
+~
+0 0 2305
+S
+#2303
+Capsule Corp., Capsule Testing~
+You are in the northern part of the main building, and are surrounded by men in 
+white coats working on new capsules.  You see everything from capsule ships, to 
+capsule armor.
+~
+23 0 0
+D2
+~
+~
+0 0 2302
+S
+#2304
+Capsule Corp., Purchase Center~
+You are in a small room which beautifully displays every capsule on a back wall.  
+The Capsule's are sold seperately, or in a bag of 10.  There is a young lady at the
+counter awaiting you to make your decision.
+~
+23 16777216 0
+D3
+~
+~
+0 0 2302
+S
+#2305
+Capsule Corp., Launch Pad~
+You are in the western room which has a control panel to open/close the ceiling.  
+There is a large pad in the middle of the room where a small ship could land at any 
+speed.  In the northeastern corner, are a few rebuilt Saiyan ships which are 
+starting to rust from age.
+~
+23 0 0
+D0
+~
+~
+0 0 -1
+D1
+~
+~
+0 0 2302
+S
+#2306
+Capsule Corp., Pathway~
+You are on a small path which is big enough for two people.  You see buildings to 
+your east and south and solid trees to the north.  You hear the humming of a machine 
+coming from the east.
+~
+23 268435456 1
+D1
+~
+~
+0 0 2307
+D2
+~
+~
+0 0 2311
+D3
+~
+~
+0 0 2301
+S
+#2307
+Capsule Corp., Gravity Training~
+You stand in a small room with three gravity chambers.  Each one of them have a 
+small keypad on the front which reads 100x, locked.  
+~
+23 0 0
+D0
+~
+~
+0 0 2308
+D1
+~
+~
+0 0 2309
+D2
+~
+~
+0 0 2310
+D3
+~
+~
+0 0 2306
+S
+#2308
+Capsule Corp., Gravity Chamber #1~
+You are in a small tube like machine which pushes down on you with the force of 100x
+that of earth's gravity.  The air is dank with the smell of sweat from other 
+warrior's previous use.
+~
+23 8650752 0
+D2
+~
+~
+0 0 2307
+S
+#2309
+Capsule Corp., Gravity Chamber #2~
+You are in a small tube like machine which pushes down on you with the force of 100x
+that of earth's gravity.  The air is dank with the smell of sweat from other 
+warrior's previous use.
+~
+23 8650752 0
+D3
+~
+~
+0 0 2307
+S
+#2310
+Capsule Corp., Gravity Chamber #3~
+You are in a small tube like machine which pushes down on you with the force of 100x
+that of earth's gravity.  The air is dank with the smell of sweat from other 
+warrior's previous use.
+~
+23 8650752 0
+D0
+~
+~
+0 0 2307
+S
+#2311
+Capsule Corp., Training Gym~
+You are in a large dojo with a strange material on the floor like nothing you have
+ever seen.  It is hard and firm yet soft and very much padded.  The room is pretty
+much bare except for the few capsule dummys here, that you may train with.
+~
+23 67108864 0
+D0
+~
+~
+0 0 2306
+S
+#2312
+Capsule Corp., Pathway~
+You are on a small path which is big enough for two people.  You see buildings to 
+your west and south and soild trees to the north.  You hear running footsteps to the
+south
+~
+23 268435456 1
+D0
+~
+~
+0 0 2317
+D1
+~
+~
+0 0 2301
+D2
+~
+~
+0 0 2313
+D3
+~
+~
+0 0 2315
+S
+#2313
+Capsule Corp., Jogging Course~
+You are in a course full of obstacles to jog around.  There is artificial turf here 
+with the occasional rock or plant.  There are trees of all different sorts here.  
+The course leads west.
+~
+23 268435456 2
+D0
+~
+~
+0 0 2312
+D3
+~
+~
+0 0 2314
+S
+#2314
+Capsule Corp., Jogging Course Part 2~
+The End of the course lies here which is the most difficult.  A stream flows through 
+the middle of the course and has no bridge on which to cross.  The only way to cross 
+is to jump it which is at least 6 feet across.
+~
+23 268435456 2
+D1
+~
+~
+0 0 2313
+S
+#2315
+Capsule Corp., Lockers~
+You are standing before the front desk of the lockers building.  Lockers cost 100k
+and will store your stuff in them.  They are NOT a house and are 1 room only.  You 
+cannot add onto them.
+~
+23 16777216 0
+D1
+~
+~
+0 0 2312
+D3
+~
+~
+0 0 2316
+S
+#2316
+Capsule Corp., Locker Room #1~
+You are in a large locker room.  There is a locker north, and south, and the locker 
+room continues on to the west.
+~
+23 16785408 0
+D0
+~
+~
+0 0 2017
+D1
+~
+~
+0 0 2315
+S
+#2317
+A Path Through the Forest~
+You are on a seldom-used trail in the forest, and to the south you can hear the
+sounds of Capsule Corp.  Beyond the woods that marks the end of their property.
+  
+~
+23 8192 0
+D0
+Trunks' house.
+~
+~
+0 0 2318
+D2
+~
+~
+0 0 2312
+S
+#2318
+&12T&04r&12u&04n&12k&04s&12' &14House&00~
+   You walk into a large Capsule Corp. Home with &15white&00 thickly painted 
+metal walls. The ground is made of a &04dark &12blue&00 tile and is shining 
+up in your eyes. Bright &11lights&00 beam above your head lighting part of the 
+hallway and the whole room. A large &10training&00 room is down from here under
+a small hatch. To the east of the room is the &09Kitchen&00, and west of here 
+is a small shop. Towards the north is a small hallway leading to all of the 
+bedrooms in the house. Over to the south is the entrance of the &12Capsule 
+&04Corp&00. Home.
+~
+23 16845448 0
+D0
+~
+~
+0 0 2320
+D1
+~
+~
+0 0 2321
+D2
+A path leads to Capsule Corp.
+~
+~
+0 0 2317
+D5
+~
+hatch~
+1 0 2319
+S
+#2319
+&01A &03L&01a&03r&01g&03e &01T&03r&01a&03i&01n&03i&01n&03g &12Room&00~
+   While climbing down a small &03ladder&00 you enter a huge &16training&00 room. Many 
+sparring &12dummies&00 are on posts and hanging from ropes. There are punching 
+&11bags&00 and poles attached to the ceiling. Some banners are hanging from 
+the ceiling that have &01Japanese&00 writing on them. The ground is heavily 
+padded with very thick &14cusions&00 to help stop you if you fall. There is 
+a small &15machine&00 to change the gravity in the center of the room.
+~
+23 1210122776 0
+D4
+~
+hatch~
+1 0 2318
+S
+#2320
+An unfinished room~
+You are in an unfinished room.
+~
+23 8390680 0
+D2
+~
+~
+0 0 2318
+S
+#2321
+A Small Kitchen~
+You are in an unfinished room.
+~
+23 8389144 0
+D3
+~
+~
+0 0 2318
+S
+$~

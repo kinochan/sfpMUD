@@ -1,0 +1,84 @@
+#2200
+fountain crystal ice~
+a crystal fountain~
+A crystal fountain that looks like it is made of ice is located in the center of the room.~
+~
+23 0 0
+1000000 100000 0 0
+99999999 0 0
+#2202
+sceptre shadows~
+the &09S&16c&09e&16p&09t&16r&09e &15of &09S&16h&09a&16d&09o&16w&09s&00~
+A long staff made of black wood polished to shine tipped with a black crystal lies here.~
+~
+5 0 8193
+5 100 100 5
+0 0 0
+T 2202
+T 2203
+#2203
+shadow gem~
+&16a Shadow Gem&00~
+An odd black crystal lies here...~
+~
+9 0 1
+0 0 0 0
+0 0 0
+T 2204
+#2204
+shadow key~
+&16A Shadow Key&00~
+&16A key forged from pure shadow lies here.&00~
+~
+18 0 1
+0 0 0 0
+0 0 0
+#2250
+frying pan~
+a &09HUGE&00 frying pan~
+A &09HUGE&00 frying pan lies here.~
+~
+5 0 8193
+0 10 10 5
+0 0 0
+A
+18 2
+A
+19 2
+#2251
+pimp rod~
+&09Kijala's &10Pimp Rod&00~
+&09Kijala's &10Pimp Rod&00 lies here.~
+~
+5 0 8193
+5 20 20 5
+0 0 0
+A
+19 5
+A
+17 -20
+#2298
+small crystal~
+a &01small &04glowing &07crystal&00~
+A &01small &04glowing &07crystal&00 lies here...~
+~
+9 1 16385
+-5 0 0 0
+0 0 0
+A
+18 4
+A
+19 4
+A
+3 3
+A
+4 3
+#2299
+sign~
+a sign~
+A sign is stuck in the ground. It reads: If your not supposed to be here, get out or get ready to eat a Spirit Bomb!~
+~
+13 0 0
+0 0 0 0
+0 0 0
+$~

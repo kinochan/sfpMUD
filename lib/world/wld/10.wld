@@ -1,0 +1,2006 @@
+#1000
+The Main Intersection~
+   The most popular part in the town, the intersection.  Weird might be the
+word, but actually, its true.  Many merchants have carts filled with items to
+purchase and sell them by asking people waiting at the traffic light.  Each
+direction leads to one of the main roads in the city.    
+~
+10 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 1001
+D1
+You see nothing special.
+~
+~
+0 -1 1050
+D2
+You see nothing special.
+~
+~
+0 -1 1002
+D3
+You see nothing special.
+~
+~
+0 -1 1399
+S
+#1001
+North Crescent Road~
+   The popular road is filled with cars, even the sidewalks are filled with
+people walking to and out of the city.  Looking to the south you see the main
+intersection.  The road continues north.    
+~
+10 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 1099
+D2
+You see nothing special.
+~
+~
+0 -1 1000
+S
+#1002
+South Crescent Road~
+   This is the southern main road to the city.  Many travellers and visitors
+walk upon it.  The road is a two-way street, with many cars passing by.  The
+road continues south as the main intersection just lies to your north.    
+~
+10 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 1000
+D2
+You see nothing special.
+~
+~
+0 -1 1003
+S
+#1003
+South Crescent Road~
+   The road is still very crowded and jammed with cars.  The sidewalks are even
+jammed up.  The road continues south, and the main intersection is ways away
+back north.  The police station headquarters lie to your west.    
+~
+10 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 1002
+D2
+You see nothing special.
+~
+~
+0 -1 1009
+D3
+You see nothing special.
+~
+~
+0 -1 1004
+S
+#1004
+Headquarters~
+   This is the main hang-out of all the policemen and patrolmen.  Many desks
+are scattered throughout the room.  A staircase is in the corner indicating
+there is a basement.  Back east is the road.    
+~
+10 8 0
+D1
+You see nothing special.
+~
+~
+0 -1 1003
+D5
+You see nothing special.
+~
+~
+0 -1 1005
+S
+#1005
+Hallway~
+   This is the hallway in which the police officers use to take their victims
+to their dreaded cells.  It is very cold, and dark in here.  Many moaning
+noises can be heard from within the cells.  The hallway continues south.    
+~
+10 8 0
+D2
+You see nothing special.
+~
+~
+0 -1 1006
+D4
+You see nothing special.
+~
+~
+0 -1 1004
+S
+#1006
+Hallway~
+   This is the hallway in which the police officers use to take their victims
+to their dreaded cells.  It is very cold, and dark in here.  Many moaning
+noises can be heard from within the cells.  The hallway continues south.    
+~
+10 8 0
+D0
+You see nothing special.
+~
+~
+0 -1 1005
+D2
+You see nothing special.
+~
+~
+0 -1 1007
+S
+#1007
+End of Hallway~
+   This is the end of the cold, damp hallway.  There is a huge cell to the
+west, where victims to the law can be found.  If you would like to take pity on
+the prisoners, please do so by asking the guard to unlock the cell.  To get out
+of here take the hallway all the way back north.    
+~
+10 152 0
+D0
+You see nothing special.
+~
+~
+0 -1 1006
+D3
+You see nothing special.
+~
+~
+0 -1 1008
+S
+#1008
+Jail Cell~
+   The jail cell is very dirty, and smells awful.  There is a small bunk-bed in
+the corner of the room, as a toilet lies in the center of the room.  Water can
+be heard dripping from the ceiling.  How sick of a place to be, better get out
+while you still.    
+
+===================================
+|| || || || || || || || || || || ||
+|| || || || || || || || || || || ||
+|| || || || || || || || || || || ||
+|| || || || || || || || || || || ||
+|| || || || || || || || || || || ||
+|| || || || || || || || || || || ||
+|| || || || || || || || || || || ||
+|| || || || || || || || || || || ||
+|| || || || || || || || || || || ||
+|| || || || || || || || || || || ||
+|| || || || || || || || || || || ||
+|| || || || || || || || || || || ||
+|| || || || || || || || || || || ||
+|| || || || || || || || || || || ||
+|| || || || || || || || || || || ||
+|| || || || || || || || || || || ||
+|| || || || || || || || || || || ||
+===================================
+~
+10 152 0
+D1
+Nothing.
+~
+~
+0 -1 1007
+S
+#1009
+South Crescent Road~
+   The road still is heavily populated with autmobiles, and many pedestrians.
+The smell of fresh donuts can be easily scented coming from the east.  There is
+a big crowd gathered around the store, there must be something good there!  
+South Crescent Road continues south.    
+~
+10 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 1003
+D1
+You see nothing special.
+~
+~
+0 -1 1010
+D2
+You see nothing special.
+~
+~
+0 -1 1011
+S
+#1010
+Donut Planet~
+   Yep, you guessed it.  The main hangout for the police, wonder why the
+headquarters are so close..  After passing the massive crowd to get in you see
+dozens, and dozens, of different donuts all lined up in the counter shelf.  
+The road is back west.    
+~
+10 28 0
+D3
+You see nothing special.
+~
+~
+0 -1 1009
+S
+#1011
+South Crescent Road~
+   Finally you come to more of the quiet part of the road, even know there is
+still much noise.  The road isn't really jammed up anymore, aside from the
+occasional car.  The road keeps heading south until it comes to a end a few
+hundred more feet.    
+~
+10 268435464 0
+D0
+You see nothing special.
+~
+~
+0 -1 1009
+D2
+You see nothing special.
+~
+~
+0 -1 1012
+S
+#1012
+South Crescent Road~
+   You come to more of the quiet part of the road, even know there is still
+much noise.  The road isn't really jammed up anymore, aside from the occasional
+car.  The road keeps heading south.    
+~
+10 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 1011
+D2
+You see nothing special.
+~
+~
+0 -1 1013
+S
+#1013
+South Crescent Road~
+   The road is starting to come to an end.  The road isn't really jammed up
+anymore, aside from the occasional car.  The road keeps heading south.    
+~
+10 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 1012
+D2
+You see nothing special.
+~
+~
+0 -1 1014
+S
+#1014
+South Crescent Road~
+   You can clearly see the end of the road from here.  As you walk further
+south you notice the city to start getting worse.  Much abuse has been put on
+this part of the city.  Graffiti has been written upon all the walls, and much
+trash rolls across the street.  The dirty road continues south.    
+~
+10 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 1013
+D2
+You see nothing special.
+~
+~
+0 -1 1015
+S
+#1015
+South Crescent Road~
+   The end of the road is not any near populated as the center of the city.  
+This part of the city is the "bad" part.  Many youngsters refer to it as the
+"hood".  To the south is Eden Drive which is where the poor, and weak live.  
+Going north is the only way out of here.    
+~
+10 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 1014
+D2
+You see nothing special.
+~
+~
+0 -1 1016
+S
+#1016
+Eden Drive~
+   As you can tell, this is the "bad" part of the city.  Much graffiti filles
+the sidewalks.  Not many cars drive on this road, actually, there are more
+people on bicycles than driving automobiles.  To the west and east Eden Drive
+continues.    
+~
+10 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 1015
+D1
+You see nothing special.
+~
+~
+0 -1 1021
+D2
+You see nothing special.
+~
+~
+0 -1 600
+D3
+You see nothing special.
+~
+~
+0 -1 1017
+S
+#1017
+Eden Drive~
+   The street has trash lying all over it, and the sidewalks are falling apart.
+You can also see that &14graffiti&00 fills the streets, and building walls.  
+The smell of mold and decay can be easily sensed.  Coming from the southern
+exit you can smell a great amount of beer and whisky.    
+~
+10 268435456 1
+D1
+You see nothing special.
+~
+~
+0 -1 1016
+D2
+You see nothing special.
+~
+~
+0 -1 1018
+D3
+You see nothing special.
+~
+~
+0 -1 1020
+E
+graffiti~
+----------------------------------
+|                                |
+|                                |
+|                                |
+|  ----->  &01*B^L^O*O^D*&00 <-----    |
+|                                |
+|                                |
+|           TeRRiTory            |
+|                                |
+|                                |
+|   KILL  ====\/\/\>             |
+|                                |
+|                                |
+|                 $$$            |
+----------------------------------
+~
+S
+#1018
+Bar~
+   Wow, this room really smells bad.  Beer and all other kinds of beverages are
+spilled all over the floor, making the floor very sticky, and dirty.  There is
+a huge counter, and atleast twenty stools in front of it for people to sit a
+talk, and drink.  It is also very dark in here, since all the lights are broken
+from customers getting to crazy.  All you can hear is loud music, laughing, and
+people throwing up...  Yuck.  To the south is the restroom, which smells even
+worse.  To the north is Eden Drive.    
+~
+10 136 0
+D0
+You see nothing special.
+~
+~
+0 -1 1017
+D2
+You see nothing special.
+~
+~
+0 -1 1019
+S
+#1019
+Bathroom~
+   It even smells worse in here!  There is only one stall, and it seems like
+its already taken.  You hear a man making horrible noises from within the
+stall.    
+~
+10 156 0
+D0
+You see nothing special.
+~
+~
+0 -1 1018
+S
+#1020
+Eden Drive~
+   Althought the road is now starting to get a little cleaner, you still see
+much litter lying on the ground.  As you get more west on this road you notice
+it starts to get cleaner, and more organized.  To the south you see a small
+building, with the words "Supply Store" engraved into the front door.    
+~
+10 268435456 1
+D1
+You see nothing special.
+~
+~
+0 -1 1017
+D2
+You see nothing special.
+~
+~
+0 -1 1034
+D3
+You see nothing special.
+~
+~
+0 -1 1028
+S
+#1021
+Eden Drive~
+   The streets are covered in graffiti along with building walls.  The street
+has many cracks, and holes indicating that this road isn't really taken care
+of.  Eden Drive is also much older than any other road in the city.    
+~
+10 268435456 1
+D1
+You see nothing special.
+~
+~
+0 -1 1022
+D3
+You see nothing special.
+~
+~
+0 -1 1016
+S
+#1022
+Eden Drive~
+   The street is trashed, and the sidewalks are falling apart.  Graffiti fills
+the street at building walls.  The smell of mold, and decay can be easily
+sensed by any visitor.  To the west and east lead a on-going extension of this
+road.    
+~
+10 268435456 1
+D1
+You see nothing special.
+~
+~
+0 -1 1023
+D3
+You see nothing special.
+~
+~
+0 -1 1021
+S
+#1023
+Eden Drive~
+   The street is trashed, and the sidewalks are falling apart.  Graffiti fills
+the street at building walls.  The smell of mold, and decay can be easily
+sensed by any visitor.  To the west and east lead a on-going extension of this
+road.    
+~
+10 268435456 1
+D1
+You see nothing special.
+~
+~
+0 -1 1024
+D3
+You see nothing special.
+~
+~
+0 -1 1022
+S
+#1024
+Eden Drive~
+   The street is trashed, and the sidewalks are falling apart.  Graffiti fills
+the street at building walls.  The smell of mold, and decay can be easily
+sensed by any visitor.  To the west and east lead a on-going extension of this
+road.  To the south is a old, small graveyard filled with a heavy fog.    
+~
+10 268435456 1
+D1
+You see nothing special.
+~
+~
+0 -1 1025
+D2
+You see nothing special.
+~
+~
+0 -1 1036
+D3
+You see nothing special.
+~
+~
+0 -1 1023
+S
+#1025
+Eden Drive~
+   The street is trashed, and the sidewalks are falling apart.  Graffiti fills
+the street at building walls.  The smell of mold, and decay can be easily
+sensed by any visitor.  To the west and east lead a on-going extension of this
+road.    
+~
+10 268435456 1
+D1
+You see nothing special.
+~
+~
+0 -1 1026
+D3
+You see nothing special.
+~
+~
+0 -1 1024
+S
+#1026
+Eden Drive~
+   The street is trashed, and the sidewalks are falling apart.  Graffiti fills
+the street at building walls.  The smell of mold, and decay can be easily
+sensed by any visitor.  To the west and east lead a on-going extension of this
+road.    
+~
+10 268435456 1
+D1
+You see nothing special.
+~
+~
+0 -1 1027
+D3
+You see nothing special.
+~
+~
+0 -1 1025
+S
+#1027
+Eden Drive~
+   The street is trashed, and the sidewalks are falling apart.  Graffiti fills
+the street at building walls.  The smell of mold, and decay can be easily
+sensed by any visitor.  To the west and east lead a on-going extension of this
+road.    
+~
+10 268435456 1
+D1
+You see nothing special.
+~
+~
+0 -1 1057
+D3
+You see nothing special.
+~
+~
+0 -1 1026
+S
+#1028
+Eden Drive~
+   As the road starts to keep getting more and more cleaner, you notice the
+population in people rise.  To the west and east the road continues.  In the
+distance you notice a turn in the road.    
+~
+10 268435456 1
+D1
+You see nothing special.
+~
+~
+0 -1 1020
+D3
+You see nothing special.
+~
+~
+0 -1 1029
+S
+#1029
+Eden Drive~
+   As the road starts to keep getting more and more cleaner, you notice the
+population in people rise.  To the west and east the road continues.  In the
+distance you notice a turn in the road.    
+~
+10 268435456 1
+D1
+You see nothing special.
+~
+~
+0 -1 1028
+D3
+You see nothing special.
+~
+~
+0 -1 1030
+S
+#1030
+Eden Drive~
+   The street is trashed, and the sidewalks are falling apart.  Graffiti fills
+the street at building walls.  The smell of mold, and decay can be easily
+sensed by any visitor.  To the west and east lead a on-going extension of this
+road.    
+~
+10 268435456 1
+D1
+You see nothing special.
+~
+~
+0 -1 1029
+D3
+You see nothing special.
+~
+~
+0 -1 1031
+S
+#1031
+Eden Drive~
+   As the road starts to keep getting more and more cleaner, you notice the
+population in people rise.  To the west and east the road continues.  In the
+distance you notice a turn in the road.    
+~
+10 268435456 1
+D1
+You see nothing special.
+~
+~
+0 -1 1030
+D3
+You see nothing special.
+~
+~
+0 -1 1032
+S
+#1032
+Eden Drive~
+   As the road starts to keep getting more and more cleaner, you notice the
+population in people rise.  To the west and east the road continues.  In the
+distance you notice a turn in the road.    
+~
+10 268435456 1
+D1
+You see nothing special.
+~
+~
+0 -1 1031
+D3
+You see nothing special.
+~
+~
+0 -1 1033
+S
+#1033
+Eden Drive~
+   The street is trashed, and the sidewalks are falling apart.  Graffiti fills
+the street at building walls.  The smell of mold, and decay can be easily
+sensed by any visitor.  To the west and east lead a on-going extension of this
+road.  A cute little trashy flower shop is to the south.    
+~
+10 268435456 1
+D1
+You see nothing special.
+~
+~
+0 -1 1032
+D2
+You see nothing special.
+~
+~
+0 -1 1035
+D3
+You see nothing special.
+~
+~
+0 -1 1301
+S
+#1034
+Supply Shop~
+   This shop is used for travellers that need special items to obtain while
+taking on big journeys across lands.  The floor is made out of wood, the walls
+are made out of wood, and the ceiling is made out of wood.  Seems like the
+owner here is a real good carpenter.    
+~
+10 8 0
+D0
+You see nothing special.
+~
+~
+0 -1 1020
+S
+#1035
+Missy's Flower Shoppe~
+   As you step into the room the smell of roses fill the air with glee.  The
+smell is actually a little too strong, but you easily ignore that.  There is a
+young, pretty lady standing behind a counter trimming her pretty flowers.  The
+road is to the north.    
+~
+10 8 0
+D0
+You see nothing special.
+~
+~
+0 -1 1033
+S
+#1036
+Graveyard~
+   As soon as you enter the graveyard it gets very dark, and humid.  The air
+begins to turn to a very thick fog, which makes it incredibly hard to see.  
+There are many graves stuck into the ground.  The graveyard looks very old, and
+beaten up.  Many gravestones are cracked, or just unreadable.  It is actually
+very scary in here, many strange noises can be heard also.  The grass has
+turned to dirt over the years as many people have walked upon it.  To the north
+is Eden Road.  To the south the strange graveyard continues.    
+~
+10 0 1
+D0
+You see nothing special.
+~
+~
+0 -1 1024
+D2
+You see nothing special.
+~
+~
+0 -1 1037
+E
+grave~
+  --------------
+ /              \
+ |              |
+ |              |
+ |              |
+ |              |
+ |              |
+ |              |
+ |              |
+ |              |
+ |              |
+ |              |
+ |              |
+------------------
+~
+S
+#1037
+The Main Path~
+   This is a dirt pathway that goes through the graveyard.  Many strange noises
+can be heard from here.  There is a path leading to to the east and to the
+west.  The path continues south.    
+~
+10 0 1
+D0
+You see nothing special.
+~
+~
+0 -1 1036
+D1
+You see nothing special.
+~
+~
+0 -1 1039
+D2
+You see nothing special.
+~
+~
+0 -1 1040
+D3
+You see nothing special.
+~
+~
+0 -1 1038
+S
+#1038
+Pathway~
+   This pathway is used for people visiting loved ones that have ventured into
+the after life.  There are many gravestones along this pathway.  Many strange
+noises can be heard, sending chills down your spine.    
+~
+10 0 1
+D1
+You see nothing special.
+~
+~
+0 -1 1037
+D3
+You see nothing special.
+~
+~
+0 -1 1042
+S
+#1039
+Pathway~
+   This pathway is used for people visiting loved ones that have ventured into
+the after life.  There are many gravestones along this pathway.  Many strange
+noises can be heard, sending chills down your spine.    
+~
+10 0 1
+D1
+You see nothing special.
+~
+~
+0 -1 1041
+D3
+You see nothing special.
+~
+~
+0 -1 1037
+S
+#1040
+The Main Path~
+   Deeper as you go into the graveyard you noticf the heavy fog gets even
+worse, making it almost impossible to see.  The dirt road continues south, as
+there are small paths to the west and east.    
+~
+10 0 1
+D0
+You see nothing special.
+~
+~
+0 -1 1037
+D1
+You see nothing special.
+~
+~
+0 -1 1048
+D3
+You see nothing special.
+~
+~
+0 -1 1045
+S
+#1041
+Pathway~
+   This pathway is used for people visiting loved ones that have ventured into
+the after life.  There are many gravestones along this pathway.  Many strange
+noises can be heard, sending chills down your spine.    
+~
+10 0 1
+D1
+You see nothing special.
+~
+~
+0 -1 1043
+D3
+You see nothing special.
+~
+~
+0 -1 1039
+S
+#1042
+Pathway~
+   This pathway is used for people visiting loved ones that have ventured into
+the after life.  There are many gravestones along this pathway.  Many strange
+noises can be heard, sending chills down your spine.    
+~
+10 0 1
+D1
+You see nothing special.
+~
+~
+0 -1 1038
+D3
+You see nothing special.
+~
+~
+0 -1 1044
+S
+#1043
+End of Path~
+   You come to a old, rusty fence.  The graves stop here, along with the deep
+fog.  The only way back is by going west.  Strange noises can still be heard.
+You hear footsteps near you, but nothing is there...  Very weird.    
+~
+10 0 1
+D3
+You see nothing special.
+~
+~
+0 -1 1041
+S
+#1044
+End of Path~
+   You come to a old, rusty fence.  The graves stop here, along with the deep
+fog.  The only way back is by going east.  Strange noises can still be heard.
+You hear footsteps near you, but nothing is there...  Very weird.    
+~
+10 0 1
+D1
+You see nothing special.
+~
+~
+0 -1 1042
+S
+#1045
+Pathway~
+   This pathway is used for people visiting loved ones that have ventured into
+the after life.  There are many gravestones along this pathway.  Many strange
+noises can be heard, sending chills down your spine.    
+~
+10 0 1
+D1
+You see nothing special.
+~
+~
+0 -1 1040
+D3
+You see nothing special.
+~
+~
+0 -1 1046
+S
+#1046
+Pathway~
+   This pathway is used for people visiting loved ones that have ventured into
+the after life.  There are many gravestones along this pathway.  Many strange
+noises can be heard, sending chills down your spine.    
+~
+10 0 1
+D1
+You see nothing special.
+~
+~
+0 -1 1045
+D3
+You see nothing special.
+~
+~
+0 -1 1047
+S
+#1047
+Strange Path~
+   The path keeps going west.  This is very unusual, this is the only path that
+keeps going west, instead of stopping.  You can hear something off to the
+west..    
+~
+10 0 1
+D1
+You see nothing special.
+~
+~
+0 -1 1046
+D3
+You see nothing special.
+~
+~
+0 -1 1303
+S
+#1048
+Pathway~
+   This pathway is used for people visiting loved ones that have ventured into
+the after life.  There are many gravestones along this pathway.  Many strange
+noises can be heard, sending chills down your spine.    
+~
+10 0 1
+D1
+You see nothing special.
+~
+~
+0 -1 1049
+D3
+You see nothing special.
+~
+~
+0 -1 1040
+S
+#1049
+Pathway~
+   This pathway is used for people visiting loved ones that have ventured into
+the after life.  There are many gravestones along this pathway.  Many strange
+noises can be heard, sending chills down your spine.    
+~
+10 0 1
+D1
+You see nothing special.
+~
+~
+0 -1 1300
+D3
+You see nothing special.
+~
+~
+0 -1 1048
+S
+#1050
+East Sentail Road~
+   The road is very nice there is no litter and the street is paved nicely.  
+You see lots of people and cars passing you as you go by.  As you look around
+you see the main intersetion to the west and Sentail road is to the east.    
+~
+10 268435456 1
+D1
+You see nothing special.
+~
+~
+0 -1 1051
+D3
+You see nothing special.
+~
+~
+0 -1 1000
+S
+#1051
+East Sentail Road~
+   The streets are filled with people and cars as they go to where they need to
+be.  There is no litter, the street is very clean.  Looking to the east and to
+the west you see that Sentail Road continues off in both directions.    
+~
+10 268435456 1
+D1
+You see nothing special.
+~
+~
+0 -1 1052
+D3
+You see nothing special.
+~
+~
+0 -1 1050
+S
+#1052
+East Sentail Road~
+   The road is in very good condition there is no litter and the street's
+pavement is in very nice.  There are a lot of people and cars on the road
+trying to get the there destination.  To the west and to the east Sentail Road
+continues.    
+~
+10 268435456 1
+D1
+You see nothing special.
+~
+~
+0 -1 1053
+D3
+You see nothing special.
+~
+~
+0 -1 1051
+S
+#1053
+East Sentail Road~
+   The road have very little if any litter.  The street is a little run down,
+but its in good shape.  There are lots of people walking down the road coming
+from the intersetion to the wast and Sevena boulvard.  Looking to the east and
+west you see that Sentail Road continues.    
+~
+10 268435456 1
+D1
+You see nothing special.
+~
+~
+0 -1 1054
+D3
+You see nothing special.
+~
+~
+0 -1 1052
+S
+#1054
+East Sentail Road~
+   The road is crowed with people coming from the main intersetion.  The street
+has some cracks and has little litter.  Looking to the west you see that Senail
+Road continues.  To the east is the center of Sevena Boulevard.    
+~
+10 268435456 1
+D1
+You see nothing special.
+~
+~
+0 -1 1064
+D3
+You see nothing special.
+~
+~
+0 -1 1053
+S
+#1055
+Tanning Touch~
+   The floor of the room made of &15white&00 tiles and the walls are all
+painted light &10green&00.  There are 6 tanning booths on the the ground being
+occupied by people and waiting for someone to occupy it.  There is a little
+counter on the left side of the room, there is a person that is very tanned
+standing behind the counter waiting to serve people.  Looking around the room
+you only see one exit and its to the west leading to Sevena Boulvard.    
+~
+10 24 0
+D3
+You see nothing special.
+~
+~
+0 -1 1070
+E
+white~
+The ground is made of &15White&00 tiles.
+~
+E
+green~
+The walls are painted &10Green
+~
+S
+#1056
+Toy Store~
+   The store is filled with all kinds of different toys.  The toys rest on
+shelves, behind glass and even in little racks on the ground.  The store makes
+you feel like a kid again, you feel the urge to jump up and down.  The store
+only has one cash register, behide it is a yound girl ready to sell you what
+you want to buy.  There is a sign to the left of you that reads "look around
+find what you always wanted".    
+~
+10 0 0
+D3
+You see nothing special.
+~
+~
+0 -1 1072
+S
+#1057
+Turning on the road~
+   The street is filled with all different colors of graffiti and litter.  
+People and cars are passing you from time to time.  Both Eden Drive and Sevena
+Boulevard end here.  To the west is Eden Drive and to the north is Sevena
+Boulevard.    
+~
+10 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 1058
+D3
+You see nothing special.
+~
+~
+0 -1 1027
+S
+#1058
+Sevena Boulevard~
+   Graffiti and litter are all over the street, the street is falling apart
+with holes and large cracks.  There are not that many cars and people on the
+road, but they pass from time to time.  To the north and to the south Sevena
+Boulevard continues.    
+~
+10 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 1059
+D2
+You see nothing special.
+~
+~
+0 -1 1057
+S
+#1059
+Sevena Boulevard~
+   The streets are filled with cracks and hole.  Litter is lying all over the
+ground, graffiti fills the streets.  People and cars are passing by rapidly.  
+South and north of here you see that Sevena Boulevard continues.    
+~
+10 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 1060
+D2
+You see nothing special.
+~
+~
+0 -1 1058
+S
+#1060
+Sevena Boulevard~
+   The people and cars on the street are coming one after another.  The roads
+have graffiti all over them, and litter fills the ground.  Looking north and
+south on the street you see that Sevena boulevard continues.    
+~
+10 268435456 0
+D0
+You see nothing special.
+~
+~
+0 -1 1061
+D2
+You see nothing special.
+~
+~
+0 -1 1059
+S
+#1061
+Sevena Boulevard~
+   The streets are filled with graffiti and litter.  Cars and people are going
+fast down the roads and sidewalks.  Looking to the south and to the north you
+see that Sevena Boulevard continues.    
+~
+10 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 1062
+D2
+You see nothing special.
+~
+~
+0 -1 1060
+S
+#1062
+Sevena Boulevard~
+   The road is filled with people and cars trying to get to get to where they
+need to go as fast as they can.  The street is filled with litter and graffiti.
+To the south and the north Sevena Boulevard continues.    
+~
+10 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 1063
+D2
+You see nothing special.
+~
+~
+0 -1 1061
+S
+#1063
+Sevena Boulevard~
+   The streets are filled with litter and griffiti.  People and drivers are
+going through this part of Sevena fast.  To the north you see the center of
+Sevena Boulevard, to the south Sevena continues.    
+~
+10 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 1064
+D2
+You see nothing special.
+~
+~
+0 -1 1062
+S
+#1064
+Center of Sevena Boulevard~
+   You stand in the center of Sevena Boulevard.  The street is filled with
+litter and the road has lots of cracks and holes.  You see lots of people and
+cars passing you from the east, north and south.  To the south and the north of
+here Sevena Boulevard continues.  To the west of here is Sentail Road.    
+~
+10 268435460 1
+D0
+You see nothing special.
+~
+~
+0 -1 1065
+D2
+You see nothing special.
+~
+~
+0 -1 1063
+D3
+You see nothing special.
+~
+~
+0 -1 1054
+S
+#1065
+Sevena Boulevard~
+   Lots of cars pass you from the street, people are walking on the sidewalks
+rapidly.  The street has litter all over it, the pavement is falling apart.  
+To the north Sevena Boulevard continues, to the south there is a road coming
+off of Sevena to the west.    
+~
+10 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 1066
+D2
+You see nothing special.
+~
+~
+0 -1 1064
+S
+#1066
+Sevena Boulevard~
+   The road has lots of small and large cracks on it.  The street has litter
+all over it, but there is not much graffiti.  There are lots of cars and people
+passing you on the street.  North and south of here you can see that the road
+continues.    
+~
+10 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 1067
+D2
+You see nothing special.
+~
+~
+0 -1 1065
+S
+#1067
+Sevena Boulevard~
+   Small and large cracks are on the road, the steets have litter on but are
+not filled with litter.  You see lots of people and cars passing you from the
+north and the south.  Looking to the north and the south you see that the road
+continues in both directions.    
+~
+10 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 1068
+D2
+You see nothing special.
+~
+~
+0 -1 1066
+S
+#1068
+Sevena Boulevard~
+   The streets are filled with people and cars.  There is not a lot of litter
+on the ground, the road has little cracks and very few holes.  Looking to the
+north and south you see the road continues.    
+~
+10 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 1070
+D2
+You see nothing special.
+~
+~
+0 -1 1067
+S
+#1069
+Sevena Boulevard~
+   The street is little crowed with people and cars.  The litter and graffiti
+is at a low, the pavement is a little worn down.  Cars and people are coming
+from the south and the north which the street continues.    
+~
+10 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 1071
+D2
+You see nothing special.
+~
+~
+0 -1 1070
+S
+#1070
+Sevena Boulevard~
+   The street is crowed with cars and people, they are coming from the north
+and the south and from the tanning booth to the east.  There is very little
+litter on the street and the pavement could be better.  To the south and to the
+north Sevena Boulevard continues.    
+~
+10 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 1069
+D1
+You see nothing special.
+~
+~
+0 -1 1055
+D2
+You see nothing special.
+~
+~
+0 -1 1068
+S
+#1071
+Sevena Boulevard~
+   The road is a little crowed, people and cars are starting to come from the
+north and the south.  The road is clean of all litter and graffiti, the streets
+pavement is a little worn down.  To the south and to the north Sevena Boulevard
+continues.    
+~
+10 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 1072
+D2
+You see nothing special.
+~
+~
+0 -1 1069
+D3
+You see nothing special.
+~
+~
+0 -1 1386
+S
+#1072
+Sevena Boulevard~
+   A small amount of people and cars are walking the street coming from the toy
+store that lays to the east.  The street is clear of all litter and the roads a
+paved nicely.  Both directions north and south Sevena Boulecard continues.    
+~
+10 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 1073
+D1
+You see nothing special.
+~
+~
+0 -1 1056
+D2
+You see nothing special.
+~
+~
+0 -1 1071
+S
+#1073
+Sevena Boulevard~
+   The street is really clean and there is no graffiti.  There are not a lot of
+cars or people on streets, the streets are almost empty.  Looking to the north
+you see a bend in the road.  To the south Sevena Boulevard continues.    
+~
+10 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 1086
+D2
+You see nothing special.
+~
+~
+0 -1 1072
+S
+#1074
+Restaurant~
+   As you walk in you see a person standing next to the door.  She is behind a
+little stand and has lot of Menu's in her hand.  Looking around the room you
+see that there is a nice red carpet that is leading to the north.  To the north
+you can make out some tables.    
+~
+10 25165844 0
+D0
+You see nothing special.
+~
+~
+0 -1 1374
+D2
+You see nothing special.
+~
+~
+0 -1 1083
+S
+#1075
+Fresh Bakery~
+   As you walk in the smell of fresh bakery fills the room with a pleasant
+odor.  Looking around the room you see lots of breads and baked goods resting
+on shelves and behind glass waiting to be bought.  The floor is covered with
+clean white tiles, and the walls are bright white.  A large counter rests
+against the wall, behind the counter is a baker that stands there waiting for
+your order.  Looking to the south you see Rivertone Avenue.    
+~
+10 8 0
+D2
+You see nothing special.
+~
+~
+0 -1 1081
+S
+#1076
+Turn in the Road~
+   The road is jammed with cars and people.  The road is very nicely paved and
+very clean.  The road leads in two directions to the south and to the east.  
+To the east takes you to Riverton Avenue.  The south takes you to Banyor
+Boulevard.    
+~
+10 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 8900
+D1
+You see nothing special.
+~
+~
+0 -1 1077
+D2
+You see nothing special.
+~
+~
+0 -1 1318
+S
+#1077
+Rivertone Avenue~
+   Everywhere is a person and a car the street is very crowed.  The smell of
+bakery is very fait and you can barly make it out.  Looking to the west you
+notice that the road is at its end.  To the east the road is just beining.    
+~
+10 268435456 1
+D1
+You see nothing special.
+~
+~
+0 -1 1080
+D3
+You see nothing special.
+~
+~
+0 -1 1076
+S
+#1078
+Riverton Avenue~
+   There is no one really on the road.  The streets are very nicely keeped in
+order.  Everything is very clean and organized on the street.  To the west and
+to the east you see that the road continues.    
+~
+10 268435456 1
+D1
+You see nothing special.
+~
+~
+0 -1 1087
+D3
+You see nothing special.
+~
+~
+0 -1 1079
+S
+#1079
+Riverton Avenue~
+   The people and cars that were on the streets are all but gone, only a car
+passes everyone once and awhile.  The street doesnt seem to be very popular
+once you get to this end of it.  To the west and east the street continues.  
+Many cars can be heard coming from the west.    
+~
+10 268435456 1
+D1
+You see nothing special.
+~
+~
+0 -1 1078
+D2
+You see nothing special.
+~
+~
+0 -1 1390
+D3
+You see nothing special.
+~
+~
+0 -1 1088
+S
+#1080
+Riverton Avenue~
+   The street smelling of bakery from the east is little crowed with people and
+cars.  The street is clear of all litter and is nicely paved.  Riverton leads
+of to the east and to the west.    
+~
+10 268435456 1
+D1
+You see nothing special.
+~
+~
+0 -1 1081
+D3
+You see nothing special.
+~
+~
+0 -1 1077
+S
+#1081
+Riverton Avenue~
+   There are a lot of people going into and coming out of the bakery to the
+north.  They come out with all kinds of bread and baked goods.  East and west
+of here the street continues.    
+~
+10 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 1075
+D1
+You see nothing special.
+~
+~
+0 -1 1082
+D3
+You see nothing special.
+~
+~
+0 -1 1080
+S
+#1082
+Riverton Avenue~
+   The streets are filled with people and cars.  The smell of food is
+overwhelming you, The smell is coming from both directions east and west.  
+Both directions east and west Rivertone continues.    
+~
+10 268435456 1
+D1
+You see nothing special.
+~
+~
+0 -1 1083
+D3
+You see nothing special.
+~
+~
+0 -1 1081
+S
+#1083
+Riverton Avenue~
+   The smell of food hits you strong as soon as you walk by the large
+restuarant to the north.  Cars and people are walking in and out of the
+restuarant.  To the east and west Riverton Avenue continues.    
+~
+10 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 1074
+D1
+You see nothing special.
+~
+~
+0 -1 1084
+D3
+You see nothing special.
+~
+~
+0 -1 1082
+S
+#1084
+Riverton Avenue~
+   On the street cars and people are passing at a more rapid rate.  The smell
+of food is passing over you from the west.  Looking to the east and to the west
+you see that the street continues in both directions.    
+~
+10 268435456 1
+D1
+You see nothing special.
+~
+~
+0 -1 1085
+D3
+You see nothing special.
+~
+~
+0 -1 1083
+S
+#1085
+Riverton Avenue~
+   The people that are walking on the sidewalks are all wearing suits and ties.
+The cars that are passing you on the street are very nice and expensive.  The
+street is clean and well put together.  To the east and west the street
+continues.    
+~
+10 268435456 1
+D0
+~
+~
+0 0 2300
+D1
+You see nothing special.
+~
+~
+0 -1 1092
+D3
+You see nothing special.
+~
+~
+0 -1 1084
+S
+#1086
+Bend is the street~
+   There are not very many people or cars on the street.  The street only leads
+in two directions to the wast and to the south.  The west is Riverton Avenue
+and to the south is Sevena Blv.    
+~
+10 268435456 1
+D2
+You see nothing special.
+~
+~
+0 -1 1073
+D3
+You see nothing special.
+~
+~
+0 -1 1087
+S
+#1087
+Riverton Avenue~
+   You dont see any poeple on the sidewalks, you see only a occasional car.  
+The end of the road is close to the east, you see the turn into the new road.
+To the west riverton continues.    
+~
+10 268435456 1
+D1
+You see nothing special.
+~
+~
+0 -1 1086
+D3
+You see nothing special.
+~
+~
+0 -1 1078
+S
+#1088
+Riverton Avenue~
+   The end of the road is coming up, you see it in a distance.  The road is not
+that filled with many people as you get closer to the end.  The cars on the
+road become less and less.  West and east of here the road continues.    
+~
+10 268435456 1
+D1
+You see nothing special.
+~
+~
+0 -1 1079
+D3
+You see nothing special.
+~
+~
+0 -1 1090
+S
+#1089
+Church Altar~
+   Straight in front of you is a &01red&00 carpet that stretches straight to
+the altar.  The walls are around twenty feet high and they are covered with
+stain-glass windows.  There is a piano in the corner of the room, while the
+musician plays for people.  On the floor there are many wooden benches for
+people to sit and pray.  The church makes you feel very relaxed and at peace.
+To the south is Riverton Avenue.    
+~
+10 65560 0
+D2
+You see nothing special.
+~
+~
+0 -1 1090
+E
+red carpet~
+&01|-=-=-=-=-=--=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-|
+&01|\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/|
+&01|/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\|
+&01|\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/|
+&01|/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\|
+&01|\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/|
+&01|/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\|
+&01|\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/|
+&01|-=-=-=-=-=--=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-|
+~
+S
+#1090
+Riverton Avenue~
+   Many people are going into and exiting the church that is to the north.  
+The church looks very nice from the outside with its stain-glass windows.  
+This avenue continues to the east and also to the west.    
+~
+10 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 1089
+D1
+You see nothing special.
+~
+~
+0 -1 1088
+D3
+You see nothing special.
+~
+~
+0 -1 1091
+S
+#1091
+Riverton Avenue~
+   Very nice and expensive cars are being driven on the road, the people
+walking the sidewalk are mostly dressed in suits and ties.  You can hear a
+faint sound of church bells coming from the east.  To the west and east the
+road continues.    
+~
+10 268435456 1
+D1
+You see nothing special.
+~
+~
+0 -1 1090
+D3
+You see nothing special.
+~
+~
+0 -1 1092
+S
+#1092
+Riverton Avenue~
+   The road is not very crowed and there are not a lot of people walking on the
+sidewalk.  The road doesnt have any pot holes and is very clean.  To the south
+is North Crescent Road and to the west and east Riverton Avenue continues.    
+~
+10 268435456 1
+D1
+You see nothing special.
+~
+~
+0 -1 1091
+D2
+You see nothing special.
+~
+~
+0 -1 1093
+D3
+You see nothing special.
+~
+~
+0 -1 1085
+S
+#1093
+North Crescent Road~
+   The sidewalks are filled with people, the road is fill with cars that are
+coming from the residential zone to the west.  On the south and the north the
+road continues.    
+~
+10 268435456 0
+D0
+You see nothing special.
+~
+~
+0 -1 1092
+D2
+You see nothing special.
+~
+~
+0 -1 1094
+S
+#1094
+North Crescent Road~
+   A number of people are walking on the sidewalk.  They pay no attention to
+you as they pass you.  The road is jammed with cars as they wait to get to
+there destination.  The road lead to the north and the south.    
+~
+10 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 1093
+D2
+You see nothing special.
+~
+~
+0 -1 1095
+S
+#1095
+North Crescent Road~
+   There are cars parked on the side of the road, there are many people sitting
+on them as if it was a bench.  You see a newspaper stand on the side of the
+road.  People are walking by and picking up the newspapers.    
+~
+10 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 1094
+D2
+You see nothing special.
+~
+~
+0 -1 1097
+S
+#1096
+International Bank~
+   Several counters are lined up blocking off more then half the back.  Behind
+the counters are several tellers taking care of costomers.  The line to the
+tellers is leading outside to the west.  You know if you wait in line youll
+never get to the tellers.  Luckly your smart and you see a teller machine not
+being used against the wall.    
+~
+10 8 0
+D3
+You see nothing special.
+~
+~
+0 -1 1097
+S
+#1097
+North Crescent Road~
+   Many cars are coming from the north and the south the road.  Lots of people
+are coming in and out of the bank that is to the east.  The road continues
+north and south.    
+~
+10 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 1095
+D1
+You see nothing special.
+~
+~
+0 -1 1096
+D2
+You see nothing special.
+~
+~
+0 -1 1098
+S
+#1098
+North Crescent Road~
+   Cars are passing you at a rapid rate, you hear can hear there horns as the
+&04drivers&00 slam there fist into them.  The people are pushing there way
+north and south down the road.    
+~
+10 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 1097
+D2
+You see nothing special.
+~
+~
+0 -1 1099
+E
+drivers~
+You look at a driver in a car, he looks back at you and yells "What are you looking at?!?".
+~
+E
+driver~
+You look at a driver in a car, he looks back at you and yells "What are you looking at?!?".
+~
+S
+#1099
+North Crescent Road~
+   There are a lot of cars and people coming from the Launch Field to the west.
+You hear the loud sounds of the space ships taking off and landing.  White
+streaks following the ships as they blast off into outer space.  The road leads
+both way to the north and the south.    
+~
+10 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 1098
+D2
+You see nothing special.
+~
+~
+0 -1 1001
+S
+$~

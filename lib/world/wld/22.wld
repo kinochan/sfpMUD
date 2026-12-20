@@ -1,0 +1,509 @@
+#2200
+Subzero 210 Landing Pad~
+The landing pad of the spaceport is filled with activity as ships dock and take
+off quickly.  This area is used mostly for small ships that quickly leave.  
+Docking areas for larger ships are elsewhere within this massive building.    
+~
+22 268435456 0
+D3
+A hallway full of creatures leads west.
+~
+~
+0 0 2201
+S
+#2201
+A Spaceport Hallway~
+You are standing amidst a bustling crowd in a large, spacious hallway.  Large
+machines carrying gigantic boxes drive by constantly.    
+~
+22 33554432 0
+D1
+You can see the landing pad to the east.
+~
+~
+0 0 2200
+D3
+Four hallways come together forming a junction to the east.
+~
+~
+0 0 2202
+S
+#2202
+A Junction~
+Four hallways join here.  The eastern one leads to the landing pad for small
+ships, the northern leads to the landing pad for larger ships.  The southern
+hallway leads elswhere in the space port.    
+~
+22 33554432 0
+D0
+The hallway leads to the landing pad for large ships.
+~
+~
+0 0 2203
+D1
+The hallway leads to the landing pad for smaller ships.
+~
+~
+0 0 2201
+D2
+A hallway leads south to the rest of the spaceport.
+~
+~
+0 0 2207
+D3
+A hallway leads east to a seldomly used landing pad.
+~
+~
+0 0 2205
+S
+#2203
+A Spaceport Hallway~
+You are standing amidst a bustling crowd in a large, spacious hallway.  Large
+machines carrying gigantic boxes drive by constantly.    
+~
+22 33554432 0
+D0
+The landing pad used by larger vessels is to the north.
+~
+~
+0 0 2204
+D2
+Four hallways come together forming a junction to the east.
+~
+~
+0 0 2202
+S
+#2204
+Subzero 210 Landing Pad~
+This is the landing pad for larger vessels, such as the Icer Dreadnaughts you see refueling around you.
+~
+22 0 0
+D2
+A hallway full of creatures leads south.
+~
+~
+0 0 2203
+S
+#2205
+A Starport Hallway~
+The hallway is relatively empty and devoid of the large cargo transportation
+machines that fill the other halls.    
+~
+22 0 0
+D1
+Four hallways come together forming a junction to the east.
+~
+~
+0 0 2202
+D3
+A small landing pad is to the west.
+~
+~
+0 0 2206
+S
+#2206
+Subzero 210 Landing Pad~
+Because of how often this room is unused, it is rather small.
+This landing pad is used by creatures that can survive in space and use their Ki to propel themselves through it.
+~
+22 0 0
+D1
+An empty hallway leads east.
+~
+~
+0 0 2205
+S
+#2207
+A Spaceport Hallway~
+You are standing amidst a bustling crowd in a large, spacious hallway.  Large
+machines carrying gigantic boxes drive by constantly.    
+~
+22 0 0
+D0
+Four hallways come together and form a junction to the north.
+~
+~
+0 0 2202
+D2
+You see a waiting room to the south.
+~
+~
+0 0 2208
+S
+#2208
+Waiting Room~
+You stand in a large, open room where people wait for their ships to be loaded,
+unloaded, refueled, etc.  Couches are here in semicircular rows surrounding a
+large fountain.    
+A sign over the northern door states 'Landing Areas'.
+~
+22 67108864 0
+D0
+A hallway leads north to the landing pads.
+~
+~
+0 0 2207
+D1
+Nothing.
+~
+~
+0 0 -1
+D2
+A hallway leads south and turns west.
+~
+~
+0 0 2214
+D3
+The food court is to your west.
+~
+~
+0 0 2213
+S
+#2209
+The Spaceport Elevator~
+You stand in an egg-shaped elevator with two buttons on the wall.  You are
+currently on the first floor, the second floor is the an area restricted to
+staff only and the basement level is restricted to authorized military
+personnel.    
+~
+22 0 0
+D3
+You see the waiting room to the west.
+~
+~
+0 0 2208
+D4
+Level 2
+~
+~
+0 0 2211
+D5
+Basement Level.
+~
+~
+0 0 2212
+S
+T 2200
+#2210
+Staff Lounge~
+You are in what looks like a smaller version of the waiting room downstairs.  
+A small water fountain is attached to the wall, and a few Icers lounge around
+waiting for their breaks to end.  There is a faint humming coming from the
+elevator on the eastern wall and a door is on the northern wall.    
+~
+22 0 0
+D1
+The spaceport elevator is to the east.
+~
+~
+0 0 2211
+S
+#2211
+The Spaceport Elevator~
+You stand in an egg-elevator with two buttons on the wall.
+You are currently standing on the second floor,  the first floor is open to the public and and the basement level is restricted to authorized militaty personnel.
+~
+22 0 0
+D3
+You can see the employee lounge to the west.
+~
+~
+0 0 2210
+D5
+Level 1
+~
+~
+0 0 2209
+S
+#2212
+The Spaceport Elevator~
+You stand in an egg-shaped elevator with two buttons on the wall.
+You are currently standing on the basement floor, the first floor is open the the public and the second floor is staff only.
+~
+22 0 0
+D4
+Level 1.
+~
+~
+0 0 2209
+S
+#2213
+Food Court~
+This is the spaceport's food court where those travelling into space can have a
+bite to eat, or those that have spent a great deal of time subsisting on space
+rations can wolf down a hearty meal.    
+~
+22 0 0
+D1
+The waiting room is to your east.
+~
+~
+0 0 2208
+S
+#2214
+A Spaceport Hallway~
+This is a nice, wide hallway that accomodates the large crowds nicely.  The
+walls of the hallway are thick windows, behind which are artificial habitats
+for some of the rare creatures on this planet.    
+~
+22 0 0
+D0
+The waiting room is to your north.
+~
+~
+0 0 2208
+D3
+The hallway leads west towards the entrance to the spaceport.
+~
+~
+0 0 2215
+S
+#2215
+A Spaceport Hallway~
+This is a nice, wide hallway that accomodates the large crowds nicely.  The
+walls of the hallway are thick windows, behind which are artificial habitats
+for some of the rare creatures on this planet.    
+~
+22 0 0
+D1
+The hallway turns north to the east.
+~
+~
+0 0 2214
+D3
+The hallway to the west leads to the entrance to the spaceport.
+~
+~
+0 0 2216
+S
+#2216
+A Spaceport Hallway~
+This is a nice, wide hallway that accomodates the large crowds nicely.  The
+walls of the hallway are thick windows, behind which are artificial habitats
+for some of the rare creatures on this planet.    
+~
+22 0 0
+D1
+The hallway turns north to the east.
+~
+~
+0 0 2215
+D3
+The entrance to the spaceport is to the west.
+~
+~
+0 0 2217
+S
+#2217
+Spaceport Entrance~
+You stand inside the doors of the spaceport, and can easily see the frigid
+wastleland outside.  A single road cutting through the ice and snow leads to
+Icer city of Subzero Prime.    
+~
+22 0 0
+D0
+~
+~
+0 0 2218
+D1
+The hallway leads into the spaceport.
+~
+~
+0 0 2216
+S
+#2218
+A Road through the Ice~
+You are standing on the road that connects the spaceport to Subzero Prime.  
+The pavement is slick with ice, and it seems you are walking in a tunnel as the
+snow has piled up dozens of feet high beside the road.    
+~
+22 268435456 2
+D0
+~
+~
+0 0 2219
+D2
+The Spaceport.
+~
+~
+0 0 2217
+S
+#2219
+A Road through the Ice~
+You are standing on the road that connects the spaceport to Subzero Prime.  
+The pavement is slick with ice, and it seems you are walking in a tunnel as the
+snow has piled up dozens of feet high beside the road.    
+~
+22 268435456 2
+D0
+~
+~
+0 0 2220
+D2
+~
+~
+0 0 2218
+S
+#2220
+A Road through the Ice~
+You are standing on the road that connects the spaceport to Subzero Prime.  
+The pavement is slick with ice, and it seems you are walking in a tunnel as the
+snow has piled up dozens of feet high beside the road.    
+~
+22 268435456 2
+D0
+~
+~
+0 0 2221
+D2
+~
+~
+0 0 2219
+S
+#2221
+A Road through the Ice~
+You are standing on the road that connects the spaceport to Subzero Prime.  
+The pavement is slick with ice, and it seems you are walking in a tunnel as the
+snow has piled up dozens of feet high beside the road.    
+~
+22 268435456 2
+D0
+~
+~
+0 0 2222
+D2
+~
+~
+0 0 2220
+S
+#2222
+A Road through the Ice~
+You are standing on the road that connects the spaceport to Subzero Prime.  
+The pavement is slick with ice, and it seems you are walking in a tunnel as the
+snow has piled up dozens of feet high beside the road.    
+~
+0 268435456 2
+D0
+~
+~
+0 0 2223
+D2
+~
+~
+0 0 2221
+S
+#2223
+A Road through the Ice~
+You are standing on the road that connects the spaceport to Subzero Prime.  
+The pavement is slick with ice, and it seems you are walking in a tunnel as the
+snow has piled up dozens of feet high beside the road.    
+~
+0 268435456 2
+D0
+~
+~
+0 0 2224
+D2
+~
+~
+0 0 2222
+S
+#2224
+A Road through the Ice~
+You are standing on the road that connects the spaceport to Subzero Prime.  
+The pavement is slick with ice, and it seems you are walking in a tunnel as the
+snow has piled up dozens of feet high beside the road.    
+~
+0 268435456 2
+D0
+~
+~
+0 0 2225
+D2
+~
+~
+0 0 2223
+S
+#2225
+A Road through the Ice~
+You are standing on the road that connects the spaceport to Subzero Prime.  
+The pavement is slick with ice, and it seems you are walking in a tunnel as the
+snow has piled up dozens of feet high beside the road.    
+~
+0 268435456 2
+D0
+~
+~
+0 0 2226
+D2
+~
+~
+0 0 2224
+S
+#2226
+A Road through the Ice~
+You are standing on the road that connects the spaceport to Subzero Prime.  
+The pavement is slick with ice, and it seems you are walking in a tunnel as the
+snow has piled up dozens of feet high beside the road.    
+~
+0 268435456 2
+D0
+~
+~
+0 0 2227
+D2
+~
+~
+0 0 2225
+S
+#2227
+A Road through the Ice~
+You are standing on the road that connects the spaceport to Subzero Prime.  
+The pavement is slick with ice, and it seems you are walking in a tunnel as the
+snow has piled up dozens of feet high beside the road.    
+~
+0 268435456 2
+D0
+~
+~
+0 0 2228
+D2
+~
+~
+0 0 2226
+S
+#2228
+The Entrance to Subzero Prime~
+The road here leads up to the massive gates of Subzero Prime.  You notice that
+although the gates stand open and people can move in and out, no snow can get
+into the domed city.  It looks like there is a forcefield at work.    
+~
+0 268435456 2
+D0
+~
+~
+0 0 2229
+D2
+~
+~
+0 0 2227
+S
+#2229
+Inside the Gates of Subzero Prime~
+You stand within the gates of the domed city, Subzero Prime.  Although this is
+the largest city on the planet, you get the feeling it has a rather small
+population.  Not many people are on the streets and you don't see many homes.
+~
+0 0 0
+D2
+~
+~
+0 0 2228
+S
+#2299
+Oblivion's Office~
+Odd...it seems to be an exact replica of the set of 'Barney'.
+~
+22 0 0
+S
+$~

@@ -1,0 +1,238 @@
+#1000
+key~
+Cell Key~
+A jail cell key lies here.~
+How interesting.
+~
+18 0 1
+0 0 0 0
+0 0 0
+#1001
+donut creme~
+a creme filled donut~
+A creme filled donut is sitting here in the dust.~
+~
+19 0 1
+2 0 0 0
+0 13 0
+#1002
+donut glazed~
+a glazed donut~
+A glazed donut lies here in the dust.~
+~
+19 0 1
+0 0 0 0
+0 10 0
+#1003
+sign~
+a sign~
+A sign reading: NO SPAMMING IN HOTEL (except drink fountain).~
+Nothing.
+~
+16 0 1
+0 0 0 0
+-1 0 0
+#1004
+map city human~
+a map~
+A small map of a human city lies here.~
+Nothing.
+~
+0 0 1
+0 0 0 0
+0 0 0
+E
+map~
+Wont fucking work god damnit!
+~
+#1005
+red carnation~
+a &09red&00 carnation~
+A red carnation flower is lying here.~
+~
+12 256 16385
+0 0 0 0
+0 5 0
+E
+carnation~
+It smells really good.
+~
+#1006
+yellow tulip~
+a &11yellow&00 tulip~
+A &11yellow&00 tulip is lying here.~
+~
+12 256 16385
+0 0 0 0
+0 4 0
+#1007
+a cup of coffee~
+a cup of coffee~
+A cup of coffee is lying here.~
+Its very hot.
+~
+17 0 1
+3 3 12 0
+8 11 0
+#1008
+bottle beer~
+a bottle~
+A bottle of beer lies here.~
+~
+17 256 1
+10 1 1 0
+6 100 0
+#1034
+a baseball bat~
+a baseball bat~
+A baseball bat lies here.~
+It looks like a baseball bat, yep.
+~
+5 0 24577
+1 5 2 5
+1 400 0
+#1050
+a shotgun~
+a shotgun~
+A shotgun is lying here.~
+Its fully loaded.
+~
+5 0 8193
+1 2 50 12
+5 400 0
+#1080
+doll xylam~
+&16X&09y&16l&09a&16m &12Action Figure&00~
+A doll of Xylam is lying here.~
+It's a classic doll of Xylam.
+~
+12 0 16385
+0 0 0 0
+1 100000 10000
+A
+1 10
+#1081
+doll tuskino~
+&10T&15u&10s&15k&10i&15n&10o &12Action Figure&00~
+A doll of Tuskino is lying here.~
+It's a classic doll of Tuskino.
+~
+12 0 16385
+0 0 0 0
+1 100000 1000
+A
+2 10
+A
+3 10
+#1082
+doll Kastion~
+a doll of Kastion~
+A doll of Kastion is lying here.~
+Its a classic doll of Kastion
+~
+12 0 16385
+0 0 0 0
+1 150000 1000
+A
+18 10
+#1083
+doll Dag~
+a doll of Dag~
+A doll of Dag lies here.~
+Its a classic doll of Dag.
+~
+12 0 16385
+0 0 0 0
+1 100000 1000
+A
+4 10
+#1084
+doll mask~
+a doll of Mask~
+A doll of Mask is lying here.~
+Its a classic doll of Mask.
+~
+12 0 16385
+0 0 0 0
+1 150000 1000
+A
+19 10
+#1085
+doll Thrain~
+a doll of Thrain~
+A doll of Thrain is lying here.~
+Its a classic doll of Thrain.
+~
+12 0 16385
+0 0 0 0
+1 100000 1000
+A
+13 100
+#1086
+1000~
+a doll of Frost~
+A doll of Frost is lying here.~
+Its a classic doll of Frost.
+~
+12 0 16385
+0 0 0 0
+1 100000 1000
+A
+6 10
+#1094
+undefined~
+an unfinished object~
+An unfinished object is lying here.~
+~
+0 0 1
+0 0 0 0
+0 0 0
+#1095
+Chocolate cookies~
+some newly made chocolate cookies.~
+Chocolate cookies are lying on the floor.~
+The cookies look MMM MMM good.
+~
+19 0 1
+2 0 0 0
+2 13 1
+#1096
+old bread~
+some old bread~
+Some old bread is resting on the floor.~
+It doesnt look that good.
+~
+19 0 1
+1 0 0 0
+1 6 1
+#1097
+Fresh baked bread~
+some freshly baked bread~
+Some freshly baked bread is lying on the ground.~
+The bread looks very good.
+~
+19 0 1
+3 0 0 0
+2 14 2
+#1098
+Newspaper paper~
+newspaper~
+An newspaper is lying here.~
+                                 *Newspaper*
+
+
+    New stuff in the game is - EVERYTHING this mud is new what do you want :).
+~
+16 0 1
+0 0 0 0
+0 0 0
+#1099
+Newspaper Stand~
+Newspaper stand~
+An free Newspaper stand is resting on the ground.~
+The stand is cover with words Reading "FREE NEWSPAPERS!!".
+~
+15 156 0
+1000 5 -1 0
+1 0 0
+$~

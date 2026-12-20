@@ -1,0 +1,25 @@
+#2000
+Fire Elemental~
+Fire Elemental~
+A Fire Elemental stands here.
+~
+He is burning from head to toe and is indeed the true essence of fire.
+~
+74 0 0 E
+500000 -30 10 30d100+12500 30d75+75
+100 50000
+8 8 1
+E
+#2001
+Water Elemental~
+Water Elemental~
+The Water Elemental stands here.
+~
+He is the essence of water in one form, with a bubbling body.
+~
+74 0 0 E
+500000 -30 10 1d1+12500 30d100+75
+100 50000
+8 8 2
+E
+$

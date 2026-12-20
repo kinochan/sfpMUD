@@ -1,0 +1,186 @@
+#1400
+scout~
+an advance scout~
+An advance scout for some alien empire sneaks around, looking at everything he can.
+~
+He is clad in low-class saiyan armor, as many weak alien villains are, and wears a scouter.
+He was sent here to scout out the city...perhaps for an invasion.
+~
+10 786432 -1000 E
+5000 -10 0 1d1+99999 30d10+30
+10000 500000
+8 8 1
+NumAttacks: 2
+E
+T 1400
+#1401
+trooper~
+an alien assault trooper~
+An alien assault trooper marches through, wreaking havok and destroying what he can.
+~
+It is a squat, green creature who seems to take pleasure in destruction.
+~
+10026 0 -1000 E
+20000 0 -20 1d1+199999 30d20+20
+10000 300000
+8 8 1
+BareHandAttack: 12
+NumAttacks: 4
+E
+#1402
+commander~
+an alien commander~
+An alien commander orders around his troops, looking for people to kill.
+~
+He's big, red, and mean.
+~
+8202 0 -1000 E
+100000 -30 -10 1d1+299999 30d40+50
+20000 500000
+8 8 1
+BareHandAttack: 9
+NumAttacks: 5
+E
+#1403
+Sammael~
+Sammael, master of the Imperial Guard~
+Sammael, master of Emperor Belial's Imperial guard, stands here.
+~
+Wow.Big.
+~
+155658 136 -1000 E
+400000 -30 -20 1d1+599999 30d40+50
+50000 2000000
+8 8 1
+BareHandAttack: 13
+NumAttacks: 6
+E
+#1404
+Belial~
+Belial~
+Emperor Belial himself stands before you. He doesn't look happy.
+~
+Uh...oh...
+~
+10 128 -1000 E
+1000000 -30 10 1d1+29000000 30d50+100
+100000 5000000
+8 8 1
+NumAttacks: 3
+E
+#1405
+young saiyan girl~
+a young saiyan girl~
+A young saiyan girl is here, smiling.
+~
+She looks...odd...
+~
+172042 8 0 E
+1 20 -20 1d1+1000000 30d60+0
+10000 500000
+8 8 2
+NumAttacks: 5
+E
+#1406
+killer droid~
+an assassin droid~
+An assassin droid floats here, sent by Babidi to kill.
+~
+Time to die, beyaaatch!
+~
+172042 136 0 E
+600 -30 -20 1d1+5000000 30d60+50
+10000 150000
+8 8 0
+NumAttacks: 10
+E
+#1407
+spy droid~
+a spy droid~
+A spy droid is here...spying.
+~
+It's a spy!
+~
+10 2 0 E
+1 20 10 1d1+0 1d1+0
+0 0
+8 8 0
+E
+#1408
+Vegeta hhh~
+Vegeta~
+&15A &12male &14saiyan &15with &11brown &15eyes and medium black hair is standing here.&00
+~
+Nothing.
+~
+10 0 0 E
+1000 -14 -20 1d1+69000 30d30+34
+10000 500000
+8 8 1
+NumAttacks: 9
+E
+#1409
+Valak hhh~
+Valak~
+&15A &04male icer &15with &09red &15eyes and short &13purple &15hair is standing here.&00
+~
+Nothing.
+~
+73738 0 0 E
+1 -30 -20 1d1+199999 30d30+50
+10000 500000
+8 8 1
+NumAttacks: 9
+E
+#1410
+Kandar hhh~
+Kandar~
+&15A &04male &09k&15a&09i&15o with &13purple &15eyes and very long &13purple &15hair is standing here.&00
+~
+   
+~
+204810 0 0 E
+400000 -30 10 1d1+1999999 30d50+200
+10000 500000
+8 8 1
+NumAttacks: 4
+E
+#1411
+DarkScream hhh~
+DarkScream~
+&15A &13female &12icer &15with &10green &15eyes and very long &13purple &15hair is standing here.&00
+~
+
+~
+253962 0 -100 E
+1000000 -30 -10 1d1+399999 30d50+100
+20000 200000
+8 8 2
+NumAttacks: 10
+E
+#1414
+Babi Dee~
+&09Ba&14bi &09Dee&00~
+The evil magician &09Ba&14bi &09Dee&00 is standing here.
+~
+Nothing.
+~
+10 0 0 E
+0 19 10 1d1+1000 1d1+1
+0 1000000
+8 8 0
+NumAttacks: 1
+E
+#1420
+keebler elf~
+a Keebler elf~
+A Keebler elf hops around.
+~
+Nothing.
+~
+8 0 0 E
+1 20 10 1d1+0 1d1+0
+0 0
+8 8 1
+E
+$

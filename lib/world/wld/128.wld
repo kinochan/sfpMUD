@@ -1,0 +1,149 @@
+#12800
+Front lawn of Ginawa's mansion.~
+   The front lawn of a huge mansion bigger than any on the mortal world.  
+There is a large driveway,bushes flowerbeds with unique flowers never before
+seen.    
+~
+128 9872 1
+D0
+~
+door~
+2 12800 12801
+S
+#12801
+Foyer of the mansion.~
+   From can be seen from behind the walls this house looks huge!  There are
+stairs going up to the second floor and halls pretty much all over.    
+~
+128 2576 0
+D0
+You see nothing special.
+~
+~
+0 -1 12803
+D2
+~
+door~
+2 12800 12800
+D3
+~
+door~
+2 0 12803
+S
+#12803
+The closet~
+   This is the main closet in the house it has lots of jackets and such.    
+~
+128 1 0
+D1
+~
+door~
+1 0 12801
+D2
+You see nothing special.
+~
+~
+0 -1 12801
+S
+#12804
+The main room of the mansion~
+   This is the main room of the mansion you can basicilly go anywhere you want
+to go in the mansion from this point
+~
+128 0 0
+D2
+~
+~
+0 0 0
+S
+#12805
+The shrine to the spelling of FONE!!!~
+   The fone is a magical thing and it is spelled fone and u cant blame the
+smart ppl for calling is a fone cause it is right and better only cracked up
+ppl with puffed assholes like bucky think it is spelled phone.    
+~
+128 0 0
+S
+#12820
+Drefl's House~
+You are in an unfinished room.
+~
+128 0 0
+S
+#12850
+Intensity Training Room Frieza Style~
+You Enter a dark room, the windows are boarded shut so no one can see in or
+hurl any type of assassinating objects.  There are weights scattered everywhere
+and there seems to be a little fluxuating machine in the middle of the room.  
+The room has pictures of wierd icer creatures.  You assume there the females of
+his race and prefer not to comment on them.    
+~
+128 303104 0
+D1
+~
+~
+0 0 199
+S
+#12851
+Frieza's outside Dojo~
+A huge field with surrounded with tall fences, there is a small exit on the
+north side.  A large wooden door stands open to the side, a iron bar next to it
+ready to latch.    
+~
+128 268468232 0
+D0
+~
+~
+0 0 199
+S
+#12852
+Farther down-hill~
+You start walking farther down-hill and notice the scenery doesnt change much.
+The thumping noise can be heard alot better now but other than that, this
+sticky bloody hell hole is normal.  You scan the distance looking for anything
+that shows a sign of life besides this god awful moss.    
+~
+128 0 5
+D2
+~
+~
+0 0 -1
+S
+#12860
+A Public Dojo~
+You enter a big indoor arena, There are literally hundreds of people practicing
+with each other.  Taking Self Defense courses and just having fun.  There is
+even a few people flying around colliding and practicing aerial moves.  A young
+man in a Bright Blue Gi comes to greet you.  He Notifys you that this is the
+public dojo where everyone is welcomed to "SPAR" and relax.    
+~
+128 1207959568 0
+D2
+~
+~
+0 0 1323
+S
+#12870
+Black Market~
+You are in a room lit by candles there is a door to the north.
+~
+128 33208 0
+D4
+You see nothing special.
+~
+secret~
+1 -1 1305
+S
+#12871
+Black Market~
+This is a dimly lit room there is a burlap sack behind a table.
+~
+128 0 0
+S
+#12899
+The Arena!~
+This is an arena... if u dont know what to do ina n arena i will slay u
+~
+128 0 0
+S
+$~

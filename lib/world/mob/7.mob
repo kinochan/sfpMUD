@@ -1,0 +1,40 @@
+#700
+red scorpion~
+a red scorpion~
+a red scorpion is here.
+~
+the scorpion has a stinger that is razor sharp.
+~
+133132 0 0 E
+26 10 10 20d20+500 10d15+10
+0 1200
+8 8 0
+BareHandAttack: 2
+E
+#701
+king cobra~
+a king cobra~
+a king cobra is here.
+~
+The cobra has large fangs and a flat head.
+~
+8 0 0 E
+30 10 10 20d25+500 12d15+10
+0 1600
+8 8 1
+BareHandAttack: 4
+E
+#702
+snake~
+a snake~
+a snake is here looking for food.
+~
+The snake looks hungry.
+~
+8 0 0 E
+15 15 10 30d9+200 10d6+5
+0 500
+8 8 2
+BareHandAttack: 4
+E
+$

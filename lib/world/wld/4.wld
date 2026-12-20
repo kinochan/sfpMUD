@@ -1,0 +1,2065 @@
+#400
+Stone Path~
+   Leading east on the stone path you see buildings of the saiyan race.  The
+path seems to be broken apart from small blasts and footprints, but is still is
+in descent shape.  Looking ahead you can make out lots of saiyans going about
+there lives.    
+~
+4 268468228 1
+D1
+Entering the city
+~
+~
+0 0 401
+D3
+You see nothing special.
+~
+~
+0 -1 800
+E
+ground~
+The path is leading to the east.
+~
+S
+#401
+Entrance to the city~
+   The city seems much larger now that you entered it.  The ground doesnt seem
+to be destroyed as much and the city seem little calm.  Roads are leading to
+the north and south.  The path you are on is still leading to the east.    
+~
+4 268468224 1
+D0
+~
+~
+0 0 402
+D1
+You see nothing special.
+~
+~
+0 -1 425
+D2
+You see nothing special.
+~
+~
+0 -1 420
+D3
+To a stone road.
+~
+~
+0 0 400
+S
+#402
+Northern Street~
+   The street seems old and run down.  There is a small house to the east and
+the street continues to the north.  You can hear lots of laughter farther north
+of here.    
+~
+4 268468224 1
+D0
+~
+~
+0 0 403
+D1
+~
+~
+0 0 404
+D2
+~
+~
+0 0 401
+S
+#403
+On the Northern Street~
+   Walking north on the street the laughter increases.  The street doesnt seem
+to continue much further north.  Looking to the end of the street you can make
+out a building that has to be at least two floors high.  To the west you can
+see a large saiyan house.    
+~
+4 268468224 1
+D0
+You see nothing special.
+~
+~
+0 -1 415
+D2
+~
+~
+0 0 402
+D3
+~
+~
+0 0 406
+S
+#404
+Small house~
+   The house has only one floor and its not really that clean you see a surplus
+of food lying to waste on the floor.  Theres a room to the north that from
+first glance doesnt seem to be any better.  The food on the ground make the
+house smell very bad, just standing here makes you feel unclean.    
+~
+4 32776 0
+D0
+~
+~
+0 0 405
+D3
+~
+~
+0 0 402
+E
+Food~
+The food on the ground looks to bad to eat.
+~
+E
+ground~
+The food on the ground looks to bad to eat.
+~
+S
+#405
+Bedroom~
+   As you walk into the bedroom the smell of the food is weakend.  There is
+large bed put up against the wall.  The beg has no sheets or covers its just
+lying alone on the floor.    
+~
+4 32776 0
+D2
+~
+~
+0 0 404
+E
+bed~
+The bed is lying on the ground in the corner.
+~
+S
+#406
+Large house~
+   As soon as you walk in the first thing you notice is the large stair way
+leading to the upper floor.  The ground is very neat and clean.  There is a
+room to the north and the west.    
+~
+4 67141640 0
+D0
+~
+~
+0 0 407
+D1
+~
+~
+0 0 403
+D3
+Nothing.
+~
+~
+0 0 408
+D4
+~
+~
+0 0 409
+S
+#407
+Kitchen~
+   The kitchen is surprisingly clean.  There is a large table in the center of
+it and on it lays a unlit candle stick.  There is not much room for moving
+because the table is so big though.    
+~
+4 134250504 0
+D2
+~
+~
+0 0 406
+E
+table~
+The table is very big making it hard to move.
+~
+S
+#408
+A small room~
+   The room is very small and doesnt have much light in it.  The room has lots
+of shelves on the wall and the shelves are filled with useless house hold
+items.  Looking at the ground you see a little hole in the corner of the room.
+This room must not be able to support much weight.    
+~
+4 16810241 0
+D1
+~
+~
+0 0 406
+S
+#409
+Hallway~
+   There is a lot of light in this room.  It has a nice refreshing smell to it
+and the floor is nicely carpeted.  There are three doors one to the east,
+nother to the west, and one to the south.    
+~
+4 33587208 0
+D0
+You see nothing special.
+~
+door~
+1 -1 413
+D1
+You see nothing special.
+~
+door~
+1 -1 411
+D2
+~
+door~
+1 0 410
+D3
+You see nothing special.
+~
+door~
+1 -1 414
+D5
+~
+~
+0 0 406
+S
+#410
+Bathroom~
+   This is a big room for a bathroom.  There is a shower in the corner the
+curtain on it is closed.  There is a sink to the left and there is no hot
+water.  Strait in front of you there is a toilet that maybe nice to use.    
+~
+4 16809992 0
+D0
+~
+Door~
+1 0 409
+E
+toilet~
+ahhh.. That would be nice.
+~
+S
+#411
+Master Bedroom~
+   The room feel very inviting, you feel at total relaxation.  A large beg is
+resting against the wall.  On the ceiling there is a fan that is circling
+around brushing air from the deck to the east.  The fresh air makes you feel
+better.  The hallway is to the west.    
+~
+4 16875528 0
+D1
+You see nothing special.
+~
+~
+0 -1 412
+D3
+You see nothing special.
+~
+door~
+1 -1 409
+S
+#412
+Out on a Balcony~
+   Wind from the air hits you the second you step out, making your hair go
+wild.  The wind from out here makes you feel relaxed.  From here you can see a
+bar on the ground.  To the west is the Master bedroom.  You kinda want to go up
+into the air and goto the bar.    
+~
+4 268468224 1
+D3
+You see nothing special.
+~
+~
+0 -1 411
+S
+#413
+A Bedroom~
+   The bedroom is filled with light coming from the windows that are closed.  
+There is a bed in the middle of the room and it is in a shape of a circle.  
+South of here is the hallway.    
+~
+4 8421384 0
+D2
+You see nothing special.
+~
+door~
+1 -1 409
+S
+#414
+A empty room~
+   You are in an unfinished room.  The room is filled with nothing but paints
+and brushes.  The walls looks really bright white from the new paint that was
+just put on.  Looking to the east you see the hallway.    
+~
+4 16809992 0
+D1
+You see nothing special.
+~
+door~
+1 -1 409
+S
+#415
+Northern Street~
+   The ground is filled with bottles and broken glass.  There is a lot of noise
+coming from a bar that is just to the north.  Looking up see the balcony of a
+house.  To the south you see the street.    
+~
+4 268468228 0
+D0
+You see nothing special.
+~
+~
+0 -1 419
+D2
+You see nothing special.
+~
+~
+0 -1 403
+S
+#416
+In the air~
+   You fly up from the balcony and look down at the street where the bar is
+located.  The air is brushing all around you.  Looking down you see the balcony
+and to east you see some more air.    
+~
+4 0 9
+D1
+You see nothing special.
+~
+~
+0 -1 417
+S
+T 416
+#417
+In the air~
+   Floating in the air you feel wind coming from all around you.  Looking down
+on the city you see the street on which the bar lays.  To the west you see
+nothing but air.    
+~
+4 0 9
+D3
+You see nothing special.
+~
+~
+0 -1 416
+D5
+You see nothing special.
+~
+~
+0 -1 418
+S
+T 417
+#418
+In the air~
+   You are floating in the air with nothing around you.  A burst of wind hits
+you as you float there.  Directly down from here you see a street.  Up above
+you there is nothing but air.    
+~
+4 0 9
+D4
+You see nothing special.
+~
+~
+0 -1 417
+S
+T 418
+#419
+Wooddroll's Bar~
+   The bar is filled with different types of alcoholic beverages.  They make
+the bar smell like alcohol.  The floor is sticky and makes your feet stick to
+it.  There are many tables set up for costomers that are drinking.  There are
+many bar stools lined up against the counter, behind the counter a bartender
+stands suiving drinks.    
+~
+4 8421376 0
+D2
+You see nothing special.
+~
+~
+0 -1 415
+S
+#420
+Southern Street~
+   The street is not that old, you can tell because the pavement still has a
+bright shine to it.  You see people walking on the street occationaly.  To the
+north is the citys entrance and to the south continues this street.    
+~
+4 268468224 1
+D0
+You see nothing special.
+~
+~
+0 -1 401
+D2
+You see nothing special.
+~
+~
+0 -1 421
+S
+#421
+On the Southern Street~
+   The street has someone new pavement and is very clean.  People walk by now
+and then and nod there heads at you.  The street continues to the north and to
+the south.    
+~
+4 268468224 0
+D0
+You see nothing special.
+~
+~
+0 -1 420
+D2
+You see nothing special.
+~
+~
+0 -1 422
+S
+#422
+Southern Street~
+   People are walking on the street going south and north.  Looking around you
+see a &05sign&00 on top of one of the buildings.  To the east you see a store
+and to the south and north the street continues.    
+~
+4 268468224 1
+D0
+You see nothing special.
+~
+~
+0 -1 421
+D1
+You see nothing special.
+~
+~
+0 -1 423
+D2
+You see nothing special.
+~
+~
+0 -1 424
+E
+sign~
+&05-------------------------
+&05|                       |
+&05|                       |
+&05| Muffy's General Store |
+&05|                       |
+&05|                       |
+&05-------------------------
+~
+S
+#423
+Muffy's General Store~
+   To room is filled with useless junk, there are only a couple of items that
+are of any value.  The ground is carpeted and the walls are painted red.  
+There's a counter where a person stands selling items, you assume the person is
+Muffy.  To the west is a street.    
+~
+4 67141632 1
+D3
+You see nothing special.
+~
+~
+0 -1 422
+S
+#424
+Silver Bank~
+   The bank is filled with people making there bank transations.  The walls are
+very high and the building is wide to fit the large saiyan bodys, the walls are
+also filled with wall to wall teller machines.  People are on and off of the
+teller machines rapidly.  There is only one exit to the bank and that is back
+to the street to the north.    
+~
+4 33587208 0
+D0
+You see nothing special.
+~
+~
+0 -1 422
+S
+#425
+Main road~
+   The road seems to lead straight through the city.  The road is outlined with
+street lights filling the road with lots of light.  To the east and the west
+the road continues.    
+~
+4 268468224 1
+D1
+You see nothing special.
+~
+~
+0 -1 426
+D3
+You see nothing special.
+~
+~
+0 -1 401
+D5
+You see nothing special.
+~
+Manhole~
+1 -1 459
+S
+#426
+Main Road~
+   A road is leading to the north and to the south.  On the road there are
+people filling the street walking around.  The street lights are outlining the
+road.  To the east and to the west the road continues.    
+~
+4 268468228 1
+D0
+You see nothing special.
+~
+~
+0 -1 428
+D1
+You see nothing special.
+~
+~
+0 -1 427
+D2
+You see nothing special.
+~
+~
+0 -1 431
+D3
+You see nothing special.
+~
+~
+0 -1 425
+S
+#427
+Main Road~
+   Buildings are on the north and to the south, there are lot of people walking
+the streets coming from all over.  Lot of street lamps outline the road.  To
+the east and to the west the road continues.    
+~
+4 268468232 1
+D0
+You see nothing special.
+~
+~
+0 -1 434
+D1
+You see nothing special.
+~
+~
+0 -1 445
+D2
+You see nothing special.
+~
+~
+0 -1 439
+D3
+You see nothing special.
+~
+~
+0 -1 426
+S
+#428
+Dark Alley~
+   The alley is covered with a thin dark mist makeing it hard to see the
+ground.  The buildings to the east and to the west are filled with graffiti.  
+You can hear low yell and screams for help.  To the north the alley continues.
+Looking to the south you see the main road.    
+~
+4 268468232 1
+D0
+You see nothing special.
+~
+~
+0 -1 429
+D2
+You see nothing special.
+~
+~
+0 -1 426
+S
+#429
+A dark alley~
+   There is a dark mist covering the ground making it hard to see.  The
+buildings to the east and west are covered with graffiti, the street is lined
+with litter.  You here noises and screams are a common sound.  To the north and
+to the south the dark alley continues.    
+~
+4 268468232 1
+D0
+You see nothing special.
+~
+~
+0 -1 430
+D2
+You see nothing special.
+~
+~
+0 -1 428
+S
+#430
+End of alley~
+   There are buildings to the east and to the west that are covered with
+graffiti.  The street is filled with litter.  There is a dark mist covering the
+ground making it hard to see.  To the south the alley continues.    
+~
+4 268468233 1
+D2
+You see nothing special.
+~
+~
+0 -1 429
+S
+#431
+A dark alley~
+   The alley is covered with a dark mist.  There are buildings to the east and
+to the west that are covered with graffiti.  The street is filled with litter.
+There is only two exits one to the north leading to the main road, and one to
+the south leading farther into the alley.    
+~
+4 268468233 1
+D0
+You see nothing special.
+~
+~
+0 -1 426
+D2
+You see nothing special.
+~
+~
+0 -1 432
+S
+#432
+Dark alley~
+   The alley is covered with a dark mist.  There are buildings to the east and
+to the west that are covered with graffiti.  The street is filled with litter.
+There is only two exits one to the north leading to the main road, and one to
+the south leading farther into the alley.    
+~
+4 268468232 1
+D0
+You see nothing special.
+~
+~
+0 -1 431
+D2
+You see nothing special.
+~
+~
+0 -1 433
+S
+#433
+End of a alley~
+   There are buildings to the east and to the west that are covered with
+graffiti.  The alley is covered with a dark mist.  There is only one exit that
+is to the north.    
+~
+4 268476424 1
+D0
+You see nothing special.
+~
+~
+0 -1 432
+D3
+~
+~
+0 0 199
+S
+#434
+Racklen Road~
+   The road is filled with nothing but fresh smelling air that fills your
+lungs.  There are tree's and grass all around you.  The road leads in both
+directions north and south.    
+~
+4 268468232 1
+D0
+You see nothing special.
+~
+~
+0 -1 435
+D2
+You see nothing special.
+~
+~
+0 -1 427
+S
+#435
+Racklen Road~
+   The road leads in both directions north and south.  There are tree's and
+grass all around you.  The road is filled with nothing but fresh smelling air
+that fills your lungs.    
+~
+4 268468232 1
+D0
+You see nothing special.
+~
+~
+0 -1 436
+D2
+You see nothing special.
+~
+~
+0 -1 434
+S
+#436
+Racklen Road~
+   There are tree's and grass all around you.  The road is filled with nothing
+but fresh smelling air that fills your lungs.  The road leads in both
+directions north and south.    
+~
+4 268468232 1
+D0
+You see nothing special.
+~
+~
+0 -1 437
+D2
+You see nothing special.
+~
+~
+0 -1 435
+S
+#437
+Racklen Road~
+   The road leads in both directions north and south.  There are tree's and
+grass all around you.  The road is filled with nothing but fresh smelling air
+that fills your lungs.    
+~
+4 268468232 1
+D0
+You see nothing special.
+~
+~
+0 -1 438
+D1
+You see nothing special.
+~
+~
+0 -1 455
+D2
+You see nothing special.
+~
+~
+0 -1 436
+S
+#438
+Racklen Road~
+   There are tree's and grass all around you.  The road leads in both
+directions north and south.  The road is filled with nothing but fresh smelling
+air that fills your lungs.    
+~
+4 268476424 0
+D2
+You see nothing special.
+~
+~
+0 -1 437
+D3
+You see nothing special.
+~
+~
+0 -1 197
+S
+#439
+Racklen Road~
+   The road leads in both directions north and south.  There are tree's and
+grass all around you.  The road is filled with nothing but fresh smelling air
+that fills your lungs.    
+~
+4 268468232 1
+D0
+You see nothing special.
+~
+~
+0 -1 427
+D2
+You see nothing special.
+~
+~
+0 -1 440
+S
+#440
+Racklen Road~
+   The road is filled with nothing but fresh smelling air that fills your
+lungs.  There are tree's and grass all around you.  The road leads in both
+directions north and south.    
+~
+4 268468232 1
+D0
+You see nothing special.
+~
+~
+0 -1 439
+D2
+You see nothing special.
+~
+~
+0 -1 441
+S
+#441
+Racklen Road~
+   There are tree's and grass all around you.  The road is filled with nothing
+but fresh smelling air that fills your lungs.  The road leads in both
+directions north and south.    
+~
+4 268468232 1
+D0
+You see nothing special.
+~
+~
+0 -1 440
+D2
+You see nothing special.
+~
+~
+0 -1 442
+S
+#442
+Racklen Road~
+   The road leads in both directions north and south.  There are tree's and
+grass all around you.  The road is filled with nothing but fresh smelling air
+that fills your lungs.    
+~
+4 268468232 1
+D0
+You see nothing special.
+~
+~
+0 -1 441
+D1
+You see nothing special.
+~
+~
+0 -1 456
+D2
+You see nothing special.
+~
+~
+0 -1 444
+S
+#443
+Racklen Road~
+   The road is filled with nothing but fresh smelling air that fills your
+lungs.  There are tree's and grass all around you.  The road leads in both
+directions north and south.    
+~
+4 0 1
+D0
+You see nothing special.
+~
+~
+0 -1 442
+S
+#444
+Racklen Road~
+   There are tree's and grass all around you.  The road is filled with nothing
+but fresh smelling air that fills your lungs.  The road leads in both
+directions north and south.    
+~
+4 268476424 0
+D0
+You see nothing special.
+~
+~
+0 -1 442
+D3
+You see nothing special.
+~
+~
+0 -1 199
+S
+#445
+Main Road~
+   The road seems to lead stright throught the city.  The road is outlined with
+street lights, filling the road with lots of light.  To the east and west the
+road continues.  You see a launch pad to the North.    
+~
+4 32768 0
+D0
+You see nothing special.
+~
+~
+0 -1 476
+D1
+You see nothing special.
+~
+~
+0 -1 446
+D3
+You see nothing special.
+~
+~
+0 -1 427
+S
+#446
+Main Road~
+   A road is leading to the north and to the south.  On the road there are
+people filling the street walking around.  The street lights are outlining the
+road.  To the east and to the west the road continues.    
+~
+4 268468232 0
+D0
+You see nothing special.
+~
+~
+0 -1 447
+D1
+You see nothing special.
+~
+~
+0 -1 457
+D2
+You see nothing special.
+~
+~
+0 -1 451
+D3
+You see nothing special.
+~
+~
+0 -1 445
+D5
+You see nothing special.
+~
+Manhole~
+1 -1 465
+S
+#447
+Pathway~
+   The pathway is clean of all litter and the path is in top shape.  People and
+cars are going north and south on it rapidly.  Looking around to the north and
+to the south you see the road continues.    
+~
+4 268468232 1
+D0
+You see nothing special.
+~
+~
+0 -1 448
+D2
+You see nothing special.
+~
+~
+0 -1 446
+S
+#448
+Pathway~
+   People and cars are going north and south on it rapidly.  The pathway is
+clean of all litter and the path is in top shape.  Looking around to the north
+and to the south you see the road continues.    
+~
+4 268468232 1
+D0
+You see nothing special.
+~
+~
+0 -1 449
+D2
+You see nothing special.
+~
+~
+0 -1 447
+S
+#449
+Pathway~
+   The pathway is clean of all litter and the path is in top shape.  People and
+cars are going north and south on it rapidly.  Looking around to the north and
+to the south you see the road continues.    
+~
+4 268468232 1
+D0
+You see nothing special.
+~
+~
+0 -1 450
+D2
+You see nothing special.
+~
+~
+0 -1 448
+S
+#450
+Pathway~
+   Looking around to the north and to the south you see the road continues.  
+People and cars are going north and south on it rapidly.  The pathway is clean
+of all litter and the path is in top shape.    
+~
+4 268468232 1
+D2
+You see nothing special.
+~
+~
+0 -1 449
+D3
+You see nothing special.
+~
+~
+0 -1 455
+S
+#451
+Pathway~
+   The pathway is clean of all litter and the path is in top shape.  People and
+cars are going north and south on it rapidly.  Looking around to the north and
+to the south you see the road continues.    
+~
+4 268468232 1
+D0
+You see nothing special.
+~
+~
+0 -1 446
+D2
+You see nothing special.
+~
+~
+0 -1 452
+S
+#452
+Pathway~
+   Looking around to the north and to the south you see the road continues.  
+The pathway is clean of all litter and the path is in top shape.  People and
+cars are going north and south on it rapidly.    
+~
+4 268468232 1
+D0
+You see nothing special.
+~
+~
+0 -1 451
+D2
+You see nothing special.
+~
+~
+0 -1 453
+S
+#453
+Pathway~
+   The pathway is clean of all litter and the path is in top shape.  People and
+cars are going north and south on it rapidly.  Looking around to the north and
+to the south you see the road continues.    
+~
+4 268468232 1
+D0
+You see nothing special.
+~
+~
+0 -1 452
+D1
+Nothing.
+~
+~
+0 0 -1
+D2
+You see nothing special.
+~
+~
+0 -1 454
+S
+#454
+Pathway~
+   The pathway is clean of all litter and the path is in top shape.  People and
+cars are going north and south on it rapidly.  Looking around to the north and
+to the south you see the road continues.    
+~
+4 268476424 1
+D0
+You see nothing special.
+~
+~
+0 -1 453
+D1
+~
+~
+0 0 2012
+D3
+You see nothing special.
+~
+~
+0 -1 456
+S
+#455
+Bend in Path~
+   The bend looks to be made only of dirt and stone.  There are lots of people
+cutting across the bend.  It leads to the west Racklen road, and to the east is
+a pathway.    
+~
+4 268468232 1
+D1
+You see nothing special.
+~
+~
+0 -1 450
+D3
+You see nothing special.
+~
+~
+0 -1 437
+S
+#456
+Bend in Path~
+   The bend looks to be made only of dirt and stone.  There are lots of people
+cutting across the bend.  It leads to the west Racklen road, and to the east is
+a pathway.    
+~
+4 268468232 0
+D1
+You see nothing special.
+~
+~
+0 -1 454
+D3
+You see nothing special.
+~
+~
+0 -1 442
+S
+#457
+Main Road~
+   There are buildings to the north and to the south and there are lots of
+people walking on the street.  Lots of street lamps outline the road.  To the
+east and to the west the road contines.    
+~
+4 32768 1
+D1
+You see nothing special.
+~
+~
+0 -1 458
+D2
+~
+~
+0 0 10
+D3
+You see nothing special.
+~
+~
+0 -1 446
+S
+#458
+Stone Path~
+   There is a saiyan town to the west, you can see lots of saiyan buildings.  
+The path seems to be broken apart from small blasts and footprints, but is
+still is in descent shape.  Looking ahead you can make out lots of saiyans
+going about with there lives.    
+~
+4 40964 1
+D1
+~
+~
+0 0 2451
+D3
+You see nothing special.
+~
+~
+0 -1 457
+S
+#459
+Sewer~
+   The sewer is really large and you can hardly see.  Its really confusing
+tring to tell what direction you are going, all of the exits look the same.  
+There is a horrid smell coming from the shit water you are standing in.  The
+sewer leads off in some directions.    
+~
+4 16810241 0
+D0
+You see nothing special.
+~
+~
+0 -1 472
+D1
+You see nothing special.
+~
+~
+0 -1 460
+D2
+You see nothing special.
+~
+~
+0 -1 475
+D3
+You see nothing special.
+~
+~
+0 -1 466
+D4
+You see nothing special.
+~
+Manhole~
+1 -1 425
+S
+#460
+Sewer~
+   The sewer is really large and you can hardly see.  Its really confusing
+tring to tell what direction you are going, all of the exits look the same.  
+There is a horrid smell coming from the shit water you are standing in.  The
+sewer leads off in some directions.    
+~
+4 16810241 0
+D1
+You see nothing special.
+~
+~
+0 -1 461
+D3
+You see nothing special.
+~
+~
+0 -1 459
+S
+#461
+Sewer~
+   The sewer is really large and you can hardly see.  Its really confusing
+tring to tell what direction you are going, all of the exits look the same.  
+There is a horrid smell coming from the shit water you are standing in.  The
+sewer leads off in some directions.    
+~
+4 16810241 0
+D0
+You see nothing special.
+~
+~
+0 -1 462
+D1
+You see nothing special.
+~
+~
+0 -1 464
+D3
+You see nothing special.
+~
+~
+0 -1 460
+S
+#462
+Sewer~
+   The sewer is really large and you can hardly see.  Its really confusing
+tring to tell what direction you are going, all of the exits look the same.  
+There is a horrid smell coming from the shit water you are standing in.  The
+sewer leads off in some directions.    
+~
+4 16810241 0
+D2
+You see nothing special.
+~
+~
+0 -1 461
+D3
+You see nothing special.
+~
+~
+0 -1 463
+S
+#463
+Sewer~
+   The sewer is really large and you can hardly see.  Its really confusing
+tring to tell what direction you are going, all of the exits look the same.  
+There is a horrid smell coming from the shit water you are standing in.  The
+sewer leads off in some directions.    
+~
+4 16810241 0
+D1
+You see nothing special.
+~
+~
+0 -1 462
+D3
+You see nothing special.
+~
+~
+0 -1 473
+S
+#464
+Sewer~
+   The sewer is really large and you can hardly see.  Its really confusing
+tring to tell what direction you are going, all of the exits look the same.  
+There is a horrid smell coming from the shit water you are standing in.  The
+sewer leads off in some directions.    
+~
+4 16810241 0
+D1
+You see nothing special.
+~
+~
+0 -1 465
+D3
+You see nothing special.
+~
+~
+0 -1 461
+S
+#465
+The Real Hell~
+Nothing.
+~
+4 16810241 0
+D3
+You see nothing special.
+~
+~
+0 -1 464
+D4
+You see nothing special.
+~
+Manhole~
+1 -1 446
+S
+#466
+Sewer~
+   The sewer is really large and you can hardly see.  Its really confusing
+tring to tell what direction you are going, all of the exits look the same.  
+There is a horrid smell coming from the shit water you are standing in.  The
+sewer leads off in some directions.    
+~
+4 16810241 0
+D1
+You see nothing special.
+~
+~
+0 -1 459
+D3
+You see nothing special.
+~
+~
+0 -1 467
+S
+#467
+Sewer~
+   The sewer is really large and you can hardly see.  Its really confusing
+tring to tell what direction you are going, all of the exits look the same.  
+There is a horrid smell coming from the shit water you are standing in.  The
+sewer leads off in some directions.    
+~
+4 16810241 0
+D0
+You see nothing special.
+~
+~
+0 -1 469
+D1
+You see nothing special.
+~
+~
+0 -1 466
+D3
+You see nothing special.
+~
+~
+0 -1 468
+S
+#468
+Sewer~
+   The sewer is really large and you can hardly see.  Its really confusing
+tring to tell what direction you are going, all of the exits look the same.  
+There is a horrid smell coming from the shit water you are standing in.  The
+sewer leads off in some directions.    
+~
+4 16810241 0
+D1
+You see nothing special.
+~
+~
+0 -1 467
+S
+#469
+Sewer~
+   The sewer is really large and you can hardly see.  Its really confusing
+tring to tell what direction you are going, all of the exits look the same.  
+There is a horrid smell coming from the shit water you are standing in.  The
+sewer leads off in some directions.    
+~
+4 16810241 0
+D1
+You see nothing special.
+~
+~
+0 -1 470
+D2
+You see nothing special.
+~
+~
+0 -1 467
+S
+#470
+Sewer~
+   The sewer is really large and you can hardly see.  Its really confusing
+tring to tell what direction you are going, all of the exits look the same.  
+There is a horrid smell coming from the shit water you are standing in.  The
+sewer leads off in some directions.    
+~
+4 16810241 0
+D1
+You see nothing special.
+~
+~
+0 -1 471
+D3
+You see nothing special.
+~
+~
+0 -1 469
+S
+#471
+Sewer~
+   The sewer is really large and you can hardly see.  Its really confusing
+tring to tell what direction you are going, all of the exits look the same.  
+There is a horrid smell coming from the shit water you are standing in.  The
+sewer leads off in some directions.    
+~
+4 16810241 0
+D1
+You see nothing special.
+~
+~
+0 -1 473
+D3
+You see nothing special.
+~
+~
+0 -1 470
+S
+#472
+Sewer~
+   The sewer is really large and you can hardly see.  Its really confusing
+tring to tell what direction you are going, all of the exits look the same.  
+There is a horrid smell coming from the shit water you are standing in.  The
+sewer leads off in some directions.    
+~
+4 16810241 0
+D0
+You see nothing special.
+~
+~
+0 -1 473
+D2
+You see nothing special.
+~
+~
+0 -1 459
+S
+#473
+Sewer~
+   The sewer is really large and you can hardly see.  Its really confusing
+tring to tell what direction you are going, all of the exits look the same.  
+There is a horrid smell coming from the shit water you are standing in.  The
+sewer leads off in some directions.    
+~
+4 16810241 0
+D0
+You see nothing special.
+~
+~
+0 -1 474
+D1
+You see nothing special.
+~
+~
+0 -1 463
+D2
+You see nothing special.
+~
+~
+0 -1 472
+D3
+You see nothing special.
+~
+~
+0 -1 471
+S
+#474
+Sewer~
+   The sewer is really large and you can hardly see.  Its really confusing
+tring to tell what direction you are going, all of the exits look the same.  
+There is a horrid smell coming from the shit water you are standing in.  The
+sewer leads off in some directions.    
+~
+4 16810241 0
+D2
+You see nothing special.
+~
+~
+0 -1 473
+S
+#475
+Sewer~
+   The sewer is really large and you can hardly see.  Its really confusing
+tring to tell what direction you are going, all of the exits look the same.  
+There is a horrid smell coming from the shit water you are standing in.  The
+sewer leads off in some directions.    
+~
+4 33025 0
+D0
+You see nothing special.
+~
+~
+0 -1 459
+S
+#476
+Vegeta Launch Pad~
+   This is a very large launching pad used by Capsule Corp.  There are white
+dotted lines rounding the pad.  A huge ship is landed there transporting people
+to the planet known as Earth.  To the south is the main road.    
+&13If you would like to visit planet Earth, type BOARD SHIP.&00
+~
+4 268468224 1
+D2
+You see nothing special.
+~
+~
+0 -1 445
+D4
+You see nothing special.
+~
+~
+0 -1 1335
+S
+#477
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+4 268468224 4
+D0
+You see nothing special.
+~
+~
+0 -1 492
+D1
+You see nothing special.
+~
+~
+0 -1 478
+D2
+You see nothing special.
+~
+~
+0 -1 899
+D3
+You see nothing special.
+~
+~
+0 -1 818
+S
+#478
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+4 268468224 4
+D0
+You see nothing special.
+~
+~
+0 -1 491
+D1
+You see nothing special.
+~
+~
+0 -1 479
+D2
+You see nothing special.
+~
+~
+0 -1 898
+D3
+You see nothing special.
+~
+~
+0 -1 477
+S
+#479
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+4 268468224 4
+D0
+You see nothing special.
+~
+~
+0 -1 490
+D1
+You see nothing special.
+~
+~
+0 -1 480
+D2
+You see nothing special.
+~
+~
+0 -1 897
+D3
+You see nothing special.
+~
+~
+0 -1 478
+S
+#480
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+4 268468224 4
+D0
+You see nothing special.
+~
+~
+0 -1 489
+D1
+You see nothing special.
+~
+~
+0 -1 481
+D2
+You see nothing special.
+~
+~
+0 -1 896
+D3
+You see nothing special.
+~
+~
+0 -1 479
+S
+T 480
+#481
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+4 268468224 4
+D0
+You see nothing special.
+~
+~
+0 -1 488
+D1
+You see nothing special.
+~
+~
+0 -1 482
+D2
+You see nothing special.
+~
+~
+0 -1 895
+D3
+You see nothing special.
+~
+~
+0 -1 480
+S
+T 481
+#482
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+4 268468224 4
+D0
+You see nothing special.
+~
+~
+0 -1 487
+D1
+You see nothing special.
+~
+~
+0 -1 483
+D2
+You see nothing special.
+~
+~
+0 -1 894
+D3
+You see nothing special.
+~
+~
+0 -1 481
+S
+#483
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+4 268468224 4
+D0
+You see nothing special.
+~
+~
+0 -1 486
+D1
+You see nothing special.
+~
+~
+0 -1 484
+D2
+You see nothing special.
+~
+~
+0 -1 893
+D3
+You see nothing special.
+~
+~
+0 -1 482
+S
+#484
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+4 268468224 4
+D0
+You see nothing special.
+~
+~
+0 -1 485
+D1
+You see nothing special.
+~
+~
+0 -1 831
+D2
+You see nothing special.
+~
+~
+0 -1 892
+D3
+You see nothing special.
+~
+~
+0 -1 483
+S
+#485
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+4 268468224 4
+D0
+You see nothing special.
+~
+~
+0 -1 828
+D1
+You see nothing special.
+~
+~
+0 -1 830
+D2
+You see nothing special.
+~
+~
+0 -1 484
+D3
+You see nothing special.
+~
+~
+0 -1 486
+S
+#486
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+4 268468224 4
+D0
+You see nothing special.
+~
+~
+0 -1 827
+D1
+You see nothing special.
+~
+~
+0 -1 485
+D2
+You see nothing special.
+~
+~
+0 -1 483
+D3
+You see nothing special.
+~
+~
+0 -1 487
+S
+#487
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+4 268468224 4
+D0
+You see nothing special.
+~
+~
+0 -1 826
+D1
+You see nothing special.
+~
+~
+0 -1 486
+D2
+You see nothing special.
+~
+~
+0 -1 482
+D3
+You see nothing special.
+~
+~
+0 -1 488
+S
+#488
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+4 268468224 4
+D0
+You see nothing special.
+~
+~
+0 -1 825
+D1
+You see nothing special.
+~
+~
+0 -1 487
+D2
+You see nothing special.
+~
+~
+0 -1 481
+D3
+You see nothing special.
+~
+~
+0 -1 489
+S
+T 488
+#489
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+4 268468224 4
+D0
+You see nothing special.
+~
+~
+0 -1 824
+D1
+You see nothing special.
+~
+~
+0 -1 488
+D2
+You see nothing special.
+~
+~
+0 -1 480
+D3
+You see nothing special.
+~
+~
+0 -1 490
+S
+T 489
+#490
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+4 268468224 4
+D0
+You see nothing special.
+~
+~
+0 -1 823
+D1
+You see nothing special.
+~
+~
+0 -1 489
+D2
+You see nothing special.
+~
+~
+0 -1 479
+D3
+You see nothing special.
+~
+~
+0 -1 491
+S
+#491
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+4 268468224 4
+D0
+You see nothing special.
+~
+~
+0 -1 822
+D1
+You see nothing special.
+~
+~
+0 -1 490
+D2
+You see nothing special.
+~
+~
+0 -1 478
+D3
+You see nothing special.
+~
+~
+0 -1 492
+S
+#492
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+4 268468224 4
+D0
+You see nothing special.
+~
+~
+0 -1 821
+D1
+You see nothing special.
+~
+~
+0 -1 491
+D2
+You see nothing special.
+~
+~
+0 -1 477
+D3
+You see nothing special.
+~
+~
+0 -1 819
+S
+#493
+q~
+You are in an unfinished room.
+~
+4 0 0
+D1
+You see nothing special.
+~
+~
+0 -1 494
+D3
+You see nothing special.
+~
+~
+0 -1 492
+S
+#494
+q~
+You are in an unfinished room.
+~
+4 0 0
+D3
+You see nothing special.
+~
+~
+0 -1 493
+S
+#495
+q~
+You are in an unfinished room.
+~
+4 0 0
+S
+#496
+q~
+You are in an unfinished room.
+~
+4 0 0
+S
+#499
+q~
+You are in an unfinished room.
+~
+4 0 0
+S
+$~

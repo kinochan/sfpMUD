@@ -1,0 +1,44 @@
+#100
+HAHAH~
+wall~
+&16a gray part of the wall.&00~
+This part of the wall is gray.
+~
+12 0 0
+0 0 0 0
+0 0 0
+T 105
+#116
+regeneration tank~
+A regeneration tank~
+A large tank filled with water stands here.~
+~
+15 0 1
+2147483647 1 -1 0
+100000000 0 0
+T 46
+#120
+wristband~
+&11Golden Konatsu &16Wristband&00~
+You see the wristband of a great swordmaster lying here.~
+~
+9 3 4097
+5 0 0 0
+0 1000 0
+#197
+cooler steel~
+a Stainless steel Cooler~
+A stainless steel cooler lies in the corner~
+~
+23 0 1
+2147483647 2000000000 0 0
+2000000005 0 0
+#199
+fountain pipe water~
+a broken pipe~
+You see a Broken pipe protruding from the wall spewing filtered water into a big bucket. ~
+~
+23 0 1
+10000000 10000000 0 0
+10000005 0 0
+$~

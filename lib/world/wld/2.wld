@@ -1,0 +1,833 @@
+#200
+Dirt Path~
+   This dirt path is used for one reason only, a cave.  There is a medium sized
+cave to the north that is quite well lit.  This is where visitors to the cave
+can rest, and recover from there wounds or just get a little nap.  The cave
+lies to the north.    
+~
+2 98332 0
+D0
+You see nothing special.
+~
+~
+0 -1 201
+D3
+You see nothing special.
+~
+~
+0 -1 650
+S
+#201
+In a Cave~
+   This is a small cave, and not a very good place to be if you are in pk
+quest.  Better get out of here!  The only thing that can be seen if a few bats
+hanging from the wall.  The cave is like a maze, and very hard to determine
+where you are.  There are torches lit and hung on the walls for the appropriate
+amount of light to see.    
+~
+2 32776 0
+D0
+You see nothing special.
+~
+~
+0 -1 202
+D2
+You see nothing special.
+~
+~
+0 -1 200
+S
+#202
+In a Cave~
+   This is a small cave, and not a very good place to be if you are in pk
+quest.  Better get out of here!  The only thing that can be seen if a few bats
+hanging from the wall.  The cave is like a maze, and very hard to determine
+where you are.  There are torches lit and hung on the walls for the appropriate
+amount of light to see.    
+~
+2 32776 0
+D0
+You see nothing special.
+~
+~
+0 -1 207
+D1
+You see nothing special.
+~
+~
+0 -1 205
+D2
+You see nothing special.
+~
+~
+0 -1 201
+D3
+You see nothing special.
+~
+~
+0 -1 203
+S
+#203
+In a Cave~
+   This is a small cave, and not a very good place to be if you are in pk
+quest.  Better get out of here!  The only thing that can be seen if a few bats
+hanging from the wall.  The cave is like a maze, and very hard to determine
+where you are.  There are torches lit and hung on the walls for the appropriate
+amount of light to see.    
+~
+2 32776 0
+D1
+You see nothing special.
+~
+~
+0 -1 202
+D5
+You see nothing special.
+~
+~
+0 -1 204
+S
+#204
+In a Cave~
+   This is a small cave, and not a very good place to be if you are in pk
+quest.  Better get out of here!  The only thing that can be seen if a few bats
+hanging from the wall.  The cave is like a maze, and very hard to determine
+where you are.  There are torches lit and hung on the walls for the appropriate
+amount of light to see.    
+~
+2 32776 0
+D4
+You see nothing special.
+~
+~
+0 -1 203
+S
+#205
+In a Cave~
+   This is a small cave, and not a very good place to be if you are in pk
+quest.  Better get out of here!  The only thing that can be seen if a few bats
+hanging from the wall.  The cave is like a maze, and very hard to determine
+where you are.  There are torches lit and hung on the walls for the appropriate
+amount of light to see.    
+~
+2 32776 0
+D1
+You see nothing special.
+~
+~
+0 -1 206
+D3
+You see nothing special.
+~
+~
+0 -1 202
+S
+#206
+In a Cave~
+   This is a small cave, and not a very good place to be if you are in pk
+quest.  Better get out of here!  The only thing that can be seen if a few bats
+hanging from the wall.  The cave is like a maze, and very hard to determine
+where you are.  There are torches lit and hung on the walls for the appropriate
+amount of light to see.    
+~
+2 32776 0
+D3
+You see nothing special.
+~
+~
+0 -1 205
+S
+#207
+In a Cave~
+   This is a small cave, and not a very good place to be if you are in pk
+quest.  Better get out of here!  The only thing that can be seen if a few bats
+hanging from the wall.  The cave is like a maze, and very hard to determine
+where you are.  There are torches lit and hung on the walls for the appropriate
+amount of light to see.    
+~
+2 32776 0
+D0
+You see nothing special.
+~
+~
+0 -1 208
+D1
+You see nothing special.
+~
+~
+0 -1 212
+D2
+You see nothing special.
+~
+~
+0 -1 202
+D3
+You see nothing special.
+~
+~
+0 -1 210
+S
+#208
+In a Cave~
+   This is a small cave, and not a very good place to be if you are in pk
+quest.  Better get out of here!  The only thing that can be seen if a few bats
+hanging from the wall.  The cave is like a maze, and very hard to determine
+where you are.  There are torches lit and hung on the walls for the appropriate
+amount of light to see.    
+~
+2 32776 0
+D0
+You see nothing special.
+~
+~
+0 -1 209
+D1
+You see nothing special.
+~
+~
+0 -1 213
+D2
+You see nothing special.
+~
+~
+0 -1 207
+D3
+You see nothing special.
+~
+~
+0 -1 215
+S
+#209
+In a Cave~
+   This is a small cave, and not a very good place to be if you are in pk
+quest.  Better get out of here!  The only thing that can be seen if a few bats
+hanging from the wall.  The cave is like a maze, and very hard to determine
+where you are.  There are torches lit and hung on the walls for the appropriate
+amount of light to see.    
+~
+2 32776 0
+D0
+You see nothing special.
+~
+~
+0 -1 217
+D2
+You see nothing special.
+~
+~
+0 -1 208
+D3
+You see nothing special.
+~
+~
+0 -1 216
+S
+#210
+In a Cave~
+   This is a small cave, and not a very good place to be if you are in pk
+quest.  Better get out of here!  The only thing that can be seen if a few bats
+hanging from the wall.  The cave is like a maze, and very hard to determine
+where you are.  There are torches lit and hung on the walls for the appropriate
+amount of light to see.    
+~
+2 32776 0
+D1
+You see nothing special.
+~
+~
+0 -1 207
+S
+#211
+Dirt Road~
+   The dirt road is farely large.  This road is used for locals to get to there
+houses.  Many houses are along this road, while the main street is where all
+the adventurer's would find more fun.    
+~
+2 0 1
+S
+#212
+In a Cave~
+   This is a small cave, and not a very good place to be if you are in pk
+quest.  Better get out of here!  The only thing that can be seen if a few bats
+hanging from the wall.  The cave is like a maze, and very hard to determine
+where you are.  There are torches lit and hung on the walls for the appropriate
+amount of light to see.    
+~
+2 32776 0
+D3
+You see nothing special.
+~
+~
+0 -1 207
+S
+#213
+In a Cave~
+   This is a small cave, and not a very good place to be if you are in pk
+quest.  Better get out of here!  The only thing that can be seen if a few bats
+hanging from the wall.  The cave is like a maze, and very hard to determine
+where you are.  There are torches lit and hung on the walls for the appropriate
+amount of light to see.    
+~
+2 32776 0
+D3
+You see nothing special.
+~
+~
+0 -1 208
+D5
+You see nothing special.
+~
+~
+0 -1 214
+S
+#214
+In a Cave~
+   This is a small cave, and not a very good place to be if you are in pk
+quest.  Better get out of here!  The only thing that can be seen if a few bats
+hanging from the wall.  The cave is like a maze, and very hard to determine
+where you are.  There are torches lit and hung on the walls for the appropriate
+amount of light to see.    
+~
+2 32776 0
+D4
+You see nothing special.
+~
+~
+0 -1 213
+S
+#215
+In a Cave~
+   This is a small cave, and not a very good place to be if you are in pk
+quest.  Better get out of here!  The only thing that can be seen if a few bats
+hanging from the wall.  The cave is like a maze, and very hard to determine
+where you are.  There are torches lit and hung on the walls for the appropriate
+amount of light to see.    
+~
+2 32776 0
+D0
+You see nothing special.
+~
+~
+0 -1 216
+D1
+You see nothing special.
+~
+~
+0 -1 208
+S
+#216
+In a Cave~
+   This is a small cave, and not a very good place to be if you are in pk
+quest.  Better get out of here!  The only thing that can be seen if a few bats
+hanging from the wall.  The cave is like a maze, and very hard to determine
+where you are.  There are torches lit and hung on the walls for the appropriate
+amount of light to see.    
+~
+2 32776 0
+D1
+You see nothing special.
+~
+~
+0 -1 209
+D2
+You see nothing special.
+~
+~
+0 -1 215
+S
+#217
+In a Cave~
+   This is a small cave, and not a very good place to be if you are in pk
+quest.  Better get out of here!  The only thing that can be seen if a few bats
+hanging from the wall.  The cave is like a maze, and very hard to determine
+where you are.  There are torches lit and hung on the walls for the appropriate
+amount of light to see.    
+~
+2 32776 0
+D0
+You see nothing special.
+~
+~
+0 -1 218
+D1
+You see nothing special.
+~
+~
+0 -1 222
+D2
+You see nothing special.
+~
+~
+0 -1 209
+D3
+You see nothing special.
+~
+~
+0 -1 228
+S
+#218
+In a Cave~
+   This is a small cave, and not a very good place to be if you are in pk
+quest.  Better get out of here!  The only thing that can be seen if a few bats
+hanging from the wall.  The cave is like a maze, and very hard to determine
+where you are.  There are torches lit and hung on the walls for the appropriate
+amount of light to see.    
+~
+2 32776 0
+D0
+You see nothing special.
+~
+~
+0 -1 219
+D1
+You see nothing special.
+~
+~
+0 -1 223
+D2
+You see nothing special.
+~
+~
+0 -1 217
+D3
+You see nothing special.
+~
+~
+0 -1 227
+S
+#219
+In a Cave~
+   This is a small cave, and not a very good place to be if you are in pk
+quest.  Better get out of here!  The only thing that can be seen if a few bats
+hanging from the wall.  The cave is like a maze, and very hard to determine
+where you are.  There are torches lit and hung on the walls for the appropriate
+amount of light to see.    
+~
+2 32776 0
+D0
+You see nothing special.
+~
+~
+0 -1 224
+D1
+You see nothing special.
+~
+~
+0 -1 221
+D2
+You see nothing special.
+~
+~
+0 -1 218
+D3
+You see nothing special.
+~
+~
+0 -1 220
+S
+#220
+In a Cave~
+   This is a small cave, and not a very good place to be if you are in pk
+quest.  Better get out of here!  The only thing that can be seen if a few bats
+hanging from the wall.  The cave is like a maze, and very hard to determine
+where you are.  There are torches lit and hung on the walls for the appropriate
+amount of light to see.    
+~
+2 32776 0
+D0
+You see nothing special.
+~
+~
+0 -1 226
+D1
+You see nothing special.
+~
+~
+0 -1 219
+D2
+You see nothing special.
+~
+~
+0 -1 227
+S
+#221
+In a Cave~
+   This is a small cave, and not a very good place to be if you are in pk
+quest.  Better get out of here!  The only thing that can be seen if a few bats
+hanging from the wall.  The cave is like a maze, and very hard to determine
+where you are.  There are torches lit and hung on the walls for the appropriate
+amount of light to see.    
+~
+2 32776 0
+D0
+You see nothing special.
+~
+~
+0 -1 225
+D2
+You see nothing special.
+~
+~
+0 -1 223
+D3
+You see nothing special.
+~
+~
+0 -1 219
+S
+#222
+In a Cave~
+   This is a small cave, and not a very good place to be if you are in pk
+quest.  Better get out of here!  The only thing that can be seen if a few bats
+hanging from the wall.  The cave is like a maze, and very hard to determine
+where you are.  There are torches lit and hung on the walls for the appropriate
+amount of light to see.    
+~
+2 32776 0
+D0
+You see nothing special.
+~
+~
+0 -1 223
+D3
+You see nothing special.
+~
+~
+0 -1 217
+S
+#223
+In a Cave~
+   This is a small cave, and not a very good place to be if you are in pk
+quest.  Better get out of here!  The only thing that can be seen if a few bats
+hanging from the wall.  The cave is like a maze, and very hard to determine
+where you are.  There are torches lit and hung on the walls for the appropriate
+amount of light to see.    
+~
+2 32776 0
+D0
+You see nothing special.
+~
+~
+0 -1 221
+D2
+You see nothing special.
+~
+~
+0 -1 222
+D3
+You see nothing special.
+~
+~
+0 -1 218
+S
+#224
+In a Cave~
+   This is a small cave, and not a very good place to be if you are in pk
+quest.  Better get out of here!  The only thing that can be seen if a few bats
+hanging from the wall.  The cave is like a maze, and very hard to determine
+where you are.  There are torches lit and hung on the walls for the appropriate
+amount of light to see.    
+~
+2 32776 0
+D0
+You see nothing special.
+~
+~
+0 -1 230
+D1
+You see nothing special.
+~
+~
+0 -1 225
+D2
+You see nothing special.
+~
+~
+0 -1 219
+D3
+You see nothing special.
+~
+~
+0 -1 226
+S
+#225
+In a Cave~
+   This is a small cave, and not a very good place to be if you are in pk
+quest.  Better get out of here!  The only thing that can be seen if a few bats
+hanging from the wall.  The cave is like a maze, and very hard to determine
+where you are.  There are torches lit and hung on the walls for the appropriate
+amount of light to see.    
+~
+2 32776 0
+D2
+You see nothing special.
+~
+~
+0 -1 221
+D3
+You see nothing special.
+~
+~
+0 -1 224
+S
+#226
+In a Cave~
+   This is a small cave, and not a very good place to be if you are in pk
+quest.  Better get out of here!  The only thing that can be seen if a few bats
+hanging from the wall.  The cave is like a maze, and very hard to determine
+where you are.  There are torches lit and hung on the walls for the appropriate
+amount of light to see.    
+~
+2 32776 0
+D1
+You see nothing special.
+~
+~
+0 -1 224
+D2
+You see nothing special.
+~
+~
+0 -1 220
+S
+#227
+In a Cave~
+   This is a small cave, and not a very good place to be if you are in pk
+quest.  Better get out of here!  The only thing that can be seen if a few bats
+hanging from the wall.  The cave is like a maze, and very hard to determine
+where you are.  There are torches lit and hung on the walls for the appropriate
+amount of light to see.    
+~
+2 32776 0
+D0
+You see nothing special.
+~
+~
+0 -1 220
+D1
+You see nothing special.
+~
+~
+0 -1 218
+D2
+You see nothing special.
+~
+~
+0 -1 228
+S
+#228
+In a Cave~
+   This is a small cave, and not a very good place to be if you are in pk
+quest.  Better get out of here!  The only thing that can be seen if a few bats
+hanging from the wall.  The cave is like a maze, and very hard to determine
+where you are.  There are torches lit and hung on the walls for the appropriate
+amount of light to see.    
+~
+2 32776 0
+D0
+You see nothing special.
+~
+~
+0 -1 227
+D1
+You see nothing special.
+~
+~
+0 -1 217
+D3
+You see nothing special.
+~
+~
+0 -1 229
+S
+#229
+In a Cave~
+   This is a small cave, and not a very good place to be if you are in pk
+quest.  Better get out of here!  The only thing that can be seen if a few bats
+hanging from the wall.  The cave is like a maze, and very hard to determine
+where you are.  There are torches lit and hung on the walls for the appropriate
+amount of light to see.    
+~
+2 32776 0
+D1
+You see nothing special.
+~
+~
+0 -1 228
+S
+#230
+Outside of Cave~
+   You made it!  You are outside of the cave!  But wait, that isn't suppose to
+happen....  You see a huge tornado in the distance, better go back in the cave
+for safety.    
+~
+2 32768 0
+D0
+You see nothing special.
+~
+~
+0 -1 231
+D2
+You see nothing special.
+~
+~
+0 -1 224
+S
+T 230
+#231
+Tornado~
+   The &12Tornado&00 is an amazing sight.  The wonderful vortex spins at a VERY
+rapid speed throwing you around with ease.    
+~
+2 100 1
+D4
+You see nothing special.
+~
+~
+0 -1 232
+D5
+~
+~
+0 0 -1
+S
+T 1004
+#232
+Tornado~
+   The &12Tornado&00 is an amazing sight.  The wonderful vortex spins at a VERY
+rapid speed throwing you around with ease.    
+~
+2 100 0
+D4
+You see nothing special.
+~
+~
+0 -1 233
+S
+T 1005
+#233
+Tornado~
+   The &12Tornado&00 is an amazing sight.  The wonderful vortex spins at a VERY
+rapid speed throwing you around with ease.    
+~
+2 100 0
+D3
+You see nothing special.
+~
+~
+0 -1 234
+S
+T 1006
+#234
+Falling to the Ground~
+You survived the tornado!  But as you look around you notice your still flying
+through the air!  The ground is getting closer!    
+
+.
+ .
+  .
+   .
+   .
+   .
+   .
+   .
+   .
+------------
+~
+2 100 9
+D5
+You see nothing special.
+~
+~
+0 -1 200
+S
+T 1007
+#251
+Waiting Room~
+   This is where visitors wait so they can talk to whomever they wish.  There
+are many couches and chairs scattered throughout this room.  In all directions
+are the offices of the Gods.    
+~
+2 8 0
+D0
+You see nothing special.
+~
+~
+0 -1 252
+D1
+You see nothing special.
+~
+~
+0 -1 254
+D3
+You see nothing special.
+~
+~
+0 -1 253
+D5
+You see nothing special.
+~
+~
+0 -1 1380
+S
+#252
+Kastion's Office~
+   There is a oak wood desk sitting in the center of the room.  There is a
+empty leather black chair behind the desk.  The desk is filled with papers and
+other junk.  The floor is made up of black carpet, matching his chair
+perfectly.  In front of his desk are two chairs for visitors.  If you wish to
+speak with Kastion, and he is not here just leave a message for him on the board
+mounted on the wall.    
+~
+2 8 0
+D2
+You see nothing special.
+~
+~
+0 -1 251
+S
+#253
+Memnoch's Office~
+   There is a oak wood desk sitting in the center of the room.  There is a
+empty leather black chair behind the desk.  The desk is filled with papers and
+other junk.  The floor is made up of black carpet, matching his chair
+perfectly.  In front of his desk are two chairs for visitors.  If you wish to
+speak with Memnoch, and he is not here just leave a message for him on the board
+mounted on the wall.    
+~
+2 520 0
+D1
+You see nothing special.
+~
+~
+0 -1 251
+S
+#254
+Sheer's Office~
+   There is a oak wood desk sitting in the center of the room.  There is a
+empty leather black chair behind the desk.  The desk is filled with papers and
+other junk.  The floor is made up of black carpet, matching his chair
+perfectly.  In front of his desk are two chairs for visitors.  If you wish to
+speak with Sheer, and he is not here just leave a message for him on the board
+mounted on the wall.    
+~
+2 8 0
+D3
+You see nothing special.
+~
+~
+0 -1 251
+S
+#255
+Secret Room~
+The room is filled with many cool things!  Sheer uses it to put his personal belongings.
+~
+2 8 0
+S
+#256
+Immortals Play Room~
+   Since you have been so annoying lately you have been placed here so the
+Immortals can have fun torturing you.    
+~
+2 172 0
+S
+$~

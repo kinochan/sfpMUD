@@ -1,0 +1,40 @@
+#300
+Karin cat wizard~
+&12Karin&00~
+A small cat holding a walking stick is standing here.
+~
+   He has a white coat of fur, and is quite plain other then that, maybe a
+little plump too.    
+~
+57354 0 0 E
+0 20 10 1d1+0 1d1+0
+0 0
+8 8 1
+E
+#301
+Joe the Kaio~
+Joe the Android~
+Joe the Kaio is standing here.
+~
+It looks unfinished.
+~
+10 0 0 E
+0 20 10 1d1+0 1d1+0
+0 0
+8 8 1
+E
+#381
+android~
+serving android~
+A small serving android stands here.
+~
+It looks unfinished.
+This is a metal android.
+~
+10 0 0 E
+0 20 10 1d1+0 1d1+0
+0 0
+8 8 0
+NumAttacks: 10
+E
+$

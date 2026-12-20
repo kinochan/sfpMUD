@@ -1,0 +1,235 @@
+#4700
+A small planet~
+   You land on a small looking planet with a small house, car and shed.  There
+are about 3 trees on the whole planet voices can be heard from the north
+~
+47 805437480 0
+D0
+You see nothing special.
+~
+~
+0 -1 4701
+D5
+You see nothing special.
+~
+~
+0 -1 4571
+S
+#4701
+In front of a small house~
+   You are in an unfinished room.  You stand in front of a small house with two
+small windows and a door between them.  The voices you heard were coming from
+this house.    
+~
+47 536870952 0
+D0
+You see nothing special.
+~
+~
+0 -1 4702
+D2
+You see nothing special.
+~
+~
+0 -1 4700
+D3
+You see nothing special.
+~
+~
+0 -1 4703
+S
+#4702
+A small house~
+   This house was smaller from the outside it would seem it has a little more
+space inside, there are many pieces of furniture and a kitchen, this house had
+everything a person would need.  There is a little man Standing in the corner
+looking at you.    
+~
+47 0 0
+D2
+You see nothing special.
+~
+~
+0 -1 4701
+S
+#4703
+Beside a small house~
+   You are standing beside a small house there is a car parked here, it almost
+makes a guy wonder why King Kai owns a car if he is restricted to such a small
+planet.    
+~
+47 536870912 0
+D1
+You see nothing special.
+~
+~
+0 -1 4701
+D3
+You see nothing special.
+~
+~
+0 -1 4704
+S
+#4704
+A small training field.~
+   This is a small Training field where King Kai trians his students Goku,
+Tien, Yamcha, and Chou Tsu all trained here.  You may even see tien here
+training here sometimes.    
+~
+47 536870920 2
+D1
+You see nothing special.
+~
+~
+0 -1 4703
+D4
+You see nothing special.
+~
+portal~
+2 4704 3001
+S
+#4705
+In Front of a Big Building~
+   You stand before a giant building, but have no idea how you got here.  
+There are small cloud like balls floating all around here.  Maybe someone
+inside this building can help you find out where you are.    
+~
+47 536879584 0
+D0
+You see nothing special.
+~
+~
+0 -1 4706
+D5
+~
+~
+0 0 1380
+S
+#4706
+Through a golden hallway~
+   You are in a very long hallway lined with gold, up ahead you can see a soft
+light.  Periodically one of those clouds pass by you heading to the light.    
+
+~
+47 536870912 0
+D0
+You see nothing special.
+~
+~
+0 -1 4707
+D2
+You see nothing special.
+~
+~
+0 -1 4705
+S
+#4707
+Through a golden hallway~
+   You are in an unfinished room.  You are in a very long hallway lined with
+gold, up ahead you can see a soft light.  Periodically one of those clouds pass
+by you heading to the light.    
+~
+47 536870912 0
+D0
+You see nothing special.
+~
+~
+0 -1 4708
+D2
+You see nothing special.
+~
+~
+0 -1 4706
+S
+#4708
+Through a golden hallway~
+   You are in a very long hallway lined with gold, up ahead you can see a soft
+light.  Periodically one of those clouds pass by you heading to the light.    
+~
+47 536870912 0
+D0
+You see nothing special.
+~
+~
+0 -1 4709
+D2
+You see nothing special.
+~
+~
+0 -1 4707
+S
+#4709
+Through a golden hallway~
+   You are in a very long hallway lined with gold, up ahead you can see a soft
+light.  Periodically one of those clouds pass by you heading to the light.    
+~
+47 536870912 0
+D0
+You see nothing special.
+~
+~
+0 -1 4710
+D2
+You see nothing special.
+~
+~
+0 -1 4708
+S
+#4710
+Through a golden hallway~
+   You are in a very long hallway lined with gold, up ahead you can see a soft
+light.  Periodically one of those clouds pass by you heading to the light.    
+~
+47 536870912 0
+D0
+You see nothing special.
+~
+~
+0 -1 4711
+D2
+You see nothing special.
+~
+~
+0 -1 4709
+S
+#4711
+King Yema's Office~
+   Well it looks like this wasnt a light after all it was just an office, There
+is a very large man sitting on a chair behind a big desk.  There are doors
+going in all directions.    
+~
+47 536871060 0
+D0
+You see nothing special.
+~
+~
+0 -1 4500
+D2
+You see nothing special.
+~
+~
+0 -1 4710
+D3
+You see nothing special.
+
+~
+door~
+2 -1 4712
+D5
+You see nothing special.
+~
+~
+0 -1 4899
+S
+#4712
+Halo Vault~
+Vault of halos
+~
+47 0 0
+D1
+You see nothing special.
+~
+~
+0 -1 4711
+S
+$~

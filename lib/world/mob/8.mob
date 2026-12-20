@@ -1,0 +1,54 @@
+#800
+green lizard~
+a green lizard~
+A green lizard is here with its tongue out.
+~
+It looks well protected with its scaled green back.
+~
+12 1284 100 E
+10 17 10 15d10+100 5d8+3
+0 300
+8 8 0
+BareHandAttack: 8
+NumAttacks: 1
+E
+#801
+vulture~
+a vulture~
+A vulture is here, it is picking bugs off its body.
+~
+It looks ready to attack.
+~
+8 1024 -20 E
+15 14 10 15d20+100 6d9+6
+0 600
+8 8 2
+E
+#869
+head leader bandit~
+the head bandit~
+The head bandit stands here in the shadows.
+~
+He stands hiding from the rest of his fellow bandits, He has a long tail that is rapped around his body.
+~
+59914 1164 -200 E
+200 0 10 30d100+40000 25d30+20
+1000 60000
+8 8 1
+BareHandAttack: 7
+NumAttacks: 3
+E
+#870
+Bandit helper servent~
+a bandit~
+A bandit stands here defending his camp.
+~
+He is sitting down lokoing over his camp.  His tail is rapped around his body.
+~
+6664 1280 -500 E
+99 5 10 30d60+16000 20d20+15
+350 20000
+8 8 0
+NumAttacks: 2
+E
+$

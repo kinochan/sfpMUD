@@ -1,0 +1,132 @@
+#10000
+Ginyu~
+&09Cap&00&10tain&00&12 Gin&00&11yu~
+Captain Ginyu, Leader of the Ginyu Force is standing here.
+~
+Captain Ginyu, Leader of the Ginyu Force is standing here.
+~
+42 0 -600 E
+2000 -30 -20 15d10+100000 30d15+20
+0 25000
+8 8 1
+BareHandAttack: 13
+NumAttacks: 7
+E
+T 10000
+#10001
+Jeice~
+&01Jeice of the Ginyu Force&00~
+Jeice of the Ginyu Force is standing here.
+~
+Jeice of the Ginyu Force.
+~
+2090 0 -300 E
+30 10 10 10d10+300 10d10+10
+0 0
+8 8 1
+NumAttacks: 5
+E
+#10002
+Burter~
+&01Burter of the Ginyu Force&00~
+Burter of the Ginyu Force is standing here.
+~
+Burter of the Ginyu Force.
+~
+2090 0 -500 E
+30 9 10 10d20+0 9d17+16
+0 10000
+8 8 1
+E
+#10003
+Guldo~
+&01Guldo of the Ginyu Force&00~
+Guldo of the Ginyu Force is standing here.
+~
+Guldo of the Ginyu Force.
+~
+2090 0 -500 E
+27 8 10 13d10+500 11d14+15
+0 11000
+8 8 1
+NumAttacks: 7
+E
+#10004
+Recoom~
+&01Recoom of the Ginyu Force&00~
+Recoom of the Ginyu Force is standing here.
+~
+Recoom of the Ginyu Force is standing here.
+~
+2090 0 -700 E
+32 10 10 14d12+0 10d20+18
+0 10000
+8 8 1
+NumAttacks: 8
+E
+#10005
+Garlic Jr.~
+Garlic Jr.~
+&10Garlic Jr.&00&07 is here covered by his&00&15 white cloak.&00
+~
+&10Garlic Jr.&00&07the&00&09 Demon&00
+~
+67594 128 -1000 E
+80000 0 -20 21d21+80000 18d23+20
+200 90000
+8 8 1
+BareHandAttack: 9
+NumAttacks: 4
+E
+#10006
+Gashyu~
+Gashyu~
+Gashyu, Garlic Jr's. henchman is standing here.
+~
+Gashyu, Garlic Jr's, strongest man.
+~
+65546 0 -600 E
+6000 5 -10 16d15+10000 15d18+16
+100 10000
+8 8 1
+BareHandAttack: 10
+E
+#10007
+Zarbon~
+Zarbon, Freeza's crony, is standing here.~
+Zarbon, Freeza's crony, is standing here.
+~
+The pretty body Zarbon.
+~
+65546 0 -700 E
+65 13 -5 5d6+0 2d5+7
+0 3000
+8 8 1
+BareHandAttack: 6
+E
+#10008
+Freeza~
+&13Fr&15e&00&15ez&13a&00~
+&13Fr&15e&00&15ez&13a&00&07 is&00 &12floating&00&07 in the&00 &12air&00&07 here.&00
+~
+&13Fr&15e&00&15ez&13a&00 &07 the evilest monster ever.&00
+~
+2074 262144 -1000 E
+10000000 -30 -20 30d10000+15000 30d127+200
+200 10000000
+8 8 1
+NumAttacks: 10
+E
+#10016
+Killer~
+the unfinished mob~
+An unfinished mob stands here.
+~
+It looks unfinished.
+~
+10 0 0 E
+0 20 10 1d1+0 1d1+0
+0 1000000
+8 8 0
+E
+$

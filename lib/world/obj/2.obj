@@ -1,0 +1,254 @@
+#200
+sunglasses~
+Standard Issue Immortal Sunglasses~
+Standard Issue Immortal Sunglasses lie here.~
+~
+11 3 17
+0 0 0 0
+1 0 0
+A
+18 100
+A
+18 100
+A
+18 100
+A
+18 100
+A
+19 100
+A
+19 100
+#201
+pants~
+Standard Issue Immortal Pants~
+Standard Issue Immortal Pants lie here.~
+~
+11 3 33
+0 0 0 0
+1 0 0
+A
+18 95
+A
+19 95
+A
+19 100
+A
+19 100
+A
+19 100
+A
+19 100
+#202
+sleeves~
+Standard Issue Immortal Sleeves~
+Standard Issue Immortal Sleeves lie here.~
+~
+11 3 273
+0 0 0 0
+1 0 0
+A
+18 100
+A
+19 100
+#203
+armor~
+Standard Issue Immortal Armor~
+Standard Issue Immortal Armor lies here.~
+~
+11 3 9
+0 0 0 0
+0 0 0
+A
+17 -100
+A
+18 100
+A
+19 100
+A
+18 100
+A
+19 100
+#204
+cape~
+Standard Issue Immortal Cape~
+Standard Issue Immortal Cape lies here.~
+~
+11 3 1025
+0 0 0 0
+0 0 0
+A
+18 100
+A
+19 100
+A
+18 100
+#205
+gloves~
+Standard Issue Immortal Gloves~
+Standard Issue Immortal Gloves lie here.~
+~
+11 3 129
+0 0 0 0
+0 0 0
+A
+18 100
+A
+19 100
+#206
+boots~
+Standard Issue Immortal Boots~
+Standard Issue Immortal Boots lie here.~
+~
+11 3 65
+0 0 0 0
+0 0 0
+A
+18 100
+A
+19 100
+#207
+earrings~
+Standard Issue Immortal Earrings~
+Standard Issue Immortal Earrings lie here.~
+~
+11 3 17
+0 0 0 0
+0 0 0
+A
+19 100
+A
+18 100
+#208
+necklace~
+Standard Issue Immortal Necklace~
+Standard Issue Immortal Necklace lies here.~
+~
+11 3 5
+0 0 0 0
+0 0 0
+A
+18 100
+A
+19 100
+A
+18 100
+A
+19 100
+A
+18 100
+#209
+bracers~
+Standard Issue Immortal Bracers~
+Standard Issue Immortal Bracers lie here.~
+~
+11 3 4097
+0 0 0 0
+0 0 0
+A
+18 100
+A
+19 100
+A
+18 100
+A
+19 100
+A
+18 100
+A
+19 100
+#210
+ring~
+Standard Issue Immortal Ring~
+Standard Issue Immortal Ring lies here.~
+~
+11 3 3
+0 0 0 0
+0 0 0
+A
+12 100
+A
+12 100
+A
+12 100
+A
+12 100
+A
+12 100
+A
+19 100
+#250
+Soul Pole~
+the Soul Pole~
+The Soul Pole lies here.~
+~
+5 3 8193
+100 100 100 3
+0 0 0
+A
+19 100
+A
+18 100
+A
+19 100
+A
+19 100
+A
+18 100
+A
+19 100
+#251
+a pair of white boots~
+a pair of white boots~
+A pair of white boots are lying here.~
+~
+11 0 65
+0 0 0 0
+0 0 0
+A
+2 30
+#252
+board bulletin~
+Kastion's bulletin board~
+Kastion's bulletin board is mounted on a wall.~
+~
+13 0 0
+0 0 0 0
+0 0 0
+E
+board bulletin~
+Use 'look board' to read this board.
+~
+#253
+board bulletin~
+Memnoch's large bulletin board~
+Memnoch's bulletin board is mounted on a wall.~
+~
+13 0 0
+0 0 0 0
+0 0 0
+E
+board bulletin~
+Use 'look board' to read the board.
+~
+#254
+board~
+Sheer's large bulletin board~
+Sheer's bulletin board is mounted on a wall.~
+~
+13 0 0
+0 0 0 0
+0 0 0
+E
+board bulletin~
+Use 'look board' to read the board.
+~
+#255
+255~
+255~
+255~
+255
+~
+3 0 513
+1 255 255 207
+1 255 0
+$~

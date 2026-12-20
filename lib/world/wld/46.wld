@@ -1,0 +1,32 @@
+#4600
+Canarack's Kool Cid Palace~
+   This is the shrine to the all mighty god Canarack.  All that defy him will
+be swarmed with Ogi troops.  You can see that obviously he's and extremely cool
+guy, and many people bow down to him.  As you look further, you can see a large
+building.  You feel an extremly powerful force radiating from it.    
+~
+46 0 0
+D0
+To the north is the entrance to the Pendulum Room.
+~
+Door~
+1 0 4601
+S
+#4601
+Entrance to Pendulum Room~
+   You walk out of Canarack's Shrine, and a huge building rises up in front of
+you.  The door isn't locked, but a force from inside tells you to stay away.  
+Do you enter?  It's up to you.  Do you value your life?    
+~
+46 0 0
+D0
+~
+~
+0 0 0
+D2
+To the south lies Canarack's shrine.
+~
+~
+0 0 4600
+S
+$~

@@ -1,0 +1,58 @@
+#1800
+Joe the Shopkeeper.~
+Joe the Shopkeeper~
+A old man stands here waiting patiently.
+~
+   He wears a steril looking uniform, and is tapping his foot, waiting for you
+to make a purchace.    
+~
+72 0 0 E
+0 14 10 30d1000+1000 1d10+10
+100 10000
+8 8 1
+BareHandAttack: 13
+NumAttacks: 1
+E
+#1801
+Wimpy Hospital Guard~
+a wimpy hospital guard~
+A scrawny looking teenager in a security guard uniform sits here watching the monitors.
+~
+It looks unfinished.
+~
+10 0 0 E
+10 19 0 1d100+100 1d20+1
+10 100
+6 6 1
+BareHandAttack: 5
+NumAttacks: 1
+E
+#1802
+Dr Kivikorma~
+Dr. Kivikorma~
+A disgusting looking doctor is leaning back in his office chair.
+~
+It looks unfinished.
+~
+10 0 0 E
+300 17 0 1d1000+0 3d50+10
+1000 10000
+6 6 1
+BareHandAttack: 11
+NumAttacks: 2
+E
+#1803
+Gross Secretary~
+a gross looking secretary~
+A gross looking secretary lady is sitting here with a bored look on her face.
+~
+It looks unfinished.
+~
+10 0 0 E
+20 18 10 1d200+0 1d30+7
+1 1000
+6 6 1
+BareHandAttack: 4
+NumAttacks: 1
+E
+$

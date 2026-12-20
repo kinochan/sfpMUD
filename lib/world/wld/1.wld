@@ -1,0 +1,767 @@
+#100
+&01L&04i&01n &01K&04u&01e&04i&01 &00Gravitron&00~
+   The moment that you stepped into this room, you get the feeling that something is wrong. The ground seems to be dragging on you, and you seem to be limping when you try to walk. As you observe the room more closely you find that there is a gravity machine here set extremely high.
+~
+1 270532609 0
+D0
+You see nothing special.
+~
+~
+0 -1 101
+E
+Greg~
+WOW HE IS BUFF.
+~
+S
+#101
+Temple of &01L&04i&01n&04 &01K&04u&01e&04i&01 &00~
+   You are inside the Temple of the Lin Kuei. The surrounding is very   eerie   and dark.  The only light in this room is from the thousands of candles wich are lit around the room. You cannot help but feel cold. There is a &25&16plaque&25&16&00 on the wall.
+~
+1 268442113 0
+D0
+You see nothing special.
+~
+~
+0 -1 102
+D1
+~
+~
+0 0 110
+D2
+You see nothing special.
+~
+~
+0 -1 100
+D3
+~
+gate~
+2 0 1311
+E
+plaque~
+This is the holy ground for the Lin Kuei ninjas.  Those who enter are prepared to die!
+~
+S
+#102
+&01L&04i&01n&04 &01K&04u&01e&04i&01 &00Training Ground.~
+   You are inside the ninjitsu training ground. There a few shadowy charachters here. The room is badly damaged, probably from the many years of training. The walls of this room are very decorated. On the walls are the faces of many fighters who once trained in this very room, and achieved great power through the years.
+~
+1 1342177281 0
+D0
+You see nothing special.
+~
+~
+0 -1 -1
+D2
+You see nothing special.
+~
+~
+0 -1 101
+D3
+You see nothing special.
+~
+~
+0 -1 -1
+S
+#103
+Under the sand~
+   This path is not hot at all and it is easy to breath.  The path doesnt seem
+to be any different from the others but yet the air is totally different in
+everyway.  The ground seems rock hard but you are still walking on the same
+subtance as you were before.  The path continues to the west and east.    
+~
+1 8388609 0
+D1
+You see nothing special.
+~
+~
+0 -1 102
+D3
+You see nothing special.
+~
+~
+0 -1 104
+S
+#104
+Under the sand~
+   The path is not hot at all and it is easy to breath.  To be any different
+from the others but yet the air is totally different in everyway.  The ground
+seems rock hard but you are still walking on the same subtance as you were
+before.  The path continues to the west and east.    
+~
+1 8388609 0
+D1
+You see nothing special.
+~
+~
+0 -1 103
+D3
+You see nothing special.
+~
+~
+0 -1 105
+S
+#105
+Intersection~
+   The ground is made of rock and there is no sand covering it.  The air in
+here is eary to breath and it is not hot at all.  The rock to the west seems a
+little out of place.  The rock along the wall are all &03brown&00 but this rock
+is &16gray&00.  There is a little mark on the ground that is pointing to the
+west.  The intersection takes you to two directions north and south.    
+~
+1 8388609 0
+D0
+You see nothing special.
+~
+~
+0 -1 106
+D1
+You see nothing special.
+~
+~
+0 -1 104
+D2
+You see nothing special.
+~
+~
+0 -1 108
+E
+wall~
+The wall seems to be gray, maybe you should try to bash it in.
+~
+E
+mark~
+A mark on the groun is pointing to a rock to the west.
+~
+E
+rock~
+The rock seems out of place, maybe if you bash it something will happen.
+~
+E
+gray~
+This one rock is gray while all the others are brown.
+~
+E
+brown~
+All the rocks are brown but one.
+~
+E
+west~
+The wall seems to be gray, maybe you should try to bash it in.
+~
+S
+#106
+Dark cave~
+   Around you all there is are rocks.  Its is getting cold in the dark cave.  
+You can hear loud sounds coming from both directions.  The path continues to
+the north and to the south.    
+~
+1 8388609 0
+D0
+You see nothing special.
+~
+~
+0 -1 107
+D2
+You see nothing special.
+~
+~
+0 -1 105
+S
+#107
+Dark cave~
+   Around you all there is are rocks.  Its is getting cold in the dark cave.  
+You can hear loud sounds coming from both directions.  The path continues to
+the north and to the south.    
+~
+1 8388609 0
+D0
+You see nothing special.
+~
+~
+0 -1 110
+D2
+You see nothing special.
+~
+~
+0 -1 106
+S
+#108
+Dark cave~
+   Around you all there is are rocks.  Its is getting cold in the dark cave.  
+You can hear loud sounds coming from both directions.  The path continues to
+the north and to the south.    
+~
+1 8388609 0
+D0
+You see nothing special.
+~
+~
+0 -1 105
+D2
+You see nothing special.
+~
+~
+0 -1 109
+S
+#109
+Dark cave~
+   Around you all there is are rocks.  Its is getting cold in the dark cave.  
+You can hear loud sounds coming from both directions.  The path continues to
+the north and to the south.    
+~
+1 8388609 0
+D0
+You see nothing special.
+~
+~
+0 -1 108
+D2
+You see nothing special.
+~
+~
+0 -1 111
+S
+#110
+&00Altar of&00 &15S&04u&15b&04Z&15e&04r&15o&04~
+   Around you all there is are rocks.  Its is getting cold in the dark cave.  
+You can hear loud sounds coming from both directions.  The path stops here
+because of the wall infront of you, the only way to go is back.    
+~
+1 268435457 0
+D2
+You see nothing special.
+~
+~
+0 -1 -1
+D3
+~
+~
+0 0 101
+S
+#111
+A dead end~
+   Around you all there is are rocks.  Its is getting cold in the dark cave.  
+You can hear loud sounds coming from both directions.  The path stops here
+because of the wall infront of you, the only way to go is back.    
+~
+1 0 0
+D0
+You see nothing special.
+~
+~
+0 -1 109
+S
+#112
+Behind the gray wall.~
+   The gray wall is now behind you in front of you now is a large circle, it
+looks to be a arena.  You hear loud crys coming from the center of the arena or
+what looks to be a arena.  The walls at first glance look to be painted red but
+they are painted with blood.  To the west is the arena and back to the east is
+the intersection.    
+~
+1 8388609 0
+D1
+You see nothing special.
+~
+~
+0 -1 105
+D3
+You see nothing special.
+~
+~
+0 -1 113
+S
+#113
+Arena~
+   You enter the Arena only to find out its not a Arena.  The walls are around
+twenty feet high and there are bones lying on the ground everywhere.  The walls
+are stained red from blood and the stench of dead this everywhere.  The only
+way out of the arena is to the east.    
+~
+1 67108865 0
+D1
+You see nothing special.
+~
+~
+0 -1 112
+S
+#114
+Hot Cave~
+   The walls are hot and you are walking over a thin layer of sand.  There is
+not much air to breath, do to the hot air.  The room is small which is making
+it hotter.  There are only two exits one is to the north the other is to the
+south.    
+~
+1 8388609 0
+D0
+You see nothing special.
+~
+~
+0 -1 115
+D2
+You see nothing special.
+~
+~
+0 -1 102
+S
+#115
+Hot Cave~
+   The walls are hot and you are walking over a thin layer of sand.  There is
+not much air to breath, do to the hot air.  The room is small which is making
+it hotter.  There are only two exits one is to the north the other is to the
+south.    
+~
+1 8388609 0
+D0
+You see nothing special.
+~
+~
+0 -1 116
+D2
+You see nothing special.
+~
+~
+0 -1 114
+S
+#116
+Triexited room~
+   There are now three different exits one is to the west and one is to the
+north and one is to the east.  The room you are in is large and the ground is
+covered in a thin layer of sand, its hard to breath because the heat in the
+room is very high.  The way out of here is to the south.    
+~
+1 67108865 0
+D2
+You see nothing special.
+~
+~
+0 -1 115
+D3
+You see nothing special.
+~
+~
+0 -1 117
+S
+#117
+a Enlarging tunnel~
+   This room is as large as the one you came from, and it get even bigger as
+you walk down it.  The walls hard made of rock and the path seems everlasting.
+You are walking on a hot thin layer of sand that makes your feet burn.  There
+are two exits to the west and to the east.    
+~
+1 134217729 0
+D1
+You see nothing special.
+~
+~
+0 -1 116
+D3
+You see nothing special.
+~
+~
+0 -1 118
+S
+#118
+a Enlarging tunnel~
+   This room is as large as the one you came from, and it get even bigger as
+you walk down it.  The walls hard made of rock and the path seems everlasting.
+You are walking on a hot thin layer of sand that makes your feet burn.  There
+are two exits to the west and to the east.    
+~
+1 134217729 0
+D1
+You see nothing special.
+~
+~
+0 -1 117
+D3
+You see nothing special.
+~
+~
+0 -1 119
+S
+#119
+a Enlarging tunnel~
+   This room is as large as the one you came from, and it get even bigger as
+you walk down it.  The walls hard made of rock and the path seems everlasting.
+You are walking on a hot thin layer of sand that makes your feet burn.  There
+are two exits to the west and to the east.    
+~
+1 134217729 0
+D1
+You see nothing special.
+~
+~
+0 -1 118
+D3
+You see nothing special.
+~
+~
+0 -1 120
+S
+#120
+a Enlarging tunnel~
+   This room is as large as the one you came from, and it get even bigger as
+you walk down it.  The walls hard made of rock and the path seems everlasting.
+You are walking on a hot thin layer of sand that makes your feet burn.  There
+are two exits to the west and to the east.    
+~
+1 134217729 0
+D1
+You see nothing special.
+~
+~
+0 -1 119
+D3
+You see nothing special.
+~
+~
+0 -1 121
+S
+#121
+a Enlarging tunnel~
+   This room is as large as the one you came from, and it get even bigger as
+you walk down it.  The walls hard made of rock and the path seems everlasting.
+You are walking on a hot thin layer of sand that makes your feet burn.  There
+are two exits to the west and to the east.    
+~
+1 134217729 0
+D1
+You see nothing special.
+~
+~
+0 -1 120
+D3
+You see nothing special.
+~
+~
+0 -1 122
+S
+#122
+a Enlarging tunnel~
+   This room is as large as the one you came from, and it get even bigger as
+you walk down it.  The walls hard made of rock and the path seems everlasting.
+You are walking on a hot thin layer of sand that makes your feet burn.  There
+are two exits to the west and to the east.    
+~
+1 134217729 0
+D1
+You see nothing special.
+~
+~
+0 -1 121
+D3
+You see nothing special.
+~
+~
+0 -1 123
+S
+#123
+a Enlarging tunnel~
+   This room is as large as the one you came from, and it get even bigger as
+you walk down it.  The walls hard made of rock and the path seems everlasting.
+You are walking on a hot thin layer of sand that makes your feet burn.  There
+are two exits to the west and to the east.    
+~
+1 134217729 0
+D1
+You see nothing special.
+~
+~
+0 -1 122
+D3
+You see nothing special.
+~
+~
+0 -1 124
+S
+#124
+a Enlarging tunnel~
+   This room is as large as the one you came from, and it get even bigger as
+you walk down it.  The walls hard made of rock and the path seems everlasting.
+You are walking on a hot thin layer of sand that makes your feet burn.  There
+are two exits to the west and to the east.    
+~
+1 134217729 0
+D1
+You see nothing special.
+~
+~
+0 -1 123
+D3
+You see nothing special.
+~
+~
+0 -1 125
+S
+#125
+a Enlarging tunnel~
+   This room is as large as the one you came from, and it get even bigger as
+you walk down it.  The walls hard made of rock and the path seems everlasting.
+You are walking on a hot thin layer of sand that makes your feet burn.  There
+are two exits to the west and to the east.    
+~
+1 134217729 0
+D1
+You see nothing special.
+~
+~
+0 -1 124
+S
+#126
+End of the tunnel~
+   The end of the tunnel is extreamly large and the thin layer of sand on the
+ground is gone.  Its damp and but not making it cold the dampness is coming
+from the heat.  There is no way past this room the only way is the way you came
+from.  There is a exit to the east.    
+~
+1 134217729 0
+S
+#186
+undefined~
+Nothing
+~
+1 0 0
+D0
+You see nothing special.
+~
+~
+0 -1 -1
+D1
+~
+~
+0 0 -1
+D2
+You see nothing special.
+~
+~
+0 -1 -1
+D3
+~
+~
+0 0 -1
+S
+#187
+A long path~
+Its made of dirt
+~
+1 268435456 1
+D1
+You see nothing special.
+~
+~
+0 -1 194
+D3
+You see nothing special.
+~
+~
+0 -1 193
+S
+#189
+A Hall Leading to the Waiting Lobby~
+   The ground is made of a &16dark &14florescent &02green &07tile&00 and the walls 
+are made of creatures skins. On the roof are some circular &23&03lights&00 that 
+&23&03light&00 the room &16dimly&00 with a &02green &14florescent &15colour&00. On each wall is a 
+shelve with a &16Statue&00 of &01R&09a&01z&09i&01e&09l&00 with little inscriptions reading &01R&09a&01z&09i&01e&09l&01 
+: &02S&04o&02u&04l &02R&04e&02a&04v&02e&04r&00, &01A&09n&16g&02e&04l&00 of &16D&01e&16a&01t&16h&00. The hall leads to the &15Waiting &07Lobby&00.
+~
+1 33554456 0
+D1
+~
+~
+0 0 192
+D2
+You see nothing special.
+~
+~
+0 -1 -1
+D3
+You see nothing special.
+~
+~
+0 -1 1400
+S
+#190
+undefined~
+Nothing.
+~
+1 0 0
+D1
+You see nothing special.
+~
+~
+0 -1 -1
+D3
+You see nothing special.
+~
+~
+0 -1 -1
+S
+#191
+undefined~
+Nothing
+~
+1 0 1
+D1
+You see nothing special.
+~
+~
+0 -1 -1
+D2
+You see nothing special.
+~
+~
+0 -1 -1
+D3
+~
+~
+0 0 -1
+S
+#192
+The Waiting Lobby to Raziel's Office~
+   You walk into a room with a &02couch&00 that extends like a reversed-upside 
+down L (e.g. : -|) on the north-eastern corner of the room. The walls are 
+all made of &09creatures &02skins&00 and the floor is a &16dark &14florescent &10green &07tile&00. 
+The room is &23&03lit&00 by many circular &02green &15tinted &23&03lights&00 on the roof of the 
+room, giving the room &16dim &23&03light&00. To the north is &01R&09a&01z&09i&01e&09l&01s&09' &04Office&00 where you 
+may ask him questions, wait in his office for him to come. Remember, one 
+in his office at a time. A large &16gargoyle &14fountain&00 sits in the center of 
+the room.
+~
+1 33619992 0
+D0
+You see nothing special.
+~
+~
+1 32619 11
+D2
+You see nothing special.
+~
+~
+0 -1 -1
+D3
+~
+~
+1 0 189
+S
+#193
+A long path~
+Its made of dirt
+~
+1 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 -1
+D1
+You see nothing special.
+~
+~
+0 -1 187
+S
+#194
+A long path~
+Its made of dirt
+~
+1 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 -1
+D1
+You see nothing special.
+~
+~
+0 -1 391
+D3
+You see nothing special.
+~
+~
+0 -1 187
+S
+#195
+a Large Dojo~
+   The Dojo is extreamly large and it is very high off the ground.  The walls
+are made of a hard substance which makes it hard for you to break, that way you
+can train full force.  There is a lot of light entering the room from the
+windows that are in the walls.  There is a training gym to the south.    
+~
+1 1207959552 0
+D2
+You see nothing special.
+~
+~
+0 -1 391
+S
+#196
+The Lee Dojo~
+   You enter past the sliding doors into a white paneled room, with matted
+floors all over.  In a corner of the room there are drinks and refreshments and
+cookies for the wary trainee and trainers to eat!  There is a sign up on the
+wall labeled The Dojo of the Lee Dojo
+~
+1 1207959552 0
+D2
+You see nothing special.
+~
+~
+0 -1 1332
+S
+#197
+Jink's House~
+   As you enter the room your feet clank on the metallic floor.  The roof
+curves into a dome high above your head.  On the walls are shelves holding
+countless memoirs from Jink's travels.  A small bed lies in the corner and
+above it a small window.    
+~
+1 134486528 0
+D1
+You see nothing special.
+~
+~
+0 -1 438
+D3
+~
+~
+0 0 2041
+S
+#198
+Gravitronish Room~
+   As soon as you enter the door shoops!  And seals.  You notice a pink little
+computer in the center of the room blinking with current gravity.  There's a
+pad next to it where you can set the gravity to the desired state.  Have a nice
+day!  The living room is the the west.    
+~
+1 134545408 0
+D1
+You see nothing special.
+~
+~
+0 -1 1332
+S
+#199
+&09Frieza's Hide Out&00~
+   Lots of discared weapons and armor cover the ground.  There is only a little
+bed in the coner of the room and a table in ther center.  The room is painted
+black and there is only one window for light.  A red rug covers the floor
+making the room look a little better.  There is only one directions and that is
+to the east.    
+~
+1 33561088 0
+D1
+You see nothing special.
+~
+~
+0 -1 433
+D2
+~
+~
+0 0 12851
+D3
+~
+~
+0 0 12850
+S
+$~

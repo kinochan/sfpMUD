@@ -1,0 +1,57 @@
+#4701
+Bubbles~
+Bubbles~
+Bubbles is here sitting under the shade of a tree.
+~
+Bubbles is a monkey and King Kai's Loyal friend he helps King Kai train the visitors who come to see him.
+~
+10 0 0 E
+99 20 10 1d1+5000 30d5+0
+500 25000
+8 8 1
+E
+#4704
+Tien~
+Tien~
+Tien is here training.
+~
+   This is Tien he is one of the most powerful people on earth..  But it would
+seem he is dead, at least until the dragon balls are used to wish him back.  
+
+~
+123163 128 1000 E
+50 -10 10 1d1+2500 10d10+50
+30000 150000
+8 8 1
+BareHandAttack: 13
+E
+#4711
+King Yema~
+King Yema~
+King Yema is sitting on his chair, writing in a book.
+~
+   King Yema is the judge of souls who come to the next dimension hopefully he
+will pass good judgment on you.    
+~
+81930 0 0 E
+100 -30 10 1d1+1000000 1d1+100
+0 100000000
+8 8 0
+NumAttacks: 10
+E
+T 4711
+T 4712
+#4730
+King Kai~
+King Kai~
+King Kai stands here looking at you.
+~
+   This is the legendary king Kai of the next dimension he is one of the great
+trainers.    
+~
+6154 128 0 E
+100 19 10 1d1+0 1d1+0
+0 0
+8 8 1
+E
+$

@@ -1,0 +1,115 @@
+#400
+Bow staff~
+a Large Bow Staff~
+A large bow staff sits on the ground.~
+The bow is red.
+~
+5 92 8193
+12000 12000 12000 7
+5 0 0
+A
+1 50
+A
+19 120
+A
+12 120
+A
+12 120
+A
+12 120
+A
+18 120
+#401
+bottle whisky~
+a bottle~
+A bottle of whisky is lying on the ground.~
+~
+17 0 16385
+2 2 5 0
+7 25 2
+#402
+head lazer~
+head lazer~
+A head lazer is here on the ground.~
+~
+24 0 17
+10 20 10 8
+0 0 0
+#403
+light weight lamp~
+a light weight lamp~
+A light weight lamp rest on the floor.~
+Its really light.
+~
+1 0 16385
+0 0 40 0
+8 69 15
+#404
+Green steak~
+Rotting green steak~
+Old green steak is lying on the ground.~
+The steak is GREEN and it smells really bad.
+~
+19 0 1
+5 0 0 2
+5 0 20
+E
+undefined~
+Nothing.
+~
+#405
+water bottle~
+a water bottle~
+A water bottle is lying here.~
+~
+17 0 1
+10 10 0 0
+15 46 0
+#406
+red backpack~
+a red backpack~
+A red backpack is lying here.~
+Nothing.
+~
+15 0 1025
+100 0 -1 0
+15 121 32
+#407
+candle stick~
+Candle stick~
+A candle stick rest here.~
+Its a candle stick in a nice gold stand.
+~
+1 0 16385
+0 0 5 0
+1 67 1
+#456
+your mom~
+your mom~
+Your mom~
+~
+0 0 3
+0 0 0 0
+0 0 0
+#476
+ship transport~
+a Transport Ship~
+An transport ship is here transporting people to planet Earth.~
+The ship is really big.
+~
+12 2 1
+0 0 0 0
+100000000 0 0
+T 476
+#499
+low class saiyan armor~
+some low class saiyan armor~
+Some low class saiyan armor is lying here.~
+It doesnt look that good.
+~
+9 0 9
+50 0 0 0
+2 9000 400
+A
+13 15
+$~

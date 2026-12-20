@@ -1,0 +1,3072 @@
+#800
+a stone path~
+   The path seems to be broken apart from small blasts and footprints, but is
+still is in descent shape.  There are saiyans walking on the stone path, going
+where they need to go.  The stone path leads in both directions to the east and
+west.    
+~
+8 268443656 1
+D0
+~
+~
+0 0 900
+D1
+You see nothing special.
+~
+~
+0 -1 400
+D3
+You see nothing special.
+~
+~
+0 -1 801
+S
+#801
+stone path~
+   The path seems to be broken apart from small blasts and footprints, but is
+still is in descent shape.  There are saiyans walking on the stone path, going
+where they need to go.  The stone path leads in both directions to the east and
+west.    
+~
+8 268435464 1
+D1
+You see nothing special.
+~
+~
+0 -1 800
+D3
+You see nothing special.
+~
+~
+0 -1 802
+S
+#802
+a stone path~
+   The path seems to be broken apart from small blasts and footprints, but is
+still is in descent shape.  There are saiyans walking on the stone path, going
+where they need to go.  The stone path leads in both directions to the east and
+west.    
+~
+8 268435456 1
+D1
+You see nothing special.
+~
+~
+0 -1 801
+D3
+You see nothing special.
+~
+~
+0 -1 803
+S
+#803
+stone path~
+   The path seems to be broken apart from small blasts and footprints, but is
+still is in descent shape.  There are saiyans walking on the stone path, going
+where they need to go.  The stone path leads in both directions to the east and
+west.    
+~
+8 268435456 1
+D1
+You see nothing special.
+~
+~
+0 -1 802
+D3
+You see nothing special.
+~
+~
+0 -1 804
+S
+#804
+a stone path~
+   The path seems to be broken apart from small blasts and footprints, but is
+still is in descent shape.  There are saiyans walking on the stone path, going
+where they need to go.  The stone path leads in both directions to the east and
+west.    
+~
+8 268435456 1
+D1
+You see nothing special.
+~
+~
+0 -1 803
+D3
+You see nothing special.
+~
+~
+0 -1 805
+S
+#805
+stone path~
+   The path seems to be broken apart from small blasts and footprints, but is
+still is in descent shape.  There are saiyans walking on the stone path, going
+where they need to go.  The stone path leads in both directions to the east and
+west.    
+~
+8 268443648 1
+D0
+~
+~
+0 0 2040
+D1
+You see nothing special.
+~
+~
+0 -1 804
+D3
+You see nothing special.
+~
+~
+0 -1 806
+S
+#806
+&03Sandy path&03~
+   &03The desert path is hot and dry, it is hard for you to see and you feel
+light headed.  The sand is very high and its hard for you to walk on it.  All
+you see is sand and lizards.  The heat that beats down on you makes you want to
+leave the desert.  There are exits going off in all directions.  &00
+~
+8 268435460 4
+D0
+You see nothing special.
+~
+~
+0 -1 833
+D1
+You see nothing special.
+~
+~
+0 -1 805
+D2
+You see nothing special.
+~
+~
+0 -1 834
+D3
+You see nothing special.
+~
+~
+0 -1 807
+S
+#807
+&03Sandy path&03~
+   &03The desert path is hot and dry, it is hard for you to see and you feel
+light headed.  The sand is very high and its hard for you to walk on it.  All
+you see is sand and lizards.  The heat that beats down on you makes you want to
+leave the desert.  There are exits going off in all directions.  &00
+~
+8 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 891
+D1
+You see nothing special.
+~
+~
+0 -1 806
+D2
+You see nothing special.
+~
+~
+0 -1 859
+D3
+You see nothing special.
+~
+~
+0 -1 808
+S
+#808
+&03Sandy path&03~
+   &03The desert path is hot and dry, it is hard for you to see and you feel
+light headed.  The sand is very high and its hard for you to walk on it.  All
+you see is sand and lizards.  The heat that beats down on you makes you want to
+leave the desert.  There are exits going off in all directions.  &00
+~
+8 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 890
+D1
+You see nothing special.
+~
+~
+0 -1 807
+D2
+You see nothing special.
+~
+~
+0 -1 858
+D3
+You see nothing special.
+~
+~
+0 -1 809
+S
+#809
+&03Sandy path&03~
+   &03The desert path is hot and dry, it is hard for you to see and you feel
+light headed.  The sand is very high and its hard for you to walk on it.  All
+you see is sand and lizards.  The heat that beats down on you makes you want to
+leave the desert.  There are exits going off in all directions.  &00
+~
+8 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 889
+D1
+You see nothing special.
+~
+~
+0 -1 808
+D2
+You see nothing special.
+~
+~
+0 -1 857
+D3
+You see nothing special.
+~
+~
+0 -1 810
+S
+#810
+&03Sandy path&03~
+   &03The desert path is hot and dry, it is hard for you to see and you feel
+light headed.  The sand is very high and its hard for you to walk on it.  All
+you see is sand and lizards.  The heat that beats down on you makes you want to
+leave the desert.  There are exits going off in all directions.  &00
+~
+8 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 888
+D1
+You see nothing special.
+~
+~
+0 -1 809
+D2
+You see nothing special.
+~
+~
+0 -1 856
+D3
+You see nothing special.
+~
+~
+0 -1 811
+S
+T 810
+#811
+&03Sandy path&03~
+   &03The desert path is hot and dry, it is hard for you to see and you feel
+light headed.  The sand is very high and its hard for you to walk on it.  All
+you see is sand and lizards.  The heat that beats down on you makes you want to
+leave the desert.  There are exits going off in all directions.  &00
+~
+8 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 887
+D1
+You see nothing special.
+~
+~
+0 -1 810
+D2
+You see nothing special.
+~
+~
+0 -1 855
+D3
+You see nothing special.
+~
+~
+0 -1 812
+S
+T 811
+#812
+&03Sandy path&03~
+   &03The desert path is hot and dry, it is hard for you to see and you feel
+light headed.  The sand is very high and its hard for you to walk on it.  All
+you see is sand and lizards.  The heat that beats down on you makes you want to
+leave the desert.  There are exits going off in all directions.  &00
+~
+8 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 886
+D1
+You see nothing special.
+~
+~
+0 -1 811
+D2
+You see nothing special.
+~
+~
+0 -1 854
+D3
+You see nothing special.
+~
+~
+0 -1 813
+S
+#813
+&03Sandy path&03~
+   &03The desert path is hot and dry, it is hard for you to see and you feel
+light headed.  The sand is very high and its hard for you to walk on it.  All
+you see is sand and lizards.  The heat that beats down on you makes you want to
+leave the desert.  There are exits going off in all directions.  &00
+~
+8 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 885
+D1
+You see nothing special.
+~
+~
+0 -1 812
+D2
+You see nothing special.
+~
+~
+0 -1 853
+D3
+You see nothing special.
+~
+~
+0 -1 814
+S
+#814
+&03Sandy path&03~
+   &03The desert path is hot and dry, it is hard for you to see and you feel
+light headed.  The sand is very high and its hard for you to walk on it.  All
+you see is sand and lizards.  The heat that beats down on you makes you want to
+leave the desert.  There are exits going off in all directions.  &00
+~
+8 268435456 1
+D0
+You see nothing special.
+~
+~
+0 -1 884
+D1
+You see nothing special.
+~
+~
+0 -1 813
+D2
+You see nothing special.
+~
+~
+0 -1 852
+D3
+You see nothing special.
+~
+~
+0 -1 815
+S
+#815
+&03Sandy path&03~
+   &03The desert path is hot and dry, it is hard for you to see and you feel
+light headed.  The sand is very high and its hard for you to walk on it.  All
+you see is sand and lizards.  The heat that beats down on you makes you want to
+leave the desert.  There are exits going off in all directions.  &00
+~
+8 268435460 1
+D0
+You see nothing special.
+~
+~
+0 -1 816
+D1
+You see nothing special.
+~
+~
+0 -1 814
+D2
+You see nothing special.
+~
+~
+0 -1 851
+D3
+You see nothing special.
+~
+~
+0 -1 815
+S
+#816
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 817
+D1
+You see nothing special.
+~
+~
+0 -1 884
+D2
+You see nothing special.
+~
+~
+0 -1 815
+D3
+You see nothing special.
+~
+~
+0 -1 816
+S
+#817
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 818
+D1
+You see nothing special.
+~
+~
+0 -1 899
+D2
+You see nothing special.
+~
+~
+0 -1 816
+D3
+You see nothing special.
+~
+~
+0 -1 817
+S
+#818
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 819
+D1
+You see nothing special.
+~
+~
+0 -1 477
+D2
+You see nothing special.
+~
+~
+0 -1 817
+D3
+You see nothing special.
+~
+~
+0 -1 818
+S
+#819
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 820
+D1
+You see nothing special.
+~
+~
+0 -1 492
+D2
+You see nothing special.
+~
+~
+0 -1 818
+D3
+You see nothing special.
+~
+~
+0 -1 819
+S
+#820
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 820
+D1
+You see nothing special.
+~
+~
+0 -1 821
+D2
+You see nothing special.
+~
+~
+0 -1 819
+D3
+You see nothing special.
+~
+~
+0 -1 820
+S
+#821
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 821
+D1
+You see nothing special.
+~
+~
+0 -1 822
+D2
+You see nothing special.
+~
+~
+0 -1 492
+D3
+You see nothing special.
+~
+~
+0 -1 820
+S
+#822
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 822
+D1
+You see nothing special.
+~
+~
+0 -1 823
+D2
+You see nothing special.
+~
+~
+0 -1 491
+D3
+You see nothing special.
+~
+~
+0 -1 821
+S
+#823
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 823
+D1
+You see nothing special.
+~
+~
+0 -1 824
+D2
+You see nothing special.
+~
+~
+0 -1 490
+D3
+You see nothing special.
+~
+~
+0 -1 822
+S
+#824
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 824
+D1
+You see nothing special.
+~
+~
+0 -1 825
+D2
+You see nothing special.
+~
+~
+0 -1 489
+D3
+You see nothing special.
+~
+~
+0 -1 823
+S
+T 802
+#825
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 825
+D1
+You see nothing special.
+~
+~
+0 -1 826
+D2
+You see nothing special.
+~
+~
+0 -1 488
+D3
+You see nothing special.
+~
+~
+0 -1 824
+S
+T 803
+#826
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 826
+D1
+You see nothing special.
+~
+~
+0 -1 827
+D2
+You see nothing special.
+~
+~
+0 -1 487
+D3
+You see nothing special.
+~
+~
+0 -1 825
+S
+#827
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 827
+D1
+You see nothing special.
+~
+~
+0 -1 828
+D2
+You see nothing special.
+~
+~
+0 -1 486
+D3
+You see nothing special.
+~
+~
+0 -1 826
+S
+#828
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 828
+D1
+You see nothing special.
+~
+~
+0 -1 829
+D2
+You see nothing special.
+~
+~
+0 -1 485
+D3
+You see nothing special.
+~
+~
+0 -1 827
+S
+#829
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 829
+D1
+You see nothing special.
+~
+~
+0 -1 829
+D2
+You see nothing special.
+~
+~
+0 -1 830
+D3
+You see nothing special.
+~
+~
+0 -1 828
+S
+#830
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 829
+D1
+You see nothing special.
+~
+~
+0 -1 830
+D2
+You see nothing special.
+~
+~
+0 -1 831
+D3
+You see nothing special.
+~
+~
+0 -1 485
+S
+#831
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 830
+D1
+You see nothing special.
+~
+~
+0 -1 831
+D2
+You see nothing special.
+~
+~
+0 -1 832
+D3
+You see nothing special.
+~
+~
+0 -1 484
+S
+#832
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 0 4
+D0
+You see nothing special.
+~
+~
+0 -1 831
+D1
+You see nothing special.
+~
+~
+0 -1 832
+D2
+You see nothing special.
+~
+~
+0 -1 833
+D3
+You see nothing special.
+~
+~
+0 -1 892
+S
+#833
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 832
+D1
+You see nothing special.
+~
+~
+0 -1 833
+D2
+You see nothing special.
+~
+~
+0 -1 806
+D3
+You see nothing special.
+~
+~
+0 -1 891
+S
+#834
+Great desert of Vegeta~
+   The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes your really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 806
+D1
+You see nothing special.
+~
+~
+0 -1 834
+D2
+You see nothing special.
+~
+~
+0 -1 835
+D3
+You see nothing special.
+~
+~
+0 -1 859
+S
+#835
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 834
+D1
+You see nothing special.
+~
+~
+0 -1 835
+D2
+You see nothing special.
+~
+~
+0 -1 836
+D3
+You see nothing special.
+~
+~
+0 -1 867
+S
+#836
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 835
+D1
+You see nothing special.
+~
+~
+0 -1 836
+D2
+You see nothing special.
+~
+~
+0 -1 837
+D3
+You see nothing special.
+~
+~
+0 -1 875
+S
+#837
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 836
+D1
+You see nothing special.
+~
+~
+0 -1 837
+D2
+You see nothing special.
+~
+~
+0 -1 838
+D3
+You see nothing special.
+~
+~
+0 -1 883
+S
+#838
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 837
+D1
+You see nothing special.
+~
+~
+0 -1 838
+D2
+You see nothing special.
+~
+~
+0 -1 838
+D3
+You see nothing special.
+~
+~
+0 -1 839
+S
+#839
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 883
+D1
+You see nothing special.
+~
+~
+0 -1 838
+D2
+You see nothing special.
+~
+~
+0 -1 839
+D3
+You see nothing special.
+~
+~
+0 -1 840
+S
+#840
+An oasis~
+The sand is very deep and hot, it burns your feet everytime you step down.  Before you stands a very tall gate, it seems to be very sturdy and made of a mysterious substance.  The only life forms around you are a few bugs and birds.  The heat here isn't really as bad as the rest of the desert.
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 -1
+D1
+You see nothing special.
+~
+~
+0 -1 839
+D2
+You see nothing special.
+~
+~
+0 -1 -1
+D3
+You see nothing special.
+~
+~
+0 -1 841
+S
+#841
+The proccessing room of the prison.~
+This room is for the most part a very comfortable one.  Several chairs are leaning against both sides of the walls here.  The room is well lit, and before you stands a desk.  You see several people here who seem to be of high authority, they don't look toward your direction, and seem busy discussing important matters.
+~
+8 16 0
+D0
+You see nothing special.
+~
+~
+0 -1 881
+D1
+You see nothing special.
+~
+A wooden door~
+1 -1 840
+D2
+You see nothing special.
+~
+~
+0 -1 -1
+D3
+You see nothing special.
+~
+~
+0 -1 -1
+S
+#842
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 -1
+D1
+You see nothing special.
+~
+~
+0 -1 -1
+D2
+You see nothing special.
+~
+~
+0 -1 842
+D3
+You see nothing special.
+~
+~
+0 -1 843
+S
+T 800
+#843
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 879
+D1
+You see nothing special.
+~
+~
+0 -1 842
+D2
+You see nothing special.
+~
+~
+0 -1 843
+D3
+You see nothing special.
+~
+~
+0 -1 844
+S
+T 869
+#844
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 878
+D1
+You see nothing special.
+~
+~
+0 -1 843
+D2
+You see nothing special.
+~
+~
+0 -1 844
+D3
+You see nothing special.
+~
+~
+0 -1 845
+S
+#845
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 877
+D1
+You see nothing special.
+~
+~
+0 -1 844
+D2
+You see nothing special.
+~
+~
+0 -1 845
+D3
+You see nothing special.
+~
+~
+0 -1 846
+S
+#846
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 876
+D1
+You see nothing special.
+~
+~
+0 -1 845
+D2
+You see nothing special.
+~
+~
+0 -1 846
+D3
+You see nothing special.
+~
+~
+0 -1 847
+S
+#847
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 848
+D1
+You see nothing special.
+~
+~
+0 -1 846
+D2
+You see nothing special.
+~
+~
+0 -1 847
+D3
+You see nothing special.
+~
+~
+0 -1 847
+S
+#848
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 849
+D1
+You see nothing special.
+~
+~
+0 -1 876
+D2
+You see nothing special.
+~
+~
+0 -1 847
+D3
+You see nothing special.
+~
+~
+0 -1 848
+S
+#849
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 850
+D1
+You see nothing special.
+~
+~
+0 -1 -1
+D2
+You see nothing special.
+~
+~
+0 -1 848
+D3
+You see nothing special.
+~
+~
+0 -1 849
+S
+#850
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 851
+D1
+You see nothing special.
+~
+~
+0 -1 860
+D2
+You see nothing special.
+~
+~
+0 -1 849
+D3
+You see nothing special.
+~
+~
+0 -1 850
+S
+#851
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 815
+D1
+You see nothing special.
+~
+~
+0 -1 852
+D2
+You see nothing special.
+~
+~
+0 -1 850
+D3
+You see nothing special.
+~
+~
+0 -1 851
+S
+#852
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 814
+D1
+You see nothing special.
+~
+~
+0 -1 853
+D2
+You see nothing special.
+~
+~
+0 -1 860
+D3
+You see nothing special.
+~
+~
+0 -1 851
+S
+#853
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 813
+D1
+You see nothing special.
+~
+~
+0 -1 854
+D2
+You see nothing special.
+~
+~
+0 -1 861
+D3
+You see nothing special.
+~
+~
+0 -1 852
+S
+#854
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 812
+D1
+You see nothing special.
+~
+~
+0 -1 855
+D2
+You see nothing special.
+~
+~
+0 -1 862
+D3
+You see nothing special.
+~
+~
+0 -1 853
+S
+#855
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 811
+D1
+You see nothing special.
+~
+~
+0 -1 856
+D2
+You see nothing special.
+~
+~
+0 -1 863
+D3
+You see nothing special.
+~
+~
+0 -1 854
+S
+T 855
+#856
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 810
+D1
+You see nothing special.
+~
+~
+0 -1 857
+D2
+You see nothing special.
+~
+~
+0 -1 864
+D3
+You see nothing special.
+~
+~
+0 -1 855
+S
+T 856
+#857
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 809
+D1
+You see nothing special.
+~
+~
+0 -1 858
+D2
+You see nothing special.
+~
+~
+0 -1 -1
+D3
+You see nothing special.
+~
+~
+0 -1 856
+S
+#858
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 808
+D1
+You see nothing special.
+~
+~
+0 -1 859
+D2
+You see nothing special.
+~
+~
+0 -1 866
+D3
+You see nothing special.
+~
+~
+0 -1 857
+S
+#859
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 807
+D1
+You see nothing special.
+~
+~
+0 -1 834
+D2
+You see nothing special.
+~
+~
+0 -1 867
+D3
+You see nothing special.
+~
+~
+0 -1 858
+S
+#860
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 852
+D1
+You see nothing special.
+~
+~
+0 -1 861
+D2
+You see nothing special.
+~
+~
+0 -1 -1
+D3
+You see nothing special.
+~
+~
+0 -1 850
+S
+#861
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 853
+D1
+You see nothing special.
+~
+~
+0 -1 862
+D2
+You see nothing special.
+~
+~
+0 -1 869
+D3
+You see nothing special.
+~
+~
+0 -1 860
+S
+#862
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 854
+D1
+You see nothing special.
+~
+~
+0 -1 863
+D2
+You see nothing special.
+~
+~
+0 -1 870
+D3
+You see nothing special.
+~
+~
+0 -1 861
+S
+#863
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 855
+D1
+You see nothing special.
+~
+~
+0 -1 864
+D2
+You see nothing special.
+~
+~
+0 -1 871
+D3
+You see nothing special.
+~
+~
+0 -1 862
+S
+T 863
+#864
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 856
+D1
+You see nothing special.
+~
+~
+0 -1 -1
+D2
+You see nothing special.
+~
+~
+0 -1 872
+D3
+You see nothing special.
+~
+~
+0 -1 863
+S
+T 864
+#865
+Cell #4~
+This room is very hot.  Your stomach turns as you find your immediate surroundings consist of the corpses of the many long dead  prisoners.  The corpses are covered with maggots and small rats.  The smell here is unbearable.
+~
+8 536871080 0
+D0
+You see nothing special.
+~
+~
+0 -1 -1
+D1
+You see nothing special.
+~
+~
+0 -1 -1
+D2
+You see nothing special.
+~
+~
+0 -1 -1
+D3
+You see nothing special.
+~
+Hell~
+2 -1 873
+S
+#866
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 858
+D1
+You see nothing special.
+~
+~
+0 -1 867
+D2
+You see nothing special.
+~
+~
+0 -1 874
+D3
+You see nothing special.
+~
+~
+0 -1 -1
+S
+#867
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 859
+D1
+You see nothing special.
+~
+~
+0 -1 835
+D2
+You see nothing special.
+~
+~
+0 -1 875
+D3
+You see nothing special.
+~
+~
+0 -1 866
+S
+#868
+Cell #5~
+This cell is horridly unbearable, before you are piles and piles of gutted corpses.  The stench here is unbearable, and the lighting here is very dim.  You hear footsteps going up and down the hall.  There is no suitable place to sit or rest.
+~
+8 40 0
+D0
+You see nothing special.
+~
+~
+0 -1 -1
+D1
+You see nothing special.
+~
+An Iron door~
+2 4702 873
+D2
+You see nothing special.
+~
+~
+0 -1 -1
+D3
+You see nothing special.
+~
+~
+0 -1 -1
+S
+#869
+&03Bandit camp&00~
+   &03Here you see lots of discarded bottles and trash, most of it is covered
+in the deep sand.  The sand is burning your feet from the hot sun, and making
+you very thirsty.  There are &05tents&03 here waiting for someone to enter it.
+The heat that you feel makes you really light headed and you can hardly tell
+what directions you are headed, because all the directions are the same.    
+~
+8 268435456 5
+D0
+You see nothing special.
+~
+~
+0 -1 861
+D1
+You see nothing special.
+~
+~
+0 -1 870
+D2
+You see nothing special.
+~
+~
+0 -1 -1
+D3
+You see nothing special.
+~
+~
+0 -1 -1
+E
+Tents~
+The tents are set up high above the ground.
+~
+S
+#870
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 862
+D1
+You see nothing special.
+~
+~
+0 -1 871
+D2
+You see nothing special.
+~
+~
+0 -1 878
+D3
+You see nothing special.
+~
+~
+0 -1 869
+S
+#871
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 863
+D1
+You see nothing special.
+~
+~
+0 -1 872
+D2
+You see nothing special.
+~
+~
+0 -1 879
+D3
+You see nothing special.
+~
+~
+0 -1 870
+S
+T 824
+#872
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 864
+D1
+You see nothing special.
+~
+~
+0 -1 -1
+D2
+You see nothing special.
+~
+~
+0 -1 -1
+D3
+You see nothing special.
+~
+~
+0 -1 -1
+S
+T 825
+#873
+A dark hallway~
+You are inside a long dark hallway, the floors here are stone it seems.  They are wet and this particular hallway reaks of human waste and decay.  You observe a prisoner being beaten violently by two large figures, you are too stunned to try to help.
+~
+8 8 0
+D0
+You see nothing special.
+~
+~
+0 -1 -1
+D1
+You see nothing special.
+~
+~
+0 -1 865
+D2
+You see nothing special.
+~
+~
+0 -1 881
+D3
+You see nothing special.
+~
+~
+0 -1 868
+S
+#874
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 866
+D1
+You see nothing special.
+~
+~
+0 -1 875
+D2
+You see nothing special.
+~
+~
+0 -1 882
+D3
+You see nothing special.
+~
+~
+0 -1 873
+S
+#875
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 867
+D1
+You see nothing special.
+~
+~
+0 -1 838
+D2
+You see nothing special.
+~
+~
+0 -1 883
+D3
+You see nothing special.
+~
+~
+0 -1 874
+S
+#876
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 -1
+D1
+You see nothing special.
+~
+~
+0 -1 877
+D2
+You see nothing special.
+~
+~
+0 -1 846
+D3
+You see nothing special.
+~
+~
+0 -1 848
+S
+#877
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 869
+D1
+You see nothing special.
+~
+~
+0 -1 878
+D2
+You see nothing special.
+~
+~
+0 -1 845
+D3
+You see nothing special.
+~
+~
+0 -1 876
+S
+#878
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 870
+D1
+You see nothing special.
+~
+~
+0 -1 879
+D2
+You see nothing special.
+~
+~
+0 -1 844
+D3
+You see nothing special.
+~
+~
+0 -1 877
+S
+#879
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 871
+D1
+You see nothing special.
+~
+~
+0 -1 -1
+D2
+You see nothing special.
+~
+~
+0 -1 843
+D3
+You see nothing special.
+~
+~
+0 -1 878
+S
+T 801
+#880
+Cell #1~
+This room is very cold and damp.  It is completely dark, and as you listen you can hear the cries of the many tortured souls that reside in this prison.  You can smell a horrible almost gut wrenching odor, but you cannot tell where it is coming from.
+~
+8 40 0
+D0
+You see nothing special.
+~
+~
+0 -1 -1
+D1
+You see nothing special.
+~
+a large iron door~
+1 -1 881
+D2
+You see nothing special.
+~
+~
+0 -1 -1
+D3
+You see nothing special.
+~
+~
+0 -1 -1
+S
+#881
+A dark hallway~
+You are inside a long dark hallway, the floors are covered what seems to  be a mixture of sweat, sand, and blood.  You see a prisoner screaming loudly, and violently swinging his arms and legs as he is being lead out of his cell.
+~
+8 8 0
+D0
+You see nothing special.
+~
+~
+0 -1 873
+D1
+You see nothing special.
+~
+~
+0 -1 882
+D2
+You see nothing special.
+~
+~
+0 -1 841
+D3
+You see nothing special.
+~
+heavy iron door~
+1 -1 880
+S
+#882
+Cell#2~
+You are in very cold, and dank room.  There seems to be no mattress or any type of cleaning mechanism for you to use.  You are not alone in this cell there are several other people here either lying on the floors or leaning on the walls.  You cannot help but feel a sense of hopelessness.
+~
+8 0 0
+D0
+You see nothing special.
+~
+~
+0 -1 -1
+D1
+You see nothing special.
+~
+~
+0 -1 -1
+D2
+You see nothing special.
+~
+~
+0 -1 -1
+D3
+You see nothing special.
+~
+rusty iron door~
+1 -1 881
+S
+#883
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 875
+D1
+You see nothing special.
+~
+~
+0 -1 838
+D2
+You see nothing special.
+~
+~
+0 -1 839
+D3
+You see nothing special.
+~
+~
+0 -1 882
+S
+#884
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 899
+D1
+You see nothing special.
+~
+~
+0 -1 885
+D2
+You see nothing special.
+~
+~
+0 -1 892
+D3
+You see nothing special.
+~
+~
+0 -1 816
+S
+#885
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 898
+D1
+You see nothing special.
+~
+~
+0 -1 886
+D2
+You see nothing special.
+~
+~
+0 -1 893
+D3
+You see nothing special.
+~
+~
+0 -1 884
+S
+#886
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 897
+D1
+You see nothing special.
+~
+~
+0 -1 887
+D2
+You see nothing special.
+~
+~
+0 -1 894
+D3
+You see nothing special.
+~
+~
+0 -1 885
+S
+#887
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 896
+D1
+You see nothing special.
+~
+~
+0 -1 888
+D2
+You see nothing special.
+~
+~
+0 -1 811
+D3
+You see nothing special.
+~
+~
+0 -1 886
+S
+T 887
+#888
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 895
+D1
+You see nothing special.
+~
+~
+0 -1 889
+D2
+You see nothing special.
+~
+~
+0 -1 810
+D3
+You see nothing special.
+~
+~
+0 -1 887
+S
+T 888
+#889
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 894
+D1
+You see nothing special.
+~
+~
+0 -1 890
+D2
+You see nothing special.
+~
+~
+0 -1 809
+D3
+You see nothing special.
+~
+~
+0 -1 888
+S
+#890
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 893
+D1
+You see nothing special.
+~
+~
+0 -1 891
+D2
+You see nothing special.
+~
+~
+0 -1 808
+D3
+You see nothing special.
+~
+~
+0 -1 889
+S
+#891
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 892
+D1
+You see nothing special.
+~
+~
+0 -1 833
+D2
+You see nothing special.
+~
+~
+0 -1 807
+D3
+You see nothing special.
+~
+~
+0 -1 890
+S
+#892
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 484
+D1
+You see nothing special.
+~
+~
+0 -1 832
+D2
+You see nothing special.
+~
+~
+0 -1 891
+D3
+You see nothing special.
+~
+~
+0 -1 893
+S
+#893
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 483
+D1
+You see nothing special.
+~
+~
+0 -1 832
+D2
+You see nothing special.
+~
+~
+0 -1 890
+D3
+You see nothing special.
+~
+~
+0 -1 894
+S
+#894
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 482
+D1
+You see nothing special.
+~
+~
+0 -1 893
+D2
+You see nothing special.
+~
+~
+0 -1 889
+D3
+You see nothing special.
+~
+~
+0 -1 895
+S
+#895
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 481
+D1
+You see nothing special.
+~
+~
+0 -1 894
+D2
+You see nothing special.
+~
+~
+0 -1 888
+D3
+You see nothing special.
+~
+~
+0 -1 896
+S
+T 895
+#896
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 480
+D1
+You see nothing special.
+~
+~
+0 -1 895
+D2
+You see nothing special.
+~
+~
+0 -1 887
+D3
+You see nothing special.
+~
+~
+0 -1 897
+S
+T 896
+#897
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 479
+D1
+You see nothing special.
+~
+~
+0 -1 896
+D2
+You see nothing special.
+~
+~
+0 -1 886
+D3
+You see nothing special.
+~
+~
+0 -1 898
+S
+#898
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 478
+D1
+You see nothing special.
+~
+~
+0 -1 897
+D2
+You see nothing special.
+~
+~
+0 -1 885
+D3
+You see nothing special.
+~
+~
+0 -1 899
+S
+#899
+&03Great desert of Vegeta&00~
+   &03The sand is very deep and hot, it burns your feet every time you step
+down.  As far as you can see, all there is around you for miles is desert.  
+The sun is beating down on you making you thirsty and hot.  The only life form
+around you are a few lizards and birds, but they move by almost as fast as you
+see them.  The heat that you feel makes you really light headed and you can
+hardly tell what direction you are headed, because all the directions are the
+same.  &00
+~
+8 268435456 4
+D0
+You see nothing special.
+~
+~
+0 -1 477
+D1
+You see nothing special.
+~
+~
+0 -1 898
+D2
+You see nothing special.
+~
+~
+0 -1 884
+D3
+You see nothing special.
+~
+~
+0 -1 817
+S
+$~

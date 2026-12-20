@@ -1,0 +1,2230 @@
+#4800
+Hell - Sticky Fountain~
+   You are in a big glob of sticky, &01red&00 &02goop&00.  In fact, you are in
+a &12pool&00 of the stuff.  Looking around, you see a &14fountain&00, spraying
+the stuff to the west.    
+~
+48 32768 6
+D0
+You see nothing special.
+~
+~
+0 -1 4809
+D2
+You see nothing special.
+~
+~
+0 -1 4810
+D3
+You see nothing special.
+~
+~
+0 -1 4801
+D5
+You see nothing special.
+~
+~
+0 -1 4815
+S
+#4801
+Hell - Sticky Fountain~
+   You are wading in a pool of &01red&00, sticky &02goo&00.  In front of you is
+a &14fountain&00, with spurts of more &01red&00 &02goo&00 gushing out of the
+top.  You are in the center of the &12pool&00.    
+~
+48 32768 6
+D0
+You see nothing special.
+~
+~
+0 -1 4802
+D1
+You see nothing special.
+~
+~
+0 -1 4800
+D2
+You see nothing special.
+~
+~
+0 -1 4803
+D3
+You see nothing special.
+~
+~
+0 -1 4804
+D4
+You see nothing special.
+~
+~
+0 -1 4805
+D5
+You see nothing special.
+~
+~
+0 -1 4806
+S
+#4802
+Hell - Sticky Fountain~
+   You are in a big glob of sticky, &01red&00 &02goop&00.  In fact, you are in
+a &12pool&00 of the stuff.  Looking around, you see a &14fountain&00, spraying
+the stuff to the south.    
+~
+48 32768 6
+D0
+You see nothing special.
+~
+~
+0 -1 4820
+D1
+You see nothing special.
+~
+~
+0 -1 4809
+D2
+You see nothing special.
+~
+~
+0 -1 4801
+D3
+You see nothing special.
+~
+~
+0 -1 4808
+D5
+You see nothing special.
+~
+~
+0 -1 4812
+S
+#4803
+Hell - Sticky Fountain~
+   You are in a big glob of sticky, &01red&00 &02goop&00.  In fact, you are in
+a &12pool&00 of the stuff.  Looking around, you see a &14fountain&00, spraying
+the stuff to the north.    
+~
+48 32768 6
+D0
+You see nothing special.
+~
+~
+0 -1 4801
+D1
+You see nothing special.
+~
+~
+0 -1 4810
+D3
+You see nothing special.
+~
+~
+0 -1 4811
+D5
+You see nothing special.
+~
+~
+0 -1 4813
+S
+#4804
+Hell - Sticky Fountain~
+   You are in a big glob of sticky, &01red&00 &02goop&00.  In fact, you are in
+a &12pool&00 of the stuff.  Looking around, you see a &14fountain&00, spraying
+the stuff to the east.    
+~
+48 32768 6
+D0
+You see nothing special.
+~
+~
+0 -1 4808
+D1
+You see nothing special.
+~
+~
+0 -1 4801
+D2
+You see nothing special.
+~
+~
+0 -1 4811
+D5
+You see nothing special.
+~
+~
+0 -1 4814
+S
+#4805
+Hell - Sticky Fountain: Atop the Fountain~
+   You are standing up on top of the fountain.  What are you doing up here?!  
+You better get down before Goz or Mez sees you.    
+~
+48 32768 2
+D5
+You see nothing special.
+~
+~
+0 -1 4801
+S
+#4806
+Hell - Sticky Fountain: Underwater: Near the fountain~
+   &01You are &12underwater&00, &01right underneath the great &14fountain&01.
+You wonder how long you can last in this awful goo&00.    
+~
+48 32768 8
+D0
+You see nothing special.
+~
+~
+0 -1 4812
+D1
+You see nothing special.
+~
+~
+0 -1 4815
+D2
+You see nothing special.
+~
+~
+0 -1 4813
+D3
+You see nothing special.
+~
+~
+0 -1 4814
+D4
+You see nothing special.
+~
+~
+0 -1 4801
+S
+#4808
+Hell - Sticky Fountain~
+   You are in a big glob of sticky, &01red&00 &02goop&00.  In fact, you are in
+a &12pool&00 of the stuff.  Looking around, you see a &14fountain&00, spraying
+the stuff to the southeast.    
+~
+48 32768 6
+D1
+You see nothing special.
+~
+~
+0 -1 4802
+D2
+You see nothing special.
+~
+~
+0 -1 4804
+D5
+You see nothing special.
+~
+~
+0 -1 4816
+S
+#4809
+Hell - Sticky Fountain~
+   You are in a big glob of sticky, &01red&00 &02goop&00.  In fact, you are in
+a &12pool&00 of the stuff.  Looking around, you see a &14fountain&00, spraying
+the stuff to the southwest.    
+~
+48 32768 6
+D2
+You see nothing special.
+~
+~
+0 -1 4800
+D3
+You see nothing special.
+~
+~
+0 -1 4802
+D5
+You see nothing special.
+~
+~
+0 -1 4817
+S
+#4810
+Hell - Sticky Fountain~
+   You are in a big glob of sticky, &01red&00 &02goop&00.  In fact, you are in
+a &12pool&00 of the stuff.  Looking around, you see a &14fountain&00, spraying
+the stuff to the northwest.    
+~
+48 32768 6
+D0
+You see nothing special.
+~
+~
+0 -1 4800
+D3
+You see nothing special.
+~
+~
+0 -1 4803
+D5
+You see nothing special.
+~
+~
+0 -1 4818
+S
+#4811
+Hell - Sticky Fountain~
+   You are in a big glob of sticky, &01red&00 &02goop&00.  In fact, you are in
+a &12pool&00 of the stuff.  Looking around, you see a &14fountain&00, spraying
+the stuff to the northeast.    
+~
+48 32768 6
+D0
+You see nothing special.
+~
+~
+0 -1 4804
+D1
+You see nothing special.
+~
+~
+0 -1 4803
+D5
+You see nothing special.
+~
+~
+0 -1 4819
+S
+#4812
+Hell - Sticky Fountain: Underwater~
+   &01You are swimming in this sticky red goo.  It clings to your clothes and
+gets in your hair, eew.  You see the underwater base of the fountain to the
+south&00.    
+~
+48 32768 8
+D1
+You see nothing special.
+~
+~
+0 -1 4817
+D2
+You see nothing special.
+~
+~
+0 -1 4806
+D3
+You see nothing special.
+~
+~
+0 -1 4816
+D4
+You see nothing special.
+~
+~
+0 -1 4802
+S
+#4813
+Hell - Sticky Fountain: Underwater~
+   &01You are swimming in this sticky red goo.  It clings to your clothes and
+gets in your hair, eew.  You see the underwater base of the fountain to the
+north&00.    
+~
+48 32768 0
+D0
+You see nothing special.
+~
+~
+0 -1 4806
+D1
+You see nothing special.
+~
+~
+0 -1 4818
+D3
+You see nothing special.
+~
+~
+0 -1 4819
+D4
+You see nothing special.
+~
+~
+0 -1 4803
+S
+#4814
+Hell - Sticky Fountain: Underwater~
+   &01You are swimming in this sticky red goo.  It clings to your clothes and
+gets in your hair, eew.  You see the underwater base of the fountain to the
+east&00.    
+~
+48 32768 0
+D0
+You see nothing special.
+~
+~
+0 -1 4816
+D1
+You see nothing special.
+~
+~
+0 -1 4806
+D2
+You see nothing special.
+~
+~
+0 -1 4819
+D4
+You see nothing special.
+~
+~
+0 -1 4804
+S
+#4815
+Hell - Sticky Fountain: Underwater~
+   &01You are swimming in this sticky red goo.  It clings to your clothes and
+gets in your hair, eew.  You see the underwater base of the fountain to the
+west&00.    
+~
+48 32768 0
+D0
+You see nothing special.
+~
+~
+0 -1 4817
+D2
+You see nothing special.
+~
+~
+0 -1 4818
+D3
+You see nothing special.
+~
+~
+0 -1 4806
+D4
+You see nothing special.
+~
+~
+0 -1 4800
+S
+#4816
+Hell - Sticky Fountain: Underwater~
+   &01You are swimming in this sticky red goo.  It clings to your clothes and
+gets in your hair, eew.  You see the underwater base of the fountain to the
+southeast&00.    
+~
+48 32768 0
+D1
+You see nothing special.
+~
+~
+0 -1 4812
+D2
+You see nothing special.
+~
+~
+0 -1 4814
+D4
+You see nothing special.
+~
+~
+0 -1 4808
+S
+#4817
+Hell - Sticky Fountain: Underwater~
+   &01You are swimming in this sticky red goo.  It clings to your clothes and
+gets in your hair, eew.  You see the underwater base of the fountain to the
+southwest&00.    
+~
+48 32768 0
+D1
+You see nothing special.
+~
+~
+0 -1 4817
+D2
+You see nothing special.
+~
+~
+0 -1 4815
+D3
+You see nothing special.
+~
+~
+0 -1 4812
+D4
+You see nothing special.
+~
+~
+0 -1 4809
+S
+#4818
+Hell - Sticky Fountain: Underwater~
+   &01You are swimming in this sticky red goo.  It clings to your clothes and
+gets in your hair, eew.  You see the underwater base of the fountain to the
+northwest&00.    
+~
+48 32768 0
+D0
+You see nothing special.
+~
+~
+0 -1 4815
+D3
+You see nothing special.
+~
+~
+0 -1 4813
+D4
+You see nothing special.
+~
+~
+0 -1 4810
+S
+#4819
+Hell - Sticky Fountain: Underwater~
+   &01You are swimming in this sticky red goo.  It clings to your clothes and
+gets in your hair, eew.  You see the underwater base of the fountain to the
+northeast&00.    
+~
+48 32768 0
+D0
+You see nothing special.
+~
+~
+0 -1 4814
+D1
+You see nothing special.
+~
+~
+0 -1 4813
+D4
+You see nothing special.
+~
+~
+0 -1 4811
+S
+#4820
+Hell - Dirt Path~
+   You are walking along a dirt path in the direction of a great, fruit bearing
+tree.  Hmm, you sure are hungry, and a salad sounds mighty good right now.    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4821
+D2
+You see nothing special.
+~
+~
+0 -1 4802
+S
+#4821
+Hell - King Yemma's Tree~
+   You stand before a great, fruit bearing tree.  It's succulent fruits tease
+you, for you are hungry after your long journey along snake way.  But wait,
+what is this?  Two strange men stop you from getting closer to the tree.  They
+introduce themselves as Goz and Mez.  Goz is a large, blue skinned creature
+with a single horn atop his head.  Mez is a slightly smaller, red skinned
+creature with a horn on each side of his head.  Goz says "If you think you can
+beat me in a wrestling match, I will help you leave Hell.  " And walks north.
+Mez says "If you beat Goz, then follow me east.  " and walks east.    
+~
+48 1075872256 2
+D1
+You see nothing special.
+~
+~
+0 -1 4825
+D2
+You see nothing special.
+~
+~
+0 -1 4820
+D3
+You see nothing special.
+~
+~
+0 -1 4822
+S
+#4822
+Hell - Wrestling Ring~
+   You walk into this comical wrestling ring.  Goz, your opponant faces you in
+the opposite corner.  Goz says "If you beat me, walk west, and follow my
+commands.  " A bell rings, signalling the start of the match.    
+~
+48 32768 1
+D1
+You see nothing special.
+~
+~
+0 -1 4821
+D3
+You see nothing special.
+~
+~
+0 -1 4823
+S
+#4823
+Hell - Goz' Flying Machine~
+   You stand a little north of the fountain, right next to a giant board, on
+top of a giant rock.  Goz grins and says "hop on".    
+~
+48 32768 2
+D1
+You see nothing special.
+~
+~
+0 -1 4822
+D4
+You see nothing special.
+~
+~
+0 -1 4824
+S
+#4824
+Hell - Inside Goz' Flying Machine~
+   You are standing on the end of that long board.  Opposite you, the board is
+in the air, while your end touches the ground.  Goz is standing near the other
+side.  He says "I made it myself.  I jump on this end, and you go flying!  Say
+ready when your ready.  "
+&12If you wish to get out of hell, please, type SAY READY.
+~
+48 32768 0
+D5
+You see nothing special.
+~
+~
+0 -1 4823
+S
+T 4824
+#4825
+Hell - East of King Yemma's Tree~
+   You are standing a little to the east of the great tree.  Here stands Mez.
+He says "Usually I challenge people down here to a race, but I can clearly see
+I will lose, instead, I challenge you to a martial arts competition.  "
+~
+48 32768 2
+D1
+You see nothing special.
+~
+~
+0 -1 4826
+D3
+You see nothing special.
+~
+~
+0 -1 4821
+S
+#4826
+Hell - Dirt Path~
+You are standing outside of a building.  Its door is to the east.
+~
+48 32768 2
+D1
+You see nothing special.
+~
+A official looking, metal door.~
+1 -1 4827
+D2
+You see nothing special.
+~
+~
+0 -1 4831
+D3
+You see nothing special.
+~
+~
+0 -1 4825
+S
+#4827
+Hell - Goz and Mez' Office~
+   You are in a small office that belongs to Goz and Mez.  It is a bit bare,
+and devoid of decoration exept for two desks.    
+~
+48 32768 0
+D0
+You see nothing special.
+~
+~
+0 -1 4828
+D2
+You see nothing special.
+~
+~
+0 -1 4829
+D3
+You see nothing special.
+~
+An official looking, metal door~
+1 -1 4826
+S
+#4828
+A Bathroom~
+   You walk into a fancy red bathroom, with marble tiles.  Looking around you
+see gold statues of Goz and Mez on each side of a carpeted path to the toilet.
+  
+~
+48 32768 0
+D2
+You see nothing special.
+~
+~
+0 -1 4827
+S
+#4829
+Office Storage~
+   You enter a small cluttered storage space with filing cabinets and papers
+strewn about on the tops of the desks and the cabinets.    
+~
+48 32768 0
+D0
+You see nothing special.
+~
+~
+0 -1 4827
+S
+#4830
+Frost's Personal Training Grounds~
+You are lucky to have stumbled upon this room.
+This is where the immortal Frost trains himself and his minions.
+Different tools of fighting, and strength increasement lie around the room, cluttering the floor.
+~
+48 270532608 0
+S
+#4831
+Hell - A Path Branching Off the Main Path~
+   You are on a bland, dull path.    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4826
+D2
+You see nothing special.
+~
+~
+0 -1 4832
+S
+#4832
+Hell - A Narrow Path~
+   You are on a small path, heading towards a large field, full of unhappy
+looking people.    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4831
+D2
+You see nothing special.
+~
+~
+0 -1 4833
+S
+#4833
+Hell - Entrance to a Field of Unhappy People~
+   As you reach the end of that path, a brick road appears in its place.  
+Looking up from the road, you notice it runs smack through the middle of a
+field full of people doing insane tasks.  You assume this must be where the
+condemned go.    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4832
+D1
+You see nothing special.
+~
+~
+0 -1 4841
+D2
+You see nothing special.
+~
+~
+0 -1 4834
+D3
+You see nothing special.
+~
+~
+0 -1 4845
+S
+#4834
+Hell - Brick Road - Unhappy Field~
+   You are traveling down a brick road.  Circling the road are thousands of
+people, most likely getting thier punishments for a life of evil.  You have no
+desire to join them, so you keep moving fowards.    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4833
+D1
+You see nothing special.
+~
+~
+0 -1 4835
+D2
+You see nothing special.
+~
+~
+0 -1 4847
+D3
+You see nothing special.
+~
+~
+0 -1 4846
+S
+#4835
+Hell - Brick Road - Unhappy Field~
+   You are traveling down a brick road.  Circling the road are thousands of
+people, most likely getting thier punishments for a life of evil.  You have no
+desire to join them, so you keep moving fowards.    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4841
+D1
+You see nothing special.
+~
+~
+0 -1 4842
+D2
+You see nothing special.
+~
+~
+0 -1 4836
+D3
+You see nothing special.
+~
+~
+0 -1 4834
+S
+#4836
+Hell - Brick Road - Unhappy Field~
+   You are traveling down a brick road.  Circling the road are thousands of
+people, most likely getting thier punishments for a life of evil.  You have no
+desire to join them, so you keep moving fowards.    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4835
+D1
+You see nothing special.
+~
+~
+0 -1 4837
+D2
+You see nothing special.
+~
+~
+0 -1 4848
+D3
+You see nothing special.
+~
+~
+0 -1 4847
+S
+#4837
+Hell - Brick Road - Unhappy Field~
+   You are traveling down a brick road.  Circling the road are thousands of
+people, most likely getting thier punishments for a life of evil.  You have no
+desire to join them, so you keep moving fowards.    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4842
+D1
+You see nothing special.
+~
+~
+0 -1 4843
+D2
+You see nothing special.
+~
+~
+0 -1 4838
+D3
+You see nothing special.
+~
+~
+0 -1 4836
+S
+#4838
+Hell - Brick Road - Unhappy Field~
+   You are traveling down a brick road.  Circling the road are thousands of
+people, most likely getting thier punishments for a life of evil.  You have no
+desire to join them, so you keep moving fowards.    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4837
+D1
+You see nothing special.
+~
+~
+0 -1 4839
+D2
+You see nothing special.
+~
+~
+0 -1 4849
+D3
+You see nothing special.
+~
+~
+0 -1 4848
+S
+#4839
+Hell - Brick Road - Unhappy Field~
+   You are traveling down a brick road.  Circling the road are thousands of
+people, most likely getting thier punishments for a life of evil.  You have no
+desire to join them, so you keep moving fowards.    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4843
+D1
+You see nothing special.
+~
+~
+0 -1 4844
+D2
+You see nothing special.
+~
+~
+0 -1 4840
+D3
+You see nothing special.
+~
+~
+0 -1 4838
+S
+#4840
+Hell - End of Brick Road and Unhappy Field~
+   You have reached the end of the brick road.  The bricks have slowly turned
+into a well paved road.  The road runs through a huge desert, towards a
+mountain, which is split in two.    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4839
+D1
+You see nothing special.
+~
+~
+0 -1 4850
+D2
+You see nothing special.
+~
+~
+0 -1 4851
+D3
+You see nothing special.
+~
+~
+0 -1 4849
+S
+#4841
+Hell - Field of Unhappy People~
+   You are standing in a giant field.  Around you, thousands of people are
+suffering, doing which they must for the rest of all eternity.    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4841
+D1
+You see nothing special.
+~
+~
+0 -1 4841
+D2
+You see nothing special.
+~
+~
+0 -1 4835
+D3
+You see nothing special.
+~
+~
+0 -1 4833
+S
+#4842
+Hell - Field of Unhappy People~
+   You are standing in a giant field.  Around you, thousands of people are
+suffering, doing which they must for the rest of all eternity.    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4842
+D1
+You see nothing special.
+~
+~
+0 -1 4842
+D2
+You see nothing special.
+~
+~
+0 -1 4837
+D3
+You see nothing special.
+~
+~
+0 -1 4835
+S
+#4843
+Hell - Field of Unhappy People~
+   You are standing in a giant field.  Around you, thousands of people are
+suffering, doing which they must for the rest of all eternity.    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4842
+D1
+You see nothing special.
+~
+~
+0 -1 4842
+D2
+You see nothing special.
+~
+~
+0 -1 4839
+D3
+You see nothing special.
+~
+~
+0 -1 4837
+S
+#4844
+Hell - Field of Unhappy People~
+   You are standing in a giant field.  Around you, thousands of people are
+suffering, doing which they must for the rest of all eternity.    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4844
+D1
+You see nothing special.
+~
+~
+0 -1 4844
+D2
+You see nothing special.
+~
+~
+0 -1 4844
+D3
+You see nothing special.
+~
+~
+0 -1 4839
+S
+#4845
+Hell - Field of Unhappy People~
+   You are standing in a giant field.  Around you, thousands of people are
+suffering, doing which they must for the rest of all eternity.    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4845
+D1
+You see nothing special.
+~
+~
+0 -1 4833
+D2
+You see nothing special.
+~
+~
+0 -1 4845
+D3
+You see nothing special.
+~
+~
+0 -1 4845
+S
+#4846
+Hell - Field of Unhappy People~
+   You are standing in a giant field.  Around you, thousands of people are
+suffering, doing which they must for the rest of all eternity.    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4846
+D1
+You see nothing special.
+~
+~
+0 -1 4834
+D2
+You see nothing special.
+~
+~
+0 -1 4846
+D3
+You see nothing special.
+~
+~
+0 -1 4846
+S
+#4847
+Hell - Field of Unhappy People~
+   You are standing in a giant field.  Around you, thousands of people are
+suffering, doing which they must for the rest of all eternity.    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4834
+D1
+You see nothing special.
+~
+~
+0 -1 4836
+D2
+You see nothing special.
+~
+~
+0 -1 4847
+D3
+You see nothing special.
+~
+~
+0 -1 4847
+S
+#4848
+Hell - Field of Unhappy People~
+   You are standing in a giant field.  Around you, thousands of people are
+suffering, doing which they must for the rest of all eternity.    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4836
+D1
+You see nothing special.
+~
+~
+0 -1 4838
+D2
+You see nothing special.
+~
+~
+0 -1 4848
+D3
+You see nothing special.
+~
+~
+0 -1 4848
+S
+#4849
+Hell - Field of Unhappy People~
+   You are standing in a giant field.  Around you, thousands of people are
+suffering, doing which they must for the rest of all eternity.    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4838
+D1
+You see nothing special.
+~
+~
+0 -1 4840
+D3
+You see nothing special.
+~
+~
+0 -1 4849
+S
+#4850
+Hell - Field of Unhappy People~
+   You are standing in a giant field.  Around you, thousands of people are
+suffering, doing which they must for the rest of all eternity.    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4850
+D1
+You see nothing special.
+~
+~
+0 -1 4850
+D2
+You see nothing special.
+~
+~
+0 -1 4850
+D3
+You see nothing special.
+~
+~
+0 -1 4840
+S
+#4851
+Hell - Endless Desert~
+   You are at the beginning of an endless desert.  Dont get lost now.  The
+desert stretches on in all directions, as far as the eye can see.    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4840
+D1
+You see nothing special.
+~
+~
+0 -1 4862
+D2
+You see nothing special.
+~
+~
+0 -1 4852
+D3
+You see nothing special.
+~
+~
+0 -1 4857
+S
+#4852
+Hell - Endless Desert~
+   You are in an Endless Desert.  There is sand in every direction, as far as
+your eyes can see.    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4851
+D1
+You see nothing special.
+~
+~
+0 -1 4863
+D2
+You see nothing special.
+~
+~
+0 -1 4853
+D3
+You see nothing special.
+~
+~
+0 -1 4858
+S
+#4853
+Hell - Endless Desert~
+   You are in an Endless Desert.  There is sand in every direction, as far as
+your eyes can see.    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4852
+D1
+You see nothing special.
+~
+~
+0 -1 4864
+D2
+You see nothing special.
+~
+~
+0 -1 4854
+D3
+You see nothing special.
+~
+~
+0 -1 4859
+S
+#4854
+Hell - Endless Desert~
+   You are in an Endless Desert.  There is sand in every direction, as far as
+your eyes can see.    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4853
+D1
+You see nothing special.
+~
+~
+0 -1 4865
+D2
+You see nothing special.
+~
+~
+0 -1 4855
+D3
+You see nothing special.
+~
+~
+0 -1 4860
+S
+#4855
+Hell - Endless Desert~
+   You are in an Endless Desert.  There is sand in every direction, as far as
+your eyes can see.    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4854
+D1
+You see nothing special.
+~
+~
+0 -1 4866
+D2
+You see nothing special.
+~
+~
+0 -1 4856
+D3
+You see nothing special.
+~
+~
+0 -1 4861
+S
+#4856
+Hell - End of Desert~
+   You have reached the end of the desert.  The split mountain is right in
+front of you.    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4855
+D2
+You see nothing special.
+~
+~
+0 -1 4867
+S
+#4857
+Hell - Endless Desert~
+   You are in an Endless Desert.  There is sand in every direction, as far as
+your eyes can see...    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4857
+D1
+You see nothing special.
+~
+~
+0 -1 4851
+D2
+You see nothing special.
+~
+~
+0 -1 4857
+D3
+You see nothing special.
+~
+~
+0 -1 4857
+S
+#4858
+Hell - Endless Desert~
+   You are in an Endless Desert.  There is sand in every direction, as far as
+your eyes can see...    
+~
+48 32768 0
+D0
+You see nothing special.
+~
+~
+0 -1 4858
+D1
+You see nothing special.
+~
+~
+0 -1 4852
+D2
+You see nothing special.
+~
+~
+0 -1 4858
+D3
+You see nothing special.
+~
+~
+0 -1 4858
+S
+#4859
+Hell - Endless Desert~
+   You are in an Endless Desert.  There is sand in every direction, as far as
+your eyes can see...    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4859
+D1
+You see nothing special.
+~
+~
+0 -1 4853
+D2
+You see nothing special.
+~
+~
+0 -1 4859
+D3
+You see nothing special.
+~
+~
+0 -1 4859
+S
+#4860
+Hell - Endless Desert~
+   You are in an Endless Desert.  There is sand in every direction, as far as
+your eyes can see...    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4860
+D1
+You see nothing special.
+~
+~
+0 -1 4854
+D2
+You see nothing special.
+~
+~
+0 -1 4860
+D3
+You see nothing special.
+~
+~
+0 -1 4860
+S
+#4861
+Hell - Endless Desert~
+   You are in an Endless Desert.  There is sand in every direction, as far as
+your eyes can see...    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4861
+D1
+You see nothing special.
+~
+~
+0 -1 4855
+D2
+You see nothing special.
+~
+~
+0 -1 4861
+D3
+You see nothing special.
+~
+~
+0 -1 4861
+S
+#4862
+Hell - Endless Desert~
+   You are in an Endless Desert.  There is sand in every direction, as far as
+your eyes can see...    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4862
+D1
+You see nothing special.
+~
+~
+0 -1 4862
+D2
+You see nothing special.
+~
+~
+0 -1 4862
+D3
+You see nothing special.
+~
+~
+0 -1 4851
+S
+#4863
+Hell - Endless Desert~
+   You are in an Endless Desert.  There is sand in every direction, as far as
+your eyes can see...    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4863
+D1
+You see nothing special.
+~
+~
+0 -1 4863
+D2
+You see nothing special.
+~
+~
+0 -1 4863
+D3
+You see nothing special.
+~
+~
+0 -1 4852
+S
+#4864
+Hell- Endless Desert~
+   You are in an Endless Desert.  There is sand in every direction, as far as
+your eyes can see...    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4864
+D1
+You see nothing special.
+~
+~
+0 -1 4864
+D2
+You see nothing special.
+~
+~
+0 -1 4864
+D3
+You see nothing special.
+~
+~
+0 -1 4853
+S
+#4865
+Hell - Endless Desert~
+   You are in an Endless Desert.  There is sand in every direction, as far as
+your eyes can see...    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4865
+D1
+You see nothing special.
+~
+~
+0 -1 4865
+D2
+You see nothing special.
+~
+~
+0 -1 4865
+D3
+You see nothing special.
+~
+~
+0 -1 4854
+S
+#4866
+Hell - Endless Desert~
+   You are in an Endless Desert.  There is sand in every direction, as far as
+your eyes can see...    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4866
+D1
+You see nothing special.
+~
+~
+0 -1 4866
+D2
+You see nothing special.
+~
+~
+0 -1 4866
+D3
+You see nothing special.
+~
+~
+0 -1 4855
+S
+#4867
+Hell - Split Mountain~
+   You are walking through the split mountain.  In the distance you see a small
+cave.    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4856
+D2
+You see nothing special.
+~
+~
+0 -1 4868
+S
+#4868
+Hell - Split Mountain: Outside a Cave~
+   You are standing outside a small cave, inside you get a glimpse of a white
+stair.  You wonder where this leads.    
+~
+48 32768 2
+D0
+You see nothing special.
+~
+~
+0 -1 4867
+D1
+You see nothing special.
+~
+~
+0 -1 4869
+S
+#4869
+Hell(?) - Inside a Cave~
+   You are inside a cave.  In front of you is a great white stair, of which you
+cannot see the top.  You wonder if you should continue.    
+~
+48 32768 0
+D3
+You see nothing special.
+~
+~
+0 -1 4868
+D4
+You see nothing special.
+~
+~
+0 -1 4870
+D5
+You see nothing special.
+~
+~
+0 -1 4869
+S
+#4870
+Hell - Accending a Stair~
+   You are climbing a pure white staircase.  Around you, all you can see is a
+blackness it hurts to look at.  The contrast of the pure white and blackest of
+blacks burns your eyes after hours of walking up, always up.    
+~
+48 32768 0
+D4
+You see nothing special.
+~
+~
+0 -1 4871
+D5
+Nothing.
+~
+~
+0 0 4869
+S
+#4871
+Accending a stair~
+   You are climbing a pure white staircase.  Around you, all you can see is a
+blackness it hurts to look at.  The contrast of the pure white and blackest of
+blacks burns your eyes after hours of walking up, always up.    
+~
+48 32768 0
+D4
+You see nothing special.
+~
+~
+0 -1 4872
+D5
+You see nothing special.
+~
+~
+0 -1 4870
+S
+#4872
+Accending a Stair~
+   You are climbing a pure white staircase.  Around you, all you can see is a
+blackness it hurts to look at.  The contrast of the pure white and blackest of
+blacks burns your eyes after hours of walking up, always up.    
+~
+48 32768 0
+D4
+You see nothing special.
+~
+~
+0 -1 4873
+D5
+You see nothing special.
+~
+~
+0 -1 4871
+S
+#4873
+Accending a Stair~
+   You are climbing a pure white staircase.  Around you, all you can see is a
+blackness it hurts to look at.  The contrast of the pure white and blackest of
+blacks burns your eyes after hours of walking up, always up.    
+~
+48 32768 0
+D4
+You see nothing special.
+~
+~
+0 -1 4874
+D5
+You see nothing special.
+~
+~
+0 -1 4872
+S
+#4874
+Accending a Stair~
+   You are climbing a pure white staircase.  Around you, all you can see is a
+blackness it hurts to look at.  The contrast of the pure white and blackest of
+blacks burns your eyes after hours of walking up, always up.    
+~
+48 32768 0
+D4
+You see nothing special.
+~
+~
+0 -1 4875
+D5
+You see nothing special.
+~
+~
+0 -1 4873
+S
+#4875
+Accending a Stair~
+   You are climbing a pure white staircase.  Around you, all you can see is a
+blackness it hurts to look at.  The contrast of the pure white and blackest of
+blacks burns your eyes after hours of walking up, always up.    
+~
+48 32768 0
+D4
+You see nothing special.
+~
+~
+0 -1 4876
+D5
+You see nothing special.
+~
+~
+0 -1 4874
+S
+#4876
+Accending a Stair~
+   You are climbing a pure white staircase.  Around you, all you can see is a
+blackness it hurts to look at.  The contrast of the pure white and blackest of
+blacks burns your eyes after hours of walking up, always up.    
+~
+48 32768 0
+D4
+You see nothing special.
+~
+~
+0 -1 4877
+D5
+You see nothing special.
+~
+~
+0 -1 4875
+S
+#4877
+Accending a Stair~
+   You are climbing a pure white staircase.  Around you, all you can see is a
+blackness it hurts to look at.  The contrast of the pure white and blackest of
+blacks burns your eyes after hours of walking up, always up.    
+~
+48 32768 0
+D4
+You see nothing special.
+~
+~
+0 -1 4878
+D5
+You see nothing special.
+~
+~
+0 -1 4876
+S
+#4878
+Accending a Stair~
+   You are climbing a pure white staircase.  Around you, all you can see is a
+blackness it hurts to look at.  The contrast of the pure white and blackest of
+blacks burns your eyes after hours of walking up, always up.    
+~
+48 32768 0
+D4
+You see nothing special.
+~
+~
+0 -1 4879
+D5
+You see nothing special.
+~
+~
+0 -1 4877
+S
+#4879
+Accending a Stair~
+   You are climbing a pure white staircase.  Around you, all you can see is a
+blackness it hurts to look at.  The contrast of the pure white and blackest of
+blacks burns your eyes after hours of walking up, always up.    
+~
+48 32768 0
+D4
+You see nothing special.
+~
+~
+0 -1 4880
+D5
+You see nothing special.
+~
+~
+0 -1 4878
+S
+#4880
+Accending a Stair~
+   You are climbing a pure white staircase.  Around you, all you can see is a
+blackness it hurts to look at.  The contrast of the pure white and blackest of
+blacks burns your eyes after hours of walking up, always up.    
+~
+48 32768 0
+D4
+You see nothing special.
+~
+~
+0 -1 4881
+D5
+You see nothing special.
+~
+~
+0 -1 4879
+S
+#4881
+Accending a Stair~
+   You are climbing a pure white staircase.  Around you, all you can see is a
+blackness it hurts to look at.  The contrast of the pure white and blackest of
+blacks burns your eyes after hours of walking up, always up.    
+~
+48 32768 0
+D4
+You see nothing special.
+~
+~
+0 -1 4882
+D5
+You see nothing special.
+~
+~
+0 -1 4880
+S
+#4882
+Accending a Stair~
+   You are climbing a pure white staircase.  Around you, all you can see is a
+blackness it hurts to look at.  The contrast of the pure white and blackest of
+blacks burns your eyes after hours of walking up, always up.    
+~
+48 32768 0
+D4
+You see nothing special.
+~
+~
+0 -1 4883
+D5
+You see nothing special.
+~
+~
+0 -1 4881
+S
+#4883
+Accending a Long Stair~
+   You are climbing a pure white staircase.  Around you, all you can see is a
+blackness it hurts to look at.  The contrast of the pure white and blackest of
+blacks burns your eyes after hours of walking up, always up.    
+~
+48 32768 0
+D4
+You see nothing special.
+~
+~
+0 -1 4884
+D5
+You see nothing special.
+~
+~
+0 -1 4882
+S
+#4884
+Accending a Long Stair~
+   You are climbing a pure white staircase.  Around you, all you can see is a
+blackness it hurts to look at.  The contrast of the pure white and blackest of
+blacks burns your eyes after hours of walking up, always up.    
+~
+48 32768 0
+D4
+You see nothing special.
+~
+~
+0 -1 4885
+D5
+You see nothing special.
+~
+~
+0 -1 4883
+S
+#4885
+Accending a Long Stair~
+   You are climbing a pure white staircase.  Around you, all you can see is a
+blackness it hurts to look at.  The contrast of the pure white and blackest of
+blacks burns your eyes after hours of walking up, always up.    
+~
+48 32768 0
+D4
+You see nothing special.
+~
+~
+0 -1 4886
+D5
+You see nothing special.
+~
+~
+0 -1 4884
+S
+#4886
+Accending a Long Stair~
+   You are climbing a pure white staircase.  Around you, all you can see is a
+blackness it hurts to look at.  The contrast of the pure white and blackest of
+blacks burns your eyes after hours of walking up, always up.    
+~
+48 32768 0
+D4
+You see nothing special.
+~
+~
+0 -1 4887
+D5
+You see nothing special.
+~
+~
+0 -1 4885
+S
+#4887
+Accending a Long Stair~
+   You are climbing a pure white staircase.  Around you, all you can see is a
+blackness it hurts to look at.  The contrast of the pure white and blackest of
+blacks burns your eyes after hours of walking up, always up.    
+~
+48 32768 0
+D4
+You see nothing special.
+~
+~
+0 -1 4888
+D5
+You see nothing special.
+~
+~
+0 -1 4886
+S
+#4888
+Accending a Long Stair~
+   You are climbing a pure white staircase.  Around you, all you can see is a
+blackness it hurts to look at.  The contrast of the pure white and blackest of
+blacks burns your eyes after hours of walking up, always up.    
+~
+48 32768 0
+D4
+You see nothing special.
+~
+~
+0 -1 4889
+D5
+You see nothing special.
+~
+~
+0 -1 4887
+S
+#4889
+Accending a Long Stair~
+   You are climbing a pure white staircase.  Around you, all you can see is a
+blackness it hurts to look at.  The contrast of the pure white and blackest of
+blacks burns your eyes after hours of walking up, always up.    
+~
+48 32768 0
+D4
+You see nothing special.
+~
+~
+0 -1 4890
+D5
+You see nothing special.
+~
+~
+0 -1 4888
+S
+#4890
+Accending a Really Long Stair~
+   You are climbing a pure white staircase.  Around you, all you can see is a
+blackness it hurts to look at.  The contrast of the pure white and blackest of
+blacks burns your eyes after hours of walking up, always up.    
+~
+48 32768 0
+D4
+You see nothing special.
+~
+~
+0 -1 4891
+D5
+You see nothing special.
+~
+~
+0 -1 4889
+S
+#4891
+Accending a Really Long Stair~
+   You are climbing a pure white staircase.  Around you, all you can see is a
+blackness it hurts to look at.  The contrast of the pure white and blackest of
+blacks burns your eyes after hours of walking up, always up.    
+~
+48 32768 0
+D4
+You see nothing special.
+~
+~
+0 -1 4892
+D5
+You see nothing special.
+~
+~
+0 -1 4890
+S
+#4892
+Accending a Really Long Stair~
+   You are climbing a pure white staircase.  Around you, all you can see is a
+blackness it hurts to look at.  The contrast of the pure white and blackest of
+blacks burns your eyes after hours of walking up, always up.    
+~
+48 32768 0
+D4
+You see nothing special.
+~
+~
+0 -1 4893
+D5
+You see nothing special.
+~
+~
+0 -1 4891
+S
+#4893
+Accending a Really Long Stair~
+   You are climbing a pure white staircase.  Around you, all you can see is a
+blackness it hurts to look at.  The contrast of the pure white and blackest of
+blacks burns your eyes after hours of walking up, always up.    
+~
+48 32768 0
+D4
+You see nothing special.
+~
+~
+0 -1 4894
+D5
+You see nothing special.
+~
+~
+0 -1 4892
+S
+#4894
+Accending a Ridiculously Long Stair~
+   You are climbing a pure white staircase.  Around you, all you can see is a
+blackness it hurts to look at.  The contrast of the pure white and blackest of
+blacks burns your eyes after hours of walking up, always up.    
+~
+48 32768 0
+D4
+You see nothing special.
+~
+~
+0 -1 4895
+D5
+You see nothing special.
+~
+~
+0 -1 4893
+S
+#4895
+Accending a Ridiculously Long Stair~
+   You are climbing a pure white staircase.  Around you, all you can see is a
+blackness it hurts to look at.  The contrast of the pure white and blackest of
+blacks burns your eyes after hours of walking up, always up.    
+~
+48 32768 0
+D4
+You see nothing special.
+~
+~
+0 -1 4896
+D5
+You see nothing special.
+~
+~
+0 -1 4894
+S
+#4896
+Accending a Ridiculously Long Stair~
+   You are climbing a pure white staircase.  Around you, all you can see is a
+blackness it hurts to look at.  The contrast of the pure white and blackest of
+blacks burns your eyes after hours of walking up, always up.    
+~
+48 32768 0
+D4
+You see nothing special.
+~
+~
+0 -1 4897
+D5
+You see nothing special.
+~
+~
+0 -1 4895
+S
+#4897
+Accending a Ridiculously Long Stair~
+   You are climbing a pure white staircase.  Around you, all you can see is a
+blackness it hurts to look at.  The contrast of the pure white and blackest of
+blacks burns your eyes after hours of walking up, always up.    
+~
+48 32768 0
+D4
+You see nothing special.
+~
+~
+0 -1 4898
+D5
+You see nothing special.
+~
+~
+0 -1 4896
+S
+#4898
+The End of the Stair (Finally)~
+   You have reached the top of the stairs.  Perhaps you had better rest for a
+while.  Stairclimbing can be very tiring.    
+~
+48 32768 0
+D4
+You see nothing special.
+~
+~
+0 -1 4899
+D5
+You see nothing special.
+~
+~
+0 -1 4897
+S
+#4899
+King Yemma's . . . . . . . .Desk Drawer?!?~
+   You are in.  . . . .King Yemma's desk drawer?  How did you get here.  Oh
+well, at least your out of hell now.    
+~
+48 32768 0
+D4
+You see nothing special.
+~
+~
+0 -1 4711
+D5
+You see nothing special.
+~
+~
+0 -1 4898
+S
+$~

@@ -1,0 +1,194 @@
+#1
+Puff dragon fractal~
+Puff~
+Puff the Fractal Dragon is here, contemplating a higher reality.
+~
+Is that some type of differntial curve involving some strange, and
+unknown calculus that she seems to be made out of?
+~
+253961 33800 1000 E
+26 1 -1 5d10+550 4d6+3
+10000 155000
+8 8 2
+BareHandAttack: 12
+E
+#3
+A namek villager~
+&00A &10namek&10&00 worker~
+&00A worried looking&00 &10namek&10&00 worker stands here.&00
+~
+It looks unfinished.
+~
+65672 0 50 E
+1500 -30 -10 3d500+4000 30d20+30
+65 350
+8 8 0
+E
+T 545
+#5
+A corpse of a citizen~
+the corpse of a citizen~
+The corpse of a citizen lies here.
+~
+It looks unfinished.
+~
+8 0 0 E
+1 20 10 0d1+0 1d1+0
+0 0
+0 0 0
+E
+#10
+clone~
+the clone~
+A multiform of someone is standing here.
+~
+Nothing.
+~
+10 0 0 E
+1 0 0 1d1+500 1d1+15
+0 0
+8 8 0
+E
+#11
+zombie undead humanoid~
+the zombie~
+A strange humanoid is here.  How odd, its flesh seems to be falling off!
+~
+This strange humanoid is moving rather slowly, and appears to be
+a corpse, a walking corpse!  It must be a zombie or something of
+the sort.
+~
+10 0 0 E
+1 0 0 1d1+1 1d1+1
+0 0
+8 8 0
+BareHandAttack: 7
+E
+#12
+Statue of Lin Kuei~
+a Statue of SubZero~
+&15A&15&04 male icer&04 &15with&15&05 purple&05&15 eyes and very short&05 purple&05&15 hair is standing here.&15
+~
+It looks unfinished.
+~
+40970 0 0 E
+0 20 10 1d1+0 1d1+0
+0 0
+8 8 0
+E
+#19
+aerial servant shape~
+the aerial servant~
+An amorphous shape is floating in the air.
+~
+As you stare at this amorphous shape, it begins to appear to take
+the shape of a cloud-like humanoid.
+~
+10 0 0 E
+1 0 0 1d1+1 1d1+1
+0 0
+8 8 0
+E
+#20
+elemental~
+the elemental~
+An elemental is standing patiently here.
+~
+This creature is the essence of the elements, and appears to be
+waiting patiently for something to occur.
+~
+10 0 0 E
+1 0 0 1d1+1 1d1+1
+0 0
+8 8 0
+E
+#42
+Cordecane~
+Cordecane~
+A large burly man.
+~
+It looks unfinished.
+Before you stands a very tall and large man, he has a peculiar smirk on his face, and a very disturbing tattoo on his left arm.
+~
+104 0 -200 E
+500 -30 20 30d1000+900000 30d127+10000
+0 0
+8 8 1
+NumAttacks: 10
+E
+#51
+&12Sa&00&15iy&00&12an&00&09 Warrior&00~
+&12Sa&00&15iy&00&12an&00~
+&07a&00&12 Sa&00&15iy&00&12an&00&09 Warrior&00&07 is standing here, powering&00&09 up.&00
+~
+&05He is one of the&00&07 Elite&00&12 Sa&00&15iy&00&12an&00&12s.&00
+~
+256026 294912 -1000 E
+10000000 -30 -20 30d1+1 30d127+400
+1000 100000000
+8 8 1
+BareHandAttack: 13
+NumAttacks: 10
+E
+#52
+&15Mr.Po-Po~
+&15Mr.Po-Po~
+&15Mr.Po-Po&00 stands here, tending to the flowers.
+~
+He looks bright and happy with a large smile.
+~
+74 0 1000 E
+500 10 10 10d1000+10000 10d10+10
+250 500
+8 8 1
+NumAttacks: 10
+E
+#55
+Jenna Jameson~
+Jenna Jameson~
+Jenna Jameson is standing here completely naked, licking her lips and fondling herself.
+~
+She is completely naked, and yelling, Spank me! Spank me!
+~
+8 0 0 E
+0 20 10 1d1+0 1d1+0
+0 0
+8 8 2
+E
+#57
+mob unfinished~
+the unfinished mob~
+An unfinished mob stands here.
+~
+It looks unfinished.
+~
+72 0 0 E
+0 20 10 1d1+0 1d1+0
+0 1000000
+8 8 0
+E
+#58
+mob unfinished~
+the unfinished mob~
+An unfinished mob stands here.
+~
+It looks unfinished.
+~
+8 0 0 E
+0 20 10 1d1+0 1d1+0
+0 100000
+8 8 0
+E
+#99
+death reaper~
+Death~
+Death the Grim Reaper is observing you silently from empty eye sockets.
+~
+The dark-robed skeletal figure radiates an unendurable coldness.
+~
+256026 33960 0 E
+30 0 -10 1d1+665 10d15+20
+0 500000
+8 8 0
+E
+$

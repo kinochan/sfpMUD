@@ -1,0 +1,276 @@
+#1000
+guard policeman police~
+a cell guard~
+The cell guard stands here watching over the cell.
+~
+The guard looks very muscular, and has much caution over the cell he watches.
+~
+253962 32808 0 E
+99 -30 10 10d10+0 10d10+99
+0 0
+8 8 1
+E
+T 1000
+T 1002
+#1001
+officer police piggy mr. retired~
+Mr. Piggy~
+A retired police officer stands here behind the counter.
+~
+Mr. Piggy is very plump, with red rosy cheeks.
+~
+10 0 0 E
+1 20 10 1d1+0 1d1+0
+0 0
+8 8 1
+E
+#1002
+man drunk~
+a drunk man~
+Eww..  A drunk man is here puking all over the place!
+~
+He looks drunk!
+~
+254026 1064 0 E
+90 12 10 30d50+100 1d1+9
+0 3000
+6 6 1
+NumAttacks: 10
+E
+T 1003
+#1003
+girl missy pretty~
+Missy, the flower shoppe girl~
+A young girl is here, trimming flowers.
+~
+   She has long blonde hair, and bright blue eyes.  She is actually very pretty
+for her age.    
+~
+254026 0 1000 E
+89 20 10 1d1+0 1d1+0
+0 0
+8 8 1
+E
+#1006
+lost soul~
+a Lost Soul~
+a lost soul is here, hovering above the ground.
+~
+Its see through....
+~
+57418 32768 -1000 E
+15 10 10 1d50+200 15d15+1
+1 860
+8 8 0
+NumAttacks: 1
+E
+T 1013
+#1007
+bartender~
+a bartender~
+The bartender is here, serving drinks.
+~
+He has grey hair.  He looks to be in his 50's so he knows what he is doing.
+~
+74 0 0 E
+99 20 10 1d1+0 1d1+0
+0 0
+8 8 1
+E
+#1008
+a owl~
+a owl~
+A owl is here, hooting on a tree branch.
+~
+Ugly, but very interesting creature.  Makes a cool noise though!
+~
+88 1032 0 E
+6 15 0 1d30+0 4d2+5
+0 300
+6 6 0
+NumAttacks: 2
+E
+#1009
+a bat~
+a bat~
+a bat is here hanging from a tree branch.
+~
+looks like a flying mouse, but still very ugly.
+~
+24 0 0 E
+8 17 10 1d20+0 1d8+8
+0 500
+6 6 1
+NumAttacks: 1
+E
+#1010
+a wolf~
+a wolf~
+a large black wolf is walking around, stalking prey.
+~
+The wolf's eyes are dark red.  There is something unusual about this wolf, as if he was possessed.
+~
+6842 4136 0 E
+10 10 0 1d50+0 10d5+10
+0 600
+8 8 1
+BareHandAttack: 4
+NumAttacks: 1
+E
+#1011
+Harry~
+Harry, the gun shop guy~
+Harry, the retired gun shop owner is lieing in his bed, sleeping.
+~
+As Harry sleeps, you see some tears running down his cheek.  He must be sad about his shop.
+~
+26698 0 0 E
+30 10 10 1d50+0 5d5+10
+112 100
+4 4 1
+NumAttacks: 1
+E
+#1012
+real estate lady~
+the real estate lady~
+The real estate lady stands here, waiting for someone to walk in.
+~
+   The lady is very young, she looks to be in her mid 20's.  She has long
+blonde hair with blue eyes.    
+~
+254026 0 0 E
+5 20 10 1d1+0 1d1+0
+0 0
+8 8 2
+E
+T 1012
+#1074
+marry servent woman waitress bitch~
+Marry~
+a person is here waiting to set you, she has a name tag on her that stats "Marry"
+~
+She is very sexy.
+~
+10 8 0 E
+1 20 10 1d1+0 1d1+0
+0 0
+8 8 2
+E
+T 1074
+T 1075
+#1075
+Chef~
+chef~
+a chef stands here cooking.
+~
+Hes has a white hat on.
+~
+10 8 0 E
+0 20 10 1d1+0 1d1+0
+0 0
+8 8 1
+E
+T 1076
+#1076
+waitress pam woman bitch waiter2~
+Pam~
+a waitress is here waiting to take your order, she has a name tag on that stats "Pam".
+~
+Her name tag says "Pam" on it.
+~
+10 8 1000 E
+1000010 20 10 1d1+0 1d1+0
+0 0
+8 8 2
+E
+T 1077
+T 1078
+T 1079
+T 1080
+T 1081
+#1090
+test~
+test~
+test mob
+~
+It looks unfinished.
+~
+8 0 0 E
+1 20 10 1d1+100000000 0d0+0
+0 0
+8 8 1
+E
+#1092
+tanning female citizen~
+a tanning female citizen~
+A female citizen is here tanning.
+~
+It looks unfinished.
+~
+12 0 300 E
+5 19 10 10d10+50 3d3+2
+201 5000
+5 8 2
+E
+#1093
+tanning man citizen~
+a tanning male citizen~
+A male citizen is here tanning.
+~
+It looks unfinished.
+~
+10 0 200 E
+6 19 10 10d10+50 3d3+3
+28 6000
+5 8 1
+E
+#1094
+tanned man tim~
+a tanned man named Tim~
+A really tanned man stands here behind the counter.
+~
+His skin is really tanned and he has a name tag that says *Tim* on it.
+~
+24586 0 500 E
+15 18 10 30d20+100 8d8+5
+1252 10235
+8 8 1
+E
+T 1055
+#1095
+yound girl~
+a young girl~
+A young girl stands here waiting for your purchase.
+~
+It looks unfinished.
+~
+10 0 0 E
+1 20 10 1d1+0 1d1+0
+0 0
+8 8 0
+E
+#1098
+man citizen~
+a nicely dressed man~
+a nicely dressed man stands here.
+~
+He is wearing a nice suit and tie, he seems to be very wealthy
+~
+76 0 220 E
+5 20 10 10d10+0 5d4+2
+60 500
+8 8 1
+E
+#1099
+baker joe~
+Baker Joe~
+A large baker stands behind the counter waiting to take your order.
+~
+The baker has a name tag on, it says "Joe".
+~
+10 0 0 E
+1 20 10 1d1+0 1d1+0
+10000 0
+8 8 1
+E
+$

@@ -1,0 +1,197 @@
+#2100
+Kino's Training Android~
+Tuskino's Training Android. Here to help you level up quickly~
+A leveling Android Stands here.
+~
+It looks super strong yet quiteweak
+~
+2076 56 0 E
+100000 15 20 30d1000+10000 2d20+20
+10000 1000000000
+8 9 0
+BareHandAttack: 13
+NumAttacks: 5
+E
+#2101
+Kino's Training Android v2~
+Tuskino's Training Android. Here to help you level up quickly~
+A leveling Android Stands here.
+~
+It looks super strong yet quiteweak
+~
+2076 56 0 E
+100000 15 20 30d1000+20000 2d20+20
+10000 1000000000
+8 9 0
+BareHandAttack: 13
+NumAttacks: 5
+E
+#2102
+training android novice practice unit~
+a novice training android~
+A small training android waits patiently for a challenger.
+~
+Padded plates cover this compact machine. Its movements are careful and
+deliberate, making it a suitable first opponent for a new fighter.
+~
+2 0 0 E
+5 18 10 1d1+24 1d2+0
+0 1200
+8 8 0
+NumAttacks: 1
+E
+#2103
+martial artist student apprentice trainee~
+an apprentice martial artist~
+An apprentice martial artist practices a steady fighting stance.
+~
+This student studies each movement closely and waits for a willing
+sparring partner before raising their guard.
+~
+2 0 0 E
+30 17 10 1d1+199 2d4+1
+0 7000
+8 8 0
+NumAttacks: 1
+E
+#2104
+training android focus practice unit~
+a focus training android~
+A training android follows a measured sequence of strikes.
+~
+Glowing markers on the android's arms track the timing and accuracy of
+each strike. It remains still until challenged.
+~
+2 0 0 E
+125 16 9 1d1+799 3d8+15
+0 30000
+8 8 0
+NumAttacks: 1
+E
+#2105
+martial artist disciplined fighter trainee~
+a disciplined martial artist~
+A disciplined fighter waits beside a worn practice mat.
+~
+Years of repetition have given this fighter a composed stance and quick,
+controlled combinations.
+~
+2 0 0 E
+350 15 8 1d1+2499 4d20+80
+0 87500
+8 8 0
+NumAttacks: 2
+E
+#2106
+training android endurance practice unit~
+an endurance training android~
+An endurance android stands ready for a prolonged spar.
+~
+Reinforced joints and a sturdy frame allow this training machine to
+withstand harder blows than the earlier models.
+~
+2 0 0 E
+750 14 7 1d1+6999 4d40+160
+0 187500
+8 8 0
+NumAttacks: 2
+E
+#2107
+martial artist seasoned fighter trainee~
+a seasoned martial artist~
+A seasoned fighter slowly works through a series of forms.
+~
+This fighter's calm breathing and precise footwork reveal many years
+spent training against powerful opponents.
+~
+2 0 0 E
+1750 13 6 1d1+17999 4d60+400
+0 437500
+8 8 0
+NumAttacks: 2
+E
+#2108
+training android advanced practice unit~
+an advanced training android~
+An advanced training android studies the room in silence.
+~
+The machine's reinforced frame and quick movements are designed to
+test fighters who have mastered the earlier training stations.
+~
+2 0 0 E
+3750 12 5 1d1+39999 5d100+700
+0 937500
+8 8 0
+NumAttacks: 2
+E
+#2109
+martial artist veteran fighter trainee~
+a veteran martial artist~
+A veteran martial artist stands with arms folded, waiting to spar.
+~
+The veteran shifts effortlessly between defensive stances, watching
+for an opening without making the first move.
+~
+2 0 0 E
+7500 11 4 1d1+99999 5d100+1500
+0 1875000
+8 8 0
+NumAttacks: 3
+E
+#2110
+training android elite practice unit~
+an elite training android~
+An elite training android hums quietly beside the practice floor.
+~
+Dense armor and responsive servos give this machine the durability and
+speed needed to challenge experienced fighters.
+~
+2 0 0 E
+15000 10 3 1d1+224999 5d120+3000
+0 3750000
+8 8 0
+NumAttacks: 3
+E
+#2111
+martial artist expert fighter trainee~
+an expert martial artist~
+An expert fighter moves through a rapid series of strikes.
+~
+Each movement is economical and deliberate. The fighter stops to
+acknowledge anyone who approaches, but does not attack unprovoked.
+~
+2 0 0 E
+30000 9 2 1d1+499999 5d127+6000
+0 7500000
+8 8 0
+NumAttacks: 3
+E
+#2112
+training android master practice unit~
+a master training android~
+A master-grade training android stands motionless in the chamber.
+~
+Layered armor protects a powerful frame, while finely tuned sensors
+track the smallest movement of a potential sparring partner.
+~
+2 0 0 E
+55000 8 1 1d1+999999 5d127+10000
+0 13750000
+8 8 0
+NumAttacks: 4
+E
+#2113
+martial artist master fighter trainee~
+a master martial artist~
+A master martial artist waits in a perfectly balanced stance.
+~
+The master's quiet composure gives little indication of the speed
+and strength behind each carefully practiced combination.
+~
+2 0 0 E
+85000 7 0 1d1+1799999 10d127+10000
+0 21250000
+8 8 0
+NumAttacks: 5
+E
+$

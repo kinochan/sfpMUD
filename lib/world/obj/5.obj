@@ -1,0 +1,466 @@
+#500
+black leather jacket~
+&16a black leather jacket&00~
+A &16black leather jacket&00 lies here.~
+~
+9 0 1025
+-20 0 0 0
+0 0 0
+A
+18 5
+A
+19 5
+#501
+bands swirling energy~
+&15bands of s&16wirl&00&15ing energy&00~
+&15Bands of s&16wirl&00&15ing energy&00 lie here~
+~
+9 0 3
+20 0 0 0
+0 0 0
+A
+18 5
+A
+19 5
+#502
+insane tattoos~
+&09I&16n&09s&16a&09n&16e &15looking &16tattoos~
+&09I&16n&09s&16a&09n&16e &15looking &16tattoos~
+~
+9 0 257
+20 0 0 0
+0 0 0
+A
+18 5
+A
+19 5
+#503
+bloody razor wire~
+&09bloody&00 &16razor-wire&00~
+&09bloody&00 &16razor-wire&00 lies here.~
+~
+9 0 5
+20 0 0 0
+0 0 0
+A
+18 5
+A
+19 5
+#504
+reinforced platinum vambraces~
+&16reinforced pl&15ati&16num vambraces~
+&16reinforced pl&15ati&16num vambraces&00 lie here.~
+~
+9 0 4097
+20 0 0 0
+0 0 0
+A
+18 5
+A
+19 5
+#505
+Cell's Claws~
+Cell's claws~
+This should not be on the ground.~
+You see Cell's claws.  They are sharpened to very sharp points.
+~
+5 0 8193
+50 2 2500 8
+0 0 0
+#506
+black combat boots~
+&16Black Combat &00&07Boots&00~
+&16Black Combat &00&07Boots&00 lie here.~
+~
+9 0 65
+20 0 0 0
+0 0 0
+A
+18 5
+A
+19 5
+#507
+pair spiked black cesti~
+&16a pair of spiked black cesti&00~
+&16A pair of spiked black cesti&00 lie here.~
+~
+9 0 129
+20 0 0 0
+0 0 0
+A
+18 5
+A
+19 5
+#508
+loose black pants~
+&16loose-fitting black pants&00~
+&16Loose-fitting black pants&00 lie here.~
+~
+9 0 33
+20 0 0 0
+0 0 0
+A
+18 5
+A
+19 5
+#509
+monkey tail~
+&00&03Necron's monkey tail&00~
+&00&03Necron's monkey tail&00 lies here.~
+~
+9 0 2049
+20 0 0 0
+0 0 0
+A
+18 5
+A
+19 5
+#510
+still beating heart~
+&09a still-beating heart&00 ~
+&09A still-beating heart&00 lies here. Beating. STILL!~
+~
+9 0 16385
+20 0 0 0
+0 0 0
+A
+18 5
+A
+19 5
+#511
+Cell's Claws~
+Cell's claws~
+This should NOT be here.~
+~
+5 0 8193
+1000 100 100 8
+0 0 0
+#512
+bag of crap~
+Necron's Bag O' Crap~
+Aquaman sucks.~
+~
+15 0 1
+2147483647 1 -1 0
+0 0 0
+#545
+scarf~
+scarf~
+An unfinished object is lying here.~
+~
+9 0 1029
+0 0 0 0
+0 0 0
+A
+5 25
+A
+12 100
+A
+12 100
+A
+12 100
+A
+12 100
+A
+12 100
+#550
+Enhancer~
+Spiked Ring~
+A spiked ring is on the ground here.~
+You see a spiked ring.
+~
+11 0 3
+0 0 0 0
+0 0 0
+A
+18 125
+A
+18 125
+A
+18 125
+A
+19 125
+A
+19 125
+A
+19 125
+#551
+Saiya-Jin Bracer~
+a Saiya-Jin bracer~
+A bracer made from the same material as saiya-jin armor lies discarded on the ground here.~
+You see a saiya-jin bracer.
+~
+9 0 4097
+100 0 0 0
+0 0 0
+A
+1 50
+A
+2 50
+A
+3 50
+A
+4 50
+A
+5 50
+A
+6 50
+#552
+Bag of lots~
+a tiny bag~
+A tiny bag, too small to hold anything real, is on the ground here.~
+~
+15 0 16385
+2147483647 1 -1 0
+0 0 0
+A
+18 125
+A
+18 125
+A
+18 125
+A
+19 125
+A
+19 125
+A
+19 125
+#553
+Silence's Armplates~
+an armplate of very hard material~
+An armplate lies here.~
+~
+9 0 257
+0 0 0 0
+0 0 0
+A
+18 125
+A
+18 125
+A
+18 125
+A
+19 125
+A
+19 125
+A
+19 125
+#554
+Silence's Pants~
+a pair of hard armored pants~
+A pair of armored pants lies here.~
+~
+9 0 33
+0 0 0 0
+0 0 0
+A
+18 125
+A
+18 125
+A
+18 125
+A
+19 125
+A
+19 125
+A
+19 125
+#555
+Silence's Boots~
+hard armored boots~
+A pair of hard armored boots.~
+~
+9 0 65
+0 0 0 0
+0 0 0
+A
+18 125
+A
+18 125
+A
+18 125
+A
+19 125
+A
+19 125
+A
+19 125
+#556
+Silence's Belt~
+a belt with a large upside down pentagram on it,~
+A pentagram belt lies here.~
+~
+9 0 2049
+0 0 0 0
+0 0 0
+A
+18 125
+A
+18 125
+A
+18 125
+A
+19 125
+A
+19 125
+A
+19 125
+#566
+Huge Bag~
+an energy pocket~
+Some unused energy is floating here.~
+   You see some energy that has been manipulated to make a pocket.    
+~
+15 67 1
+2147483647 1 -1 0
+0 0 0
+#567
+Blaster~
+a small hole in Cell's wrist~
+This cannot be dropped or donated.~
+~
+24 92 8193
+100 100 100 12
+0 0 0
+A
+3 100
+A
+4 100
+#580
+necklace of the apocalypse~
+&15the &11N&10e&11c&10k&11l&10a&11c&10e &15of &09A&12p&09o&12c&09a&12l&09y&12p&09s&12e&00~
+One of the 4 Members of Apocalypse have left thier necklace here.~
+~
+9 3 5
+100 0 0 0
+0 0 0
+T 580
+#581
+a blood fountain~
+&09the blood fountain&00~
+&09A dark fountain filled with blood is here.&00~
+~
+23 0 1
+1000000000 1000000000 10 0
+1000000005 0 0
+#583
+a cloak of pitch black color~
+&08a cloak of pitch black color&00~
+&08A cloak of pitch black color has been left here.&00~
+~
+9 3 1025
+40 0 0 0
+0 0 0
+A
+19 5
+#584
+a blood covered scythe~
+&09a blood covered scythe&00~
+&09a blood covered scythe was dropped here.&00~
+~
+9 0 16385
+0 0 0 0
+0 0 0
+A
+18 5
+#586
+a black leather spiked wristband.~
+&15a &08black &03leather &09sp&10i&09ked &10wristband&00~
+&1Aa &08black &03leather &09sp&10i&09ked &10wristband was dropped here.&00~
+~
+9 3 4097
+10 0 0 0
+0 0 0
+A
+18 2
+#587
+a flaming skull of the Apocalypse~
+&15a &09flaming&15 skull of the &09A&12p&09o&12c&09a&12l&09y&12p&09s&12e&00~
+&15a &09flaming&15 skull of the &09A&12p&09o&12c&09a&12l&09y&12p&09s&12e &15is here.&00 ~
+~
+1 0 1
+0 0 -1 0
+0 0 0
+#588
+pitch black sleeves~
+&08pitch black sleeves&00~
+&08pitch black sleeves have been tossed here.&00~
+~
+9 3 257
+20 0 0 0
+0 0 0
+#589
+pitch black gloves~
+&08pitch black gloves&00~
+&08pitch black gloves have been left here.&00~
+Nothing.
+~
+9 0 129
+20 0 0 0
+0 0 0
+#590
+Poisoness Spiked Boots~
+&09Poisoness Spiked Boots&00~
+&09Poisoness Spiked Boots are just sitting here waiting to be picked up.&00~
+~
+9 3 65
+20 0 0 0
+0 0 0
+A
+19 5
+#591
+black leather pants~
+&08black leather pants&00~
+&08Black leather pants are sitting here.&00~
+~
+9 3 33
+30 0 0 0
+0 0 0
+#592
+a skull shaped helmet~
+&13a &12skull&13 shaped helmet&00~
+&13A &04skull&13 shaped helmet is sitting here.&00~
+~
+9 3 17
+40 0 0 0
+0 0 0
+#593
+a gold ring with a small black sapphire embedded~
+&15a &11gold&15 ring with a small &08black &09sapphire&15 embedded&00~
+An unfinished object is lying here.~
+~
+9 0 3
+20 0 0 0
+0 0 0
+#594
+a black spiked collar~
+&12a &08black&12 spiked collar&00~
+&12a &08black&12 spiked collar is here.&00~
+~
+9 3 5
+20 0 0 0
+0 0 0
+#595
+a titanium breastplate with two serpents colliding~
+&15a &08titanium breastplate with two &10serpents&08 colliding&00~
+&15a &08titanium breastplate with two &10serpents&08 colliding is here&00~
+~
+9 0 9
+200 0 0 0
+0 0 0
+#599
+Chocolate for Buu~
+a piece of chocolate~
+A piece of chocolate is on the ground here.~
+You see a piece of Nestle chocolate.
+~
+5 3 8193
+10 10 10 5
+0 0 0
+A
+19 10
+A
+18 10
+A
+2 10
+$~

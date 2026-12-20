@@ -1,0 +1,63 @@
+#8000
+The &12BLUE&06 Flag Chamber~
+   This is where the enemy flag stands, unless it has been pilfered by an
+opposing player.  You may not want to stick around in this room too long.    
+~
+80 65536 0
+D1
+~
+~
+0 0 8001
+S
+#8001
+The Gauntlet~
+You find yourself running through the inner sanctum of the blue base, approaching the Flag Chamber.
+~
+80 0 0
+D2
+~
+~
+0 0 8002
+D3
+~
+~
+0 0 8000
+S
+#8002
+The Gauntlet~
+   You are running through the Gauntlet, you have made it this far, keep
+running!  Continue fighting with all your soul!    
+~
+80 33554432 0
+D0
+~
+~
+0 0 8001
+D2
+~
+~
+0 0 8003
+D3
+~
+~
+0 0 -1
+S
+#8003
+The End of the Staircase~
+   You have just come off the staircase of the Blue base...  You are on the
+last bastion towards the Blue flag.    
+~
+80 0 0
+D0
+You see nothing special.
+~
+~
+0 -1 8002
+S
+#8099
+This is Kastions Krazy Room~
+Kastion's Krazy Room.
+~
+80 67108864 0
+S
+$~

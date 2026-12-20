@@ -1,0 +1,156 @@
+#400
+bartender~
+a Bartender~
+A bartender stands behind the counter serving.
+~
+The bartender stands here serving drinks.
+~
+10 0 0 E
+1 20 10 1d1+0 1d1+0
+0 0
+8 8 1
+E
+#401
+muffy person clerk~
+Muffy the sales clerk~
+A sales clerk stands here waiting for your order.
+~
+The sales person has a name tag that says Muffy on it.
+~
+10 0 0 E
+1 20 10 1d1+0 1d1+0
+0 0
+8 8 2
+E
+#434
+A prisoner~
+A prisoner~
+A sickly looking prisoner stands here.
+~
+It looks unfinished.
+~
+8 0 0 E
+10 -30 -20 20d20+40 20d20+50
+0 200
+8 8 1
+NumAttacks: 3
+E
+#450
+Majin Vegeta~
+Majin Vegeta~
+Majin Vegeta stands here waiting to attack.
+~
+Vegeta has a large "M" on his forhead.
+~
+192522 8 -1000 E
+999999 -30 10 10d20+900000 30d100+500
+100 5000000
+8 8 0
+NumAttacks: 10
+E
+T 450
+T 451
+#492
+low class saiyan~
+a low class saiyan~
+a low class saiyan is standing here.
+~
+He stands tall because is a member of the saiyan army.
+~
+2136 0 0 E
+40 10 10 20d25+100 15d20+20
+22 1200
+8 8 0
+NumAttacks: 2
+E
+#493
+drunk saiyan~
+a drunk saiyan~
+a drunk saiyan is here drinking.
+~
+He looks really drunk.
+~
+72 0 0 E
+15 17 10 10d25+50 10d1+7
+50 600
+8 8 1
+NumAttacks: 5
+E
+T 493
+#494
+saiyan woman~
+a saiyan woman~
+a saiyan woman is standing here cooking.
+~
+Nothing special about her.
+~
+74 0 0 E
+5 19 10 10d5+10 10d3+1
+2 400
+8 8 2
+BareHandAttack: 8
+E
+#495
+saiyan man~
+a saiyan man~
+a saiyan man is here.
+~
+The saiyan is looks really strong.
+~
+74 0 0 E
+30 14 10 12d20+100 12d12+14
+25 645
+8 8 1
+NumAttacks: 2
+E
+#496
+saiyan child~
+little saiyan boy~
+a little saiyan boy is here.
+~
+The child is really young.
+~
+74 0 0 E
+3 20 10 10d4+5 2d2+1
+12 250
+8 8 1
+E
+#497
+large dirty saiyan~
+a large dirty saiyan~
+a large dirty saiyan is here.
+~
+The smell from the saiyan is reall bad.
+~
+74 0 0 E
+25 10 10 20d11+100 10d12+12
+5 1000
+8 8 1
+NumAttacks: 3
+E
+#498
+saiyan girl~
+a young saiyan girl~
+a young saiyan girl is here.
+~
+She looks really strong for a girl.
+~
+72 0 0 E
+10 18 10 10d10+50 5d7+5
+4 300
+8 8 2
+E
+#499
+saiyan janitor~
+a saiyan janitor~
+a saiyan janitor is cleaning the streets.
+~
+He looks to be saiyan.
+~
+76 0 -10 E
+20 16 10 20d40+100 10d10+10
+1 800
+8 8 1
+NumAttacks: 2
+E
+$

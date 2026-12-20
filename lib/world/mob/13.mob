@@ -1,0 +1,149 @@
+#1300
+a old lady~
+a old lady~
+a old lady stands here, hunched over on her cane.
+~
+She's old, with wrinkles on her face.  Poor old lady.
+~
+16456 0 0 E
+40 10 5 1d100+0 1d20+10
+87 1100
+8 8 1
+NumAttacks: 1
+E
+#1349
+Alizra shop women~
+Alizra, the armor keeper~
+Alizra, the armor clerk stands here patiently.
+~
+   She has long black hair the reaches her waist.  Her eyes glow a bright blue
+that stand out very much.  She is also quite built for a lady.    
+~
+253962 0 0 E
+99 12 10 1d1+1000 2d5+9
+2147483647 232
+8 8 2
+E
+#1350
+Chief police~
+the chief of police~
+The chief of police is standing here.
+~
+He looks really unhappy.
+~
+45132 1024 400 E
+90 0 10 30d60+8000 20d20+20
+3 20000
+8 8 1
+BareHandAttack: 13
+NumAttacks: 2
+E
+#1370
+franky~
+Franky the supply shop seller~
+Franky the supply shop seller stands here.
+~
+Nothing.
+~
+10 0 0 E
+0 20 10 1d1+0 1d1+0
+0 0
+8 8 1
+E
+#1382
+fat police man~
+a fat police men~
+A fat police man is standing here.
+~
+He is really fat and smells badly.
+~
+6218 0 0 E
+24 18 10 20d20+500 10d10+5
+23 1000
+8 8 0
+E
+#1383
+man thief~
+a thief~
+a man that is standing in the shadows is here.
+~
+The thief looks ready to steal.
+~
+2124 524288 -22 E
+15 20 10 10d20+100 6d10+4
+705 700
+8 8 1
+E
+#1384
+child~
+a child~
+A child is playing in the middle of the road.
+~
+He only looks to be 5 years of age.
+~
+72 0 0 E
+1 20 10 5d5+5 2d2+0
+0 200
+8 8 2
+E
+#1385
+bum~
+a bum~
+A bum stands here not doing anything.
+~
+The bum looks really lazy.
+~
+72 0 0 E
+4 19 10 6d10+5 3d3+0
+1 800
+8 8 0
+E
+#1387
+a cop~
+a cop~
+a cop is walking around looking for crimes.
+~
+The officer has a badge.
+~
+6220 0 0 E
+12 16 8 10d10+1000 20d10+9
+1000 2500
+8 8 0
+E
+#1388
+Young man~
+a young man~
+A young man stands here waiting for a ride.
+~
+He is dressed badly.
+~
+76 0 -19 E
+5 20 10 10d10+90 6d4+0
+13 1600
+8 8 1
+E
+#1389
+a dog~
+a dog~
+a dog is here sniffing the ground.
+~
+It looks lost.
+~
+76 0 -10 E
+1 20 10 2d2+100 4d4+0
+0 1000
+8 8 1
+E
+#1390
+girl~
+a little girl~
+a little girl stands here kicking a ball.
+~
+She has long hair and buck teeth.
+~
+72 0 0 E
+2 20 10 5d5+10 3d2+0
+53 200
+8 8 2
+E
+$

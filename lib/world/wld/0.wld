@@ -1,0 +1,219 @@
+#0
+The Void~
+   You don't think that you are not floating in nothing.  You can see
+a strange portal located above you.
+~
+0 12 1
+D5
+You see nothing special.
+~
+~
+0 -1 1380
+S
+#1
+Limbo~
+   You are floating in a formless void, detached from all sensation of physical
+matter, surrounded by swirling glowing light, which fades into the relative
+darkness around you without any trace of edges or shadow.
+   There is a "No Tipping" notice pinned to the darkness.
+~
+0 8 1
+D5
+~
+~
+0 0 1204
+S
+#3
+A Totally Empty Room~
+   The walls are completely bare... nothing at all in the room.
+How... utterly bizarre and completely weird.  There is a strange
+portal just above you, and it almost looks as if there is some
+sort of room above you.
+~
+0 520 0
+D4
+You notice that the portal above you looks almost like glass,
+albeit very dirty glass.
+~
+~
+0 -1 3048
+S
+#5
+Jarrot's Sparring Grounds~
+   As you walk down into the Training Room, you notice all of the various 
+training equipment and weapons mounted on the wall.  In one of the corners 
+is a healing tank.
+~
+0 1073774616 0
+D4
+~
+~
+0 0 1329
+S
+#7
+Jissu's Home~
+   As you enter Jissu's Home you and you see Jissu's unmade bed to 
+the left of the room, a computer which is a real unorganized place 
+left to his bed. You look to your right and see a picture of Jissu 
+fighting some aliens. And then you see Jissu's kitchen which is also 
+a mess. On the walls you see many collections of ancient guns all 
+sorts of other artifacts.
+~
+0 268474904 0
+D0
+~
+~
+0 0 1391
+S
+#8
+The Gravitron~
+   You walk into a large circular room with a panel in the middle, the 
+light is tinted a dim blue and the ground is made of hard brown tile. 
+The walls are supported by metal poles to support the rooms roof so it 
+doesn't collapse ontop of you. It seems a bit hard to move around here...
+~
+0 270532632 0
+D4
+~
+~
+0 0 690
+D5
+~
+~
+0 0 -1
+S
+#9
+The Room of Eternal Fire~
+   You enter an extremely hot room, fires run up and down the walls and 
+ceiling. A sword is embedded into the ground here, you can make out the 
+flaming words on the hilt: White Saiyan Sword. other than that, the room 
+is pretty empty.
+~
+0 268501528 0
+D0
+~
+~
+0 0 690
+S
+#10
+Necrons Domecile~
+   As you walk into Necron's home you see a small, neat, well-kept room. 
+There are various shelves that contain all manner of well organized objects. 
+None of which are of too much importance. On the eastern wall you notice a 
+small vending machine.
+~
+0 33655320 0
+D0
+~
+~
+0 0 457
+D2
+~
+~
+0 0 14
+D3
+~
+~
+0 0 13
+S
+#11
+Raziel's Office~
+   You walk into a room with a &01red carpet&00 and the walls made of &16dark 
+&01red &15tile&00. There is a desk on the north-east corner of the room with 
+a walkthrough to it on the north-west side. Behind the desk is a large 
+&16black chair&00 and ontop of it is a &03golden name-tag&00 reading &01R&09a&01z&09i&01e&09l &01: &04S&02o&04u&02l 
+&04R&02e&04a&02v&04e&02r&00. On the left side of the room is a bookcase with many books and 
+the room is &16dimly &23&03lighted&00 with a &02green &14florescent &23&03light&00 hooked up in the 
+middle of the room. This is where you wait for questions to ask towards 
+&01R&09a&01z&09i&01e&09l and remember only one person at a time.
+~
+0 33587224 0
+D0
+~
+~
+0 0 -1
+D2
+Nothing.
+~
+~
+2 32619 192
+S
+#12
+undefined~
+Nothing.
+~
+0 0 0
+D2
+~
+~
+0 0 -1
+S
+#13
+Necron's Gravitron~
+    A humming gravitron stands against the northern wall of this 
+room. Against the western wall lies a food/water distribution utility. 
+This looks like an ideal place to excercise.
+~
+0 33856024 0
+D1
+~
+~
+0 0 10
+S
+#14
+Necron's Sparring Dojo~
+   This room is quite obviously a Sparring Dojo. As a matter of fact, it's 
+the birthplace of the Zen Dragon style of fighting. The walls are reinforced 
+with titanium to withstand the force of thrown bodies and wayward kiblasts.
+~
+0 1107331608 0
+D0
+~
+~
+0 0 10
+S
+#89
+q~
+You are in an unfinished room.
+~
+0 0 0
+S
+#99
+The Realm Of The Dead~
+   You are standing on an immense, grey stone floor that stretches as far
+as you can see in all directions.  Rough winds plunging from the dark,
+starless sky tear savagely at your fragile body.
+~
+0 520 0
+D0
+The hard floor seems to go on forever.
+~
+~
+0 -1 99
+D1
+The hard floor seems to go on forever.
+~
+~
+0 -1 99
+D2
+The hard floor seems to go on forever.
+~
+~
+0 -1 99
+D3
+The hard floor seems to go on forever.
+~
+~
+0 -1 99
+E
+floor~
+The stone floor is the same shade of grey as the sky and is completely plain
+and unscratched.  It is probably too hard for anything to leave as much as a
+scratch on it.
+~
+E
+sky wind winds~
+Cold winds plunge ceaselessly at you from the dark, cloudless sky.
+~
+S
+$~

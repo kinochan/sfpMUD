@@ -1,0 +1,1246 @@
+#2100
+Tuskino's Training Hall Entrance~
+You find yourself standing in front of a large archway. 
+It appears quite old but not falling apart.
+It stands roughly 30 feet high with gold accents running 
+along the edges of each stone.
+Tho there is no door it feels as if you would be walking
+into a different world by passing through this archway
+
+You see a path leading north through the archway.  The Hotel Lobby lies
+to the east.
+ 
+	&09[&11N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&11W&09]&00	 *     &09[&11E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+	&09[&00S&09]&00
+~
+21 268435456 2
+D0
+~
+~
+0 0 2101
+D1
+~
+~
+0 -1 1380
+D3
+~
+~
+0 0 2100
+S
+#2101
+Inside the Archway~
+After entering the archway it appears to mold into a largee hallway inside a cave
+Something about this "hallway" makes you feel a bit uneasy. Should I turn back or
+continue exploring? What is this..uneasy feeling you are experiencing?
+You're only options are to go back or continue moving forward. What will you choose?
+
+	&09[&11N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&00W&09]&00	 *     &09[&00E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+	&09[&11S&09]&00
+~
+21 805306568 0
+D0
+~
+~
+0 0 2102
+D2
+~
+~
+0 -1 2100
+S
+#2102
+First Steps Training Hall~
+Soft mats cover the floor of this introductory training hall. Small
+practice machines wait patiently beside a sign welcoming new fighters.
+They will not attack unless challenged.
+
+Recommended levels: 1-10.
+
+        &09[&11N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&00W&09]&00     *     &09[&00E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&11S&09]&00
+~
+21 64 0
+D0
+~
+~
+0 0 2103
+D2
+~
+~
+0 -1 2101
+S
+#2103
+First Steps Walkway~
+A polished stone walkway connects the early training halls. Scuff
+marks and neatly stacked practice pads show where beginners warm up
+between lessons.
+
+        &09[&00N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&11W&09]&00     *     &09[&11E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&00S&09]&00
+~
+21 131136 0
+D1
+~
+~
+0 -1 2104
+D3
+~
+~
+0 -1 2102
+S
+#2104
+Apprentice Practice Hall~
+Rows of worn mats and neatly stacked practice pads mark a hall for
+students learning the fundamentals of sparring.
+
+Recommended levels: 11-49.
+
+        &09[&00N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&11W&09]&00     *     &09[&11E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&00S&09]&00
+~
+21 64 0
+D1
+~
+~
+0 -1 2105
+D3
+~
+~
+0 -1 2103
+S
+#2105
+Apprentice Passage~
+Practice targets line this quiet passage. Faded marks on the walls
+trace the progress of students learning to strike with care.
+
+        &09[&00N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&11W&09]&00     *     &09[&11E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&00S&09]&00
+~
+21 131136 0
+D1
+~
+~
+0 -1 2106
+D3
+~
+~
+0 -1 2104
+S
+#2106
+Focus Training Hall~
+Lights set into the floor pulse in steady patterns. Training androids
+follow their rhythm, practicing accuracy and controlled movement.
+
+Recommended levels: 50-199.
+
+        &09[&00N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&11W&09]&00     *     &09[&11E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&00S&09]&00
+~
+21 64 0
+D1
+~
+~
+0 -1 2107
+D3
+~
+~
+0 -1 2105
+S
+#2107
+Hall of Focus~
+Steady lights illuminate a narrow hall between the training chambers.
+A row of floor markers encourages fighters to practice their footwork.
+
+        &09[&00N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&11W&09]&00     *     &09[&11E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&00S&09]&00
+~
+21 64 0
+D1
+~
+~
+0 -1 2108
+D3
+~
+~
+0 -1 2106
+S
+#2108
+Discipline Training Hall~
+Carefully maintained mats fill this quiet chamber. Here, fighters
+practice patient defense and precise combinations.
+
+Recommended levels: 200-499.
+
+        &09[&00N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&11W&09]&00     *     &09[&11E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&00S&09]&00
+~
+21 64 0
+D1
+~
+~
+0 -1 2109
+D3
+~
+~
+0 -1 2107
+S
+#2109
+Disciplined Walkway~
+Smooth stone and neatly arranged training equipment give this passage
+a calm, orderly feel. Fighters can pause here to gather their
+concentration.
+
+        &09[&00N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&11W&09]&00     *     &09[&11E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&00S&09]&00
+~
+21 64 0
+D1
+~
+~
+0 -1 2110
+D3
+~
+~
+0 -1 2108
+S
+#2110
+Endurance Training Hall~
+Reinforced stone surrounds a broad practice floor. Its sturdy training
+machines are built to withstand longer and more demanding fights.
+
+Recommended levels: 500-999.
+
+        &09[&00N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&11W&09]&00     *     &09[&11E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&00S&09]&00
+~
+21 64 0
+D1
+~
+~
+0 -1 2111
+D3
+~
+~
+0 -1 2109
+S
+#2111
+Endurance Passage~
+The walls of this passage bear the marks of long training sessions. A
+sturdy bench offers a place to catch a breath before the next
+challenge.
+
+        &09[&00N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&11W&09]&00     *     &09[&11E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&00S&09]&00
+~
+21 64 0
+D1
+~
+~
+0 -1 2112
+D3
+~
+~
+0 -1 2110
+S
+#2112
+Seasoned Fighters' Hall~
+The sound of measured breathing echoes across the chamber as seasoned
+fighters refine their technique. A sign marks the growing difficulty.
+
+Recommended levels: 1,000-2,499.
+
+        &09[&00N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&11W&09]&00     *     &09[&00E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&11S&09]&00
+~
+21 64 0
+D2
+~
+~
+0 -1 2123
+D3
+~
+~
+0 -1 2111
+S
+#2113
+Masters Junction~
+A broad junction joins the deeper training areas. Heavy stone pillars
+and worn floor tiles reveal how often experienced fighters pass this
+way.
+
+        &09[&00N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&00W&09]&00     *     &09[&11E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&11S&09]&00
+~
+21 64 0
+D1
+~
+~
+0 -1 2114
+D2
+~
+~
+0 -1 2127
+S
+#2114
+Expert Approach~
+Carefully maintained mats line a passage toward the expert training
+floor. The distant sound of sparring echoes along the stone walls.
+
+        &09[&00N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&11W&09]&00     *     &09[&11E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&00S&09]&00
+~
+21 64 0
+D1
+~
+~
+0 -1 2115
+D3
+~
+~
+0 -1 2113
+S
+#2115
+Expert Fighters' Hall~
+The practice floor is marked with a web of quick steps and pivot
+points. Expert fighters here test speed as well as strength.
+
+Recommended levels: 20,000-39,999.
+
+        &09[&00N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&11W&09]&00     *     &09[&11E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&00S&09]&00
+~
+21 64 0
+D1
+~
+~
+0 -1 2116
+D3
+~
+~
+0 -1 2114
+S
+#2116
+Veterans Walkway~
+A long walkway runs past racks of well-used practice gear. Scratches
+in the stone speak of countless drills and hard-earned improvements.
+
+        &09[&00N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&11W&09]&00     *     &09[&11E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&00S&09]&00
+~
+21 64 0
+D1
+~
+~
+0 -1 2117
+D3
+~
+~
+0 -1 2115
+S
+#2117
+Elite Approach~
+Reinforced panels line this quiet corner of the complex. A low
+mechanical hum carries from the nearby android training area.
+
+        &09[&00N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&11W&09]&00     *     &09[&00E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&11S&09]&00
+~
+21 64 0
+D2
+~
+~
+0 -1 2128
+D3
+~
+~
+0 -1 2116
+S
+#2118
+Quiet Equipment Room~
+Covered racks and neatly folded mats occupy this small, quiet room. A
+thin layer of dust rests on equipment waiting to be used.
+
+        &09[&00N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&00W&09]&00     *     &09[&00E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&00S&09]&00
+~
+21 64 0
+S
+#2119
+Archway Side Passage~
+Old stonework frames a side passage near the archway. Dim lamps cast
+long shadows across a floor worn smooth by passing footsteps.
+
+        &09[&11N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&00W&09]&00     *     &09[&11E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&11S&09]&00
+~
+21 64 0
+D0
+~
+~
+0 -1 2101
+D1
+~
+~
+0 -1 2120
+D2
+~
+~
+0 -1 2131
+S
+#2120
+Stone Practice Passage~
+A narrow strip of worn mats runs along the passage. Small chalk marks
+on the wall record the results of old practice drills.
+
+        &09[&00N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&11W&09]&00     *     &09[&11E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&00S&09]&00
+~
+21 64 0
+D1
+~
+~
+0 -1 2121
+D3
+~
+~
+0 -1 2119
+S
+#2121
+Footwork Corridor~
+A pattern of faded squares covers the floor, left by fighters
+practicing their footwork. The steady light makes each mark easy to
+follow.
+
+        &09[&00N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&11W&09]&00     *     &09[&11E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&00S&09]&00
+~
+21 64 0
+D1
+~
+~
+0 -1 2122
+D3
+~
+~
+0 -1 2120
+S
+#2122
+Beginner Hall Approach~
+The passage opens toward the introductory training area. Several
+padded practice posts stand along the wall, their surfaces worn but
+well cared for.
+
+        &09[&11N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&11W&09]&00     *     &09[&00E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&00S&09]&00
+~
+21 64 0
+D0
+~
+~
+0 -1 2102
+D3
+~
+~
+0 -1 2121
+S
+#2123
+Seasoned Training Passage~
+The sound of sparring drifts through this stone passage. A row of
+hooks holds spare towels and simple training wraps.
+
+        &09[&11N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&00W&09]&00     *     &09[&00E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&11S&09]&00
+~
+21 64 0
+D0
+~
+~
+0 -1 2112
+D2
+~
+~
+0 -1 2129
+S
+#2124
+Western Training Junction~
+A cluster of stone pillars marks a junction in the training complex.
+Scrapes on the floor show where heavy equipment has been moved through
+the area.
+
+        &09[&00N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&00W&09]&00     *     &09[&11E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&11S&09]&00
+~
+21 64 0
+D1
+~
+~
+0 -1 2125
+D2
+~
+~
+0 -1 2133
+S
+#2125
+Pillar Walkway~
+Evenly spaced pillars support the ceiling above this straight walkway.
+Soft light falls across the smooth stone floor.
+
+        &09[&00N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&11W&09]&00     *     &09[&11E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&00S&09]&00
+~
+21 64 0
+D1
+~
+~
+0 -1 2126
+D3
+~
+~
+0 -1 2124
+S
+#2126
+Eastern Training Bend~
+The walkway turns beside a set of reinforced wall panels. The panels
+are scarred by years of stray blows and repeated drills.
+
+        &09[&00N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&11W&09]&00     *     &09[&00E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&11S&09]&00
+~
+21 64 0
+D2
+~
+~
+0 -1 2135
+D3
+~
+~
+0 -1 2125
+S
+#2127
+Master Android Hall~
+Heavy braces support the walls around this training chamber. Master-grade
+androids stand ready to test fighters who have come this far.
+
+Recommended levels: 40,000-69,999.
+
+        &09[&11N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&00W&09]&00     *     &09[&00E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&11S&09]&00
+~
+21 64 0
+D0
+~
+~
+0 -1 2113
+D2
+~
+~
+0 -1 2136
+S
+#2128
+Elite Android Hall~
+The low hum of powerful machinery fills this reinforced hall. Elite
+training units wait for challengers beside a carefully marked floor.
+
+Recommended levels: 10,000-19,999.
+
+        &09[&11N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&00W&09]&00     *     &09[&00E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&11S&09]&00
+~
+21 64 0
+D0
+~
+~
+0 -1 2117
+D2
+~
+~
+0 -1 2137
+S
+#2129
+Advanced Android Hall~
+Panels along the walls display the results of countless sparring
+sessions. Advanced training units wait quietly for their next test.
+
+Recommended levels: 2,500-4,999.
+
+        &09[&11N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&00W&09]&00     *     &09[&00E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&11S&09]&00
+~
+21 64 0
+D0
+~
+~
+0 -1 2123
+D2
+~
+~
+0 -1 2139
+S
+#2130
+Archway Return Passage~
+An old stone passage lies beneath the great archway. Gold accents set
+into the walls catch the light between the weathered blocks.
+
+        &09[&11N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&00W&09]&00     *     &09[&00E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&11S&09]&00
+~
+21 64 0
+D0
+~
+~
+0 -1 2100
+D2
+~
+~
+0 -1 2143
+S
+#2131
+Quiet Alcove~
+A shallow alcove offers a quiet place away from the training floors.
+Folded mats rest against one wall beneath a single lamp.
+
+        &09[&11N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&00W&09]&00     *     &09[&00E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&00S&09]&00
+~
+21 64 0
+D0
+~
+~
+0 -1 2119
+S
+#2132
+Equipment Alcove~
+Spare practice pads and wooden frames fill this small alcove.
+Everything has been stacked neatly against the stone walls.
+
+        &09[&00N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&00W&09]&00     *     &09[&00E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&11S&09]&00
+~
+21 64 0
+D2
+~
+~
+0 -1 2146
+S
+#2133
+Pillar Passage~
+A cool draft moves between the stone pillars of this passage. The
+floor is marked by the steady passage of fighters and training
+equipment.
+
+        &09[&11N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&00W&09]&00     *     &09[&00E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&11S&09]&00
+~
+21 64 0
+D0
+~
+~
+0 -1 2124
+D2
+~
+~
+0 -1 2134
+S
+#2134
+Crossroads of Practice~
+Several worn paths meet beneath a high stone ceiling. A set of
+practice rings hangs on the wall, ready for fighters passing through.
+
+        &09[&11N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&00W&09]&00     *     &09[&11E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&11S&09]&00
+~
+21 64 0
+D0
+~
+~
+0 -1 2133
+D1
+~
+~
+0 -1 2135
+D2
+~
+~
+0 -1 2148
+S
+#2135
+Reinforced Crossroads~
+Reinforced stone surrounds a busy junction of the training complex.
+The floor bears broad, overlapping marks from years of movement.
+
+        &09[&11N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&11W&09]&00     *     &09[&00E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&11S&09]&00
+~
+21 64 0
+D0
+~
+~
+0 -1 2126
+D2
+~
+~
+0 -1 2149
+D3
+~
+~
+0 -1 2134
+S
+#2136
+Master Android Passage~
+The faint hum of machinery carries through this reinforced passage.
+Neat rows of tools rest in wall-mounted brackets.
+
+        &09[&11N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&00W&09]&00     *     &09[&00E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&11S&09]&00
+~
+21 64 0
+D0
+~
+~
+0 -1 2127
+D2
+~
+~
+0 -1 2151
+S
+#2137
+Elite and Veteran Junction~
+A wide stone junction separates the sounds of machinery from the
+rhythm of martial practice. Scuffed floor markings guide fighters
+between the nearby halls.
+
+        &09[&11N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&00W&09]&00     *     &09[&11E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&00S&09]&00
+~
+21 64 0
+D0
+~
+~
+0 -1 2128
+D1
+~
+~
+0 -1 2138
+S
+#2138
+Veteran Fighters' Hall~
+Deep marks in the stone surround a spacious practice area. Veteran
+fighters gather here to test their skills against willing opponents.
+
+Recommended levels: 5,000-9,999.
+
+        &09[&00N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&11W&09]&00     *     &09[&11E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&00S&09]&00
+~
+21 64 0
+D1
+~
+~
+0 -1 2139
+D3
+~
+~
+0 -1 2137
+S
+#2139
+Advanced Training Junction~
+A corner of the complex joins two demanding training areas. Resting
+pads lie beside the wall beneath a softly glowing light.
+
+        &09[&11N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&11W&09]&00     *     &09[&00E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&00S&09]&00
+~
+21 64 0
+D0
+~
+~
+0 -1 2129
+D3
+~
+~
+0 -1 2138
+S
+#2140
+Quiet Training Alcove~
+This quiet alcove holds a few spare mats and a rack of practice wraps.
+The stillness offers a contrast to the nearby training halls.
+
+        &09[&00N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&00W&09]&00     *     &09[&11E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&00S&09]&00
+~
+21 64 0
+D1
+~
+~
+0 -1 2141
+S
+#2141
+Lower Stone Walkway~
+Long seams in the stone floor lead through this lower walkway. Lamps
+set into the walls give the passage a warm, steady glow.
+
+        &09[&00N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&11W&09]&00     *     &09[&11E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&00S&09]&00
+~
+21 64 0
+D1
+~
+~
+0 -1 2142
+D3
+~
+~
+0 -1 2140
+S
+#2142
+Lower Training Passage~
+Practice targets hang at different heights along the walls. Their worn
+surfaces show the results of countless careful strikes.
+
+        &09[&00N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&11W&09]&00     *     &09[&11E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&00S&09]&00
+~
+21 64 0
+D1
+~
+~
+0 -1 2143
+D3
+~
+~
+0 -1 2141
+S
+#2143
+Archway Training Junction~
+Stone paths meet beneath a high ceiling here. The distant archway and
+the training complex share the same old gold-trimmed masonry.
+
+        &09[&11N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&11W&09]&00     *     &09[&11E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&00S&09]&00
+~
+21 64 0
+D0
+~
+~
+0 -1 2130
+D1
+~
+~
+0 -1 2144
+D3
+~
+~
+0 -1 2142
+S
+#2144
+Southern Training Bend~
+A bend in the passage is lined with padded posts. The stone floor has
+been swept clear around them for footwork drills.
+
+        &09[&00N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&11W&09]&00     *     &09[&00E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&11S&09]&00
+~
+21 64 0
+D2
+~
+~
+0 -1 2152
+D3
+~
+~
+0 -1 2143
+S
+#2145
+Practice Gallery~
+A modest gallery holds shelves of training equipment. Neatly arranged
+wraps and pads are ready for the next group of fighters.
+
+        &09[&00N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&00W&09]&00     *     &09[&11E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&11S&09]&00
+~
+21 64 0
+D1
+~
+~
+0 -1 2146
+D2
+~
+~
+0 -1 2153
+S
+#2146
+Gallery Crossroads~
+Several passages meet beside a rack of sturdy wooden practice frames.
+The air carries the faint sounds of distant sparring.
+
+        &09[&11N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&11W&09]&00     *     &09[&11E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&00S&09]&00
+~
+21 64 0
+D0
+~
+~
+0 -1 2132
+D1
+~
+~
+0 -1 2147
+D3
+~
+~
+0 -1 2145
+S
+#2147
+Sparring Walkway~
+Footprints and scuff marks cover the floor of this passage. Worn mats
+are stacked against the wall beside a simple bench.
+
+        &09[&00N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&11W&09]&00     *     &09[&00E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&11S&09]&00
+~
+21 64 0
+D2
+~
+~
+0 -1 2154
+D3
+~
+~
+0 -1 2146
+S
+#2148
+Inner Training Passage~
+The stone walls here are marked with faded practice diagrams. A clear
+path runs past them through the deeper training area.
+
+        &09[&11N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&00W&09]&00     *     &09[&00E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&11S&09]&00
+~
+21 64 0
+D0
+~
+~
+0 -1 2134
+D2
+~
+~
+0 -1 2156
+S
+#2149
+Masters Approach~
+Painted patterns and a series of training marks cover the wall. The
+nearby practice floor feels suited to experienced fighters.
+
+        &09[&11N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&00W&09]&00     *     &09[&11E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&00S&09]&00
+~
+21 64 0
+D0
+~
+~
+0 -1 2135
+D1
+~
+~
+0 -1 2150
+S
+#2150
+Masters' Training Hall~
+Smooth stone surrounds the deepest training floor on this route.
+Master fighters wait calmly here, ready to challenge those who
+have practiced their way through the earlier halls.
+
+Recommended levels: 70,000-100,000.
+
+        &09[&00N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&11W&09]&00     *     &09[&11E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&00S&09]&00
+~
+21 64 0
+D1
+~
+~
+0 -1 2151
+D3
+~
+~
+0 -1 2149
+S
+#2151
+Masters Junction Walkway~
+Reinforced wall panels and carefully arranged training pads line this
+walkway. A faint mechanical hum comes from deeper in the complex.
+
+        &09[&11N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&11W&09]&00     *     &09[&00E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&00S&09]&00
+~
+21 64 0
+D0
+~
+~
+0 -1 2136
+D3
+~
+~
+0 -1 2150
+S
+#2152
+Lower Practice Bend~
+This bend holds a rack of spare pads and a few carefully rolled mats.
+Soft light reveals worn tracks across the stone floor.
+
+        &09[&11N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&00W&09]&00     *     &09[&11E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&00S&09]&00
+~
+21 64 0
+D0
+~
+~
+0 -1 2144
+D1
+~
+~
+0 -1 2153
+S
+#2153
+Training Gallery Bend~
+A narrow bend connects the lower passages. Wooden practice frames have
+been placed against the wall to leave the walkway clear.
+
+        &09[&11N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&11W&09]&00     *     &09[&00E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&00S&09]&00
+~
+21 64 0
+D0
+~
+~
+0 -1 2145
+D3
+~
+~
+0 -1 2152
+S
+#2154
+Southern Practice Bend~
+A series of faded circles marks places where fighters once practiced
+their stances. The passage remains quiet between training sessions.
+
+        &09[&11N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&00W&09]&00     *     &09[&11E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&00S&09]&00
+~
+21 64 0
+D0
+~
+~
+0 -1 2147
+D1
+~
+~
+0 -1 2155
+S
+#2155
+Southern Stone Walkway~
+Smooth stone stretches along this lower walkway. Small lamps and
+carefully swept floors give the passage a welcoming appearance.
+
+        &09[&00N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&11W&09]&00     *     &09[&11E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&00S&09]&00
+~
+21 64 0
+D1
+~
+~
+0 -1 2156
+D3
+~
+~
+0 -1 2154
+S
+#2156
+Inner Walkway Bend~
+The walkway bends beneath a pair of solid stone beams. A padded post
+stands in the corner, its surface marked by repeated practice.
+
+        &09[&11N&09]&00
+    &09[&00NW&09]&00   &09[&00NE&09]&00
+ &09[&11W&09]&00     *     &09[&00E&09]&00
+    &09[&00SW&09]&00   &09[&00SE&09]&00
+        &09[&00S&09]&00
+~
+21 64 0
+D0
+~
+~
+0 -1 2148
+D3
+~
+~
+0 -1 2155
+S
+$~

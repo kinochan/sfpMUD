@@ -1,0 +1,522 @@
+#1600
+Zoo Entrance~
+   You are next to the zoo entrance.  From here you can hear a lot of strange
+noises coming from many strange animals.  Also, a large line has formed with
+young kids and adults to get into the zoo.  To the west is Sevena Boulevard
+~
+16 268468236 1
+D1
+You see nothing special.
+~
+~
+0 -1 1601
+D3
+You see nothing special.
+~
+~
+0 -1 1308
+S
+#1601
+Inside the Zoo~
+   You notice the zoo isn't very big at all.  You also notice that this zoo is
+quite small, actually, very small.  There is one hallway in the whole zoo that
+lead to different animals.  Which makes this hallway very crowded.    
+~
+16 33587208 0
+D0
+You see nothing special.
+~
+~
+0 -1 1602
+D2
+You see nothing special.
+~
+~
+0 -1 1629
+D3
+You see nothing special.
+~
+~
+0 -1 1600
+S
+#1602
+Hallway~
+   There are animals on both sides of you, behind a thick rope.  The animals
+are not behind glass, or any other type of safety coverage which makes this zoo
+quite dangerous.  The path is very crowded, making it hard to get by and to see
+the next animal.    
+~
+16 33587208 0
+D0
+You see nothing special.
+~
+~
+0 -1 1603
+D1
+You see nothing special.
+~
+~
+0 -1 1610
+D2
+You see nothing special.
+~
+~
+0 -1 1601
+D3
+You see nothing special.
+~
+~
+0 -1 1611
+S
+#1603
+Hallway~
+   There are animals on both sides of you, behind a thick rope.  The animals
+are not behind glass, or any other type of safety coverage which makes this zoo
+quite dangerous.  The path is very crowded, making it hard to get by and to see
+the next animal.    
+~
+16 33587208 0
+D0
+You see nothing special.
+~
+~
+0 -1 1604
+D1
+You see nothing special.
+~
+~
+0 -1 1613
+D2
+You see nothing special.
+~
+~
+0 -1 1602
+D3
+You see nothing special.
+~
+~
+0 -1 1612
+S
+#1604
+Hallway~
+   There are animals on both sides of you, behind a thick rope.  The animals
+are not behind glass, or any other type of safety coverage which makes this zoo
+quite dangerous.  The path is very crowded, making it hard to get by and to see
+the next animal.    
+~
+16 33587208 0
+D0
+You see nothing special.
+~
+~
+0 -1 1605
+D1
+You see nothing special.
+~
+~
+0 -1 1614
+D2
+You see nothing special.
+~
+~
+0 -1 1603
+D3
+You see nothing special.
+~
+~
+0 -1 1615
+S
+#1605
+Hallway~
+   There are animals on both sides of you, behind a thick rope.  The animals
+are not behind glass, or any other type of safety coverage which makes this zoo
+quite dangerous.  The path is very crowded, making it hard to get by and to see
+the next animal.    
+~
+16 33587208 0
+D0
+You see nothing special.
+~
+~
+0 -1 1606
+D1
+You see nothing special.
+~
+~
+0 -1 1616
+D2
+You see nothing special.
+~
+~
+0 -1 1604
+D3
+You see nothing special.
+~
+~
+0 -1 1617
+S
+#1606
+Hallway~
+   There are animals on both sides of you, behind a thick rope.  The animals
+are not behind glass, or any other type of safety coverage which makes this zoo
+quite dangerous.  The path is very crowded, making it hard to get by and to see
+the next animal.    
+~
+16 33587208 0
+D0
+You see nothing special.
+~
+~
+0 -1 1607
+D1
+You see nothing special.
+~
+~
+0 -1 1619
+D2
+You see nothing special.
+~
+~
+0 -1 1605
+D3
+You see nothing special.
+~
+~
+0 -1 1618
+S
+#1607
+Hallway~
+   There are animals on both sides of you, behind a thick rope.  The animals
+are not behind glass, or any other type of safety coverage which makes this zoo
+quite dangerous.  The path is very crowded, making it hard to get by and to see
+the next animal.    
+~
+16 33587208 0
+D0
+You see nothing special.
+~
+~
+0 -1 1608
+D1
+You see nothing special.
+~
+~
+0 -1 1620
+D2
+You see nothing special.
+~
+~
+0 -1 1606
+D3
+You see nothing special.
+~
+~
+0 -1 1621
+S
+#1608
+Hallway~
+   There are animals on both sides of you, behind a thick rope.  The animals
+are not behind glass, or any other type of safety coverage which makes this zoo
+quite dangerous.  The path is very crowded, making it hard to get by and to see
+the next animal.    
+~
+16 33587208 0
+D0
+You see nothing special.
+~
+~
+0 -1 1609
+D1
+You see nothing special.
+~
+~
+0 -1 1623
+D2
+You see nothing special.
+~
+~
+0 -1 1607
+D3
+You see nothing special.
+~
+~
+0 -1 1622
+S
+#1609
+Hallway~
+   There are animals on both sides of you, behind a thick rope.  The animals
+are not behind glass, or any other type of safety coverage which makes this zoo
+quite dangerous.  The path is very crowded, making it hard to get by and to see
+the next animal.    
+~
+16 33587208 0
+D1
+You see nothing special.
+~
+~
+0 -1 1625
+D2
+You see nothing special.
+~
+~
+0 -1 1608
+D3
+You see nothing special.
+~
+~
+0 -1 1624
+S
+#1610
+Animal Cage~
+   You are standing behind a rope, and in a animal cage.  Everyone is looking
+at you strange.  The ground is made up of dirt, and the ceiling is very low.  
+Is also smells VERY nasty in here.  As you take a step you step into some borwn
+gooshy stuff.  To the east is the only exit.    
+~
+16 8421384 0
+D3
+You see nothing special.
+~
+~
+0 -1 1602
+S
+#1611
+Animal Cage~
+   You are standing behind a rope, and in a animal cage.  Everyone is looking
+at you strange.  The ground is made up of dirt, and the ceiling is very low.  
+Is also smells VERY nasty in here.  As you take a step you step into some borwn
+gooshy stuff.  To the east is the only exit.    
+~
+16 1082163208 0
+D1
+You see nothing special.
+~
+~
+0 -1 1602
+S
+#1612
+Animal Cage~
+   You are standing behind a rope, and in a animal cage.  Everyone is looking
+at you strange.  The ground is made up of dirt, and the ceiling is very low.  
+Is also smells VERY nasty in here.  As you take a step you step into some borwn
+gooshy stuff.  To the east is the only exit.    
+~
+16 8421384 0
+D1
+You see nothing special.
+~
+~
+0 -1 1603
+S
+#1613
+Animal Cage~
+   You are standing behind a rope, and in a animal cage.  Everyone is looking
+at you strange.  The ground is made up of dirt, and the ceiling is very low.  
+Is also smells VERY nasty in here.  As you take a step you step into some borwn
+gooshy stuff.  To the east is the only exit.    
+~
+16 8421384 0
+D3
+You see nothing special.
+~
+~
+0 -1 1603
+S
+#1614
+Animal Cage~
+   You are standing behind a rope, and in a animal cage.  Everyone is looking
+at you strange.  The ground is made up of dirt, and the ceiling is very low.  
+Is also smells VERY nasty in here.  As you take a step you step into some borwn
+gooshy stuff.  To the east is the only exit.    
+~
+16 8421384 0
+D3
+You see nothing special.
+~
+~
+0 -1 1604
+S
+#1615
+Animal Cage~
+   You are standing behind a rope, and in a animal cage.  Everyone is looking
+at you strange.  The ground is made up of dirt, and the ceiling is very low.  
+Is also smells VERY nasty in here.  As you take a step you step into some borwn
+gooshy stuff.  To the east is the only exit.    
+~
+16 8421384 0
+D1
+You see nothing special.
+~
+~
+0 -1 1604
+S
+#1616
+Animal Cage~
+   You are standing behind a rope, and in a animal cage.  Everyone is looking
+at you strange.  The ground is made up of dirt, and the ceiling is very low.  
+Is also smells VERY nasty in here.  As you take a step you step into some borwn
+gooshy stuff.  To the east is the only exit.    
+~
+16 8421384 0
+D3
+You see nothing special.
+~
+~
+0 -1 1605
+S
+#1617
+Animal Cage~
+   You are standing behind a rope, and in a animal cage.  Everyone is looking
+at you strange.  The ground is made up of dirt, and the ceiling is very low.  
+Is also smells VERY nasty in here.  As you take a step you step into some borwn
+gooshy stuff.  To the east is the only exit.    
+~
+16 8421384 0
+D1
+You see nothing special.
+~
+~
+0 -1 1605
+S
+#1618
+Animal Cage~
+   You are standing behind a rope, and in a animal cage.  Everyone is looking
+at you strange.  The ground is made up of dirt, and the ceiling is very low.  
+Is also smells VERY nasty in here.  As you take a step you step into some borwn
+gooshy stuff.  To the east is the only exit.    
+~
+16 8421384 0
+D1
+You see nothing special.
+~
+~
+0 -1 1606
+S
+#1619
+Animal Cage~
+   You are standing behind a rope, and in a animal cage.  Everyone is looking
+at you strange.  The ground is made up of dirt, and the ceiling is very low.  
+Is also smells VERY nasty in here.  As you take a step you step into some borwn
+gooshy stuff.  To the east is the only exit.    
+~
+16 8421384 0
+D3
+You see nothing special.
+~
+~
+0 -1 1606
+S
+#1620
+Animal Cage~
+   You are standing behind a rope, and in a animal cage.  Everyone is looking
+at you strange.  The ground is made up of dirt, and the ceiling is very low.  
+Is also smells VERY nasty in here.  As you take a step you step into some borwn
+gooshy stuff.  To the east is the only exit.    
+~
+16 8421384 0
+D3
+You see nothing special.
+~
+~
+0 -1 1607
+S
+#1621
+Animal Cage~
+   You are standing behind a rope, and in a animal cage.  Everyone is looking
+at you strange.  The ground is made up of dirt, and the ceiling is very low.  
+Is also smells VERY nasty in here.  As you take a step you step into some borwn
+gooshy stuff.  To the east is the only exit.    
+~
+16 8421384 0
+D1
+You see nothing special.
+~
+~
+0 -1 1607
+S
+#1622
+Animal Cage~
+   You are standing behind a rope, and in a animal cage.  Everyone is looking
+at you strange.  The ground is made up of dirt, and the ceiling is very low.  
+Is also smells VERY nasty in here.  As you take a step you step into some borwn
+gooshy stuff.  To the east is the only exit.    
+~
+16 8421384 0
+D1
+You see nothing special.
+~
+~
+0 -1 1608
+S
+#1623
+Animal Cage~
+   You are standing behind a rope, and in a animal cage.  Everyone is looking
+at you strange.  The ground is made up of dirt, and the ceiling is very low.  
+Is also smells VERY nasty in here.  As you take a step you step into some borwn
+gooshy stuff.  To the east is the only exit.    
+~
+16 8421384 0
+D3
+You see nothing special.
+~
+~
+0 -1 1608
+S
+#1624
+Animal Cage~
+   You are standing behind a rope, and in a animal cage.  Everyone is looking
+at you strange.  The ground is made up of dirt, and the ceiling is very low.  
+Is also smells VERY nasty in here.  As you take a step you step into some borwn
+gooshy stuff.  To the east is the only exit.    
+~
+16 8421384 0
+D1
+You see nothing special.
+~
+~
+0 -1 1609
+S
+#1625
+Animal Cage~
+   You are standing behind a rope, and in a animal cage.  Everyone is looking
+at you strange.  The ground is made up of dirt, and the ceiling is very low.  
+Is also smells VERY nasty in here.  As you take a step you step into some borwn
+gooshy stuff.  To the east is the only exit.    
+~
+16 8421384 0
+D3
+You see nothing special.
+~
+~
+0 -1 1609
+S
+#1626
+1~
+You are in an unfinished room.
+~
+16 0 0
+S
+#1627
+1~
+You are in an unfinished room.
+~
+16 0 0
+S
+#1628
+1~
+You are in an unfinished room.
+~
+16 0 0
+S
+#1629
+Central City Zoo - Gift Shop~
+You are in an unfinished room.
+~
+16 0 0
+D0
+You see nothing special.
+~
+~
+0 -1 1601
+S
+$~

@@ -1,0 +1,33 @@
+#4200
+majin Buu lookalike~
+a Buu lookalike~
+a happy Majin sits behind the counter here.
+~
+This plump little majin smiles back at you as you observe him.  He looks very
+much like Fat-Buu and waits to sell you some chocolate armor.    
+~
+253962 0 0 E
+5000 20 -20 30d1000+50000 1d1+0
+0 0
+8 8 1
+BareHandAttack: 13
+NumAttacks: 10
+E
+T 51
+#4201
+chibi-daos chibi majin~
+Chibi-Daos~
+&13The Chibi-Daos sits behind his counter, smiling at you
+~
+Look at it!  It is the Chibi-Daos!  And guess what?  He wants to sell you
+weapons of destruction and maiming.    
+~
+253962 0 0 E
+100000 -30 -20 30d1000+100000 10d10+50
+0 0
+8 8 1
+BareHandAttack: 10
+NumAttacks: 10
+E
+T 54
+$

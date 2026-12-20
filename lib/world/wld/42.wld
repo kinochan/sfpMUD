@@ -1,0 +1,490 @@
+#4200
+&10Kastion Kruise North&00~
+You are in an unfinished room.
+~
+42 0 0
+D0
+You see nothing special.
+~
+~
+0 -1 4201
+D2
+You see nothing special.
+~
+~
+0 -1 379
+S
+#4201
+&10Kastion Kruise North&00~
+You are in an unfinished room.
+~
+42 0 0
+D1
+You see nothing special.
+~
+~
+0 -1 4202
+D2
+You see nothing special.
+~
+~
+0 -1 4200
+S
+#4202
+&10Kastion Kruise&15 and &14Luceid Lane&15 Junction&00~
+You are in an unfinished room.
+~
+42 0 0
+D0
+You see nothing special.
+~
+~
+0 -1 4203
+D3
+You see nothing special.
+~
+~
+0 -1 4201
+S
+#4203
+&14Luceid Lane West&00~
+You are in an unfinished room.
+~
+42 0 0
+D1
+You see nothing special.
+~
+~
+0 -1 4204
+D2
+You see nothing special.
+~
+~
+0 -1 4202
+S
+#4204
+&14Luceid Lane West&00~
+You are in an unfinished room.
+~
+42 0 0
+D1
+You see nothing special.
+~
+~
+0 -1 4205
+D3
+You see nothing special.
+~
+~
+0 -1 4203
+S
+#4205
+&14Luceid Lane West&00~
+You are in an unfinished room.
+~
+42 0 0
+D1
+You see nothing special.
+~
+~
+0 -1 374
+D3
+You see nothing special.
+~
+~
+0 -1 4204
+S
+#4206
+&14Luceid Lane East&00~
+You are in an unfinished room.
+~
+42 0 0
+D1
+You see nothing special.
+~
+~
+0 -1 4207
+D3
+You see nothing special.
+~
+~
+0 -1 374
+S
+#4207
+&14Luceid Lane East&00~
+You are in an unfinished room.
+~
+42 0 0
+D1
+You see nothing special.
+~
+~
+0 -1 4208
+D3
+You see nothing special.
+~
+~
+0 -1 4206
+S
+#4208
+&14Luceid Lane East&00~
+You are in an unfinished room.
+~
+42 0 0
+D2
+You see nothing special.
+~
+~
+0 -1 4209
+D3
+You see nothing special.
+~
+~
+0 -1 4207
+S
+#4209
+&14Luceid Lane&15 and &13Daos Drive&15 Junction&00~
+You are in an unfinished room.
+~
+42 0 0
+D0
+You see nothing special.
+~
+~
+0 -1 4208
+D1
+You see nothing special.
+~
+~
+0 -1 4210
+S
+#4210
+&13Daos Drive North&00~
+You are in an unfinished room.
+~
+42 0 0
+D2
+You see nothing special.
+~
+~
+0 -1 4211
+D3
+You see nothing special.
+~
+~
+0 -1 4209
+S
+#4211
+&13Daos Drive North&00~
+You are in an unfinished room.
+~
+42 0 0
+D0
+You see nothing special.
+~
+~
+0 -1 4210
+D2
+You see nothing special.
+~
+~
+0 -1 4212
+S
+#4212
+&13Daos Drive North&00~
+You are in an unfinished room.
+~
+42 0 0
+D0
+You see nothing special.
+~
+~
+0 -1 4211
+D2
+You see nothing special.
+~
+~
+0 -1 371
+S
+#4213
+&13Daos Drive South&00~
+You are in an unfinished room.
+~
+42 0 0
+D0
+You see nothing special.
+~
+~
+0 -1 371
+D2
+You see nothing special.
+~
+~
+0 -1 4214
+S
+#4214
+&13Daos Drive South&00~
+You are in an unfinished room.
+~
+42 0 0
+D0
+You see nothing special.
+~
+~
+0 -1 4213
+D2
+You see nothing special.
+~
+~
+0 -1 4215
+S
+#4215
+&13Daos Drive South&00~
+You are in an unfinished room.
+~
+42 0 0
+D0
+You see nothing special.
+~
+~
+0 -1 4214
+D3
+You see nothing special.
+~
+~
+0 -1 4216
+S
+#4216
+&12Buu Bulivard&15 and &13Daos Drive&15 Junction&00~
+You are in an unfinished room.
+~
+42 0 0
+D1
+You see nothing special.
+~
+~
+0 -1 4215
+D2
+You see nothing special.
+~
+~
+0 -1 4217
+S
+#4217
+&12Buu Bulivard East&00~
+You are in an unfinished room.
+~
+42 0 0
+D0
+You see nothing special.
+~
+~
+0 -1 4216
+D3
+You see nothing special.
+~
+~
+0 -1 4218
+S
+#4218
+&12Buu Bulivard East&00~
+You are in an unfinished room.
+~
+42 0 0
+D1
+You see nothing special.
+~
+~
+0 -1 4217
+D3
+You see nothing special.
+~
+~
+0 -1 4219
+S
+#4219
+&12Buu Bulivard East&00~
+You are in an unfinished room.
+~
+42 0 0
+D1
+You see nothing special.
+~
+~
+0 -1 4218
+D3
+You see nothing special.
+~
+~
+0 -1 368
+S
+#4220
+&12Buu Bulivard West&00~
+You are in an unfinished room.
+~
+42 0 0
+D1
+You see nothing special.
+~
+~
+0 -1 368
+D3
+You see nothing special.
+~
+~
+0 -1 4221
+S
+#4221
+&12Buu Bulivard West&00~
+You are in an unfinished room.
+~
+42 0 0
+D1
+You see nothing special.
+~
+~
+0 -1 4220
+D3
+You see nothing special.
+~
+~
+0 -1 4222
+S
+#4222
+&12Buu Bulivard West&00~
+You are in an unfinished room.
+~
+42 0 0
+D0
+You see nothing special.
+~
+~
+0 -1 4223
+D1
+You see nothing special.
+~
+~
+0 -1 4221
+S
+#4223
+&12Buu Bulivard&15 and &10Kastion Kruise&15 Junction&00~
+You are in an unfinished room.
+~
+42 0 0
+D2
+You see nothing special.
+~
+~
+0 -1 4222
+D3
+You see nothing special.
+~
+~
+0 -1 4224
+S
+#4224
+&10Kastion Kruise South&00~
+You are in an unfinished room.
+~
+42 0 0
+D0
+You see nothing special.
+~
+~
+0 -1 4225
+D1
+You see nothing special.
+~
+~
+0 -1 4223
+S
+#4225
+&10Kastion Kruise South&00~
+You are in an unfinished room.
+~
+42 0 0
+D0
+You see nothing special.
+~
+~
+0 -1 4226
+D2
+You see nothing special.
+~
+~
+0 -1 4224
+S
+#4226
+&10Kastion Kruise South&00~
+You are in an unfinished room.
+~
+42 0 0
+D0
+You see nothing special.
+~
+~
+0 -1 377
+D2
+You see nothing special.
+~
+~
+0 -1 4225
+S
+#4227
+&15The &03ButterFinger&15 Dojo&00~
+The chocolate road extends right into this room of crispty goodness, The
+&11ButtleFinger&00 Dojo.  The inside structure is made of sweat crunchy stuff
+while the outside is coated with &15chocolate&00 like the road.  Large mats are
+on the floor for safety and the ceiling is high enough for you to fly around
+safetly.    
+~
+42 8388632 0
+D2
+You see nothing special.
+~
+~
+0 -1 360
+S
+#4228
+&15The &14Buu-Buu&15 Armor Shop&00~
+The room here gives off a feeling of happiness and chocolately goodness.  
+Everything in his is made out of chocolate or resembling chocolate.  Armor is
+racked all over the walls and a counter sits to the south end of the room,
+where a Majin sits.    
+~
+42 4120 0
+D0
+You see nothing special.
+~
+~
+0 -1 356
+S
+#4229
+&13The Bubble Gum Bank&00~
+You are in a finely crafted building made exactly out of Bubble Gum...  All of
+it.  Everything in his has the pinkish bubble gum hue to it, including the
+chairs, tables, and pillars that hold up the elegant place.  Teller machine are
+planted into the walls for you to access your bank accounts.    
+~
+42 4120 0
+D2
+You see nothing special.
+~
+~
+0 -1 358
+S
+#4230
+&13Chibi-Daos's Weapon'o'Maiming&00~
+Much like most of the bubble gum buildings in the city, this one is carved out
+of a chunk of bubble gum.  The interior is all pink with the wooden weapon
+racks that stand out.  A bubble is the basic shape of the building, giving the
+inside a bloated look.    
+~
+42 4120 0
+D0
+You see nothing special.
+~
+~
+0 -1 355
+S
+$~
