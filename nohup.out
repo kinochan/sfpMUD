@@ -1,0 +1,6 @@
+./autorun: line 92: 13635 Segmentation fault      bin/circle $FLAGS $PORT >>syslog 2>&1
+Terminated
+Segmentation fault - core dumped
+Bus error - core dumped
+Bus error - core dumped
+Bus error - core dumped

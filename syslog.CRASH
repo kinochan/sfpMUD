@@ -1,0 +1,30 @@
+Dec 19 11:13:27 :: Resetting New Zone (rooms 9000-10099).
+Dec 19 11:13:27 :: Resetting Rome (rooms 10100-12099).
+Dec 19 11:13:27 :: Resetting Ginawa's zone (rooms 12100-12899).
+Dec 19 11:13:27 :: Resetting King Welmar's Castle (rooms 12900-15099).
+Dec 19 11:13:27 :: Resetting Newbie Zone (rooms 15100-18699).
+Dec 19 11:13:27 :: Resetting New Zone (rooms 18700-20099).
+Dec 19 11:13:27 :: Resetting New Zone (rooms 20100-20199).
+Dec 19 11:13:27 :: Resetting New Zone (rooms 20200-23099).
+Dec 19 11:13:27 :: Resetting New Zone (rooms 23100-32699).
+Dec 19 11:13:27 :: Boot db -- DONE.
+Dec 19 11:13:27 :: Signal trapping.
+Dec 19 11:13:27 :: Entering game loop.
+Dec 19 11:13:27 :: No connections.  Going to sleep.
+Dec 19 11:13:37 :: New connection.  Waking up.
+Dec 19 11:13:41 :: Bad PW: Tuskino [10.0.10.38]
+Dec 19 11:13:44 :: Tuskino [10.0.10.38] has connected.
+Dec 19 11:13:45 :: Tuskino un-renting and entering game.
+Dec 19 11:13:45 :: Tuskino (level 1000015) has 0 objects (max 500).
+autorun starting game Sat Dec 19 11:14:01 AM MST 2026
+running bin/circle -q 4897
+Dec 19 11:14:01 :: CircleMUD, version 3.00 beta patchlevel 14 / SFP Version 2.15.8 Beta
+Dec 19 11:14:01 :: DG Scripts Version 0.99 Patch Level 5a    8/98
+Dec 19 11:14:01 :: Quick boot mode -- rent check supressed.
+Dec 19 11:14:01 :: Using lib as data directory.
+Dec 19 11:14:01 :: Running game on port 4897.
+Dec 19 11:14:01 :: Finding player limit.
+Dec 19 11:14:01 :: Setting player limit to 300 using rlimit.
+Dec 19 11:14:01 :: Opening mother connection.
+Dec 19 11:14:01 :: Binding to all IP interfaces on this host.
+SYSERR: bind: Address already in use

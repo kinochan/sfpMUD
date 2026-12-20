@@ -1,0 +1,148 @@
+autoscript killed Sat Dec 19 11:15:01 AM MST 2026
+autorun starting game Sat Dec 19 07:24:34 PM MST 2026
+running bin/circle -q 4897
+Dec 19 19:24:34 :: CircleMUD, version 3.00 beta patchlevel 14 / SFP Version 2.15.8 Beta
+Dec 19 19:24:34 :: DG Scripts Version 0.99 Patch Level 5a    8/98
+Dec 19 19:24:34 :: Quick boot mode -- rent check supressed.
+Dec 19 19:24:34 :: Using lib as data directory.
+Dec 19 19:24:34 :: Running game on port 4897.
+Dec 19 19:24:34 :: Finding player limit.
+Dec 19 19:24:34 :: Setting player limit to 300 using rlimit.
+Dec 19 19:24:34 :: Opening mother connection.
+Dec 19 19:24:34 :: Binding to all IP interfaces on this host.
+Dec 19 19:24:34 :: Boot db -- BEGIN.
+Dec 19 19:24:34 :: Resetting the game time:
+Dec 19 19:24:34 ::    Current Gametime: 15H 22D 5M 1071Y.
+Dec 19 19:24:34 :: Reading news, credits, help, bground, info & motds.
+Dec 19 19:24:34 :: Loading zone table.
+Dec 19 19:24:34 ::    71 zones, 3408 bytes.
+Dec 19 19:24:34 :: Loading triggers and generating index.
+Dec 19 19:24:34 :: Loading rooms.
+Dec 19 19:24:34 ::    3329 rooms, 532640 bytes.
+Dec 19 19:24:34 :: Renumbering rooms.
+Dec 19 19:24:34 :: Checking start rooms.
+Dec 19 19:24:34 :: Loading mobs and generating index.
+Dec 19 19:24:34 ::    760 mobs, 24320 bytes in index, 504640 bytes in prototypes.
+Dec 19 19:24:34 :: Loading objs and generating index.
+Dec 19 19:24:34 ::    1066 objs, 34112 bytes in index, 213200 bytes in prototypes.
+Dec 19 19:24:34 :: Renumbering zone table.
+Dec 19 19:24:34 :: Loading shops.
+Dec 19 19:24:34 :: Loading help entries.
+Dec 19 19:24:34 ::    1476 entries, 35424 bytes.
+Dec 19 19:24:34 :: Generating player index.
+Dec 19 19:24:34 ::    19 players in database.
+Dec 19 19:24:34 :: Loading fight messages.
+Dec 19 19:24:34 :: Loading social messages.
+Dec 19 19:24:34 :: Social table contains 158 socials.
+Dec 19 19:24:34 :: Command info rebuilt, 497 total commands.
+Dec 19 19:24:34 :: Assigning function pointers:
+Dec 19 19:24:34 ::    Mobiles.
+Dec 19 19:24:34 ::    Shopkeepers.
+Dec 19 19:24:34 ::    Objects.
+Dec 19 19:24:34 ::    Rooms.
+Dec 19 19:24:34 ::    Spells.
+Dec 19 19:24:34 :: Assigning spell and skill levels.
+Dec 19 19:24:34 :: Auction system reset.
+Dec 19 19:24:34 :: Sorting command list and spells.
+Dec 19 19:24:34 :: Booting mail system.
+Dec 19 19:24:34 ::    6900 bytes read.
+Dec 19 19:24:34 ::    Mail file read -- 0 messages.
+Dec 19 19:24:34 :: Reading banned site and invalid-name list.
+Dec 19 19:24:34 :: Booting houses.
+Dec 19 19:24:34 :: Resetting Limbo - Internal (rooms 0-99).
+Dec 19 19:24:34 :: Resetting Sand Caves (Memnoch) (rooms 100-199).
+Dec 19 19:24:34 :: Resetting Cave (Sheer) (rooms 200-299).
+Dec 19 19:24:34 :: Resetting Karin's Tower (Kastion) (rooms 300-399).
+Dec 19 19:24:34 :: Resetting Small Saiyan City (Memnoch) (rooms 400-499).
+Dec 19 19:24:34 :: Resetting Frost's Part of Namek (rooms 500-599).
+Dec 19 19:24:34 :: Resetting New Zone (rooms 600-699).
+Dec 19 19:24:34 :: Resetting Backwards Desert (Memnoch) (rooms 700-799).
+Dec 19 19:24:34 :: Resetting Backwards Desert (Memnoch) (rooms 800-899).
+Dec 19 19:24:34 :: Resetting River Island Of Minos (rooms 900-999).
+Dec 19 19:24:34 :: Resetting Earth City (Sheer + Memnoch) (rooms 1000-1099).
+Dec 19 19:24:34 :: Resetting New Zone (rooms 1100-1199).
+Dec 19 19:24:34 :: Resetting God Simplex (rooms 1200-1299).
+Dec 19 19:24:34 :: Resetting Earth City 2 (Sheer + Memnoch) (rooms 1300-1399).
+Dec 19 19:24:34 :: Resetting New Zone (rooms 1400-1499).
+Dec 19 19:24:34 :: Resetting The Straight Path (rooms 1500-1599).
+Dec 19 19:24:34 :: Resetting Newbie Zoo (rooms 1600-1699).
+Dec 19 19:24:34 :: Resetting New Zone (rooms 1700-1799).
+Dec 19 19:24:34 :: Resetting Hospital (rooms 1800-1899).
+Dec 19 19:24:34 :: Resetting New Zone (rooms 1900-1999).
+Dec 19 19:24:34 :: Resetting New Zone (rooms 2000-2099).
+Dec 19 19:24:34 :: Resetting Kino's Zone (rooms 2100-2199).
+Dec 19 19:24:34 :: Resetting Subzero 210 (rooms 2200-2299).
+Dec 19 19:24:34 :: Resetting New Zone (rooms 2300-2399).
+Dec 19 19:24:34 :: Resetting New Zone (rooms 2400-2499).
+Dec 19 19:24:34 :: Resetting The High Tower Of Magic (rooms 2500-2699).
+Dec 19 19:24:34 :: Resetting The High Tower Of Magic II (rooms 2700-2699).
+Dec 19 19:24:34 :: Resetting Northern Midgaard Main City (rooms 2700-3099).
+Dec 19 19:24:34 :: Resetting Southern part of Midgaard (rooms 3100-3199).
+Dec 19 19:24:34 :: Resetting The Three Of Swords (rooms 3200-3399).
+Dec 19 19:24:34 :: Resetting Miden'Nir (rooms 3400-3599).
+Dec 19 19:24:34 :: Resetting The Chessboard of Midgaard (rooms 3600-3699).
+Dec 19 19:24:34 :: Resetting Moria, Levels 1-2 (rooms 3700-4199).
+Dec 19 19:24:34 :: Resetting Moria, Level 3 (rooms 4200-4199).
+Dec 19 19:24:34 :: Resetting New Zone (rooms 4200-4299).
+Dec 19 19:24:34 :: Resetting New Zone (rooms 4300-4499).
+Dec 19 19:24:34 :: Resetting Snake Way/Next Dimension (Kastion) (rooms 4500-4599).
+Dec 19 19:24:34 :: Resetting New Zone (rooms 4600-4699).
+Dec 19 19:24:34 :: Resetting King Kai (rooms 4700-4799).
+Dec 19 19:24:34 :: Resetting Hell, done by Frost (rooms 4800-4899).
+Dec 19 19:24:34 :: Resetting The Great Eastern Desert (rooms 4900-5099).
+Dec 19 19:24:34 :: Resetting Drow City (rooms 5100-5199).
+Dec 19 19:24:34 :: Resetting The City Of Thalos (rooms 5200-5299).
+Dec 19 19:24:34 :: Resetting The Great Pyramid (rooms 5300-5399).
+Dec 19 19:24:34 :: Resetting New Thalos (rooms 5400-5699).
+Dec 19 19:24:34 :: Resetting New Thalos, Continued (rooms 5700-5699).
+Dec 19 19:24:34 :: Resetting New Thalos Wilderness (rooms 5700-5699).
+Dec 19 19:24:34 :: Resetting Haon-Dor, Light Forest (rooms 5700-6099).
+Dec 19 19:24:34 :: Resetting Haon-Dor, Dark Forest (rooms 6100-6199).
+Dec 19 19:24:34 :: Resetting The Orc Enclave (rooms 6200-6299).
+Dec 19 19:24:34 :: Resetting Arachnos (rooms 6300-6399).
+Dec 19 19:24:34 :: Resetting Rand's Tower (rooms 6400-6499).
+Dec 19 19:24:34 :: Resetting The Dwarven Kingdom (rooms 6500-6599).
+Dec 19 19:24:34 :: Resetting The Sewer, First Level (rooms 6600-7099).
+Dec 19 19:24:34 :: Resetting The Second Sewer (rooms 7100-7199).
+Dec 19 19:24:34 :: Resetting The Sewer Maze (rooms 7200-7399).
+Dec 19 19:24:34 :: Resetting The Tunnels In The Sewer (rooms 7400-7399).
+Dec 19 19:24:34 :: Resetting Redferne's Residence (rooms 7400-7999).
+Dec 19 19:24:34 :: Resetting New Zone (rooms 8000-8099).
+Dec 19 19:24:34 :: Resetting New Zone (rooms 8100-8299).
+Dec 19 19:24:34 :: Resetting New Zone (rooms 8300-8999).
+Dec 19 19:24:34 :: Resetting New Zone (rooms 9000-10099).
+Dec 19 19:24:34 :: Resetting Rome (rooms 10100-12099).
+Dec 19 19:24:34 :: Resetting Ginawa's zone (rooms 12100-12899).
+Dec 19 19:24:34 :: Resetting King Welmar's Castle (rooms 12900-15099).
+Dec 19 19:24:34 :: Resetting Newbie Zone (rooms 15100-18699).
+Dec 19 19:24:34 :: Resetting New Zone (rooms 18700-20099).
+Dec 19 19:24:34 :: Resetting New Zone (rooms 20100-20199).
+Dec 19 19:24:34 :: Resetting New Zone (rooms 20200-23099).
+Dec 19 19:24:34 :: Resetting New Zone (rooms 23100-32699).
+Dec 19 19:24:34 :: Boot db -- DONE.
+Dec 19 19:24:34 :: Signal trapping.
+Dec 19 19:24:34 :: Entering game loop.
+Dec 19 19:24:34 :: No connections.  Going to sleep.
+Dec 19 19:24:48 :: New connection.  Waking up.
+Dec 19 19:24:50 :: Losing player: <null>.
+Dec 19 19:24:50 :: No connections.  Going to sleep.
+Dec 19 19:24:55 :: New connection.  Waking up.
+Dec 19 19:25:01 :: Tuskino [10.0.10.19] has connected.
+Dec 19 19:25:02 :: Tuskino retrieving crash-saved items and entering game.
+Dec 19 19:25:02 :: Tuskino (level 1000015) has 0 objects (max 500).
+Dec 19 19:29:52 :: nusage: 1   sockets connected, 1   sockets playing
+Dec 19 19:34:52 :: nusage: 1   sockets connected, 1   sockets playing
+Dec 19 19:39:52 :: nusage: 1   sockets connected, 1   sockets playing
+Dec 19 19:44:52 :: nusage: 1   sockets connected, 1   sockets playing
+Dec 19 19:49:52 :: nusage: 1   sockets connected, 1   sockets playing
+Dec 19 19:54:52 :: nusage: 1   sockets connected, 1   sockets playing
+Dec 19 19:59:52 :: nusage: 1   sockets connected, 1   sockets playing
+Dec 19 20:04:52 :: nusage: 1   sockets connected, 1   sockets playing
+Dec 19 20:09:52 :: nusage: 1   sockets connected, 1   sockets playing
+Dec 19 20:14:52 :: nusage: 1   sockets connected, 1   sockets playing
+Dec 19 20:19:52 :: nusage: 1   sockets connected, 1   sockets playing
+Dec 19 20:24:52 :: nusage: 1   sockets connected, 1   sockets playing
+Dec 19 20:29:52 :: nusage: 1   sockets connected, 1   sockets playing
+Dec 19 20:34:41 :: Tuskino has quit the game.
+Dec 19 20:34:43 :: Losing player: Tuskino.
+Dec 19 20:34:43 :: No connections.  Going to sleep.
