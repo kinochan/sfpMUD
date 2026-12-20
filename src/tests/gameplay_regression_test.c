@@ -1,0 +1,369 @@
+/* macOS, from src/: clang -fsanitize=address,undefined -ffunction-sections -fdata-sections -I. tests/gameplay_regression_test.c act.offensive.c act.comm.c act.informative.c act.other.c -Wl,-dead_strip -o /tmp/gameplay_regression_test && /tmp/gameplay_regression_test */
+#include "conf.h"
+#include "sysdep.h"
+#include "structs.h"
+#include "utils.h"
+#include "comm.h"
+#include "interpreter.h"
+#include "handler.h"
+#include "spells.h"
+#include <assert.h>
+
+char buf[MAX_STRING_LENGTH], arg[MAX_STRING_LENGTH];
+char *OK = "Okay.\r\n";
+static struct room_data room;
+struct room_data *world = &room;
+static struct char_data *target;
+static int damage_result, damage_calls, requested_damage, requested_skill, act_calls, combat_mode;
+static int hit_calls, kill_calls;
+int pk_allowed = 1;
+static char last_act[MAX_STRING_LENGTH], last_speech[MAX_INPUT_LENGTH];
+static char last_message[MAX_STRING_LENGTH];
+
+void basic_mud_log(const char *format, ...) { (void)format; }
+void send_to_char(const char *msg, struct char_data *ch)
+{
+  (void)ch;
+  snprintf(last_message, sizeof(last_message), "%s", msg);
+}
+void hit(struct char_data *ch, struct char_data *victim, int type)
+{ (void)ch; (void)victim; (void)type; hit_calls++; }
+void raw_kill(struct char_data *victim, struct char_data *ch)
+{ (void)victim; (void)ch; kill_calls++; }
+void check_killer(struct char_data *ch, struct char_data *victim)
+{ (void)ch; (void)victim; }
+void act(const char *str, int hide, struct char_data *ch, struct obj_data *obj,
+         const void *vict, int type)
+{
+  (void)hide; (void)ch; (void)obj; (void)type;
+  if (combat_mode && vict)
+    assert(((const struct char_data *)vict)->player.name != NULL);
+  snprintf(last_act, sizeof(last_act), "%s", str);
+  act_calls++;
+}
+void skip_spaces(char **str) { while (**str == ' ') (*str)++; }
+int str_cmp(const char *a, const char *b) { return strcasecmp(a, b); }
+char *one_argument(char *argument, char *first_arg)
+{
+  strcpy(first_arg, argument);
+  return argument + strlen(argument);
+}
+int number(int from, int to)
+{
+  if (from == 1 && to == 101) return 1;
+  if (from == 1 && to == 100) return 100;
+  return from;
+}
+void advance_level(struct char_data *ch) { (void)ch; }
+void affect_total(struct char_data *ch) { (void)ch; }
+void speech_mtrigger(struct char_data *ch, char *text)
+{
+  (void)ch;
+  snprintf(last_speech, sizeof(last_speech), "%s", text);
+}
+void speech_wtrigger(struct char_data *ch, char *text) { (void)ch; (void)text; }
+struct char_data *get_char_room_vis(struct char_data *ch, char *name)
+{
+  (void)ch; (void)name;
+  return target;
+}
+int damage(struct char_data *ch, struct char_data *victim, int amount, int skill)
+{
+  (void)ch;
+  damage_calls++;
+  requested_damage = amount;
+  requested_skill = skill;
+  if (damage_result < 0) {
+    free(victim);
+    target = NULL;
+  }
+  return damage_result;
+}
+
+ACMD(do_kamehame);
+ACMD(do_bigbang);
+ACMD(do_finalflash);
+ACMD(do_choukame);
+ACMD(do_disk);
+ACMD(do_kiblast);
+ACMD(do_masenko);
+ACMD(do_renzo);
+ACMD(do_makanko);
+ACMD(do_kishot);
+ACMD(do_dball);
+ACMD(do_kousen);
+ACMD(do_say);
+ACMD(do_osay);
+ACMD(do_pushup);
+ACMD(do_benchpress);
+ACMD(do_charge);
+ACMD(do_kill);
+ACMD(do_knee);
+ACMD(do_elbow);
+
+static void init_player(struct char_data *ch, struct player_special_data *specials)
+{
+  memset(ch, 0, sizeof(*ch));
+  memset(specials, 0, sizeof(*specials));
+  ch->player_specials = specials;
+  ch->player.name = "Tester";
+  ch->player.chclass = CLASS_saiyan;
+  GET_LEVEL(ch) = 100;
+  GET_UBS(ch) = 40;
+  SET_BIT(PLR_FLAGS(ch), PLR_LARM | PLR_RARM);
+  memset(&room, 0, sizeof(room));
+}
+
+static void test_attacks(void)
+{
+  struct char_data ch;
+  struct player_special_data specials;
+  struct descriptor_data desc = {0};
+  struct attack {
+    void (*command)(struct char_data *, char *, int, int);
+    int skill, cost;
+  } attacks[] = {
+    {do_kamehame, SKILL_KAMEHAME, 100},
+    {do_bigbang, SKILL_BIGBANG, 75},
+    {do_finalflash, SKILL_FINALFLASH, 125},
+    {do_choukame, SKILL_CHOUKAME, 150},
+    {do_disk, SKILL_DISK, 75},
+    {do_kiblast, SKILL_KIBLAST, 300}
+  };
+  struct attack other_attacks[] = {
+    {do_masenko, SKILL_MASENKO, 100},
+    {do_renzo, SKILL_RENZO, 50},
+    {do_makanko, SKILL_MAKANKO, 150},
+    {do_kishot, SKILL_KISHOT, 25},
+    {do_dball, SKILL_DBALL, 200},
+    {do_kousen, SKILL_KOUSEN, 75}
+  };
+  char argument[] = "target";
+  size_t i;
+
+  combat_mode = 1;
+  for (i = 0; i < sizeof(attacks) / sizeof(attacks[0]); i++) {
+    init_player(&ch, &specials);
+    ch.desc = &desc;
+    desc.wait = 0;
+    GET_SKILL(&ch, attacks[i].skill) = 100;
+    GET_MANA(&ch) = attacks[i].cost;
+    target = calloc(1, sizeof(*target));
+    assert(target);
+    target->player.name = "Target";
+    damage_result = -1;
+    damage_calls = act_calls = 0;
+    attacks[i].command(&ch, argument, 0, 0);
+    assert(damage_calls == 1 && target == NULL && act_calls == 0);
+    assert(GET_MANA(&ch) == 0 && desc.wait > 0);
+  }
+
+  init_player(&ch, &specials);
+  GET_SKILL(&ch, SKILL_FINALFLASH) = 100;
+  GET_MANA(&ch) = 124;
+  damage_calls = 0;
+  do_finalflash(&ch, argument, 0, 0);
+  assert(damage_calls == 0 && GET_MANA(&ch) == 124);
+
+  GET_MANA(&ch) = 125;
+  target = calloc(1, sizeof(*target));
+  assert(target);
+  target->player.name = "Target";
+  damage_result = 7;
+  act_calls = 0;
+  do_finalflash(&ch, argument, 0, 0);
+  assert(damage_calls == 1 && GET_MANA(&ch) == 0 && act_calls == 3);
+  assert(strstr(last_act, "[&107&14]") != NULL);
+
+  GET_MANA(&ch) = 125;
+  damage_result = 0;
+  GET_SKILL(&ch, SKILL_FINALFLASH) = 1;
+  act_calls = 0;
+  do_finalflash(&ch, argument, 0, 0);
+  assert(GET_MANA(&ch) == 0 && act_calls == 0 && requested_damage == 0);
+  free(target);
+  target = NULL;
+
+  for (i = 0; i < sizeof(other_attacks) / sizeof(other_attacks[0]); i++) {
+    init_player(&ch, &specials);
+    GET_SKILL(&ch, other_attacks[i].skill) = 100;
+    GET_MANA(&ch) = other_attacks[i].cost - 1;
+    damage_calls = 0;
+    other_attacks[i].command(&ch, argument, 0, 0);
+    assert(damage_calls == 0 && GET_MANA(&ch) == other_attacks[i].cost - 1);
+  }
+  combat_mode = 0;
+}
+
+static void test_speech(void)
+{
+  struct char_data ch;
+  struct player_special_data specials;
+  void (*commands[])(struct char_data *, char *, int, int) = {do_say, do_osay};
+  const char *input[] = {".", "..", "..."};
+  const char *expected[] = {".", "..", "."};
+  size_t i, j;
+
+  init_player(&ch, &specials);
+  for (i = 0; i < sizeof(commands) / sizeof(commands[0]); i++) {
+    for (j = 0; j < sizeof(input) / sizeof(input[0]); j++) {
+      char *text = strdup(input[j]);
+      assert(text);
+      commands[i](&ch, text, 0, 0);
+      assert(strcmp(last_speech, expected[j]) == 0);
+      free(text);
+    }
+  }
+}
+
+static void test_melee_skills(void)
+{
+  struct char_data ch, victim;
+  struct player_special_data specials;
+  struct descriptor_data desc = {0};
+  struct {
+    void (*command)(struct char_data *, char *, int, int);
+    int skill;
+  } skills[] = {{do_knee, SKILL_KNEE}, {do_elbow, SKILL_ELBOW}};
+  size_t i;
+
+  for (i = 0; i < sizeof(skills) / sizeof(skills[0]); i++) {
+    init_player(&ch, &specials);
+    memset(&victim, 0, sizeof(victim));
+    ch.desc = &desc;
+    SET_BIT(PLR_FLAGS(&ch), PLR_LLEG | PLR_RLEG);
+    GET_SKILL(&ch, skills[i].skill) = 100;
+    target = &victim;
+    damage_result = 25;
+    damage_calls = 0;
+    desc.wait = 0;
+    skills[i].command(&ch, "target", 0, 0);
+    assert(damage_calls == 1 && requested_damage > 0 &&
+           requested_skill == skills[i].skill && desc.wait > 0);
+
+    GET_SKILL(&ch, skills[i].skill) = 1;
+    damage_calls = 0;
+    skills[i].command(&ch, "target", 0, 0);
+    assert(damage_calls == 1 && requested_damage == 0 &&
+           requested_skill == skills[i].skill);
+  }
+  target = NULL;
+}
+
+static void test_kill_self(void)
+{
+  struct char_data ch, other;
+  struct player_special_data specials, other_specials;
+  char messages[8][MAX_STRING_LENGTH];
+  int i, j;
+
+  init_player(&ch, &specials);
+  init_player(&other, &other_specials);
+  target = &ch;
+  hit_calls = kill_calls = act_calls = 0;
+  for (i = 0; i < 8; i++) {
+    do_kill(&ch, "self", 0, 0);
+    snprintf(messages[i], sizeof(messages[i]), "%s", last_message);
+    for (j = 0; j < i; j++)
+      assert(strcmp(messages[i], messages[j]) != 0);
+  }
+  do_kill(&ch, "self", 0, 0);
+  assert(strcmp(last_message, messages[0]) == 0);
+  assert(hit_calls == 0 && kill_calls == 0 && act_calls == 0);
+
+  target = &other;
+  do_kill(&other, "me", 0, 0);
+  assert(strcmp(last_message, messages[0]) == 0);
+  GET_LEVEL(&other) = LVL_IMPL;
+  do_kill(&other, "self", 0, 0);
+  assert(strcmp(last_message, messages[1]) == 0 && kill_calls == 0);
+
+  target = &other;
+  GET_POS(&ch) = POS_STANDING;
+  do_kill(&ch, "opponent", 0, 0);
+  assert(hit_calls == 1 && kill_calls == 0);
+  GET_LEVEL(&ch) = LVL_IMPL;
+  do_kill(&ch, "opponent", 0, 0);
+  assert(kill_calls == 1);
+  SET_BIT(MOB_FLAGS(&ch), MOB_ISNPC);
+  target = &ch;
+  do_kill(&ch, "self", 0, 0);
+  assert(strstr(last_message, "You hit yourself") != NULL);
+  target = NULL;
+}
+
+static void test_charge(void)
+{
+  struct char_data ch;
+  struct player_special_data specials;
+
+  init_player(&ch, &specials);
+  GET_MANA(&ch) = GET_MAX_MANA(&ch) = 1000;
+  do_charge(&ch, "low", 0, 0);
+  assert(GET_MANA(&ch) == 900 && AFF_FLAGGED(&ch, AFF_CHARGEL));
+  do_charge(&ch, "high", 0, 0);
+  assert(GET_MANA(&ch) == 700 && AFF_FLAGGED(&ch, AFF_CHARGEH));
+  assert(!AFF_FLAGGED(&ch, AFF_CHARGEL | AFF_CHARGEM));
+  do_charge(&ch, "invert", 0, 0);
+  assert(GET_MANA(&ch) == 1000);
+  assert(!AFF_FLAGGED(&ch, AFF_CHARGEL | AFF_CHARGEM | AFF_CHARGEH));
+  GET_MANA(&ch) = 299;
+  do_charge(&ch, "high", 0, 0);
+  assert(GET_MANA(&ch) == 299);
+  assert(!AFF_FLAGGED(&ch, AFF_CHARGEL | AFF_CHARGEM | AFF_CHARGEH));
+}
+
+static void test_training(void)
+{
+  struct char_data ch;
+  struct player_special_data specials;
+  void (*commands[])(struct char_data *, char *, int, int) = {do_pushup, do_benchpress};
+  const struct { int flag, cost; } levels[] = {
+    {ROOM_GRAV100, 150}, {ROOM_GRAV200, 250},
+    {ROOM_GRAV300, 350}, {ROOM_GRAV400, 450}
+  };
+  size_t i, j;
+
+  for (i = 0; i < sizeof(commands) / sizeof(commands[0]); i++) {
+    for (j = 0; j < sizeof(levels) / sizeof(levels[0]); j++) {
+      init_player(&ch, &specials);
+      room.room_flags = levels[j].flag;
+      GET_MOVE(&ch) = levels[j].cost - 1;
+      commands[i](&ch, "", 0, 0);
+      assert(GET_MOVE(&ch) == levels[j].cost - 1 && GET_EXP(&ch) == 0);
+      GET_MOVE(&ch) = levels[j].cost;
+      commands[i](&ch, "", 0, 0);
+      assert(GET_MOVE(&ch) == 0 && GET_EXP(&ch) > 0);
+    }
+    init_player(&ch, &specials);
+    room.room_flags = ROOM_GRAV100;
+    GET_MOVE(&ch) = 600;
+    commands[i](&ch, "", 0, 0);
+    assert(GET_MOVE(&ch) == 450 && GET_EXP(&ch) > 0);
+
+    init_player(&ch, &specials);
+    GET_MOVE(&ch) = 16;
+    commands[i](&ch, "", 0, 0);
+    assert(GET_MOVE(&ch) == 6 && GET_EXP(&ch) > 0);
+  }
+
+  init_player(&ch, &specials);
+  room.room_flags = ROOM_SPIRIT;
+  GET_MOVE(&ch) = 549;
+  do_benchpress(&ch, "", 0, 0);
+  assert(GET_MOVE(&ch) == 549 && GET_EXP(&ch) == 0);
+  GET_MOVE(&ch) = 550;
+  do_benchpress(&ch, "", 0, 0);
+  assert(GET_MOVE(&ch) == 0 && GET_EXP(&ch) > 0);
+}
+
+int main(void)
+{
+  test_attacks();
+  test_speech();
+  test_melee_skills();
+  test_kill_self();
+  test_training();
+  test_charge();
+  return 0;
+}

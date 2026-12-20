@@ -1,0 +1,2174 @@
+/* ************************************************************************
+*   File: transformation.c                              Part of CircleMUD *
+*  Usage: Added in for Dragon Ball Transformations                        *
+*                                                                         *
+*  All rights reserved.  See license.doc for complete information.        *
+*                                                                         *
+*  Copyright (C) 1993, 94 by the Trustees of the Johns Hopkins University *
+*  CircleMUD is based on DikuMUD, Copyright (C) 1990, 1991.               *
+*  SFP is based on CircleMUD and this file is to seperate the             *
+*  Transformations into a single file to make it easier to modify and add *
+************************************************************************ */
+
+#define __TRANSFORMATION_C__
+
+#include "conf.h"
+#include "sysdep.h"
+
+#include "structs.h"
+#include "utils.h"
+#include "comm.h"
+#include "interpreter.h"
+#include "handler.h"
+#include "db.h"
+#include "spells.h"
+#include "screen.h"
+#include "house.h"
+#include "dg_scripts.h"
+#include "transformation.h"
+#define TIMER_DIVISOR 10000000000LL // You can adjust this value to balance the timer duration
+
+// Function declarations
+ACMD(do_ssj);
+ACMD(do_mystic);
+ACMD(do_boost);
+ACMD(do_snamek);
+ACMD(do_janemba);
+ACMD(do_transform);
+ACMD(do_upgrade);
+ACMD(do_perfection);
+ACMD(do_majinmorph);
+
+int MAX_HIT = 0, MAX_MANA = 0, HITROLL = 0, DAMROLL = 0, DEX = 0, STR = 0, RAGE = 0;
+// SSJ Transformations
+struct transformation_attributes ssj1_attributes = {
+  .flag = PLR_trans1,
+  .max_hit = 2,
+  .max_mana = 2,
+  .hitroll = 5,
+  .damroll = 5,
+  .dex = 0,
+  .str = 0,
+  .rage = 0
+};
+struct transformation_attributes ssj2_attributes = {
+  .flag = PLR_trans2,
+  .max_hit = 3,
+  .max_mana = 3,
+  .hitroll = 10,
+  .damroll = 10,
+  .dex = 0,
+  .str = 0,
+  .rage = 0
+};
+struct transformation_attributes ssj3_attributes = {
+  .flag = PLR_trans3,
+  .max_hit = 2,
+  .max_mana = 2,
+  .hitroll = 15,
+  .damroll = 15,
+  .dex = 0,
+  .str = 0,
+  .rage = 0
+};
+struct transformation_attributes ssjgod_attributes = {
+  .flag = PLR_ssjg,
+  .max_hit = 2,
+  .max_mana = 2,
+  .hitroll = 20,
+  .damroll = 20,
+  .dex = 0,
+  .str = 0,
+  .rage = 0
+};
+struct transformation_attributes ssjBlue_attributes = {
+  .flag = PLR_ssjBlue,
+  .max_hit = 4,
+  .max_mana = 4,
+  .hitroll = 25,
+  .damroll = 25,
+  .dex = 0,
+  .str = 0,
+  .rage = 0
+};
+// Shuman - Boost Attributes
+/*struct transformation_attributes boost1_attributes = {
+	.flag = PLR_trans1,
+	.max_hit = ,
+	.max_mana = ,
+	.hitroll = ,
+	.damroll = ,
+};*/
+int GET_TRANSFORMATION_FLAGS(struct char_data *ch) {
+    if (!IS_NPC(ch) && ch->transformed != TRANSFORMED_NONE) {
+        return ch->transformed;
+    }
+    return TRANSFORMED_NONE;
+}
+void remove_transformation(struct char_data *ch) {
+    // Set the transformation flag to none
+    ch->transformed = TRANSFORMED_NONE;
+
+    // Reset the character's attributes to their original values
+    // You should replace the following lines with the actual code to reset the attributes
+
+	
+    // You can add any other necessary code here to remove the transformation effects
+}
+void update_transformation_timer(struct char_data *ch) {
+    if (ch->transformed == PLR_trans3) {
+        ch->ssj3_timer--;
+        if (ch->ssj3_timer <= 0) {
+            // Handle the end of the SSJ3 transformation here
+            ch->transformed = TRANSFORMED_NONE;
+            ch->ssj3_timer = 0;
+            // Apply any other necessary changes to the character
+        }
+    }
+}
+/*
+void update_transformation_timer(struct char_data *ch) {
+    if (ch->transformed == PLR_trans3) {
+        if (time(NULL) >= ch->ssj3_timer) {
+            send_to_char(ch, "You feel your Super Saiyan 3 transformation fading away...\r\n");
+            remove_transformation(ch);
+            ch->ssj3_timer = 0;
+        }
+    }
+}
+*/
+void perform_ssj3_tick(void) {
+    struct char_data *ch;
+
+    for (ch = character_list; ch; ch = ch->next) {
+        if (!IS_NPC(ch) && (GET_TRANSFORMATION_FLAGS(ch) & PLR_trans3)) {
+            // Check if SSJ3 transformation timer has expired
+            update_transformation_timer(ch);
+            if (time(NULL) >= ch->ssj3_timer) {
+                send_to_char("Your SSJ3 transformation has worn off.\r\n", ch);
+                REMOVE_BIT(PLR_FLAGS(ch), PLR_trans3);
+                ch->transformed = TRANSFORMED_NONE;
+                // Reset the SSJ3 timer
+                ch->ssj3_timer = 0;
+            } else {
+                // Decrease energy over time for SSJ3 transformation
+                GET_MANA(ch) -= 1000; // Changed to 1000
+                if (GET_MANA(ch) <= 0) {
+                    send_to_char("You don't have enough energy to maintain your SSJ3 transformation!\r\n", ch);
+                    REMOVE_BIT(PLR_FLAGS(ch), PLR_trans3);
+                    ch->transformed = TRANSFORMED_NONE;
+                } else {
+                    // Update the power level based on the decrease in mana (ki)
+                    ch->power_level = GET_STR(ch) * 2 + GET_MANA(ch) / 4 * GET_LEVEL(ch) + GET_DAMROLL(ch);
+                }
+			}
+        }
+    }
+}
+
+int get_transformed(struct char_data *ch) {
+    if (PLR_FLAGGED(ch, PLR_ssjBlue))
+		return PLR_ssjBlue;
+	else if (PLR_FLAGGED(ch, PLR_ssjg))
+		return PLR_ssjg;
+	else if (PLR_FLAGGED(ch, PLR_trans6))
+        return PLR_trans6;
+	else if (PLR_FLAGGED(ch, PLR_trans5))
+        return PLR_trans5;
+	else if (PLR_FLAGGED(ch, PLR_trans4))
+        return PLR_trans4;
+    else if (PLR_FLAGGED(ch, PLR_trans3))
+        return PLR_trans3;
+    else if (PLR_FLAGGED(ch, PLR_trans2))
+        return PLR_trans2;
+    else if (PLR_FLAGGED(ch, PLR_trans1))
+        return PLR_trans1;
+    else
+        return 0;
+}
+
+int has_any_transformation_flag(struct char_data *ch) {
+  int flags[] = {PLR_trans1, PLR_trans2, PLR_trans3, PLR_trans4, PLR_trans5, PLR_trans6, PLR_ssjg, PLR_ssjBlue};
+  int num_flags = sizeof(flags) / sizeof(flags[0]);
+
+  for (int i = 0; i < num_flags; i++) {
+    if (PLR_FLAGGED(ch, flags[i])) {
+      return flags[i];
+    }
+  }
+
+  return 0;
+}
+int transformation_requirements_met(struct char_data *ch, int target_flag) {
+  // Here, you can add your transformation requirements
+  if (target_flag == PLR_trans2 && !PLR_FLAGGED(ch, PLR_trans1)) {
+    return 0;
+  }
+ if (target_flag == PLR_trans3 && !PLR_FLAGGED(ch, PLR_trans2)) {
+	return 0;
+}
+ if (target_flag == PLR_ssjg && !PLR_FLAGGED(ch, PLR_trans3)) {
+    return 0;
+}
+ if (target_flag == PLR_ssjBlue && !PLR_FLAGGED(ch, PLR_ssjg)) {
+    return 0;
+}
+  // If no requirements or all requirements met, return 1
+  return 1;
+}
+  struct transformation_attributes *get_transformation_attributes(struct char_data *ch) {
+  int flag = has_any_transformation_flag(ch);
+  if (flag == 0) {
+    return NULL;
+  }
+  switch (flag) {
+    case PLR_trans1:
+      return &ssj1_attributes;
+    case PLR_trans2:
+      return &ssj2_attributes;
+    case PLR_trans3:
+      return &ssj3_attributes;
+    case PLR_ssjg:
+      return &ssjgod_attributes;
+    case PLR_ssjBlue:
+      return &ssjBlue_attributes;
+    default:
+      return NULL;
+  }
+}
+
+ACMD(do_ssj)
+{
+int MAX_MANA = 0, MAX_HIT = 0, HITROLL = 0, DAMROLL = 0, DEX = 0, STR = 0, RAGE = 0;
+int timer = time(NULL) + (long long int)((GET_STR(ch) * 2) + ((GET_MAX_MANA(ch) / 4) * GET_LEVEL(ch)) + GET_DAMROLL(ch)) / TIMER_DIVISOR;
+
+    one_argument(argument, arg);
+    if ((!IS_saiyan(ch)) && (!IS_HALF_BREED(ch)))
+    {
+      act("Your not part saiyan!", TRUE, ch, 0, 0, TO_CHAR);
+      return;
+    }
+else if (!*argument)
+{
+  act("\r\n   &11Super Saiya-jin Forms&00", TRUE, ch, 0, 0, TO_CHAR);
+  act(" &15Stage:   Power Level Required:", TRUE, ch, 0,0, TO_CHAR);
+  act(" &10First  &09- &14100,000&00", TRUE, ch, 0, 0, TO_CHAR);
+  act(" &10Second &09- &14450,000&00", TRUE, ch, 0, 0, TO_CHAR);
+  act(" &10Third  &09- &142,200,000&00", TRUE, ch, 0, 0, TO_CHAR);
+  act(" &10GOD    &09- &1414,150,000&00", TRUE, ch, 0, 0, TO_CHAR);
+  act(" &10Blue   &09- &1446,500,000&00", TRUE, ch, 0, 0, TO_CHAR);
+  act(" &09YOU MUST HAVE RAGE IN ORDER TO TRANSFORM&00", TRUE, ch, 0, 0, TO_CHAR);
+// Show SSJ Form when typing SSJ
+  int current_transformation_flag = has_any_transformation_flag(ch);
+if (current_transformation_flag == PLR_trans1) {
+  act("&11Super Saiya-jin&00", TRUE, ch, 0, 0, TO_CHAR);
+} else if (current_transformation_flag == PLR_trans2) {
+  act("&11Super Saiya-jin 2&00", TRUE, ch, 0, 0, TO_CHAR);
+} else if (current_transformation_flag == PLR_trans3) {
+  act("&11Super Saiya-jin 3&00", TRUE, ch, 0, 0, TO_CHAR);
+} else if (current_transformation_flag == PLR_ssjg) {
+  act("&11Super Saiya-jin&00 &09GOD&00", TRUE, ch, 0, 0, TO_CHAR);
+} else if (current_transformation_flag == PLR_ssjBlue) {
+  act("&11Super Saiya-jin&00 &10BLUE&00", TRUE, ch, 0, 0, TO_CHAR);
+} else {
+  act("&11You have not achieved any Super Saiya-jin form.&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+}
+ // Oozaru checks - cannot transform while in oozaru form
+  if (PRF_FLAGGED(ch, PRF_OOZARU)) {
+    act("&15You can't transform into a Super Saiyan while in Oozaru form!&00", TRUE, ch, 0, 0, TO_CHAR);
+    return;
+  }
+
+/*------------------  Checks to see if already in that stage if ssj   -----------------*/
+
+if (!str_cmp(arg,"second") && !PLR_FLAGGED(ch, PLR_trans1)) {
+  act("&15You can't go straight to that form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+if (!str_cmp(arg,"third") && !PLR_FLAGGED(ch, PLR_trans2)) {
+  act("&15You can't go straight to that form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+if (!str_cmp(arg,"god") && !PLR_FLAGGED(ch, PLR_trans3)) {
+  act("&15You can't go straight to that form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+if (!str_cmp(arg,"blue") && !PLR_FLAGGED(ch, PLR_ssjg)) {
+  act("&15You can't go straight to that form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+// Reverting 2.0---------------------
+struct ssj_revert_data {
+  int flag;
+  int max_hit;
+  int max_mana;
+  int hitroll;
+  int damroll;
+  int dex;
+  int str;
+  int rage;
+};
+
+const struct ssj_revert_data ssj_revert_table[] = {
+  { PLR_ssjBlue, 4, 4, 25, 25, 0, 0, 0 },
+  { PLR_ssjg, 2, 2, 20, 20, 0, 0, 0 },
+  { PLR_trans3, 2, 2, 15, 15, 0, 0, 0 },
+  { PLR_trans2, 3, 3, 10, 10, 0, 0, 0 },
+  { PLR_trans1, 2, 2, 5, 5, 0, 0, 0 }
+};
+  if (!str_cmp(arg,"revert")) {
+    // Revert from transformation
+    for (int i = 0; i < sizeof(ssj_revert_table) / sizeof(ssj_revert_table[0]); i++) {
+      if (PLR_FLAGGED(ch, ssj_revert_table[i].flag)) {
+        REMOVE_BIT(PLR_FLAGS(ch), ssj_revert_table[i].flag);
+        MAX_HIT = number(ssj_revert_table[i].max_hit, ssj_revert_table[i].max_hit);
+        MAX_MANA = number(ssj_revert_table[i].max_mana, ssj_revert_table[i].max_mana);
+        HITROLL = number(ssj_revert_table[i].hitroll, ssj_revert_table[i].hitroll);
+        DAMROLL = number(ssj_revert_table[i].damroll, ssj_revert_table[i].damroll);
+		DEX = number(ssj_revert_table[i].dex, ssj_revert_table[i].dex);
+        STR = number(ssj_revert_table[i].str, ssj_revert_table[i].str);
+		RAGE = number(ssj_revert_table[i].rage, ssj_revert_table[i].rage);
+		GET_MAX_HIT(ch) = GET_MAX_HIT(ch) / MAX_HIT;
+        GET_MAX_MANA(ch) = GET_MAX_MANA(ch) / MAX_MANA;
+        GET_HITROLL(ch) = GET_HITROLL(ch) - HITROLL;
+        GET_DAMROLL(ch) = GET_DAMROLL(ch) - DAMROLL;
+		GET_DEX(ch) = GET_DEX(ch) - DEX;
+		GET_STR(ch) = GET_STR(ch) - STR;
+		GET_RAGE(ch) = GET_RAGE(ch) - RAGE;
+//sprintf(buf, "$15%s takes a deep breath and exhales slowly as they power down and some of their rage subsides as they drop back a transform\r\n");
+//act(buf, TRUE, ch, 0, 0, TO_ROOM);
+act("&15You take a deep breath and exhales slowly as you power down and some of your rage subsides as you revert to an eariler form&00\r\n", TRUE, ch, 0, 0, TO_CHAR);
+return;
+      }
+    }
+   act("You are not transformed!", TRUE, ch, 0, 0, TO_CHAR);
+    return;
+  }
+/*------------------   Super Saiyan Transfomrations -----------------------------------*/
+void transform(struct char_data *ch, int level, int max_hit, int max_mana, int damroll, int hitroll, int dex, int str, int rage, int max_powerlevel) {
+  char *name;
+  int flag;
+  // Check if the character is a half-breed and trying to go past SSJ 3
+  if (IS_HALF_BREED(ch) && level > 3) {
+    send_to_char("&15You can't go past &11Super Saiya-jin 3&00\r\n", ch);
+    return;
+  }
+  if (IS_HALF_BREED(ch) && PRF_FLAGGED(ch, PRF_MYSTIC) && PLR_FLAGGED(ch, PLR_trans2)) {
+   send_to_char("&15You can't go past &11Super Saiya-jin 2 &15while in &10Mystic &15form! You'll blow up the damn world!", ch);
+  return;
+}
+  // Check if the transformation requirements are met
+  int active_flag = has_any_transformation_flag(ch);
+  if (active_flag && !transformation_requirements_met(ch, flag)) {
+    sprintf(buf, "&15You cannot attain the form of %s due to unmet transformation requirements.&00", name);
+    send_to_char(buf, ch);
+    return;
+  }
+
+  // Remove previous transformation flag if any
+  int prev_flag = has_any_transformation_flag(ch);
+  if (prev_flag) {
+// Remove all previous buffs
+struct transformation_attributes *get_transformation_attributes(struct char_data *ch);
+struct transformation_attributes *attributes = get_transformation_attributes(ch);
+if (attributes != NULL) {
+  GET_MAX_HIT(ch) /= attributes->max_hit;
+  GET_MAX_MANA(ch) /= attributes->max_mana;
+  GET_HITROLL(ch) -= attributes->hitroll;
+  GET_DAMROLL(ch) -= attributes->damroll;
+  GET_DEX(ch) -= attributes->dex;
+  GET_STR(ch) -= attributes->str;
+  GET_RAGE(ch) -= attributes->rage;
+    // Remove transformation flag 
+   REMOVE_BIT(PLR_FLAGS(ch), prev_flag);
+  }
+}
+  switch (level) {
+    case 1:
+      name = "&11Super Saiya-jin&00";
+      flag = PLR_trans1;
+      break;
+    case 2:
+      name = "&11Super Saiya-jin 2&00";
+      flag = PLR_trans2;
+      break;    
+      case 3:
+      name = "&11Super Saiya-jin 3&00";
+      flag = PLR_trans3;
+      break;
+    case 4:
+      name = "&11Super Saiya-jin &09GOD&00";
+      flag = PLR_ssjg;
+      break;
+    case 5:
+      name = "&11Super Saiya-jin&12 Blue&00";
+      flag = PLR_ssjBlue;
+      break;
+    default:
+      send_to_char("&15Invalid transformation level.&00\r\n", ch);
+      return;
+  }
+  // Check if the player already has the desired transformation
+  if (PLR_FLAGGED(ch, flag)) {
+    sprintf(buf, "&15You already have the power of %s.&00", name);
+    send_to_char(buf, ch);
+    return;
+  }
+int power_level = ((GET_STR(ch) * 2) + ((GET_MANA(ch) / 4) * GET_LEVEL(ch)) + GET_DAMROLL(ch));
+if (power_level < max_powerlevel) {
+    sprintf(buf, "&15You do not have the power to attain that form of %s.&00\r\n", name);
+    send_to_char(buf, ch);
+
+    // Add debug information
+	/*sprintf(buf, "&15Debug: Your power level: %u, Required power level: %u&00", power_level, max_powerlevel);
+    send_to_char(buf, ch);*/
+
+    return;
+}
+  if (GET_RAGE(ch) < rage) {
+sprintf(buf, "&15You don't have the &09RAGE&15 to go %s!&00", name);
+        send_to_char(buf, ch);
+    return;
+  }
+
+  SET_BIT(PLR_FLAGS(ch), flag);
+
+  GET_MAX_HIT(ch) *= max_hit;
+  GET_MAX_MANA(ch) *= max_mana;
+  GET_HITROLL(ch) += hitroll;
+  GET_DAMROLL(ch) += damroll;
+  GET_DEX(ch) += dex;
+
+sprintf(buf, "&09%s&15 begins to transform into %s!&00\r\n", GET_NAME(ch), name);
+        send_to_room(buf, ch->in_room);
+
+sprintf(buf, "&15You begin to transform into %s!&00\r\n", name);
+        send_to_char(buf, ch);
+
+sprintf(buf, "&15The &10earth &12trembles &15and &12shakes&15 as someone transforms into %s!&00\r\n", name);
+        send_to_all(buf);
+// Debug Code
+/*sprintf(buf, "Calculated power level: %u, Required power level: %d", power_level, max_powerlevel);
+send_to_char(buf, ch);*/
+// End Debug Code
+}
+// level, max_hit, max_mana, damroll, hitroll, dex, str, rage, max_powerlevel
+if (!str_cmp(arg, "first")) {
+  transform(ch, 1, 2, 2, 5, 5, 0, 0, 40, 100000);
+  }
+    else if
+(!str_cmp(arg, "second")) {
+transform(ch, 2, 3, 3, 10, 10, 0, 0, 50, 450000);
+        }
+            else if
+(!str_cmp(arg, "third")) {
+transform(ch, 3, 2, 2, 15, 15, 0, 0, 60, 2200000);
+ch->ssj3_timer = timer;
+// Add the debug message for SSJ3 transformation here
+    char buf[MAX_STRING_LENGTH];
+    sprintf(buf, "DEBUG: SSJ3 timer started. Timer value: %lld seconds.\r\n", (long long int)(ch->ssj3_timer - time(NULL)));
+    send_to_char(buf, ch);
+            }
+                else if
+(!str_cmp(arg, "god")) {
+transform(ch, 4, 2, 2, 20, 20, 0, 0, 70, 14150000);
+                }
+			else if
+(!str_cmp(arg, "blue")) {
+transform(ch, 5, 4, 4, 25, 25, 0, 0, 80, 46500000);
+                    }
+};
+// End SSJ Transfomration
+// Begin MYSTIC Transformation
+ACMD(do_mystic)
+{
+
+  int MAX_MANA = 0, MAX_HIT = 0, MAX_MOVE = 0;
+
+    one_argument(argument, arg);
+
+   if (!*argument)
+    {
+act("\r\n&14   Mystic Form &00", TRUE, ch, 0, 0, TO_CHAR);
+act(" &15Stage:  Power Level Required:&00 ", TRUE, ch, 0, 0, TO_CHAR);
+act(" &10Powerup  &09-  &14100,000,000&00 &00", TRUE, ch, 0, 0, TO_CHAR);
+act("\r\n&12You Can Now Revert From Mystic Form.  Syntax: Mystic Revert&00\r\n", TRUE, ch, 0, 0, TO_CHAR);
+return;
+}
+
+/*------------------        Oozaru checks, no SSj in oozaru           -----------------*/
+
+if (!str_cmp(arg,"powerup") && PRF_FLAGGED(ch, PRF_OOZARU)) {
+  act("&15You can't go &14Mystic&15 while in oozaru form!!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+/*------------------Revert--------------*/
+
+  if (!str_cmp(arg,"revert") && PRF_FLAGGED(ch, PRF_MYSTIC)) {
+     REMOVE_BIT(PRF_FLAGS(ch), PRF_MYSTIC);
+
+  MAX_HIT = number(10, 10);
+  MAX_MANA = number(10, 10);
+  MAX_MOVE = number(10, 10);
+
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) / MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) / MAX_MANA;
+  GET_MAX_MOVE(ch) = GET_MAX_MOVE(ch) / MAX_MOVE;
+
+  act("&15$n reverts from &14Mystic&15 form.&00", TRUE, ch, 0, 0, TO_ROOM);
+  act("&15You revert from &14Mystic&15 form.&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+/*-------------------------------------------------------------------------------------*/
+/*------------------------------------ Mystic -----------------------------------------*/
+/*-------------------------------------------------------------------------------------*/
+
+if (!str_cmp(arg,"powerup") && PRF_FLAGGED(ch, PRF_MYSTIC)) {
+  act("&15Your already in &14Mystic&15 form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+if (!str_cmp(arg,"powerup") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch)<= 100000000) {
+  act("&15You do not have the power to attain &14Mystic&15 form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+if (!str_cmp(arg,"powerup") && IS_saiyan(ch) || IS_HALF_BREED(ch) && PLR_FLAGGED(ch, PLR_trans1)) {
+ act("&15What do you want to do, blow up the universe?!  You can't go &14Mystic&15 in &11SSJ&15 form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+
+  }
+
+if (!str_cmp(arg,"powerup") && IS_saiyan(ch) || IS_HALF_BREED(ch) && PLR_FLAGGED(ch, PLR_trans1)) {
+  act("&15What do you want to do, blow up the universe?!  You can't go &14Mystic&15 while transformed!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+ if (!str_cmp(arg,"powerup") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch)>= 100000000) {
+     SET_BIT(PRF_FLAGS(ch), PRF_MYSTIC);
+
+  MAX_HIT = number(10, 10);
+  MAX_MANA = number(10, 10);
+  MAX_MOVE = number(10, 10);
+
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) * MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) * MAX_MANA;
+  GET_MAX_MOVE(ch) = GET_MAX_MOVE(ch) * MAX_MOVE;
+
+  act("&12$n&15 begins &13growling&15 as $s body starts &09glowing&00 &12blue&15. $n screams out as $e transforms.  $s eyes glaze over, as &12blue&15 energy bursts out from the ground, blinding you and everyone near you momentarily.  &12$n&15 has achieved &14Mystic&15 form!&00", TRUE, ch, 0, 0, TO_ROOM);
+
+  act("&15You begin &13growling&15 as your body starts &09glowing&00 &12blue&15. You scream out as you transform.  Your eyes glaze over, as &12blue&15 energy burst out from the ground, blinding everyone near you momentarily. You have achieved &14Mystic&15 form!&00", TRUE, ch, 0, 0, TO_CHAR);
+
+return;
+  }
+
+
+}
+// END MYSTIC Transformation
+// Begin Human Transformation
+const char *get_transformation_info(struct char_data *ch) {
+    int transformed_flag = get_transformed(ch);
+    static char buf[MAX_STRING_LENGTH];
+
+    if (transformed_flag != 0) {
+        snprintf(buf, sizeof(buf), "&11Current Transformation: %s&00\r\n",
+                 class_transformation_name(transformed_flag, GET_CLASS(ch)));
+    } else {
+        snprintf(buf, sizeof(buf), "&11You are not transformed.&00\r\n");
+    }
+
+    return buf;
+}
+
+ACMD(do_boost)
+{
+ int MAX_MANA = 0, MAX_HIT = 0, HITROLL = 0, DAMROLL = 0;
+    
+    one_argument(argument, arg);
+    if (IS_Namek(ch) || IS_saiyan(ch) || IS_HALF_BREED(ch) || IS_BIODROID(ch) || IS_ANDROID(ch) || IS_MAJIN(ch) || IS_icer(ch))
+    {
+      act("You cannot achieve a boost as you have a transformation!", TRUE, ch, 0, 0, TO_CHAR);
+      return;
+    } 
+   else if (!*argument)
+    { 
+act("\r\n&11    Boost Forms&00&00", TRUE, ch, 0, 0, TO_CHAR);
+act(" &15Stage:     Power Level Required:&00", TRUE, ch, 0, 0, TO_CHAR);
+act(" &10First   &09-  &14800,000&00", TRUE, ch, 0, 0, TO_CHAR);
+act(" &10Second  &09-  &144,000,000&00", TRUE, ch, 0, 0, TO_CHAR);
+act(" &10Third   &09-  &1412,000,000&00", TRUE, ch, 0, 0, TO_CHAR);
+act(" &10Fourth  &09-  &1450,000,000&00\r\n", TRUE, ch, 0, 0, TO_CHAR);
+// Show current transformtion
+ int current_transformation_flag = has_any_transformation_flag(ch);
+if (current_transformation_flag == PLR_trans4) {
+  act("&14Unlocked Boost Level 4&00", TRUE, ch, 0, 0, TO_CHAR);
+} else if (current_transformation_flag == PLR_trans3) {
+  act("&14Unlocked Boost Level 3&00", TRUE, ch, 0, 0, TO_CHAR);
+} else if (current_transformation_flag == PLR_trans2) {
+  act("&14Unlocked Boost Level 2&00", TRUE, ch, 0, 0, TO_CHAR);
+} else if (current_transformation_flag == PLR_trans1) {
+  act("&14Unlocked Boost Level 1&00", TRUE, ch, 0, 0, TO_CHAR);
+} else {
+  act("&15You have not achieved any unlocked potential&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+}     
+
+/*------------------  Checks to see if already in that stage     -----------------*/
+
+ if (!str_cmp(arg,"second") && !PLR_FLAGGED(ch, PLR_trans1)) {
+  act("&15You can't go straight to that boost!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+ if (!str_cmp(arg, "third") && !PLR_FLAGGED(ch, PLR_trans1)) {
+  act("&15You can't go straight to that boost!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+ if (!str_cmp(arg, "fourth") && !PLR_FLAGGED(ch, PLR_trans1)) {
+  act("&15You can't go straight to that boost!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+/*--------------------------------------------------------------------------------*/
+
+/*-------------------------------------------------------------------------------------------*/
+/*--------------------------------------  boost 1 ------------------------------------------*/
+/*-------------------------------------------------------------------------------------------*/
+
+ if (!str_cmp(arg,"first") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch) < 800000) {
+  act("&15You don't have the power to attain that boost!", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+}
+
+
+if (!str_cmp(arg,"first") && PLR_FLAGGED(ch, PLR_trans1)) {
+  act("&15Your already have that boost!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+if (!str_cmp(arg,"first") && PRF_FLAGGED(ch, PRF_MYSTIC)) {
+ act("&15What do you want to do, blow up the universe?!  You can't transform while in &14Mystic&15 form!&00", TRUE, ch,0, 0, TO_CHAR);  
+ return;
+ }
+
+ if (!str_cmp(arg,"first") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch)>= 800000) {
+     SET_BIT(PLR_FLAGS(ch), PLR_trans1);
+
+  MAX_HIT = number(2, 2);
+  MAX_MANA = number(2, 2);
+  HITROLL = number(1, 1); 
+  DAMROLL = number(1, 1); 
+
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) * MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) * MAX_MANA;
+  GET_HITROLL(ch) = GET_HITROLL(ch) + HITROLL;  
+  GET_DAMROLL(ch) = GET_DAMROLL(ch) + DAMROLL;  
+  
+
+  act("&15You begin growling, as a bright &00&07W&15h&00&07i&15t&00&07e&15 aura &09envelops&15 your body.  After a moment, you &09SCREAM&15 out in pain, as your eyes glaze over &09r&00&01e&09d&15.  &00&07W&15h&00&07i&15t&00&07e&15 &14ki&15 surrounds the area, temporary blinding everyone around you.  After everything settles, you notice that you have achieved your first &14b&00&06o&14o&00&06s&14t&15!&00", TRUE, ch, 0, 0, TO_CHAR);
+
+  act("&15$n begins growling, as a bright &00&07W&15h&00&07i&15t&00&07e&15 aura &09envelops&15 $s body.  After a moment, $n &09SCREAM&15 out in pain, as $s eyes glaze over &09r&00&01e&09d&15.  &00&07W&15h&00&07i&15t&00&07e&15 &14ki&15 surrounds the area, temporary blinding you.  After everything settles, $n notices that $e have achieved $s first &14b&00&06o&14o&00&06s&14t&15!&00&00", TRUE, ch, 0, 0, TO_ROOM);
+
+  return;
+  }
+
+/*-------------------------------------------------------------------------------------------*/
+/*------------------------------------- boost 2 --------------------------------------------*/
+/*-------------------------------------------------------------------------------------------*/
+
+  if (!str_cmp(arg,"second") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch) < 4000000) {
+  act("&15You don't have the power to attain that boost!", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+}
+if (!str_cmp(arg,"second") && PLR_FLAGGED(ch, PLR_trans2)) {
+  act("&15Your already have that boost!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+  if (!str_cmp(arg,"second") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch) >= 4000000) {
+    SET_BIT(PLR_FLAGS(ch), PLR_trans2);
+
+  MAX_HIT = number(2, 2);
+  MAX_MANA = number(2, 2);
+  HITROLL = number(2, 2);  
+  DAMROLL = number(2, 2);  
+
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) * MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) * MAX_MANA;
+  GET_HITROLL(ch) = GET_HITROLL(ch) + HITROLL;  
+  GET_DAMROLL(ch) = GET_DAMROLL(ch) + DAMROLL;  
+
+
+  act("&15You begin growling, as a bright &00&07W&15h&00&07i&15t&00&07e&15 aura &09envelops&15 your body.  After a moment, you &09SCREAM&15 out in pain, as your eyes glaze over &09r&00&01e&09d&15.  &00&07W&15h&00&07i&15t&00&07e&15 &14ki&15 surrounds the area, temporary blinding everyone around you.  After everything settles, you notice that you have achieved your second &14b&00&06o&14o&00&06s&14t&15!&00", TRUE, ch, 0, 0, TO_CHAR);
+
+  act("&15$n begins growling, as a bright &00&07W&15h&00&07i&15t&00&07e&15 aura &09envelops&15 $s body.  After a moment, $n &09SCREAM&15 out in pain, as $s eyes glaze over &09r&00&01e&09d&15.  &00&07W&15h&00&07i&15t&00&07e&15 &14ki&15 surrounds the area, temporary blinding you.  After everything settles, $n notices that $e have achieved $s second &14b&00&06o&14o&00&06s&14t&15!&00&00", TRUE, ch, 0, 0, TO_ROOM);
+  return;
+  }
+
+/*-------------------------------------------------------------------------------------------*/
+/*------------------------------------- boost 3 --------------------------------------------*/
+/*-------------------------------------------------------------------------------------------*/
+
+  if (!str_cmp(arg,"third") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch) < 12000000) {
+  act("&15You don't have the power to attain that boost!", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+}
+if (!str_cmp(arg,"third") && PLR_FLAGGED(ch, PLR_trans3)) {
+  act("&15Your already have that boost!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+  if (!str_cmp(arg,"third") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch) >= 12000000) {
+    SET_BIT(PLR_FLAGS(ch), PLR_trans3);
+
+  MAX_HIT = number(2, 2);
+  MAX_MANA = number(2, 2);
+  HITROLL = number(3, 3);  
+  DAMROLL = number(3, 3);  
+
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) * MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) * MAX_MANA;
+  GET_HITROLL(ch) = GET_HITROLL(ch) + HITROLL;  
+  GET_DAMROLL(ch) = GET_DAMROLL(ch) + DAMROLL;  
+
+  act("&15You begin growling, as a bright &00&07W&15h&00&07i&15t&00&07e&15 aura &09envelops&15 your body.  After a moment, you &09SCREAM&15 out in pain, as your eyes glaze over &09r&00&01e&09d&15.  &00&07W&15h&00&07i&15t&00&07e&15 &14ki&15 surrounds the area, temporary blinding everyone around you.  After everything settles, you notice that you have achieved your third &14b&00&06o&14o&00&06s&14t&15!&00", TRUE, ch, 0, 0, TO_CHAR);
+
+  act("&15$n begins growling, as a bright &00&07W&15h&00&07i&15t&00&07e&15 aura &09envelops&15 $s body.  After a moment, $n &09SCREAM&15 out in pain, as $s eyes glaze over &09r&00&01e&09d&15.  &00&07W&15h&00&07i&15t&00&07e&15 &14ki&15 surrounds the area, temporary blinding you.  After everything settles, $n notices that $e have achieved $s third &14b&00&06o&14o&00&06s&14t&15!&00&00", TRUE, ch, 0, 0, TO_ROOM);
+  return;
+  }
+
+/*-------------------------------------------------------------------------------------------*/
+/*------------------------------------- boost 4 --------------------------------------------*/
+/*-------------------------------------------------------------------------------------------*/
+
+  if (!str_cmp(arg,"fourth") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch) < 50000000) {
+  act("&15You don't have the power to attain that boost!", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+}
+if (!str_cmp(arg,"fourth") && PLR_FLAGGED(ch, PLR_trans4)) {
+  act("&15Your already have that boost!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+  if (!str_cmp(arg,"fourth") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch) >= 50000000) {
+    SET_BIT(PLR_FLAGS(ch), PLR_trans4);
+
+  MAX_HIT = number(2, 2);
+  MAX_MANA = number(2, 2);
+  HITROLL = number(4, 4);  
+  DAMROLL = number(4, 4);  
+
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) * MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) * MAX_MANA;
+  GET_HITROLL(ch) = GET_HITROLL(ch) + HITROLL;  
+  GET_DAMROLL(ch) = GET_DAMROLL(ch) + DAMROLL;  
+
+
+  act("&15You begin growling, as a bright &00&07W&15h&00&07i&15t&00&07e&15 aura &09envelops&15 your body.  After a moment, you &09SCREAM&15 out in pain, as your eyes glaze over &09r&00&01e&09d&15.  &00&07W&15h&00&07i&15t&00&07e&15 &14ki&15 surrounds the area, temporary blinding everyone around you.  After everything settles, you notice that you have achieved your final &14b&00&06o&14o&00&06s&14t&15!&00", TRUE, ch, 0, 0, TO_CHAR);
+
+  act("&15$n begins growling, as a bright &00&07W&15h&00&07i&15t&00&07e&15 aura &09envelops&15 $s body.  After a moment, $n &09SCREAM&15 out in pain, as $s eyes glaze over &09r&00&01e&09d&15.  &00&07W&15h&00&07i&15t&00&07e&15 &14ki&15 surrounds the area, temporary blinding you.  After everything settles, $n notices that $e have achieved $s final &14b&00&06o&14o&00&06s&14t&15!&00&00", TRUE, ch, 0, 0, TO_ROOM);
+  return;
+  }
+
+
+/*----------------------------------- Reverting ----------------------------------------*/
+  else if (!str_cmp(arg,"revert") && PLR_FLAGGED(ch, PLR_trans4)) {
+  REMOVE_BIT(PLR_FLAGS(ch), PLR_trans4);
+  REMOVE_BIT(PLR_FLAGS(ch), PLR_trans3);
+  REMOVE_BIT(PLR_FLAGS(ch), PLR_trans2);
+  REMOVE_BIT(PLR_FLAGS(ch), PLR_trans1);
+
+  MAX_HIT = number(16, 16);
+  MAX_MANA = number(16, 16);
+  HITROLL = number(10, 10);  
+  DAMROLL = number(10, 10);  
+
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) / MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) / MAX_MANA;
+  GET_HITROLL(ch) = GET_HITROLL(ch) - HITROLL;  
+  GET_DAMROLL(ch) = GET_DAMROLL(ch) - DAMROLL;  
+
+  act("&15You feel yourself weakening as you return to the normal form.&00", TRUE, ch, 0, 0, TO_CHAR);
+
+  act("&09$n&15 returns to their normal form.&00", TRUE, ch, 0, 0, TO_ROOM);
+  return;
+  }
+
+  else if (!str_cmp(arg,"revert") && PLR_FLAGGED(ch, PLR_trans3) && 
+!PLR_FLAGGED(ch, PLR_trans4)) {
+  REMOVE_BIT(PLR_FLAGS(ch), PLR_trans3);
+  REMOVE_BIT(PLR_FLAGS(ch), PLR_trans2);
+  REMOVE_BIT(PLR_FLAGS(ch), PLR_trans1);
+
+  MAX_HIT = number(8, 8);
+  MAX_MANA = number(8, 8);
+  HITROLL = number(6, 6);  
+  DAMROLL = number(6, 6);  
+
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) / MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) / MAX_MANA;
+  GET_HITROLL(ch) = GET_HITROLL(ch) - HITROLL;  
+  GET_DAMROLL(ch) = GET_DAMROLL(ch) - DAMROLL;  
+
+  act("&15You feel yourself weakening as you return to the normal form.&00", TRUE, ch, 0, 0, TO_CHAR);
+
+  act("&09$n&15 returns to their normal form.&00", TRUE, ch, 0, 0, TO_ROOM);
+  return;
+  }
+
+  else if (!str_cmp(arg,"revert") && PLR_FLAGGED(ch, PLR_trans2) && !PLR_FLAGGED(ch, PLR_trans3)) {
+  REMOVE_BIT(PLR_FLAGS(ch), PLR_trans2);
+  REMOVE_BIT(PLR_FLAGS(ch), PLR_trans1);
+
+  MAX_HIT = number(4, 4);
+  MAX_MANA = number(4, 4);
+  HITROLL = number(3, 3);  
+  DAMROLL = number(3, 3);  
+
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) / MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) / MAX_MANA;
+  GET_HITROLL(ch) = GET_HITROLL(ch) - HITROLL;  
+  GET_DAMROLL(ch) = GET_DAMROLL(ch) - DAMROLL;  
+
+  act("&15You feel yourself weakening as you return to the normal form.&00", TRUE, ch, 0, 0, TO_CHAR);
+
+  act("&09$n&15 returns to their normal form.&00", TRUE, ch, 0, 0, TO_ROOM);
+  return;
+  }
+  else if (!str_cmp(arg,"revert") && (PLR_FLAGGED(ch, PLR_trans1) && !PLR_FLAGGED(ch, PLR_trans2))) {
+    REMOVE_BIT(PLR_FLAGS(ch), PLR_trans1);
+
+  MAX_HIT = number(2, 2);
+  MAX_MANA = number(2, 2);
+  HITROLL = number(1, 1);  
+  DAMROLL = number(1, 1);  
+
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) / MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) / MAX_MANA;
+  GET_HITROLL(ch) = GET_HITROLL(ch) - HITROLL;  
+  GET_DAMROLL(ch) = GET_DAMROLL(ch) - DAMROLL;  
+
+  act("&15You feel yourself weakening as you return to the normal form.&00", TRUE, ch, 0, 0, TO_CHAR);
+
+  act("&09$n&15 returns to their normal form.&00", TRUE, ch, 0, 0, TO_ROOM);
+  return;
+  }
+} 
+// End Human Transformation
+// Begin Super Namek Transfomration
+ACMD(do_snamek)
+{
+ int MAX_MANA = 0, MAX_HIT = 0, HITROLL = 0, DAMROLL = 0;
+    
+    one_argument(argument, arg);
+    if (!IS_Namek(ch))
+    {
+      act("Your not a namek!", TRUE, ch, 0, 0, TO_CHAR);
+      return;
+    } 
+   else if (!*argument && IS_Namek(ch))
+    { 
+act("\r\n&12     Namek Forms&00", TRUE, ch, 0, 0, TO_CHAR);
+act(" &15Stage:     Power Level Required:&00 ", TRUE, ch, 0, 0, TO_CHAR);
+act(" &10First   &09-  &141,000,000&00", TRUE, ch, 0, 0, TO_CHAR);
+act(" &10Second  &09-  &142,000,000&00", TRUE, ch, 0, 0, TO_CHAR);
+act(" &10Third   &09-  &1430,000,000&00", TRUE, ch, 0, 0, TO_CHAR);
+act(" &10Fourth  &09-  &14200,000,000&00\r\n", TRUE, ch, 0, 0, TO_CHAR);
+return;
+}
+
+/*------------------  Checks to see if already in that stage     -----------------*/
+
+ if (!str_cmp(arg,"second") && !PLR_FLAGGED(ch, PLR_trans1)) {
+  act("&15You can't go straight to that form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+ if (!str_cmp(arg, "third") && !PLR_FLAGGED(ch, PLR_trans1)) {
+  act("&15You can't go straight to that form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+ if (!str_cmp(arg, "fourth") && !PLR_FLAGGED(ch, PLR_trans1)) {
+  act("&15You can't go straight to that form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+/*--------------------------------------------------------------------------------*/
+
+/*-------------------------------------------------------------------------------------------*/
+/*--------------------------------------  snamek 1 ------------------------------------------*/
+/*-------------------------------------------------------------------------------------------*/
+
+ if (!str_cmp(arg,"first") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch) < 1000000) {
+  act("&15You don't have the power to attain that form!", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+}
+
+
+if (!str_cmp(arg,"first") && PLR_FLAGGED(ch, PLR_trans1)) {
+  act("&15Your already in that form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+
+ if (!str_cmp(arg,"first") && GET_STR(ch)*2+GET_MAX_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch)>= 1000000) {
+     SET_BIT(PLR_FLAGS(ch), PLR_trans1);
+
+  MAX_HIT = number(2, 2);
+  MAX_MANA = number(2, 2);
+  HITROLL = number(1, 1); 
+  DAMROLL = number(1, 1); 
+
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) * MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) * MAX_MANA;
+  GET_HITROLL(ch) = GET_HITROLL(ch) + HITROLL;  
+  GET_DAMROLL(ch) = GET_DAMROLL(ch) + DAMROLL;  
+  
+
+  act("&15The air begins to hum with the energy that you release as &12blue &11electricity &15leaps from your body. The ground begins to split apart as you achieve the form of a &11Super &10Namek!!&00", TRUE, ch, 0, 0, TO_CHAR);
+
+  act("&15The air begins to hum with the energy that &09$n&15 releases as &12blue &11electricity &15leaps from their body. The ground begins to split apart as &09$n&15 achieves the form of a &11Super &10Namek!!&00", TRUE, ch, 0, 0, TO_ROOM);
+
+  return;
+  }
+
+/*-------------------------------------------------------------------------------------------*/
+/*------------------------------------- snamek 2 --------------------------------------------*/
+/*-------------------------------------------------------------------------------------------*/
+
+  if (!str_cmp(arg,"second") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch) < 2000000) {
+  act("&15You don't have the power to attain that form!", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+}
+if (!str_cmp(arg,"second") && PLR_FLAGGED(ch, PLR_trans2)) {
+  act("&15Your already in that form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+  if (!str_cmp(arg,"second") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch) >= 2000000) {
+    SET_BIT(PLR_FLAGS(ch), PLR_trans2);
+
+  MAX_HIT = number(2, 2);
+  MAX_MANA = number(2, 2);
+  HITROLL = number(2, 2);  
+  DAMROLL = number(2, 2);  
+
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) * MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) * MAX_MANA;
+  GET_HITROLL(ch) = GET_HITROLL(ch) + HITROLL;  
+  GET_DAMROLL(ch) = GET_DAMROLL(ch) + DAMROLL;  
+
+
+  act("&15Your muscles begin to expant as your energy ripples through your body changing it. You feel more ready for the challenges ahead.&00", TRUE, ch, 0, 0, TO_CHAR);
+
+  act("&09$n&15's muscles begin to expant as their energy ripples through their body changing it. &00", TRUE, ch, 0, 0, TO_ROOM);
+  return;
+  }
+
+/*-------------------------------------------------------------------------------------------*/
+/*------------------------------------- snamek 3 --------------------------------------------*/
+/*-------------------------------------------------------------------------------------------*/
+
+  if (!str_cmp(arg,"third") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch) < 30000000) {
+  act("&15You don't have the power to attain that form!", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+}
+if (!str_cmp(arg,"third") && PLR_FLAGGED(ch, PLR_trans3)) {
+  act("&15Your already in that form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+  if (!str_cmp(arg,"third") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch) >= 30000000) {
+    SET_BIT(PLR_FLAGS(ch), PLR_trans3);
+
+  MAX_HIT = number(2, 2);
+  MAX_MANA = number(2, 2);
+  HITROLL = number(3, 3);  
+  DAMROLL = number(3, 3);  
+
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) * MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) * MAX_MANA;
+  GET_HITROLL(ch) = GET_HITROLL(ch) + HITROLL;  
+  GET_DAMROLL(ch) = GET_DAMROLL(ch) + DAMROLL;  
+
+  act("&15You stand and begin to feel a new &09rage &15fill your body, as you concentrate and build up on your power you begin to transform and become even more &11powerful!&00", TRUE, ch, 0, 0, TO_CHAR);
+
+  act("&14$n&15 stands and begins to feel a new &09rage &15fill $s body, as $e concentrates and builds up on $s power $e begins to transform and become even more &11powerful!&00", TRUE, ch, 0, 0, TO_ROOM);
+  return;
+  }
+
+/*-------------------------------------------------------------------------------------------*/
+/*------------------------------------- snamek 4 --------------------------------------------*/
+/*-------------------------------------------------------------------------------------------*/
+
+  if (!str_cmp(arg,"fourth") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch) < 200000000) {
+  act("&15You don't have the power to attain that form!", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+}
+if (!str_cmp(arg,"fourth") && PLR_FLAGGED(ch, PLR_trans4)) {
+  act("&15Your already in that form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+  if (!str_cmp(arg,"fourth") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch) >= 200000000) {
+    SET_BIT(PLR_FLAGS(ch), PLR_trans4);
+
+  MAX_HIT = number(2, 2);
+  MAX_MANA = number(2, 2);
+  HITROLL = number(4, 4);  
+  DAMROLL = number(4, 4);  
+
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) * MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) * MAX_MANA;
+  GET_HITROLL(ch) = GET_HITROLL(ch) + HITROLL;  
+  GET_DAMROLL(ch) = GET_DAMROLL(ch) + DAMROLL;  
+
+  act("&15Your muscles begin to expant as your energy ripples through your body changing it. You reach your &09ULTIMATE! &15form you have never felt soo much power before! You feel GREAT!.&00", TRUE, ch, 0, 0, TO_CHAR);
+
+  act("&09$n&15's muscles begin to expant as their energy ripples through their body changing it. &14$n&15 reaches $s &09ULTIMATE! &15form, you have never felt soo much power before!  &00", TRUE, ch, 0, 0, TO_ROOM);
+  return;
+  }
+
+
+/*----------------------------------- Reverting ----------------------------------------*/
+  else if (!str_cmp(arg,"revert") && PLR_FLAGGED(ch, PLR_trans4)) {
+  REMOVE_BIT(PLR_FLAGS(ch), PLR_trans4);
+  REMOVE_BIT(PLR_FLAGS(ch), PLR_trans3);
+  REMOVE_BIT(PLR_FLAGS(ch), PLR_trans2);
+  REMOVE_BIT(PLR_FLAGS(ch), PLR_trans1);
+
+  MAX_HIT = number(16, 16);
+  MAX_MANA = number(16, 16);
+  HITROLL = number(10, 10);  
+  DAMROLL = number(10, 10);  
+
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) / MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) / MAX_MANA;
+  GET_HITROLL(ch) = GET_HITROLL(ch) - HITROLL;  
+  GET_DAMROLL(ch) = GET_DAMROLL(ch) - DAMROLL;  
+
+  act("&15You feel yourself weakening as you return to the normal form.&00", TRUE, ch, 0, 0, TO_CHAR);
+
+  act("&09$n&15 returns to their normal form.&00", TRUE, ch, 0, 0, TO_ROOM);
+  return;
+  }
+
+  else if (!str_cmp(arg,"revert") && PLR_FLAGGED(ch, PLR_trans3) && 
+!PLR_FLAGGED(ch, PLR_trans4)) {
+  REMOVE_BIT(PLR_FLAGS(ch), PLR_trans3);
+  REMOVE_BIT(PLR_FLAGS(ch), PLR_trans2);
+  REMOVE_BIT(PLR_FLAGS(ch), PLR_trans1);
+
+  MAX_HIT = number(8, 8);
+  MAX_MANA = number(8, 8);
+  HITROLL = number(6, 6);  
+  DAMROLL = number(6, 6);  
+
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) / MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) / MAX_MANA;
+  GET_HITROLL(ch) = GET_HITROLL(ch) - HITROLL;  
+  GET_DAMROLL(ch) = GET_DAMROLL(ch) - DAMROLL;  
+
+  act("&15You feel yourself weakening as you return to the normal form.&00", TRUE, ch, 0, 0, TO_CHAR);
+
+  act("&09$n&15 returns to their normal form.&00", TRUE, ch, 0, 0, TO_ROOM);
+  return;
+  }
+
+  else if (!str_cmp(arg,"revert") && PLR_FLAGGED(ch, PLR_trans2) && !PLR_FLAGGED(ch, PLR_trans3)) {
+  REMOVE_BIT(PLR_FLAGS(ch), PLR_trans2);
+  REMOVE_BIT(PLR_FLAGS(ch), PLR_trans1);
+
+  MAX_HIT = number(4, 4);
+  MAX_MANA = number(4, 4);
+  HITROLL = number(3, 3);  
+  DAMROLL = number(3, 3);  
+
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) / MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) / MAX_MANA;
+  GET_HITROLL(ch) = GET_HITROLL(ch) - HITROLL;  
+  GET_DAMROLL(ch) = GET_DAMROLL(ch) - DAMROLL;  
+
+  act("&15You feel yourself weakening as you return to the normal form.&00", TRUE, ch, 0, 0, TO_CHAR);
+
+  act("&09$n&15 returns to their normal form.&00", TRUE, ch, 0, 0, TO_ROOM);
+  return;
+  }
+  else if (!str_cmp(arg,"revert") && (PLR_FLAGGED(ch, PLR_trans1) && !PLR_FLAGGED(ch, PLR_trans2))) {
+    REMOVE_BIT(PLR_FLAGS(ch), PLR_trans1);
+
+  MAX_HIT = number(2, 2);
+  MAX_MANA = number(2, 2);
+  HITROLL = number(1, 1);  
+  DAMROLL = number(1, 1);  
+
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) / MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) / MAX_MANA;
+  GET_HITROLL(ch) = GET_HITROLL(ch) - HITROLL;  
+  GET_DAMROLL(ch) = GET_DAMROLL(ch) - DAMROLL;  
+
+  act("&15You feel yourself weakening as you return to the normal form.&00", TRUE, ch, 0, 0, TO_CHAR);
+
+  act("&09$n&15 returns to their normal form.&00", TRUE, ch, 0, 0, TO_ROOM);
+  return;
+  }
+} 
+// End Super Namek Transfomration
+// Begin Janemba Transformation
+ACMD(do_janemba)
+{
+
+  int MAX_MANA = 0, MAX_HIT = 0;
+
+    one_argument(argument, arg);
+
+    if ((!IS_demon(ch)))
+    {
+      act("Your not a Demon!", TRUE, ch, 0, 0, TO_CHAR);
+      return;
+    }
+   else if (!*argument)
+    {
+act("\r\n&11   Janemba Forms&00", TRUE, ch, 0, 0, TO_CHAR);
+act(" &15Stage:     Power Level Req.:&09|&00 ", TRUE, ch, 0, 0, TO_CHAR);
+act(" &10First   &00-  &14800,000&00", TRUE, ch, 0, 0, TO_CHAR);
+act(" &10Second  &09-  &145,000,000&00", TRUE, ch, 0, 0, TO_CHAR);
+act(" &10Third   &09-  &1410,000,000&00", TRUE, ch, 0, 0, TO_CHAR);
+act(" &10Fourth  &09-  &1425,000,000&00\r\n", TRUE, ch, 0, 0, TO_CHAR);
+return;
+}
+/*------------------  Checks to see if already in that stage if evil   -----------------*/
+
+
+if (!str_cmp(arg,"second") && !PLR_FLAGGED(ch, PLR_trans1)) {
+  act("&15You can't go straight to that form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+if (!str_cmp(arg,"third") && !PLR_FLAGGED(ch, PLR_trans2)) {
+  act("&15You can't go straight to that form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+if (!str_cmp(arg,"fourth") && !PLR_FLAGGED(ch, PLR_trans3)) {
+  act("&15You can't go straight to that form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+/*-------------------------------------------------------------------------------------*/
+/*----------------------------------  Reverting  --------------------------------------*/
+
+ if (!str_cmp(arg,"revert") && PLR_FLAGGED(ch, PLR_trans4)) {
+     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans1);
+     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans2);
+     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans3);
+     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans4);
+
+  MAX_HIT = number(80000, 80000);
+  MAX_MANA = number(80000, 80000);
+
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) - MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) - MAX_MANA;
+  act("&15$n reverts from $s form of &09Darkness&15.&00", TRUE, ch, 0, 0, TO_ROOM);
+  act("&15You revert from your form of &09Darkness&15.&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+else if (!str_cmp(arg,"revert") && PLR_FLAGGED(ch, PLR_trans3)) {
+     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans1);
+     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans2);
+     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans3);
+
+  MAX_HIT = number(35000, 35000);
+  MAX_MANA = number(35000, 35000);
+
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) - MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) - MAX_MANA;
+  act("&15$n reverts from $s form of &09Darkness&15.&00", TRUE, ch, 0, 0, TO_ROOM);
+  act("&15You revert from your form of &09Darkness&15.&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+else if (!str_cmp(arg,"revert") && PLR_FLAGGED(ch, PLR_trans2)) {
+     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans1);
+     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans2);
+
+  MAX_HIT = number(15000, 15000);
+  MAX_MANA = number(15000, 15000);
+
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) - MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) - MAX_MANA;
+  act("&15$n reverts from $s form of &09Darkness&15.&00", TRUE, ch, 0, 0, TO_ROOM);
+  act("&15You revert from your form of &09Darkness&15.&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+}
+else if (!str_cmp(arg,"revert") && PLR_FLAGGED(ch, PLR_trans1)) {
+     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans1);
+
+  MAX_HIT = number(5000, 5000);
+  MAX_MANA = number(5000, 5000);
+
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) - MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) - MAX_MANA;
+ act("&15$n reverts from $s form of &09Darkness&15.&00", TRUE, ch, 0, 0, TO_ROOM);
+  act("&15You revert from your form of &09Darkness&15.&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+/*-------------------------------------------------------------------------------------*/
+/*------------------------------------ Evil 1 -----------------------------------------*/
+/*-------------------------------------------------------------------------------------*/
+
+if (!str_cmp(arg,"first") && PLR_FLAGGED(ch, PLR_trans1)) {
+  act("&15Your already in that form of Darkness!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+if (!str_cmp(arg,"first") && GET_STR(ch)*2+GET_MAX_MANA(ch)*GET_LEVEL(ch)+GET_DAMROLL(ch)<= 800000) {
+  act("&15You do not have the power to attain that form of Darkness!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+ if (!str_cmp(arg,"first") && GET_STR(ch)*2+GET_MAX_MANA(ch)*GET_LEVEL(ch)+GET_DAMROLL(ch)>= 800000) {
+     SET_BIT(PLR_FLAGS(ch), PLR_trans1);
+
+  MAX_HIT = number(5000, 5000);
+  MAX_MANA = number(5000, 5000);
+
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) + MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) + MAX_MANA;
+
+  act("&15$n transforms into the first form of &09Darkness&15!&00", TRUE, ch, 0, 0, TO_ROOM);
+
+  act("&15You transform into the first form of &09Darkness&15!&00", TRUE, ch, 0, 0, TO_CHAR);
+return;
+  }
+/*-------------------------------------------------------------------------------------*/
+/*------------------------------------ Evil 2 -----------------------------------------*/
+/*-------------------------------------------------------------------------------------*/
+
+if (!str_cmp(arg,"second") && PLR_FLAGGED(ch, PLR_trans2)) {
+  act("&15Your already in that form of Darkness!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+if (!str_cmp(arg,"second") && GET_STR(ch)*2+GET_MAX_MANA(ch)*GET_LEVEL(ch)+GET_DAMROLL(ch)<= 5000000) {
+  act("&15You do not have the power to attain that form of Darkness!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+ if (!str_cmp(arg,"second") && GET_STR(ch)*2+GET_MAX_MANA(ch)*GET_LEVEL(ch)+GET_DAMROLL(ch)>= 5000000) {
+     SET_BIT(PLR_FLAGS(ch), PLR_trans2);
+
+  MAX_HIT = number(10000, 10000);
+  MAX_MANA = number(10000, 10000);
+
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) + MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) + MAX_MANA;
+
+  act("&15$n transforms into the second form of &09Darkness&15!&00", TRUE, ch, 0, 0, TO_ROOM);
+
+  act("&15You transform into the second form of &09Darkness&15!&00", TRUE, ch, 0, 0, TO_CHAR);
+return;
+  }
+/*-------------------------------------------------------------------------------------*/
+/*------------------------------------ Evil 3 -----------------------------------------*/
+/*-------------------------------------------------------------------------------------*/
+
+if (!str_cmp(arg,"third") && PLR_FLAGGED(ch, PLR_trans3)) {
+  act("&15Your already in that form of Darkness!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+if (!str_cmp(arg,"third") && GET_STR(ch)*2+GET_MAX_MANA(ch)*GET_LEVEL(ch)+GET_DAMROLL(ch)<= 10000000) {
+  act("&15You do not have the power to attain that form of Darkness!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+ if (!str_cmp(arg,"third") && GET_STR(ch)*2+GET_MAX_MANA(ch)*GET_LEVEL(ch)+GET_DAMROLL(ch)>= 10000000) {
+     SET_BIT(PLR_FLAGS(ch), PLR_trans3);
+
+  MAX_HIT = number(20000, 20000);
+  MAX_MANA = number(20000, 20000);
+
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) + MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) + MAX_MANA;
+
+  act("&15$n transforms into the third form of &09Darkness&15!&00", TRUE, ch, 0, 0, TO_ROOM);
+
+  act("&15You transform into the third form of &09Darkness&15!&00", TRUE, ch, 0, 0, TO_CHAR);
+return;
+  }
+/*-------------------------------------------------------------------------------------*/
+/*------------------------------------ Evil 4 -----------------------------------------*/
+/*-------------------------------------------------------------------------------------*/
+
+if (!str_cmp(arg,"fourth") && PLR_FLAGGED(ch, PLR_trans4)) {
+  act("&15Your already in that form of Darkness!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+if (!str_cmp(arg,"fourth") && GET_STR(ch)*2+GET_MAX_MANA(ch)*GET_LEVEL(ch)+GET_DAMROLL(ch)<= 25000000) {
+  act("&15You do not have the power to attain that form of Darkness!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+ if (!str_cmp(arg,"fourth") && GET_STR(ch)*2+GET_MAX_MANA(ch)*GET_LEVEL(ch)+GET_DAMROLL(ch)>= 25000000) {
+     SET_BIT(PLR_FLAGS(ch), PLR_trans4);
+
+  MAX_HIT = number(45000, 45000);
+  MAX_MANA = number(45000, 45000);
+
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) + MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) + MAX_MANA;
+
+  act("&15$n transforms into the final form of &09Darkness&15!&00", TRUE, ch, 0, 0, TO_ROOM);
+
+  act("&15You transform into the final form of &09Darkness&15!&00", TRUE, ch, 0, 0, TO_CHAR);
+return;
+  }
+
+
+}
+// End Janemba Transformation
+// Begin ICER Transformation
+ACMD(do_transform)	
+{    
+	
+  int MAX_MANA = 0, MAX_HIT = 0;
+    
+    one_argument(argument, arg);
+    if (!IS_icer(ch))
+    {
+      act("Your not an icer!", TRUE, ch, 0, 0, TO_CHAR);
+      return;
+    } 
+   else if (!*argument && IS_icer(ch))
+   {
+act("\r\n&12    Icer Forms&00", TRUE, ch, 0, 0, TO_CHAR);
+act(" &15Stage:     Power Level Required:&00 ", TRUE, ch, 0, 0, TO_CHAR);
+act(" &10First   &09-  &14800,000&00", TRUE, ch, 0, 0, TO_CHAR);
+act(" &10Second  &09-  &141,600,000&00", TRUE, ch, 0, 0, TO_CHAR);
+act(" &10Third   &09-  &143,500,000&00", TRUE, ch, 0, 0, TO_CHAR);
+act(" &10Fourth  &09-  &145,000,000&00\r\n", TRUE, ch, 0, 0, TO_CHAR);
+return;
+ }     
+  /*------------------  Checks to see if already in that stage     -----------------*/
+
+if (!str_cmp(arg,"second") && !PLR_FLAGGED(ch, PLR_trans1)) {
+  act("&15You can't go straight to that form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+if (!str_cmp(arg,"third") && !PLR_FLAGGED(ch, PLR_trans2)) {
+  act("&15You can't go straight to that form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+if (!str_cmp(arg,"fourth") && !PLR_FLAGGED(ch, PLR_trans3)) {
+  act("&15You can't go straight to that form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+/*-------------------------------------------------------------------------------------*/
+/*----------------------------------  Reverting  --------------------------------------*/
+
+ if (!str_cmp(arg,"revert") && PLR_FLAGGED(ch, PLR_trans4)) {
+     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans1);
+     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans2);
+     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans3);
+     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans4);
+    
+  MAX_HIT = number(16, 16);
+  MAX_MANA = number(16, 16);
+  
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) / MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) / MAX_MANA;
+  act("&11$n&15's power drops as they revert to there normal form.&00.", TRUE, ch, 0, 0, TO_ROOM);
+  act("&15You feel much weaker as you revert to normal form.&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+
+else if (!str_cmp(arg,"revert") && PLR_FLAGGED(ch, PLR_trans3)) {
+     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans1);
+     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans2);
+     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans3);
+    
+  MAX_HIT = number(8, 8);
+  MAX_MANA = number(8, 8);
+  
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) / MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) / MAX_MANA;
+  act("&11$n&15's power drops as they revert to there normal form.&00.", TRUE, ch, 0, 0, TO_ROOM);
+  act("&15You feel much weaker as you revert to normal form.&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+else if (!str_cmp(arg,"revert") && PLR_FLAGGED(ch, PLR_trans2)) {
+     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans1);
+     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans2);
+    
+  MAX_HIT = number(4, 4);
+  MAX_MANA = number(4, 4);
+  
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) / MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) / MAX_MANA;
+  act("&11$n&15's power drops as they revert to there normal form.&00.", TRUE, ch, 0, 0, TO_ROOM);
+  act("&15You feel much weaker as you revert to normal form.&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+}
+else if (!str_cmp(arg,"revert") && PLR_FLAGGED(ch, PLR_trans1)) {
+     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans1);
+    
+  MAX_HIT = number(2, 2);
+  MAX_MANA = number(2, 2);
+  
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) / MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) / MAX_MANA;
+  act("&11$n&15's power drops as they revert to there normal form.&00.", TRUE, ch, 0, 0, TO_ROOM);
+  act("&15You feel much weaker as you revert to normal form.&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+/*-------------------------------------------------------------------------------------*/
+/*------------------------------------ TR 1 ----------------------------------------- */
+/*-------------------------------------------------------------------------------------*/
+
+if (!str_cmp(arg,"first") && PLR_FLAGGED(ch, PLR_trans1)) {
+  act("&15Your already in that form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+if (!str_cmp(arg,"first") && GET_STR(ch)*2+GET_MANA(ch)*GET_LEVEL(ch)+GET_DAMROLL(ch)<= 800000) {
+  act("&15You do not have the power to attain that form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  } 
+
+ if (!str_cmp(arg,"first") && GET_STR(ch)*2+GET_MANA(ch)*GET_LEVEL(ch)+GET_DAMROLL(ch)>= 800000) {
+     SET_BIT(PLR_FLAGS(ch), PLR_trans1);
+     
+  MAX_HIT = number(2, 2);
+  MAX_MANA = number(2, 2);
+  
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) * MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) * MAX_MANA;
+  
+  act("&11$n&14 kneels over as they grow in a mass of energy and &12horns&14 protrude from the top of $s skull!&00", TRUE, ch, 0, 0, TO_ROOM);
+
+  act("&14You kneel over as you grow to a large mass!&00", TRUE, ch, 0, 0, TO_CHAR);
+return;
+  }
+/*-------------------------------------------------------------------------------------*/
+/*------------------------------------ TR 2 ----------------------------------------- */
+/*-------------------------------------------------------------------------------------*/
+
+if (!str_cmp(arg,"second") && PLR_FLAGGED(ch, PLR_trans2)) {
+  act("&15Your already in that form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+if (!str_cmp(arg,"second") && GET_STR(ch)*2+GET_MANA(ch)*GET_LEVEL(ch)+GET_DAMROLL(ch)<= 1600000) {
+  act("&15You do not have the power to attain that form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  } 
+
+ if (!str_cmp(arg,"second") && GET_STR(ch)*2+GET_MANA(ch)*GET_LEVEL(ch)+GET_DAMROLL(ch)>= 1600000) {
+     SET_BIT(PLR_FLAGS(ch), PLR_trans2);
+     
+  MAX_HIT = number(2, 2);
+  MAX_MANA = number(2, 2);
+  
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) * MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) * MAX_MANA;
+  
+  act("&11$n&14's head grows larger protruding many &12horns&14 and $s body tones down in size as they transform!&00", TRUE, ch, 0, 0, TO_ROOM);
+
+  act("&14You begin to shrink slightly and your head begins to protrude many horns!.&00", TRUE, ch, 0, 0, TO_CHAR);
+return;
+  }
+
+/*-------------------------------------------------------------------------------------*/
+
+/*-------------------------------------------------------------------------------------*/
+/*------------------------------------ TR 3 ----------------------------------------- */
+/*-------------------------------------------------------------------------------------*/
+
+if (!str_cmp(arg,"third") && PLR_FLAGGED(ch, PLR_trans3)) {
+  act("&15Your already in that form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+if (!str_cmp(arg,"third") && GET_STR(ch)*2+GET_MANA(ch)*GET_LEVEL(ch)+GET_DAMROLL(ch)<= 3500000) {
+  act("&14You do not have the power to attain that form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  } 
+
+ if (!str_cmp(arg,"third") && GET_STR(ch)*2+GET_MANA(ch)*GET_LEVEL(ch)+GET_DAMROLL(ch)>= 3500000) {
+     SET_BIT(PLR_FLAGS(ch), PLR_trans3);
+     
+  MAX_HIT = number(2, 2);
+  MAX_MANA = number(2, 2);
+  
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) * MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) * MAX_MANA;
+  
+  act("&11$n&14's body begins to shrink in a mass of energy to become more sleek powerful!&00", TRUE, ch, 0, 0, TO_ROOM);
+
+  act("&14Your body begins to shrink in a mass of energy to become more sleek and powerful!&00", TRUE, ch, 0, 0, TO_CHAR);
+return;
+  }
+/*-------------------------------------------------------------------------------------*/
+/*------------------------------------ TR 4 ----------------------------------------- */
+/*-------------------------------------------------------------------------------------*/
+
+ if (!str_cmp(arg,"fourth") && PLR_FLAGGED(ch, PLR_trans4)) {
+  act("&15Your already in that form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+ if (!str_cmp(arg,"fourth") && GET_STR(ch)*2+GET_MANA(ch)*GET_LEVEL(ch)+GET_DAMROLL(ch)<= 5000000) {
+  act("&15You do not have the power to attain that form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  } 
+
+ if (!str_cmp(arg,"fourth") && GET_STR(ch)*2+GET_MANA(ch)*GET_LEVEL(ch)+GET_DAMROLL(ch)>= 5000000) {
+     SET_BIT(PLR_FLAGS(ch), PLR_trans4);
+     
+  MAX_HIT = number(2, 2);
+  MAX_MANA = number(2, 2);
+
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) * MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) * MAX_MANA;
+
+  act("&11$n&14's body begins ripple with muscles as they powerup to a new transformation level!&00", TRUE, ch, 0, 0, TO_ROOM);
+
+  act("&14Your body begins to ripple with muscles as you reach a new transformation!&00", TRUE, ch, 0, 0, TO_CHAR);
+ return;
+  }
+}
+// End ICER Transfomration
+// Begin Android Transformation
+ACMD(do_upgrade)	
+{    
+  int MAX_MANA = 0;
+  int MAX_HIT = 0;
+
+    one_argument(argument, arg);
+   
+   if (!IS_ANDROID(ch) && (GET_LEVEL(ch) >= 1)) {
+    act("&15Only androids may aquire upgrades and upgrade information.&00", TRUE, ch, 0, 0, TO_CHAR);
+    return;
+     }
+        
+   if (!*argument && IS_ANDROID(ch)) {  
+    send_to_char("\r\n   &13Upgrade Chart&00\r\n", ch);
+    send_to_char(" &14Upgrade 1.0 &09800,000&00\r\n", ch);
+    send_to_char(" &14Upgrade 2.0 &0916,000,000&00\r\n", ch);
+    send_to_char(" &14Upgrade 3.0 &0932,000,000&00\r\n", ch);
+    send_to_char(" &14Upgrade 4.0 &0964,000,000&00\r\n", ch);
+    send_to_char(" &14Upgrade 5.0 &09128,000,000&00\r\n", ch);
+    send_to_char(" &14Upgrade 6.0 &09128,050,000&00\r\n", ch);
+    send_to_char(" &12(*) = Complete and working &00\r\n", ch);
+    send_to_char(" &09Upgrade Latest to view Upgrade status&00\r\n", ch);
+    return;
+     }
+
+ if (!str_cmp(arg,"1.0") && PLR_FLAGGED(ch, PLR_trans1)) {
+  act("&15You have already upgraded to version 1.0!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+if (!str_cmp(arg,"1.0") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch)<= 800000) {
+  act("&15You are not ready to upgrade yet!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  } 
+
+ if (!str_cmp(arg,"1.0") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch)>= 800000) {
+     SET_BIT(PLR_FLAGS(ch), PLR_trans1);
+     
+  MAX_HIT = number(5000, 5000);
+  MAX_MANA = number(5000, 5000);
+  
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) + MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) + MAX_MANA;
+  
+  act("&11$n&15 sits down and begins to reprogram theirself!&00", TRUE, ch, 0, 0, TO_ROOM);
+
+  act("&15You sit down and reprogram yourself&15!&00", TRUE, ch, 0, 0, TO_CHAR);
+return;
+  }
+
+
+if (!str_cmp(arg,"2.0") && PLR_FLAGGED(ch, PLR_trans2)) {
+  act("&15You have already upgraded to version 2.0!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+if (!str_cmp(arg,"2.0") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch) <= 16000000) {
+  act("&15You are not ready to upgrade yet!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+ if (!str_cmp(arg,"2.0") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch) >= 16000000) {
+     SET_BIT(PLR_FLAGS(ch), PLR_trans2);
+
+ MAX_HIT = number(6500, 6500);
+ MAX_MANA = number(6500, 6500);
+
+ GET_MAX_HIT(ch) = GET_MAX_HIT(ch) + MAX_HIT;
+ GET_MAX_MANA(ch) = GET_MAX_MANA(ch) + MAX_MANA;
+
+  act("&11$n&15 sits down and begins to reprogram theirself!&00", TRUE, ch, 0, 0, TO_ROOM);
+
+  act("&15You sit down and reprogram yourself&15!&00", TRUE, ch, 0, 0, TO_CHAR);
+return;
+  }
+
+if (!str_cmp(arg,"3.0") && PLR_FLAGGED(ch, PLR_trans3)) {
+  act("&15You have already upgraded to version 3.0!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+if (!str_cmp(arg,"3.0") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch) <= 32000000) {
+  act("&15You are not ready to upgrade yet!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+ if (!str_cmp(arg,"3.0") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch) >= 32000000) {
+     SET_BIT(PLR_FLAGS(ch), PLR_trans3);
+
+ MAX_HIT = number(9500, 9500);
+ MAX_MANA = number(9500, 9500);
+
+ GET_MAX_HIT(ch) = GET_MAX_HIT(ch) + MAX_HIT;
+ GET_MAX_MANA(ch) = GET_MAX_MANA(ch) + MAX_MANA;
+
+  act("&11$n&15 sits down and begins to reprogram theirself!&00", TRUE, ch, 0, 0, TO_ROOM);
+
+  act("&15You sit down and reprogram yourself&15!&00", TRUE, ch, 0, 0, TO_CHAR);
+return;
+  }
+
+if (!str_cmp(arg,"4.0") && PLR_FLAGGED(ch, PLR_trans4)) {
+  act("&15You have already upgraded to version 4.0!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+if (!str_cmp(arg,"4.0") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch) <= 64000000) {
+  act("&15You are not ready to upgrade yet!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+ if (!str_cmp(arg,"4.0") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch) >= 64000000) {
+     SET_BIT(PLR_FLAGS(ch), PLR_trans4);
+
+ MAX_HIT = number(11000, 11000);
+ MAX_MANA = number(11000, 11000);
+
+ GET_MAX_HIT(ch) = GET_MAX_HIT(ch) + MAX_HIT;
+ GET_MAX_MANA(ch) = GET_MAX_MANA(ch) + MAX_MANA;
+
+  act("&11$n&15 sits down and begins to reprogram theirself!&00", TRUE, ch, 0, 0, TO_ROOM);
+
+  act("&15You sit down and reprogram yourself&15!&00", TRUE, ch, 0, 0, TO_CHAR);
+return;
+  }
+
+if (!str_cmp(arg,"5.0") && PLR_FLAGGED(ch, PLR_trans5)) {
+  act("&15You have already upgraded to version 5.0!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+if (!str_cmp(arg,"5.0") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch) <= 128000000) {
+  act("&15You are not ready to upgrade yet!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+ if (!str_cmp(arg,"5.0") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch) >= 128000000) {
+     SET_BIT(PLR_FLAGS(ch), PLR_trans5);
+
+ MAX_HIT = number(15000, 15000);
+ MAX_MANA = number(15000, 15000);
+
+ GET_MAX_HIT(ch) = GET_MAX_HIT(ch) + MAX_HIT;
+ GET_MAX_MANA(ch) = GET_MAX_MANA(ch) + MAX_MANA;
+
+  act("&11$n&15 sits down and begins to reprogram theirself!&00", TRUE, ch, 0, 0, TO_ROOM);
+
+  act("&15You sit down and reprogram yourself&15!&00", TRUE, ch, 0, 0, TO_CHAR);
+return;
+  }
+
+if (!str_cmp(arg,"6.0") && PLR_FLAGGED(ch, PLR_trans6)) {
+  act("&15You have already upgraded to version 6.0!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+if (!str_cmp(arg,"6.0") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch) <= 128050000) {
+  act("&15You are not ready to upgrade yet!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+ if (!str_cmp(arg,"6.0") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch) >= 128050000) {
+     SET_BIT(PLR_FLAGS(ch), PLR_trans6);
+
+ MAX_HIT = number(200000, 200000);
+ MAX_MANA = number(200000, 200000);
+
+ GET_MAX_HIT(ch) = GET_MAX_HIT(ch) + MAX_HIT;
+ GET_MAX_MANA(ch) = GET_MAX_MANA(ch) + MAX_MANA;
+
+  act("&11$n&15 sits down and begins to reprogram theirself!&00", TRUE, ch, 0, 0, TO_ROOM);
+
+  act("&15You sit down and reprogram yourself&15!&00", TRUE, ch, 0, 0, TO_CHAR);
+return;
+  }
+   if (!str_cmp(arg,"latest") && IS_ANDROID(ch)) {
+    act("&15The most current robotic version is version &095.0&12a&15.&00", TRUE, ch, 0, 0, TO_CHAR);
+   }
+   
+   if (!str_cmp(arg,"info") && IS_ANDROID(ch)) {
+   act("&15Current Circuitry Version: &090.1a&00", TRUE, ch, 0, 0, TO_CHAR);
+   act("&15Mental Processing Speed:   &10Basic&00", TRUE, ch, 0, 0, TO_CHAR);
+   act("&15Extra Damage Reduction Units: &090%&00", TRUE, ch, 0, 0, TO_CHAR);
+   act("&15Extra Ki Units:		&090%&00", TRUE, ch, 0, 0, TO_CHAR);
+   act("&15Internal Sensors:		&10Basic&00", TRUE, ch, 0, 0, TO_CHAR);
+   }
+
+   if (!str_cmp(arg,"minor") && IS_ANDROID(ch)) {
+    act("&15Upgrade to 1.0, 2.0, 3.0, 4.0 5.0 6.0 are done.&00", TRUE, ch, 0, 0, TO_CHAR);
+   }
+}
+// End Android Transformation
+// Begin Bio Android Transformation
+ACMD(do_perfection)
+ {
+
+   int MAX_MANA = 0, MAX_HIT = 0;
+
+     one_argument(argument, arg);
+
+     if (!IS_BIODROID(ch))
+     {
+       act("You're not a bio-android!", TRUE, ch, 0, 0, TO_CHAR);
+       return;
+     }
+
+ else if (!*argument)
+     {
+ act("\r\n       &11PERFECTION!!&00", TRUE, ch, 0, 0, TO_CHAR);
+  act(" &15Stage:        Power Level Required:&00 ", TRUE, ch, 0, 0, TO_CHAR);
+ act(" &10HATCH      &09-  &14800,000&00", TRUE, ch, 0, 0, TO_CHAR);
+ act(" &10IMPERFECT  &09-  &145,000,000&00", TRUE, ch, 0, 0, TO_CHAR);
+ act(" &10PERFECT    &09-  &1410,000,000&00", TRUE, ch, 0, 0, TO_CHAR);
+ act(" &10SUPER      &09-  &1425,000,000&00\r\n", TRUE, ch, 0, 0, TO_CHAR);
+ return;
+ }
+ /*------------------  Checks to see if already in Morphing stage.   -----------------*/
+
+ if (!str_cmp(arg,"imperfect") && !PLR_FLAGGED(ch, PLR_trans1)) {
+  act("&15You can't go straight to that form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+ if (!str_cmp(arg,"perfect") && !PLR_FLAGGED(ch, PLR_trans2)) {
+  act("&15You can't go straight to that form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+ if (!str_cmp(arg,"super") && !PLR_FLAGGED(ch, PLR_trans3)) {
+  act("&15You can't go straight to that form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+ /*-------------------------------------------------------------------------------------*/
+ /*----------------------------------  Reverting  --------------------------------------*/
+
+ if (!str_cmp(arg,"revert") && PLR_FLAGGED(ch, PLR_trans4)) {
+     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans2);
+     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans3);
+     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans4);
+
+   MAX_HIT = number(75000, 75000);
+   MAX_MANA = number(75000, 75000);
+
+   GET_MAX_HIT(ch) = GET_MAX_HIT(ch) - MAX_HIT;
+   GET_MAX_MANA(ch) = GET_MAX_MANA(ch) - MAX_MANA;
+   act("&11$n&10's body &12shrinks &10$s muscles become &11smaller &10again as $s form turns more bug-like.&00", TRUE, ch, 0, 0, TO_ROOM);
+   act("&10Your body &14shrinks &10your muscles become &11smaller &10again as you turn more bug-like.&00", TRUE, ch, 0, 0, TO_CHAR);
+   return;
+   }
+
+ if (!str_cmp(arg,"revert") && PLR_FLAGGED(ch, PLR_trans3)) {
+     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans3);
+     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans2);
+
+   MAX_HIT = number(30000, 30000);
+   MAX_MANA = number(30000, 30000);
+
+   GET_MAX_HIT(ch) = GET_MAX_HIT(ch) - MAX_HIT;
+   GET_MAX_MANA(ch) = GET_MAX_MANA(ch) - MAX_MANA;
+   act("&11$n&10's body &12shrinks &10$s muscles become &11smaller &10again as $s form turns more bug-like.&00", TRUE, ch, 0, 0, TO_ROOM);
+   act("&10Your body &14shrinks &10your muscles become &11smaller &10again as you turn more bug-like.&00", TRUE, ch, 0, 0, TO_CHAR);
+   return;
+   }
+
+ else if (!str_cmp(arg,"revert") && PLR_FLAGGED(ch, PLR_trans2)) {
+     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans2);
+
+   MAX_HIT = number(10000, 10000);
+   MAX_MANA = number(10000, 10000);
+
+   GET_MAX_HIT(ch) = GET_MAX_HIT(ch) - MAX_HIT;
+   GET_MAX_MANA(ch) = GET_MAX_MANA(ch) - MAX_MANA;
+   act("&11$n&10's body &12shrinks &10$s muscles become &11smaller &10again as $s form turns morebug-like.&00", TRUE, ch, 0, 0, TO_ROOM);
+   act("&10Your body &14shrinks &10your muscles become &11smaller &10again as you turn more bug-like.&00", TRUE, ch, 0, 0, TO_CHAR);
+   return;
+   }
+
+ else if (!str_cmp(arg,"reshell") && PLR_FLAGGED(ch, PLR_trans1)) {
+     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans1);
+
+   MAX_HIT = number(5000, 5000);
+   MAX_MANA = number(5000, 5000);
+
+   GET_MAX_HIT(ch) = GET_MAX_HIT(ch) - MAX_HIT;
+   GET_MAX_MANA(ch) = GET_MAX_MANA(ch) - MAX_MANA;
+   act("&11$n&10 encloses $mself in a shell, &09reshelling&10 $mself!", TRUE, ch, 0, 0, TO_ROOM);
+   act("&10You enclose yourself in a shell, &09reshelling&10 yourself!", TRUE, ch, 0, 0, TO_CHAR);
+   return;
+   }
+
+ /*-------------------------------------------------------------------------------------*/
+ /*--------------------------------- hatch!!!!!!! ------------------------------------- */
+ /*-------------------------------------------------------------------------------------*/
+
+ if (!str_cmp(arg,"hatch") && PLR_FLAGGED(ch, PLR_trans1)) {
+   act("&10Your already past that metamorphosis!&00", TRUE, ch, 0, 0, TO_CHAR);
+   return;
+   }
+
+ if (!str_cmp(arg,"hatch") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch)<= 800000) {
+   act("&10You do not yet have the strength to emerge!&00", TRUE, ch, 0, 0, TO_CHAR);
+   return;
+   }
+
+  if (!str_cmp(arg,"hatch") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch)>= 800000) {
+      SET_BIT(PLR_FLAGS(ch), PLR_trans1);
+
+   MAX_HIT = number(5000, 5000);
+   MAX_MANA = number(5000, 5000);
+
+   GET_MAX_HIT(ch) = GET_MAX_HIT(ch) + MAX_HIT;
+   GET_MAX_MANA(ch) = GET_MAX_MANA(ch) + MAX_MANA;
+
+   act("&03$n's&02 hardened shell from $s &06larval&02 stage slowly splits open, revealing a thick, &03oozing&03 brown&02 fluid.  Out from the shell stands a newly born $n, ready to liquify your body for $s strength!&00", TRUE, ch, 0, 0, TO_ROOM);
+
+   act("&03Your shell cracks down the back, and as you stand out of your hardned shell, the &02ooze&03 drips off your newly-made skin.  You hunger for the power and liquified innards of those of strength!&00", TRUE, ch, 0, 0, TO_CHAR);
+ return;
+   }
+
+ /*-------------------------------------------------------------------------------------*/
+ /*---------------------------------- imperfect  -------------------------------------- */
+ /*-------------------------------------------------------------------------------------*/
+
+ if (!str_cmp(arg,"imperfect") && PLR_FLAGGED(ch, PLR_trans2)) {
+   act("&15Your already in that stage!", TRUE, ch, 0, 0, TO_CHAR);
+   return;
+   }
+
+ if (!str_cmp(arg,"imperfect") && (GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch))/2 <= 5000000) {
+   act("&15You have not yet gained enough power to change!&00", TRUE, ch, 0, 0, TO_CHAR);
+   return;
+   }
+
+  if (!str_cmp(arg,"imperfect") && (GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch))/2>= 5000000) {
+      SET_BIT(PLR_FLAGS(ch), PLR_trans2);
+
+   MAX_HIT = number(10000, 10000);
+   MAX_MANA = number(10000, 10000);
+
+   GET_MAX_HIT(ch) = GET_MAX_HIT(ch) + MAX_HIT;
+   GET_MAX_MANA(ch) = GET_MAX_MANA(ch) + MAX_MANA;
+
+   act("&10$n's body begins to change, as $s face becomes slightly more humanoid like, but still retaining many &09insectoid&10 aspects.&00", TRUE, ch, 0, 0, TO_ROOM);
+
+   act("&10Your body grows and changes, becoming more humanoid, although you still retain many bug-like features.&00", TRUE, ch, 0, 0, TO_CHAR);
+ return;
+   }
+
+ /*-------------------------------------------------------------------------------------*/
+ /*--------------------------------- Perfection  -------------------------------------- */
+ /*-------------------------------------------------------------------------------------*/
+
+ if (!str_cmp(arg,"perfect") && PLR_FLAGGED(ch, PLR_trans3)) {
+   act("&15Your already perfect!", TRUE, ch, 0, 0, TO_CHAR);
+   return;
+   }
+
+ if (!str_cmp(arg,"perfect") && (GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch))/4<= 10000000) {
+   act("&15You do not have the power to attain perfection!&00", TRUE, ch, 0, 0, TO_CHAR);
+   return;
+   }
+
+  if (!str_cmp(arg,"perfect") && (GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch))/4>= 10000000) {
+      SET_BIT(PLR_FLAGS(ch), PLR_trans3);
+
+   MAX_HIT = number(20000, 20000);
+   MAX_MANA = number(20000, 20000);
+
+   GET_MAX_HIT(ch) = GET_MAX_HIT(ch) + MAX_HIT;
+   GET_MAX_MANA(ch) = GET_MAX_MANA(ch) + MAX_MANA;
+
+   act("&10$n's body emits a terrible &15POWER&10 as the sky itself tears itself apart in terror of t$s &09horrid&11 strength&10!  $n has become perfect, $s face and voice very human-like, but body containing aspects of several warriors.&00", TRUE, ch, 0, 0, TO_ROOM);
+
+   act("&10Your body emits a terrible &15POWER&10 as the sky itself tears itself apart in terror of your &09horrid&11 strength&10!  You have become perfect, your face and voice very human-like, but body containing aspects of several warriors.&00", TRUE, ch, 0, 0, TO_CHAR);
+ return;
+   }
+
+
+ /*-------------------------------------------------------------------------------------*/
+ /*--------------------------------- SuperPerfec -------------------------------------- */
+ /*-------------------------------------------------------------------------------------*/
+
+ if (!str_cmp(arg,"super") && PLR_FLAGGED(ch, PLR_trans4)) {
+   act("&15You're already in super perfect!&00", TRUE, ch, 0, 0, TO_CHAR);
+   return;
+   }
+
+ if (!str_cmp(arg,"super") && (GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch))/8<= 25000000) {
+   act("&15You do not have the power to attain super-perfection!&00", TRUE, ch, 0, 0, TO_CHAR);
+   return;
+   }
+
+  if (!str_cmp(arg,"super") && (GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch))/8>= 25000000) {
+      SET_BIT(PLR_FLAGS(ch), PLR_trans4);
+
+  MAX_HIT = number(45000, 45000);
+  MAX_MANA = number(45000, 45000);
+
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) + MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) + MAX_MANA;
+
+   act("&11$n &10smirks as $s terrible power makes the planet shudder, seeming ready to burst from the sheer &09strength&10 $n is pulsating with!  The ground cracks under $s feet, and $s body becomes impossibly strong.&00", TRUE, ch, 0, 0, TO_ROOM);
+
+   act("&11You &10smirk as your terrible power makes the planet shudder, seeming ready to burst from the sheer &09strength&10 you are pulsating with!  The ground cracks under your feet, and your body becomes impossibly strong.  Who can defeat you, the &11perfect&10 entity?&00", TRUE, ch, 0, 0, TO_CHAR);
+ return;
+  }
+
+}
+// End Bio Android Transfomration
+// Begin Majin Transformation
+ACMD(do_majinmorph)
+{
+
+  int MAX_MANA = 0, MAX_HIT = 0;
+
+    one_argument(argument, arg);
+
+    if ((!IS_MAJIN(ch)))
+    {
+      act("Your not a Majin!", TRUE, ch, 0, 0, TO_CHAR);
+      return;
+    }
+   else if (!*argument)
+    {
+act("\r\n&11     Majin Forms&00", TRUE, ch, 0, 0, TO_CHAR);
+act(" &15Stage:    Power Level Required:&00 ", TRUE, ch, 0, 0, TO_CHAR);
+act(" &10Good   &09-  &14800,000&00", TRUE, ch, 0, 0, TO_CHAR);
+act(" &10Evil   &09-  &145,000,000&00", TRUE, ch, 0, 0, TO_CHAR);
+act(" &10Super  &09-  &1410,000,000&00", TRUE, ch, 0, 0, TO_CHAR);
+act(" &10Panks  &09-  &1425,000,000&00\r\n", TRUE, ch, 0, 0, TO_CHAR);
+return;
+}
+/*------------------  Checks to see if already in that stage if ssj   -----------------*/
+
+
+if (!str_cmp(arg,"evil") && !PLR_FLAGGED(ch, PLR_trans1)) {
+  act("&15You can't go straight to that form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+if (!str_cmp(arg,"super") && !PLR_FLAGGED(ch, PLR_trans2)) {
+  act("&15You can't go straight to that form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+if (!str_cmp(arg,"panks") && !PLR_FLAGGED(ch, PLR_trans3)) {
+  act("&15You can't go straight to that form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+/*-------------------------------------------------------------------------------------*/
+/*----------------------------------  Reverting  --------------------------------------*/
+
+ if (!str_cmp(arg,"revert") && PLR_FLAGGED(ch, PLR_trans4)) {
+     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans1);
+     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans2);
+     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans3);
+     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans4);
+
+  MAX_HIT = number(80000, 80000);
+  MAX_MANA = number(80000, 80000);
+
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) - MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) - MAX_MANA;
+  act("&09$n&13 reverts from $s Panks state.&00", TRUE, ch, 0, 0, TO_ROOM);
+  act("&13You revert from your Panks state.&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+else if (!str_cmp(arg,"revert") && PLR_FLAGGED(ch, PLR_trans3)) {
+     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans1);
+     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans2);
+     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans3);
+
+  MAX_HIT = number(35000, 35000);
+  MAX_MANA = number(35000, 35000);
+
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) - MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) - MAX_MANA;
+  act("&09$n&13 reverts from $s Super state.&00", TRUE, ch, 0, 0, TO_ROOM);
+  act("&13You revert from your Super state.&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+else if (!str_cmp(arg,"revert") && PLR_FLAGGED(ch, PLR_trans2)) {
+     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans1);
+     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans2);
+
+  MAX_HIT = number(15000, 15000);
+  MAX_MANA = number(15000, 15000);
+
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) - MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) - MAX_MANA;
+  act("&09$n&13 reverts from $s Evil state.&00", TRUE, ch, 0, 0, TO_ROOM);
+  act("&13You revert from your Evil state.&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+}
+else if (!str_cmp(arg,"revert") && PLR_FLAGGED(ch, PLR_trans1)) {
+     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans1);
+
+  MAX_HIT = number(5000, 5000);
+  MAX_MANA = number(5000, 5000);
+
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) - MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) - MAX_MANA;
+  act("&09$n&13 reverts from $s Good state.&00", TRUE, ch, 0, 0, TO_ROOM);
+  act("&13You revert from your Good state.&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+/*-------------------------------------------------------------------------------------*/
+/*--------------------------------------Good-------------------------------------------*/
+/*-------------------------------------------------------------------------------------*/
+
+if (!str_cmp(arg,"good") && PLR_FLAGGED(ch, PLR_trans1)) {
+  act("&15Your already in the Good state!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+if (!str_cmp(arg,"good") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch)<= 800000) {
+  act("&15You do not have the power to attain the Good form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+ if (!str_cmp(arg,"good") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch)>= 800000) {
+     SET_BIT(PLR_FLAGS(ch), PLR_trans1);
+
+  MAX_HIT = number(5000, 5000);
+  MAX_MANA = number(5000, 5000);
+
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) + MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) + MAX_MANA;
+
+  act("&09$n&13 transforms into $s Good state!", TRUE, ch, 0, 0, TO_ROOM);
+
+  act("&13You transform into your Good state!", TRUE, ch, 0, 0, TO_CHAR);
+return;
+  }
+/*-------------------------------------------------------------------------------------*/
+/*--------------------------------------Evil-------------------------------------------*/
+/*-------------------------------------------------------------------------------------*/
+
+if (!str_cmp(arg,"evil") && PLR_FLAGGED(ch, PLR_trans2)) {
+  act("&15Your already in the Evil state!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+if (!str_cmp(arg,"evil") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch)<= 5000000) {
+  act("&15You do not have the power to attain the Evil form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+ if (!str_cmp(arg,"evil") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch)>= 5000000) {
+     SET_BIT(PLR_FLAGS(ch), PLR_trans2);
+
+  MAX_HIT = number(10000, 10000);
+  MAX_MANA = number(10000, 10000);
+
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) + MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) + MAX_MANA;
+
+   act("&09$n&13 transforms into $s Evil state!", TRUE, ch, 0, 0, TO_ROOM);
+
+   act("&13You transform into your Evil state!", TRUE, ch, 0, 0, TO_CHAR);
+return;
+  }
+/*-------------------------------------------------------------------------------------*/
+/*--------------------------------------Super------------------------------------------*/
+/*-------------------------------------------------------------------------------------*/
+
+if (!str_cmp(arg,"super") && PLR_FLAGGED(ch, PLR_trans3)) {
+  act("&15Your already in the Super form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+if (!str_cmp(arg,"super") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch)<= 10000000) {
+  act("&15You do not have the power to attain the Super form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+ if (!str_cmp(arg,"super") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch)>= 10000000) {
+     SET_BIT(PLR_FLAGS(ch), PLR_trans3);
+
+  MAX_HIT = number(20000, 20000);
+  MAX_MANA = number(20000, 20000);
+
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) + MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) + MAX_MANA;
+
+    act("&09$n&13 transforms into $s Super state!", TRUE, ch, 0, 0, TO_ROOM);
+
+   act("&13You transform into your Super state!", TRUE, ch, 0, 0, TO_CHAR);
+return;
+  }
+/*-------------------------------------------------------------------------------------*/
+/*--------------------------------------Panks------------------------------------------*/
+/*-------------------------------------------------------------------------------------*/
+
+if (!str_cmp(arg,"panks") && PLR_FLAGGED(ch, PLR_trans4)) {
+  act("&15Your already in the Panks form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+if (!str_cmp(arg,"panks") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch)<= 25000000) {
+  act("&15You do not have the power to attain the Panks form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
+ if (!str_cmp(arg,"panks") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch)>= 25000000) {
+     SET_BIT(PLR_FLAGS(ch), PLR_trans4);
+
+  MAX_HIT = number(45000, 45000);
+  MAX_MANA = number(45000, 45000);
+
+  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) + MAX_HIT;
+  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) + MAX_MANA;
+
+    act("&09$n&13 transforms into $s Panks state!", TRUE, ch, 0, 0, TO_ROOM);
+
+   act("&13You transform into your Panks state!", TRUE, ch, 0, 0, TO_CHAR);
+return;
+  }
+
+
+}
+// End Majin Transfomration

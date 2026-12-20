@@ -1,0 +1,101 @@
+/* macOS, from src/: clang -Wno-deprecated-declarations -Wno-format -fsanitize=address,undefined -ffunction-sections -fdata-sections -I. tests/learned_test.c act.other.c spell_parser.c spec_procs.c -Wl,-dead_strip -o /tmp/learned_test && /tmp/learned_test */
+#include "conf.h"
+#include "sysdep.h"
+#include "structs.h"
+#include "utils.h"
+#include "interpreter.h"
+#include <assert.h>
+
+extern const struct spell_entry spells[];
+void sort_spells(void);
+ACMD(do_learned);
+
+static char output[32768];
+static size_t output_length;
+
+void basic_mud_log(const char *format, ...) { (void)format; }
+void send_to_char(const char *msg, struct char_data *ch)
+{
+  size_t length = strlen(msg);
+  (void)ch;
+  assert(output_length + length < sizeof(output));
+  memcpy(output + output_length, msg, length + 1);
+  output_length += length;
+}
+
+static void reset_output(void)
+{
+  output_length = 0;
+  output[0] = '\0';
+}
+
+static void strip_colors(char *text)
+{
+  char *src = text, *dst = text;
+  while (*src) {
+    if (src[0] == '&' && isdigit((unsigned char)src[1]) &&
+        isdigit((unsigned char)src[2]))
+      src += 3;
+    else
+      *dst++ = *src++;
+  }
+  *dst = '\0';
+}
+
+static int find_skill(const char *name, int after)
+{
+  int i;
+  for (i = after + 1; i < MAX_SKILLS; ++i)
+    if (!strcmp(spells[i].name, name))
+      return i;
+  assert(0);
+  return 0;
+}
+
+int main(void)
+{
+  struct char_data ch = {0};
+  struct player_special_data specials = {0};
+  char *first, *second;
+  int i, hell = find_skill("hellsflash", 0);
+  int duplicate = find_skill("hellsflash", hell);
+
+  ch.player.name = "Tester";
+  ch.player_specials = &specials;
+  sort_spells();
+
+  do_learned(&ch, "", 0, 0);
+  assert(strstr(output, "haven't learned any techniques") != NULL);
+
+  reset_output();
+  GET_SKILL(&ch, hell) = GET_SKILL(&ch, duplicate) = 100;
+  GET_SKILL(&ch, find_skill("instant transmission", 0)) = 100;
+  GET_SKILL(&ch, find_skill("invisibility", 0)) = 100;
+  GET_SKILL(&ch, find_skill("zanzokenelbow", 0)) = 100;
+  do_learned(&ch, "", 0, 0);
+  assert(strstr(output, "&09hellsflash") != NULL);
+  strip_colors(output);
+  first = strstr(output, "\r\n");
+  assert(first);
+  first += 2;
+  second = strstr(first, "\r\n");
+  assert(second && second - first == 74);
+  assert(!strncmp(first + 2, "hellsflash", 10));
+  assert(!strncmp(first + 26, "instant transmission", 20));
+  assert(!strncmp(first + 50, "invisibility", 12));
+  assert(!strncmp(second + 2, "  zanzokenelbow", 15));
+  assert(strstr(first + 3, "hellsflash") == NULL);
+  assert(strstr(second + 2, "\r\n") != NULL);
+
+  reset_output();
+  GET_SKILL(&ch, hell) = 0;
+  do_learned(&ch, "", 0, 0);
+  assert(strstr(output, "hellsflash") != NULL);
+
+  reset_output();
+  for (i = 1; i < MAX_SKILLS; ++i)
+    GET_SKILL(&ch, i) = 100;
+  do_learned(&ch, "", 0, 0);
+  assert(strstr(output, "zanzokenelbow") != NULL);
+  return 0;
+}

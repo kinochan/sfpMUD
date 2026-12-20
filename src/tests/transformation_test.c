@@ -1,0 +1,600 @@
+/* macOS, from src/: clang -fsanitize=address,undefined -ffunction-sections -fdata-sections -I. tests/transformation_test.c transformation.c act.informative.c act.other.c utils.c -Wl,-dead_strip -o /tmp/transformation_test && /tmp/transformation_test */
+#include "conf.h"
+#include "sysdep.h"
+#include "structs.h"
+#include "utils.h"
+#include "comm.h"
+#include "interpreter.h"
+#include "transformation.h"
+#include <assert.h>
+#include <limits.h>
+
+char buf[MAX_STRING_LENGTH];
+char arg[MAX_STRING_LENGTH];
+struct char_data *character_list;
+FILE *logfile;
+const char *class_abbrevs[] = {[CLASS_saiyan] = "Saiyan", [CLASS_HALF_BREED] = "&14Half&09-&14Breed&00"};
+const char *god[] = {"None"};
+static char last_message[MAX_STRING_LENGTH];
+
+void send_to_char(const char *msg, struct char_data *ch)
+{ (void)ch; snprintf(last_message, sizeof(last_message), "%s", msg); }
+void send_to_room(const char *msg, int room) { (void)msg; (void)room; }
+void send_to_all(const char *msg) { (void)msg; }
+void act(const char *str, int hide, struct char_data *ch,
+         struct obj_data *obj, const void *vict, int type)
+{
+  (void)str; (void)hide; (void)ch; (void)obj; (void)vict; (void)type;
+}
+unsigned long circle_random(void) { return 0; }
+char *one_argument(char *argument, char *first_arg)
+{
+  strcpy(first_arg, argument);
+  return argument + strlen(argument);
+}
+
+ACMD(do_boost);
+ACMD(do_snamek);
+ACMD(do_janemba);
+ACMD(do_transform);
+ACMD(do_ssj);
+ACMD(do_mystic);
+ACMD(do_upgrade);
+ACMD(do_perfection);
+ACMD(do_majinmorph);
+ACMD(do_score);
+ACMD(do_status);
+
+static void check_box(char *output)
+{
+  const char *src = last_message;
+  char *dst = output, *line, *end;
+
+  while (*src) {
+    if (src[0] == '&' && isdigit((unsigned char)src[1]) &&
+        isdigit((unsigned char)src[2]))
+      src += 3;
+    else
+      *dst++ = *src++;
+  }
+  *dst = '\0';
+  for (line = output; *line; line = end + 2) {
+    end = strstr(line, "\r\n");
+    assert(end && end - line == 72);
+    assert((line[0] == '|' && end[-1] == '|') ||
+           (line[0] == 'o' && end[-1] == 'o'));
+  }
+  assert(output[0] == 'o');
+}
+
+static void compact_spaces(char *text)
+{
+  char *read = text, *write = text;
+  while (*read) {
+    if (*read != ' ' || write == text || write[-1] != ' ')
+      *write++ = *read;
+    read++;
+  }
+  *write = '\0';
+}
+
+static void init_char(struct char_data *ch, struct player_special_data *specials, int class)
+{
+  memset(ch, 0, sizeof(*ch));
+  memset(specials, 0, sizeof(*specials));
+  ch->player.name = "Tester";
+  ch->player.chclass = class;
+  ch->player_specials = specials;
+  GET_MAX_HIT(ch) = 100;
+  GET_MAX_MANA(ch) = 100;
+  GET_HITROLL(ch) = 3;
+  GET_DAMROLL(ch) = 4;
+  GET_DEX(ch) = 10;
+}
+
+static void check_base(struct char_data *ch)
+{
+  assert(GET_MAX_HIT(ch) == 100);
+  assert(GET_MAX_MANA(ch) == 100);
+  assert(GET_HITROLL(ch) == 3);
+  assert(GET_DAMROLL(ch) == 4);
+  assert(GET_DEX(ch) == 10);
+  assert(!has_any_transformation_flag(ch));
+}
+
+static void init_ssj3(struct char_data *ch, struct player_special_data *specials,
+                      int class, long long level)
+{
+  init_char(ch, specials, class);
+  GET_LEVEL(ch) = level;
+  GET_MAX_HIT(ch) = GET_HIT(ch) = 1000;
+  GET_MAX_MANA(ch) = GET_MANA(ch) = 1000;
+  GET_MAX_MOVE(ch) = GET_MOVE(ch) = 1000;
+  GET_RAGE(ch) = 100;
+  transform(ch, 1, 2, 2, 5, 5, 0, 0, 40, 100000);
+  transform(ch, 2, 3, 3, 10, 10, 0, 0, 50, 450000);
+  transform(ch, 3, 2, 2, 15, 15, 0, 0, 60, 2200000);
+  assert(get_transformed(ch) == PLR_trans3);
+  GET_HIT(ch) = GET_MAX_HIT(ch);
+  GET_MANA(ch) = GET_MAX_MANA(ch);
+}
+
+static void test_ssj3_drain(void)
+{
+  struct char_data ch, other;
+  struct player_special_data specials, other_specials;
+  const struct { long long level; int percent; } tiers[] = {
+    {999, 5}, {1000, 3}, {9999, 3}, {10000, 1}
+  };
+  char revert[] = "revert";
+  char third[] = "third";
+  size_t i;
+
+  for (i = 0; i < sizeof(tiers) / sizeof(tiers[0]); i++) {
+    init_ssj3(&ch, &specials, i == 1 ? CLASS_HALF_BREED : CLASS_saiyan,
+              tiers[i].level);
+    character_list = &ch;
+    perform_ssj3_tick();
+    assert(GET_MANA(&ch) == 2000 - 20 * tiers[i].percent);
+    assert(GET_MOVE(&ch) == 1000 - 10 * tiers[i].percent);
+    assert(get_transformed(&ch) == PLR_trans3);
+  }
+
+  init_ssj3(&ch, &specials, CLASS_saiyan, 999);
+  character_list = &ch;
+  GET_MOVE(&ch) = 50;
+  perform_ssj3_tick();
+  assert(GET_MOVE(&ch) == 0 && GET_MANA(&ch) == 2850);
+  assert(get_transformed(&ch) == PLR_trans2 && !PLR_FLAGGED(&ch, PLR_trans3));
+  assert(GET_MAX_HIT(&ch) == 3000 && GET_MAX_MANA(&ch) == 3000);
+  assert(GET_HITROLL(&ch) == 13 && GET_DAMROLL(&ch) == 14);
+  perform_ssj3_tick();
+  assert(GET_MOVE(&ch) == 0 && GET_MANA(&ch) == 2850);
+
+  transform(&ch, 3, 2, 2, 15, 15, 0, 0, 60, 2200000);
+  GET_MANA(&ch) = 100;
+  GET_MOVE(&ch) = 1000;
+  perform_ssj3_tick();
+  assert(GET_MANA(&ch) == 0 && GET_MOVE(&ch) == 950);
+  assert(get_transformed(&ch) == PLR_trans2);
+  do_ssj(&ch, revert, 0, 0);
+  assert(!has_any_transformation_flag(&ch));
+  assert(GET_MAX_HIT(&ch) == 1000 && GET_MAX_MANA(&ch) == 1000);
+  assert(GET_HITROLL(&ch) == 3 && GET_DAMROLL(&ch) == 4);
+
+  init_ssj3(&ch, &specials, CLASS_saiyan, 10000);
+  GET_MAX_MANA(&ch) = GET_MANA(&ch) = 1;
+  GET_MAX_MOVE(&ch) = GET_MOVE(&ch) = 1;
+  character_list = &ch;
+  perform_ssj3_tick();
+  assert(GET_MANA(&ch) == 0 && GET_MOVE(&ch) == 0);
+  assert(get_transformed(&ch) == PLR_trans2);
+
+  init_ssj3(&ch, &specials, CLASS_saiyan, 999);
+  GET_MAX_MANA(&ch) = GET_MANA(&ch) = INT_MAX;
+  GET_MAX_MOVE(&ch) = GET_MOVE(&ch) = 101;
+  character_list = &ch;
+  perform_ssj3_tick();
+  assert(GET_MANA(&ch) == INT_MAX - 107374182 && GET_MOVE(&ch) == 96);
+
+  init_ssj3(&ch, &specials, CLASS_saiyan, 999);
+  GET_MAX_HIT(&ch) = INT_MAX;
+  GET_MOVE(&ch) = 0;
+  character_list = &ch;
+  perform_ssj3_tick();
+  assert(GET_MAX_HIT(&ch) == INT_MAX && get_transformed(&ch) == PLR_trans2);
+
+  init_ssj3(&ch, &specials, CLASS_saiyan, 999);
+  transform(&ch, 4, 2, 2, 20, 20, 0, 0, 70, 14150000);
+  init_char(&other, &other_specials, CLASS_Human);
+  SET_BIT(PLR_FLAGS(&other), PLR_trans3);
+  GET_MANA(&other) = GET_MOVE(&other) = 100;
+  ch.next = &other;
+  character_list = &ch;
+  perform_ssj3_tick();
+  assert(get_transformed(&ch) == PLR_ssjg && GET_MANA(&ch) == 2000);
+  assert(GET_MANA(&other) == 100 && GET_MOVE(&other) == 100);
+
+  init_char(&ch, &specials, CLASS_saiyan);
+  GET_LEVEL(&ch) = 10000;
+  GET_MAX_HIT(&ch) = 1000;
+  GET_MAX_MANA(&ch) = 100000;
+  GET_MAX_MOVE(&ch) = GET_MOVE(&ch) = 1000;
+  GET_RAGE(&ch) = 100;
+  transform(&ch, 1, 2, 2, 5, 5, 0, 0, 40, 100000);
+  transform(&ch, 2, 3, 3, 10, 10, 0, 0, 50, 450000);
+  GET_MANA(&ch) = GET_MAX_MANA(&ch);
+  GET_RAGE(&ch) = 0;
+  do_ssj(&ch, third, 0, 0);
+  assert(get_transformed(&ch) == PLR_trans2);
+  GET_RAGE(&ch) = 100;
+  do_ssj(&ch, third, 0, 0);
+  assert(get_transformed(&ch) == PLR_trans3);
+  character_list = &ch;
+  perform_ssj3_tick();
+  assert(GET_MANA(&ch) == 298000 && GET_MOVE(&ch) == 990);
+  character_list = NULL;
+}
+
+static void test_power_and_revert(void)
+{
+  struct char_data ch;
+  struct player_special_data specials;
+  char revert[] = "revert", second[] = "second";
+  char score[MAX_STRING_LENGTH];
+  const char *fields[] = {
+    "Name:", "Level:", "Race:", "Sex:", "Strength:", "Dexterity:",
+    "Upper Body Strength:", "Constitution:", "Lower Body Strength:", "Hitroll:",
+    "Wisdom:", "Damroll:", "Intelligence:", "Rage:", "Age:", "Height:",
+    "Charisma:", "Armor Class:", "Str+:", "Zenni Carried:", "Zenni In Bank:",
+    "Experience:", "Experience TNL:", "God:", "See 'Status'"
+  };
+  size_t i;
+  long log_size;
+
+  init_char(&ch, &specials, CLASS_HALF_BREED);
+  GET_LEVEL(&ch) = 10011;
+  GET_STR(&ch) = 15;
+  GET_DAMROLL(&ch) = 65;
+  GET_HITROLL(&ch) = 55;
+  GET_MAX_HIT(&ch) = 1000182;
+  GET_HIT(&ch) = 500091;
+  GET_MAX_MANA(&ch) = GET_MANA(&ch) = 1200606;
+  GET_MOVE(&ch) = 25000000;
+  GET_MAX_MOVE(&ch) = 50000000;
+  GET_GOLD(&ch) = 1234567;
+  GET_BANK_GOLD(&ch) = 7654321;
+  GET_EXP(&ch) = 3000000001LL;
+  GET_RAGE(&ch) = 100;
+  SET_BIT(PLR_FLAGS(&ch), PLR_trans1);
+
+  do_score(&ch, "", 0, 0);
+  check_box(score);
+  compact_spaces(score);
+  assert(strstr(score, "Maximum Power Level: 3,004,811,756") != NULL);
+  assert(strstr(score, "Current Power Level: 3,004,811,756") != NULL);
+  assert(strstr(score, "KI: 1,200,606 / 1,200,606") != NULL);
+  assert(strstr(score, "Health: 500,091 / 1,000,182") != NULL);
+  assert(strstr(score, "Stamina: 25,000,000 / 50,000,000") != NULL);
+  assert(strstr(score, "Level: 10,011") != NULL);
+  assert(strstr(score, "Zenni Carried: 1,234,567") != NULL);
+  assert(strstr(score, "Zenni In Bank: 7,654,321") != NULL);
+  assert(strstr(score, "Experience: 3,000,000,001") != NULL);
+  assert(strstr(score, "Experience TNL: -2,979,978,001") != NULL);
+  assert(strstr(score, "Transformation: Super Saiya-jin") != NULL);
+  assert(strstr(score, "Race: Half-Breed") != NULL);
+  assert(strstr(score, "-1290155540") == NULL);
+  for (i = 0; i < sizeof(fields) / sizeof(fields[0]); ++i)
+    assert(strstr(score, fields[i]) != NULL);
+  do_ssj(&ch, revert, 0, 0);
+  assert(GET_MAX_HIT(&ch) == 500091 && GET_HIT(&ch) == 250045);
+  assert(GET_MAX_MANA(&ch) == 600303 && GET_MANA(&ch) == 600303);
+  do_score(&ch, "", 0, 0);
+  check_box(score);
+  compact_spaces(score);
+  assert(strstr(score, "Transformation: None") != NULL);
+
+  GET_MAX_HIT(&ch) = 1000182;
+  GET_MAX_MANA(&ch) = GET_MANA(&ch) = 1200606;
+  GET_DAMROLL(&ch) = 65;
+  GET_RAGE(&ch) = 0;
+  SET_BIT(PLR_FLAGS(&ch), PLR_trans1);
+  do_ssj(&ch, second, 0, 0);
+  assert(get_transformed(&ch) == PLR_trans1);
+  GET_RAGE(&ch) = 100;
+  do_ssj(&ch, second, 0, 0);
+  assert(get_transformed(&ch) == PLR_trans2);
+  assert(GET_MAX_HIT(&ch) == 1500273 && GET_MAX_MANA(&ch) == 1800909);
+
+  init_char(&ch, &specials, CLASS_saiyan);
+  GET_RAGE(&ch) = 100;
+  GET_LEVEL(&ch) = 1;
+  GET_MANA(&ch) = 10;
+  SET_BIT(PLR_FLAGS(&ch), PLR_trans1);
+  do_ssj(&ch, second, 0, 0);
+  assert(get_transformed(&ch) == PLR_trans1);
+  assert(strstr(last_message, "%s") == NULL);
+  assert(strstr(last_message, "do not have the power") != NULL);
+
+  GET_MAX_HIT(&ch) = 201;
+  GET_HIT(&ch) = 101;
+  GET_MAX_MANA(&ch) = 201;
+  GET_MANA(&ch) = 402;
+  do_ssj(&ch, revert, 0, 0);
+  assert(GET_MAX_HIT(&ch) == 100 && GET_HIT(&ch) == 50);
+  assert(GET_MAX_MANA(&ch) == 100 && GET_MANA(&ch) == 200);
+
+  init_char(&ch, &specials, CLASS_saiyan);
+  GET_RAGE(&ch) = 100;
+  GET_MAX_HIT(&ch) = INT_MAX / 2 + 1;
+  transform(&ch, 1, 2, 2, 5, 5, 0, 0, 40, 100000);
+  assert(!has_any_transformation_flag(&ch));
+  assert(GET_MAX_HIT(&ch) == INT_MAX / 2 + 1 && GET_MAX_MANA(&ch) == 100);
+
+  init_char(&ch, &specials, CLASS_saiyan);
+  GET_RAGE(&ch) = 100;
+  transform(&ch, 1, 2, 2, 5, 5, 0, 0, 40, 100000);
+  GET_MAX_MANA(&ch) = INT_MAX;
+  transform(&ch, 2, 3, 3, 10, 10, 0, 0, 50, 450000);
+  assert(get_transformed(&ch) == PLR_trans1);
+  assert(GET_MAX_HIT(&ch) == 200 && GET_MAX_MANA(&ch) == INT_MAX);
+
+  init_char(&ch, &specials, CLASS_saiyan);
+  GET_RAGE(&ch) = 100;
+  transform(&ch, 1, 2, 2, 5, 5, 0, 0, 40, 100000);
+  GET_MAX_HIT(&ch) = 0;
+  GET_HIT(&ch) = 17;
+  log_size = ftell(logfile);
+  do_ssj(&ch, revert, 0, 0);
+  assert(GET_HIT(&ch) == 17 && ftell(logfile) > log_size);
+}
+
+static void test_status_and_ssj_views(void)
+{
+  struct char_data ch;
+  struct player_special_data specials;
+  char output[MAX_STRING_LENGTH];
+  char *aura;
+
+  init_char(&ch, &specials, CLASS_saiyan);
+  GET_EYE(&ch) = EYE_ICYBLUE;
+  GET_AURA(&ch) = AURA_PURPLE;
+  GET_HAIRL(&ch) = HAIRL_LONG;
+  GET_HAIRC(&ch) = HAIRC_BLUE;
+  SET_BIT(PLR_FLAGS(&ch), PLR_RARM | PLR_LLEG);
+  do_status(&ch, "", 0, 0);
+  check_box(output);
+  compact_spaces(output);
+  assert(strstr(output, "Eye Color: Icy Blue"));
+  assert(strstr(output, "Aura Color: Purple"));
+  assert(strstr(output, "Hair Length: Long"));
+  assert(strstr(output, "Hair Color: Blue"));
+  assert(strstr(output, "Right Arm: Perfect"));
+  assert(strstr(output, "Left Arm: Severed"));
+  assert(strstr(output, "Right Leg: Severed"));
+  assert(strstr(output, "Left Leg: Perfect"));
+  assert(strstr(output, "AFFECTIONS"));
+  assert(strstr(output, "None"));
+
+  do_ssj(&ch, "", 0, 0);
+  check_box(output);
+  compact_spaces(output);
+  assert(strstr(output, "Current Form: None"));
+  assert(strstr(output, "First 100,000"));
+  assert(strstr(output, "Second 450,000"));
+  assert(strstr(output, "Third 2,200,000"));
+  assert(strstr(output, "God 14,150,000"));
+  assert(strstr(output, "Blue 46,500,000"));
+  assert(strstr(output, "Below level 1,000: 5%"));
+  assert(strstr(output, "Level 1,000-9,999: 3%; level 10,000+: 1%"));
+  assert(strstr(output, "Exhaustion returns you to SSJ2."));
+  assert(strstr(output, "Rage is required"));
+
+  SET_BIT(PLR_FLAGS(&ch), PLR_trans1 | PLR_trans2 | PLR_trans3 |
+                          PLR_ssjg | PLR_ssjBlue);
+  SET_BIT(AFF_FLAGS(&ch), AFF_INVISIBLE | AFF_CHARGEM);
+  do_status(&ch, "", 0, 0);
+  check_box(output);
+  compact_spaces(output);
+  aura = strstr(output, "Aura Color: Blue");
+  assert(aura && !strstr(aura + 1, "Aura Color:"));
+  assert(strstr(output, "Hair Color: Blue"));
+  assert(strstr(output, "Super Saiya-Jin Blue Form"));
+  assert(strstr(output, "You are invisible"));
+  assert(strstr(output, "energy charged"));
+  do_ssj(&ch, "", 0, 0);
+  check_box(output);
+  compact_spaces(output);
+  assert(strstr(output, "Current Form: Super Saiya-jin BLUE"));
+
+  init_char(&ch, &specials, CLASS_HALF_BREED);
+  SET_BIT(PLR_FLAGS(&ch), PLR_trans1 | PLR_trans2);
+  do_ssj(&ch, "", 0, 0);
+  check_box(output);
+  compact_spaces(output);
+  assert(strstr(output, "Current Form: Super Saiya-jin 2"));
+}
+
+static void test_other_form_views(void)
+{
+  struct char_data ch;
+  struct player_special_data specials;
+  char output[MAX_STRING_LENGTH];
+  const struct {
+    void (*command)(struct char_data *, char *, int, int);
+    int class;
+    const char *title, *second_form;
+    const char *stages[7];
+  } cases[] = {
+    {do_mystic, CLASS_Human, "MYSTIC FORM", NULL,
+      {"Powerup 100,000,001", NULL}},
+    {do_boost, CLASS_Human, "BOOST FORMS", "Super",
+      {"Powerup 800,000", "Super 4,000,000", "Ultimate 12,000,000", "Final 50,000,000", NULL}},
+    {do_snamek, CLASS_Namek, "NAMEK FORMS", "Second",
+      {"First 1,000,000", "Second 2,000,000", "Third 30,000,000", "Ultimate 200,000,000", NULL}},
+    {do_janemba, CLASS_demon, "JANEMBA FORMS", "Second",
+      {"First 800,000", "Second 5,000,000", "Third 10,000,000", "Fourth 25,000,000", NULL}},
+    {do_transform, CLASS_icer, "ICER FORMS", "Second",
+      {"First 800,000", "Second 1,600,000", "Third 3,500,000",
+       "Fourth 50,000,000", "Gold 1,000,000,000", NULL}},
+    {do_upgrade, CLASS_ANDROID, "ANDROID UPGRADES", "2.0",
+      {"1.0 800,001", "2.0 16,000,001", "3.0 32,000,001",
+       "4.0 64,000,001", "5.0 128,000,001", "6.0 128,050,001", NULL}},
+    {do_perfection, CLASS_BIODROID, "PERFECTION FORMS", "Imperfect",
+      {"Hatch 800,001", "Imperfect 10,000,002",
+       "Perfect 40,000,004", "Super 200,000,008", NULL}},
+    {do_majinmorph, CLASS_MAJIN, "MAJIN FORMS", "Evil",
+      {"Good 800,001", "Evil 5,000,001", "Super 10,000,001", "Panks 25,000,001", NULL}}
+  };
+  size_t i, j;
+
+  for (i = 0; i < sizeof(cases) / sizeof(cases[0]); ++i) {
+    init_char(&ch, &specials, cases[i].class);
+    cases[i].command(&ch, "", 0, 0);
+    check_box(output);
+    compact_spaces(output);
+    assert(strstr(output, cases[i].title));
+    assert(strstr(output, "Power Level Required:"));
+    assert(strstr(output, "None"));
+    for (j = 0; cases[i].stages[j]; ++j)
+      assert(strstr(output, cases[i].stages[j]));
+    if (cases[i].second_form) {
+      char current[80];
+      SET_BIT(PLR_FLAGS(&ch), PLR_trans1 | PLR_trans2);
+      cases[i].command(&ch, "", 0, 0);
+      check_box(output);
+      compact_spaces(output);
+      snprintf(current, sizeof(current), "%s: %s",
+               cases[i].class == CLASS_ANDROID ? "Highest Upgrade" : "Current Form",
+               cases[i].second_form);
+      assert(strstr(output, current));
+    } else {
+      SET_BIT(PRF_FLAGS(&ch), PRF_MYSTIC);
+      do_mystic(&ch, "", 0, 0);
+      check_box(output);
+      compact_spaces(output);
+      assert(strstr(output, "Current Form: Mystic"));
+      assert(strstr(output, "mystic revert"));
+    }
+  }
+
+  init_char(&ch, &specials, CLASS_ANDROID);
+  do_upgrade(&ch, "latest", 0, 0);
+  check_box(output);
+  assert(strstr(output, "6.0"));
+  do_upgrade(&ch, "info", 0, 0);
+  check_box(output);
+  assert(strstr(output, "Internal Sensors: Basic"));
+  do_upgrade(&ch, "minor", 0, 0);
+  check_box(output);
+  assert(strstr(output, "1.0, 2.0, 3.0"));
+}
+
+static void test_form_thresholds(void)
+{
+  struct char_data ch;
+  struct player_special_data specials;
+  const struct {
+    void (*command)(struct char_data *, char *, int, int);
+    int class, previous, flag;
+    char *argument;
+    int minimum;
+  } cases[] = {
+    {do_ssj, CLASS_saiyan, 0, PLR_trans1, "first", 100000},
+    {do_ssj, CLASS_saiyan, PLR_trans1, PLR_trans2, "second", 450000},
+    {do_ssj, CLASS_saiyan, PLR_trans2, PLR_trans3, "third", 2200000},
+    {do_ssj, CLASS_saiyan, PLR_trans3, PLR_ssjg, "god", 14150000},
+    {do_ssj, CLASS_saiyan, PLR_ssjg, PLR_ssjBlue, "blue", 46500000},
+    {do_mystic, CLASS_Human, 0, PRF_MYSTIC, "powerup", 100000001},
+    {do_boost, CLASS_Human, 0, PLR_trans1, "powerup", 800000},
+    {do_boost, CLASS_Human, PLR_trans1, PLR_trans2, "super", 4000000},
+    {do_boost, CLASS_Human, PLR_trans2, PLR_trans3, "ultimate", 12000000},
+    {do_boost, CLASS_Human, PLR_trans3, PLR_trans4, "final", 50000000},
+    {do_snamek, CLASS_Namek, 0, PLR_trans1, "first", 1000000},
+    {do_snamek, CLASS_Namek, PLR_trans1, PLR_trans2, "second", 2000000},
+    {do_snamek, CLASS_Namek, PLR_trans2, PLR_trans3, "third", 30000000},
+    {do_snamek, CLASS_Namek, PLR_trans3, PLR_trans4, "ultimate", 200000000},
+    {do_janemba, CLASS_demon, 0, PLR_trans1, "first", 800000},
+    {do_janemba, CLASS_demon, PLR_trans1, PLR_trans2, "second", 5000000},
+    {do_janemba, CLASS_demon, PLR_trans2, PLR_trans3, "third", 10000000},
+    {do_janemba, CLASS_demon, PLR_trans3, PLR_trans4, "fourth", 25000000},
+    {do_upgrade, CLASS_ANDROID, 0, PLR_trans1, "1.0", 800001},
+    {do_upgrade, CLASS_ANDROID, 0, PLR_trans2, "2.0", 16000001},
+    {do_upgrade, CLASS_ANDROID, 0, PLR_trans3, "3.0", 32000001},
+    {do_upgrade, CLASS_ANDROID, 0, PLR_trans4, "4.0", 64000001},
+    {do_upgrade, CLASS_ANDROID, 0, PLR_trans5, "5.0", 128000001},
+    {do_upgrade, CLASS_ANDROID, 0, PLR_trans6, "6.0", 128050001},
+    {do_perfection, CLASS_BIODROID, 0, PLR_trans1, "hatch", 800001},
+    {do_perfection, CLASS_BIODROID, PLR_trans1, PLR_trans2, "imperfect", 10000002},
+    {do_perfection, CLASS_BIODROID, PLR_trans2, PLR_trans3, "perfect", 40000004},
+    {do_perfection, CLASS_BIODROID, PLR_trans3, PLR_trans4, "super", 200000008},
+    {do_majinmorph, CLASS_MAJIN, 0, PLR_trans1, "good", 800001},
+    {do_majinmorph, CLASS_MAJIN, PLR_trans1, PLR_trans2, "evil", 5000001},
+    {do_majinmorph, CLASS_MAJIN, PLR_trans2, PLR_trans3, "super", 10000001},
+    {do_majinmorph, CLASS_MAJIN, PLR_trans3, PLR_trans4, "panks", 25000001},
+    {do_transform, CLASS_icer, 0, PLR_trans1, "first", 800000},
+    {do_transform, CLASS_icer, PLR_trans1, PLR_trans2, "second", 1600000},
+    {do_transform, CLASS_icer, PLR_trans2, PLR_trans3, "third", 3500000},
+    {do_transform, CLASS_icer, PLR_trans3, PLR_trans4, "fourth", 50000000},
+    {do_transform, CLASS_icer, PLR_trans4, PLR_trans5, "gold", 1000000000}
+  };
+  size_t i;
+  int above;
+
+  for (i = 0; i < sizeof(cases) / sizeof(cases[0]); ++i) {
+    for (above = 0; above <= 1; ++above) {
+      int power = cases[i].minimum - 1 + above;
+      init_char(&ch, &specials, cases[i].class);
+      GET_LEVEL(&ch) = 4;
+      GET_RAGE(&ch) = 100;
+      GET_MANA(&ch) = power - power % 4;
+      GET_DAMROLL(&ch) = power % 4;
+      SET_BIT(PLR_FLAGS(&ch), cases[i].previous);
+      cases[i].command(&ch, cases[i].argument, 0, 0);
+      if (cases[i].command == do_mystic)
+        assert(!!PRF_FLAGGED(&ch, cases[i].flag) == above);
+      else
+        assert(!!PLR_FLAGGED(&ch, cases[i].flag) == above);
+    }
+  }
+}
+
+int main(void)
+{
+  struct char_data ch;
+  struct player_special_data specials;
+  char revert[] = "revert";
+
+  logfile = tmpfile();
+  assert(logfile);
+  init_char(&ch, &specials, CLASS_Human);
+  transform_boost(&ch, 1, 2, 2, 5, 2, 800000);
+  transform_boost(&ch, 2, 3, 3, 10, 2, 4000000);
+  assert(GET_MAX_HIT(&ch) == 300 && GET_HITROLL(&ch) == 5 && GET_DAMROLL(&ch) == 14);
+  transform_boost(&ch, 2, 3, 3, 10, 2, 4000000);
+  assert(GET_MAX_HIT(&ch) == 300 && GET_DAMROLL(&ch) == 14);
+  transform_boost(&ch, 4, 2, 2, 20, 2, 50000000);
+  assert(PLR_FLAGGED(&ch, PLR_trans2) && GET_MAX_HIT(&ch) == 300);
+  do_boost(&ch, revert, 0, 0);
+  check_base(&ch);
+
+  init_char(&ch, &specials, CLASS_Namek);
+  transform_namek(&ch, 1, 2, 2, 5, 2, 2, 1000000);
+  transform_namek(&ch, 2, 3, 3, 10, 2, 2, 2000000);
+  assert(GET_MAX_HIT(&ch) == 300 && GET_DEX(&ch) == 12);
+  do_snamek(&ch, revert, 0, 0);
+  check_base(&ch);
+
+  init_char(&ch, &specials, CLASS_demon);
+  transform_janemba(&ch, 1, 5000, 5000, 5, 2, 2, 800000);
+  transform_janemba(&ch, 2, 15000, 15000, 10, 2, 2, 5000000);
+  assert(GET_MAX_HIT(&ch) == 15100 && GET_DEX(&ch) == 12);
+  do_janemba(&ch, revert, 0, 0);
+  check_base(&ch);
+  do_janemba(&ch, revert, 0, 0);
+  check_base(&ch);
+
+  init_char(&ch, &specials, CLASS_icer);
+  transform_icer(&ch, 1, 2, 2, 5, 2, 800000);
+  transform_icer(&ch, 2, 3, 3, 10, 2, 1600000);
+  transform_icer(&ch, 3, 2, 2, 15, 2, 3500000);
+  transform_icer(&ch, 4, 2, 2, 20, 2, 50000000);
+  transform_icer(&ch, 5, 2, 2, 20, 2, 1000000000);
+  assert(PLR_FLAGGED(&ch, PLR_trans5) && GET_MAX_HIT(&ch) == 800);
+  do_transform(&ch, revert, 0, 0);
+  check_base(&ch);
+
+  init_char(&ch, &specials, CLASS_saiyan);
+  GET_RAGE(&ch) = 100;
+  transform(&ch, 1, 2, 2, 5, 5, 0, 0, 40, 100000);
+  GET_RAGE(&ch) = 0;
+  transform(&ch, 2, 3, 3, 10, 10, 0, 0, 50, 450000);
+  assert(PLR_FLAGGED(&ch, PLR_trans1) && GET_MAX_HIT(&ch) == 200);
+  test_ssj3_drain();
+  test_power_and_revert();
+  test_status_and_ssj_views();
+  test_other_form_views();
+  test_form_thresholds();
+  fclose(logfile);
+  return 0;
+}

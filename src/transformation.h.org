@@ -1,0 +1,36 @@
+#ifndef TRANSFORMATION_H
+#define TRANSFORMATION_H
+#define IS_TRANSFORMED(ch) (has_any_transformation_flag(ch))
+#define NUM_PLR_FLAGS 32
+
+struct transformation_attributes {
+    int flag;
+    int max_hit;
+    int max_mana;
+    int hitroll;
+    int damroll;
+    int dex;
+    int str;
+    int rage;
+    int max_powerlevel;
+};
+
+ char flags[MAX_STRING_LENGTH];
+  int i, Flags = 0;
+
+  for (i = 0; i < NUM_PLR_FLAGS; i++) {
+    if (PLR_FLAGGED(ch, (1 << i)))
+      sprintf(flags, "%s%s ", flags, plr_flags[i]);
+  }
+  Flags = atol(flags);
+  
+// Function prototypes
+void transform(struct char_data *ch, int level, int max_hit, int max_mana, int damroll, int hitroll, int dex, int str, int rage, int max_powerlevel);
+//int transformation_requirements_met(struct char_data *ch, int target_flag);
+//struct transformation_attributes *get_transformation_attributes(struct char_data *ch);
+//int has_any_transformation_flag(struct char_data *ch);
+//int has_transformation_flag(struct char_data *ch, int flag);
+void remove_transformation(struct char_data *ch);
+//void do_transform(struct char_data *ch, int flag);
+int can_transform(struct char_data *ch, int flag);
+#endif /* TRANSFORMATION_H */
