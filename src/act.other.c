@@ -1443,6 +1443,10 @@ ACMD(do_learn) {
 		int skill = 0;
 		while (spells[skill].name[0] != '\n') {
 			if (!strncasecmp(buf, spells[skill].name, strlen(buf))) {
+				if (skill == SKILL_PUNCH) {
+					send_to_char("Punch is a basic attack and does not need to be learned.\r\n", ch);
+					return;
+				}
 				if (!(spells[skill].races & r)) {
 					send_to_char("You can't learn that.\r\n", ch);
 					return;

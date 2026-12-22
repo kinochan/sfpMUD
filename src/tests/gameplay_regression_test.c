@@ -15,7 +15,8 @@ static struct room_data room;
 struct room_data *world = &room;
 static struct char_data *target;
 static int damage_result, damage_calls, requested_damage, requested_skill, act_calls, combat_mode;
-static int hit_calls, kill_calls;
+static int hit_calls, hit_type, kill_calls;
+static struct char_data *hit_victim;
 static int attack_roll = 1;
 int pk_allowed = 1;
 static char last_act[MAX_STRING_LENGTH], last_speech[MAX_INPUT_LENGTH];
@@ -28,7 +29,7 @@ void send_to_char(const char *msg, struct char_data *ch)
   snprintf(last_message, sizeof(last_message), "%s", msg);
 }
 void hit(struct char_data *ch, struct char_data *victim, int type)
-{ (void)ch; (void)victim; (void)type; hit_calls++; }
+{ (void)ch; hit_victim = victim; hit_type = type; hit_calls++; }
 void raw_kill(struct char_data *victim, struct char_data *ch)
 { (void)victim; (void)ch; kill_calls++; }
 void check_killer(struct char_data *ch, struct char_data *victim)
@@ -107,6 +108,8 @@ ACMD(do_roundhouse);
 ACMD(do_zanelb);
 ACMD(do_hellf);
 ACMD(do_kikoho);
+ACMD(do_kick);
+ACMD(do_punch);
 
 static void init_player(struct char_data *ch, struct player_special_data *specials)
 {
@@ -280,6 +283,63 @@ static void test_attack_damage_paths(void)
   combat_mode = 0;
 }
 
+static void test_basic_attacks(void)
+{
+  struct char_data ch, victim;
+  struct player_special_data specials, victim_specials;
+  struct descriptor_data desc = {0};
+  struct {
+    void (*command)(struct char_data *, char *, int, int);
+    int type, limbs, one_limb;
+  } attacks[] = {
+    {do_kick, TYPE_KICK, PLR_LLEG | PLR_RLEG, PLR_LLEG},
+    {do_punch, TYPE_PUNCH, PLR_LARM | PLR_RARM, PLR_LARM}
+  };
+  size_t i;
+
+  for (i = 0; i < sizeof(attacks) / sizeof(attacks[0]); i++) {
+    init_player(&ch, &specials);
+    memset(&victim, 0, sizeof(victim));
+    memset(&victim_specials, 0, sizeof(victim_specials));
+    victim.player_specials = &victim_specials;
+    ch.desc = &desc;
+    SET_BIT(PLR_FLAGS(&ch), attacks[i].limbs);
+    target = &victim;
+    hit_calls = 0;
+    desc.wait = 0;
+    attacks[i].command(&ch, "target", 0, 0);
+    assert(hit_calls == 1 && hit_victim == &victim && hit_type == attacks[i].type);
+    assert(desc.wait > 0);
+
+    FIGHTING(&ch) = &victim;
+    target = NULL;
+    attacks[i].command(&ch, "", 0, 0);
+    assert(hit_calls == 2 && hit_victim == &victim);
+    attacks[i].command(&ch, "missing", 0, 0);
+    assert(hit_calls == 2);
+
+    target = &ch;
+    attacks[i].command(&ch, "self", 0, 0);
+    assert(hit_calls == 2);
+    target = &victim;
+    REMOVE_BIT(PLR_FLAGS(&ch), attacks[i].limbs);
+    attacks[i].command(&ch, "target", 0, 0);
+    assert(hit_calls == 2);
+    SET_BIT(PLR_FLAGS(&ch), attacks[i].one_limb);
+    attacks[i].command(&ch, "target", 0, 0);
+    assert(hit_calls == 3);
+
+    pk_allowed = 0;
+    attacks[i].command(&ch, "target", 0, 0);
+    assert(hit_calls == 3 && strstr(last_message, "murder"));
+    SET_BIT(MOB_FLAGS(&victim), MOB_ISNPC);
+    attacks[i].command(&ch, "target", 0, 0);
+    assert(hit_calls == 4);
+    pk_allowed = 1;
+  }
+  target = NULL;
+}
+
 static void test_speech(void)
 {
   struct char_data ch;
@@ -446,6 +506,7 @@ int main(void)
 {
   test_attacks();
   test_attack_damage_paths();
+  test_basic_attacks();
   test_speech();
   test_melee_skills();
   test_kill_self();

@@ -188,7 +188,7 @@ const spell_entry spells[] =
   {"hide", 0, 0, 1},
   {"zanzokenelbow", CLASS_ALL_B, 30, 0},
   {"pick lock", 0, 0, 3},
-  {"punch", CLASS_ALL_B, 0, 0},
+  {"punch", 0, 0, 0},
   {"rescue", CLASS_ALL_B, 11, 3},
   {"swiftness", CLASS_HUMAN_B | CLASS_SAIYAN_B | CLASS_ICER_B | CLASS_NAMEK_B | CLASS_HALF_BREED_B, 14, 1},
   {"steal", 0, 0, 3},

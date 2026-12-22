@@ -84,7 +84,8 @@ struct attack_hit_type attack_hit_text[] =
   {"pierce", "pierces"},
   {"blast", "blasts"},
   {"punch", "punches"},
-  {"stab", "stabs"}
+  {"stab", "stabs"},
+  {"kick", "kicks"}
 };
 
 #define IS_WEAPON(type) (((type) >= TYPE_HIT) && ((type) < TYPE_SUFFERING))
@@ -1315,7 +1316,9 @@ if(!ch || !victim)
   }
 
   /* Find the weapon type (for display purposes only) */
-  if (wielded && GET_OBJ_TYPE(wielded) == ITEM_WEAPON)
+  if (type == TYPE_PUNCH || type == TYPE_KICK)
+    w_type = type;
+  else if (wielded && GET_OBJ_TYPE(wielded) == ITEM_WEAPON)
     w_type = GET_OBJ_VAL(wielded, 3) + TYPE_HIT;
   else {
     if (IS_NPC(ch) && (ch->mob_specials.attack_type != 0))
@@ -1355,7 +1358,9 @@ if(!ch || !victim)
   } else {
     /* okay, we know the guy has been hit.  now calculate damage. */
 
-    raw_dam = normal_hit_damage(ch, victim, wielded, wielded2, wielded3);
+    raw_dam = normal_hit_damage(ch, victim,
+                                (type == TYPE_PUNCH || type == TYPE_KICK) ?
+                                NULL : wielded, wielded2, wielded3);
 
     /* at least 1 hp damage min per hit */
     if (type == SKILL_BACKSTAB) {

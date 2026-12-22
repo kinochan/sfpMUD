@@ -4,16 +4,23 @@
 #include "structs.h"
 #include "utils.h"
 #include "interpreter.h"
+#include "spells.h"
 #include <assert.h>
 
 extern const struct spell_entry spells[];
 void sort_spells(void);
 ACMD(do_learned);
+ACMD(do_learn);
 
 static char output[32768];
 static size_t output_length;
 
 void basic_mud_log(const char *format, ...) { (void)format; }
+char *one_argument(char *argument, char *first_arg)
+{
+  strcpy(first_arg, argument);
+  return argument + strlen(argument);
+}
 void send_to_char(const char *msg, struct char_data *ch)
 {
   size_t length = strlen(msg);
@@ -62,7 +69,16 @@ int main(void)
 
   ch.player.name = "Tester";
   ch.player_specials = &specials;
+  ch.player.chclass = CLASS_saiyan;
   sort_spells();
+
+  do_learn(&ch, "", 0, 0);
+  assert(strstr(output, "punch") == NULL);
+  reset_output();
+  do_learn(&ch, "punch", 0, 0);
+  assert(strstr(output, "does not need to be learned") != NULL);
+  assert(GET_SKILL(&ch, SKILL_PUNCH) == 0);
+  reset_output();
 
   do_learned(&ch, "", 0, 0);
   assert(strstr(output, "haven't learned any techniques") != NULL);

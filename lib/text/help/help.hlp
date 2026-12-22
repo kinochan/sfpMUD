@@ -25976,18 +25976,16 @@ See also: DONATE, DROP
 
 
 #0
-KICK
+KICK PUNCH
 
-Fighters only.
+Usage: kick [victim]
+       punch [victim]
 
-Usage: kick <victim>
+Kick and punch are basic attacks available without training.  Without a
+victim, they target the opponent you are currently fighting.  A kick needs
+at least one leg, and a punch needs at least one arm.
 
-The success of a kick depends upon how well you are learned.  The higher
-level you reach the harder you kick.  There is one small catch -- whenever
-you kick (or miss) you will be unable to type any command for three 
-rounds of 'Violence' -- so be sure that you do not need to flee!
-
-See also: BASH, RESCUE
+See also: HIT, RESCUE
 
 
 

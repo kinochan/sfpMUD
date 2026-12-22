@@ -140,6 +140,16 @@ static void test_attack_messages(void)
   reset_damage_messages();
   dam_message(0, &attacker, &victim, TYPE_HIT);
   assert(strstr(room_action, "[&14") == NULL);
+  reset_damage_messages();
+  dam_message(625000, &attacker, &victim, TYPE_KICK);
+  assert(strstr(attacker_action, "kick") != NULL);
+  assert(strstr(attacker_action, "[&14625000") != NULL);
+  assert(strstr(victim_action, "[&09625000") != NULL);
+  assert(strstr(room_action, "[&14625000") != NULL);
+  reset_damage_messages();
+  dam_message(625000, &attacker, &victim, TYPE_PUNCH);
+  assert(strstr(attacker_action, "punch") != NULL);
+  assert(strstr(attacker_action, "[&14625000") != NULL);
 
   fight_messages[0].a_type = SPELL_POISON;
   reset_damage_messages();

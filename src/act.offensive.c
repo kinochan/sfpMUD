@@ -26,7 +26,6 @@
 extern struct room_data *world;
 extern struct descriptor_data *descriptor_list;
 extern int pk_allowed;
-extern sh_int r_death_start_room;
 
 /* extern functions */
 void raw_kill(struct char_data * ch, struct char_data * killer);
@@ -42,6 +41,7 @@ ACMD(do_flee);
 ACMD(do_sweep);
 ACMD(do_rescue);
 ACMD(do_kick);
+ACMD(do_punch);
 ACMD(do_tailwhip);
 ACMD(do_knee);
 ACMD(do_elbow);
@@ -484,64 +484,54 @@ ACMD(do_rescue)
 
 
 
-ACMD(do_kick)
+static void basic_attack(struct char_data *ch, char *argument, int attacktype)
 {
   struct char_data *vict;
-  char arg1[MAX_INPUT_LENGTH];
-  char arg2[MAX_INPUT_LENGTH];
-  int MOVE = 0, HIT = 0;
-  two_arguments(argument, arg1, arg2);
-/*------------------------------No Limbs---------------------------*/  
-  if (!PLR_FLAGGED(ch, PLR_LLEG) && !PLR_FLAGGED(ch, PLR_LLEG)) {
-     send_to_char("You have no legs!\r\n", ch);
-     return;
-}
-  if (!PLR_FLAGGED(ch, PLR_RLEG) && PLR_FLAGGED(ch, PLR_LLEG)) {
-     send_to_char("You only have one leg!\r\n", ch);
-     return;
-}
-  if (PLR_FLAGGED(ch, PLR_RLEG) && !PLR_FLAGGED(ch, PLR_LLEG)) {
-     send_to_char("You only have one leg!\r\n", ch);
-     return;
-}
-/*---------------------------Aiming Shots--------------------------*/
-/* Kick to the Head */
-  if (!(vict = get_char_room_vis(ch, arg1)) && !str_cmp(arg,"head") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch) > GET_STR(vict)*2+GET_MANA(vict)/4*GET_LEVEL(vict)+GET_DAMROLL(vict)) {
+  int limbs = attacktype == TYPE_KICK ? PLR_LLEG | PLR_RLEG : PLR_LARM | PLR_RARM;
 
-  act("&15You swiftly swing a strong kick, hitting &11$N&15 in the head!&00", FALSE, ch, 0, vict, TO_CHAR);
-  act("&12$n&15 smashes &11$N&15 in the head with a powerful kick!", TRUE, ch, 0, vict, TO_NOTVICT);
-  act("&12$n&15 moves with great speed, smashing you in the head with a kick!&00", FALSE, ch, 0, vict, TO_VICT);  
-  HIT = number(GET_LEVEL(ch)*10, GET_LEVEL(ch)*10);
-  MOVE = number(5, 10);
-  GET_HIT(vict) = GET_HIT(vict) - HIT;
-  GET_MOVE(ch) = GET_MOVE(ch) - MOVE;
+  if (!IS_NPC(ch) && !PLR_FLAGGED(ch, limbs)) {
+    send_to_char(attacktype == TYPE_KICK ? "You have no legs!\r\n" :
+                 "You have no arms!\r\n", ch);
+    return;
   }
-  
-  if (GET_HIT(vict) <=0) {
-  act("&15You kill &11$N&15 with the blow!&00", FALSE, ch, 0, vict, TO_CHAR);
-  act("&12$n&15 kills &11$N with with blow!&00.", TRUE, ch, 0, vict, TO_NOTVICT);
-  act("&12$n&15's kick kills you!&00", FALSE, ch, 0, vict, TO_VICT);
-  char_from_room(vict);
-  char_to_room(vict, r_death_start_room);
-  GET_HIT(vict) = GET_MAX_HIT(vict)*0.1;
-  GET_MANA(vict) = GET_MAX_MANA(vict)*0.1;
-  GET_MOVE(vict) = GET_MAX_MOVE(vict)*0.1;
-  GET_POS(vict) = POS_STANDING;
-  look_at_room(vict, 0);
-  }
-/*-----------------------------------------------------------------*/
-  if (!(vict = get_char_room_vis(ch, arg1))) {
-    if (FIGHTING(ch) && IN_ROOM(ch) == IN_ROOM(FIGHTING(ch))) {
-      vict = FIGHTING(ch);
-    } else {
-      send_to_char("Kick who?\r\n", ch);
-      return;
-    }
+  one_argument(argument, arg);
+  if (*arg)
+    vict = get_char_room_vis(ch, arg);
+  else
+    vict = FIGHTING(ch) && IN_ROOM(ch) == IN_ROOM(FIGHTING(ch)) ? FIGHTING(ch) : NULL;
+  if (!vict) {
+    send_to_char(attacktype == TYPE_KICK ? "Kick who?\r\n" : "Punch who?\r\n", ch);
+    return;
   }
   if (vict == ch) {
     send_to_char("Aren't we funny today...\r\n", ch);
     return;
   }
+  if (AFF_FLAGGED(ch, AFF_MAJIN) && ch->master == vict) {
+    act("$N is just such a good friend, you simply can't hit $M.", FALSE,
+        ch, 0, vict, TO_CHAR);
+    return;
+  }
+  if (!pk_allowed && !IS_NPC(vict)) {
+    if (!IS_NPC(ch)) {
+      send_to_char("Use 'murder' to hit another player.\r\n", ch);
+      return;
+    }
+    if (AFF_FLAGGED(ch, AFF_MAJIN) && ch->master && !IS_NPC(ch->master))
+      return;
+  }
+  hit(ch, vict, attacktype);
+  WAIT_STATE(ch, PULSE_VIOLENCE);
+}
+
+ACMD(do_kick)
+{
+  basic_attack(ch, argument, TYPE_KICK);
+}
+
+ACMD(do_punch)
+{
+  basic_attack(ch, argument, TYPE_PUNCH);
 }
 
 

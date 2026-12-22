@@ -209,6 +209,7 @@ ACMD(do_invis);
 ACMD(do_kaioken);
 ACMD(do_kamehame);
 ACMD(do_kick);
+ACMD(do_punch);
 ACMD(do_regenerate);
 ACMD(do_kill);
 //
@@ -534,7 +535,7 @@ cpp_extern const struct command_info cmd_info[] = {
 //
   { "kiblast" , "kiblast" , POS_FIGHTING, do_kiblast , 1, 0 },
 //
-/* { "kick"     , "kic"	, POS_FIGHTING, do_kick     ,  LVL_IMMORT, 0 },*/
+  { "kick"     , "kic"	, POS_FIGHTING, do_kick     ,  1, 0 },
   { "kienzan"  , "kien" , POS_FIGHTING, do_disk , 1, 0 },
   { "kikoho"   , "kik"  , POS_FIGHTING, do_kikoho, 1, 0 },
   { "kishot"   , "kish" , POS_FIGHTING, do_kishot, 1, 0 },
@@ -596,6 +597,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "powerup"  , "pow"  , POS_STANDING, do_powerup  , 0, 0 },
   { "powerdown" , "powerd"  , POS_STANDING, do_powerdown  , 0, 0 },
   { "prompt"   , "promp", POS_DEAD    , do_display  , 0, 0 },
+  { "punch"    , "pun"  , POS_FIGHTING, do_punch    , 1, 0 },
   { "pushup"   ,"pushu" , POS_STANDING, do_pushup , 1, 0 },
   { "jog"      ,"jo"    , POS_STANDING, do_jog    , 1, 0 },
   { "purge"    , "pur"	, POS_DEAD    , do_purge    , LVL_IMMORT, 0 },
