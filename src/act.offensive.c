@@ -1176,7 +1176,7 @@ GET_MANA(ch) = GET_MANA(ch) - 150;
 ACMD(do_kishot)
 {
   struct char_data *vict;
-  int percent, prob;
+  int percent, prob, damage_dealt;
   if (!PLR_FLAGGED(ch, PLR_LARM) && !PLR_FLAGGED(ch, PLR_LARM)) {
      send_to_char("You have no arms!\r\n", ch);
      return;
