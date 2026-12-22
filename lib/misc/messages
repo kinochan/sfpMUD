@@ -267,6 +267,22 @@ M
 &15The pitiful creature before you tries to hit you with a &10ki shot&00.
 &15Unaware of the risks, &01$n&15 tries to hit &12$N&15 with a &10ki shot&15.&00.
 
+* Kishot skill
+M
+ 166
+&15You point your finger at &12$N&15 and shoot a small &10ki blast&15 making them explode.&00
+&1$n&15 points thier finger at you and shoots a small &10ki blast&15 making you explode!&00
+&01$n&15 points thier finger at &12$N&15 shooting a small &10ki blast&00 making them explode!&00
+&15You miss your &10ki shot&15 at &12$N&00.
+&01$n&15 blasts a &10ki shot&15 at you but it flies over your shoulder.&00
+&01$n&15 tries to blast a &10ki shot&15 at &12$N&15 but misses horribly&00
+&15You hit &12$N&15 with a &10ki shot&15 in the chest.&00
+&15You are hit in the chest by a small &10ki blast&15 from &01$n&15.&00
+&12$N&15 is hit in the chest with a &10ki shot&15 from &01$n&15.&00
+&15Your attempt to hit &12$N&15 with a &10ki shot&15 is pathetic!&00
+&15The pitiful creature before you tries to hit you with a &10ki shot&00.
+&15Unaware of the risks, &01$n&15 tries to hit &12$N&15 with a &10ki shot&15.&00.
+
 * Makankosappo
 M
  54

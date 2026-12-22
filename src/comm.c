@@ -362,13 +362,16 @@ void copyover_recover()
 	for (;;)
     {
         fOld = TRUE;
-		if (fscanf(fp, "%d %355s %1023s\n", &desc, name, host) != 3) {
+		if (fscanf(fp, "%d", &desc) != 1) {
 			log("SYSERR: Malformed copyover recovery file.");
-			fclose(fp);
 			break;
 		}
 		if (desc == -1)
 			break;
+		if (fscanf(fp, "%355s %1023s", name, host) != 2) {
+			log("SYSERR: Malformed copyover recovery file.");
+			break;
+		}
 
 		/* Write something, and check if it goes error-free */		
 		if (write_to_descriptor (desc, "\n\rRestoring from copyover...\n\r") < 0)

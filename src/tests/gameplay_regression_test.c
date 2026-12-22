@@ -192,6 +192,31 @@ static void test_attacks(void)
     other_attacks[i].command(&ch, argument, 0, 0);
     assert(damage_calls == 0 && GET_MANA(&ch) == other_attacks[i].cost - 1);
   }
+
+  init_player(&ch, &specials);
+  ch.desc = &desc;
+  GET_SKILL(&ch, SKILL_KISHOT) = 100;
+  GET_MANA(&ch) = 25;
+  target = calloc(1, sizeof(*target));
+  assert(target);
+  target->player.name = "Target";
+  damage_result = 7;
+  damage_calls = 0;
+  do_kishot(&ch, argument, 0, 0);
+  assert(damage_calls == 1 && requested_damage > 0 &&
+         requested_skill == SKILL_KISHOT && GET_MANA(&ch) == 0);
+
+  GET_MANA(&ch) = 25;
+  GET_SKILL(&ch, SKILL_KISHOT) = 1;
+  damage_result = 0;
+  do_kishot(&ch, argument, 0, 0);
+  assert(requested_damage == 0 && GET_MANA(&ch) == 0);
+
+  GET_MANA(&ch) = 25;
+  GET_SKILL(&ch, SKILL_KISHOT) = 100;
+  damage_result = -1;
+  do_kishot(&ch, argument, 0, 0);
+  assert(target == NULL && GET_MANA(&ch) == 0);
   combat_mode = 0;
 }
 

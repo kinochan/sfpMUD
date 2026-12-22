@@ -1176,7 +1176,7 @@ GET_MANA(ch) = GET_MANA(ch) - 150;
 ACMD(do_kishot)
 {
   struct char_data *vict;
-  int percent, prob, damage_dealt;
+  int percent, prob;
   if (!PLR_FLAGGED(ch, PLR_LARM) && !PLR_FLAGGED(ch, PLR_LARM)) {
      send_to_char("You have no arms!\r\n", ch);
      return;
@@ -1209,22 +1209,10 @@ is a complete
                                                                  * 
 failure */
   prob = GET_SKILL(ch, SKILL_KISHOT);
-damage_dealt = damage(ch, vict,
-                        percent > prob ? 0 : technique_hit(ch, GET_UBS(ch), 38),
-                        SKILL_KISHOT);
-WAIT_STATE(ch, PULSE_VIOLENCE * 1);
-GET_MANA(ch) = GET_MANA(ch) - 25;
-if (damage_dealt <= 0)
-  return;
-
-GET_MANA(ch) = GET_MANA(ch) - 25;
-  // Use sprintf to create the messages with the damage_dealt value
-  sprintf(buf, "&15Your &11Kishot&15 hits &12$N&15 full force for &14[&09%d&14] &15damage!&00", damage_dealt);
-  act(buf, FALSE, ch, 0, vict, TO_CHAR);
-  sprintf(buf, "&15You stagger as a &11Kishot&15 from &01$n&15 hits you for &14[&09%d&14] &15damage!&00", damage_dealt);
-  act(buf, FALSE, ch, 0, vict, TO_VICT);
-  sprintf(buf, "&01$n&15 blasts a &11Kishot&15 at &12$N&15 who staggers under the blow&00");
-  act(buf, FALSE, ch, 0, vict, TO_ROOM);
+  damage(ch, vict, percent > prob ? 0 : technique_hit(ch, GET_UBS(ch), 38),
+         SKILL_KISHOT);
+  WAIT_STATE(ch, PULSE_VIOLENCE * 1);
+  GET_MANA(ch) -= 25;
 }
 ACMD(do_kikoho)
 {

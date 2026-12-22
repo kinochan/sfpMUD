@@ -1012,13 +1012,18 @@ int skill_message(int dam, struct char_data * ch, struct char_data * vict,
 
 	act(msg->miss_msg.room_msg, FALSE, ch, weap, vict, TO_NOTVICT);
       }
-      if (dam > 0 && (attacktype == SKILL_KNEE || attacktype == SKILL_ELBOW)) {
+      if (dam > 0 && (attacktype == SKILL_KNEE || attacktype == SKILL_ELBOW ||
+                      attacktype == SKILL_KISHOT)) {
 	char amount[COMMA_NUMBER_SIZE], message[COMMA_NUMBER_SIZE + 40];
 
 	snprintf(message, sizeof(message), "&16[&14%s damage&16]&00\r\n",
 		 format_number_with_commas(dam, amount));
 	send_to_char(message, ch);
 	send_to_char(message, vict);
+	if (attacktype == SKILL_KISHOT) {
+	  snprintf(message, sizeof(message), "&16[&14%s damage&16]&00", amount);
+	  act(message, FALSE, ch, weap, vict, TO_NOTVICT);
+	}
       }
       return 1;
     }
