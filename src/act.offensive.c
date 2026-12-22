@@ -1209,12 +1209,13 @@ is a complete
                                                                  * 
 failure */
   prob = GET_SKILL(ch, SKILL_KISHOT);
-
-  if (percent > prob && GET_MANA(ch) >= 25) {
-    damage(ch, vict, 0, SKILL_KISHOT);
-  } else
-    damage(ch, vict, technique_hit(ch, GET_UBS(ch), 38), SKILL_KISHOT);
-  WAIT_STATE(ch, PULSE_VIOLENCE * 1);
+damage_dealt = damage(ch, vict,
+                        percent > prob ? 0 : technique_hit(ch, GET_UBS(ch), 38),
+                        SKILL_KISHOT);
+WAIT_STATE(ch, PULSE_VIOLENCE * 1);
+GET_MANA(ch) = GET_MANA(ch) - 25;
+if (damage_dealt <= 0)
+  return;
 
 GET_MANA(ch) = GET_MANA(ch) - 25;
   // Use sprintf to create the messages with the damage_dealt value
