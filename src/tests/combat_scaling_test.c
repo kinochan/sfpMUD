@@ -16,11 +16,16 @@ int apply_combat_damage(struct char_data *ch, struct char_data *victim,
                         int dam, int attacktype);
 int skill_message(int dam, struct char_data *ch, struct char_data *victim,
                   int attacktype);
+void dam_message(int dam, struct char_data *ch, struct char_data *victim,
+                 int attacktype);
 struct message_list fight_messages[MAX_MESSAGES];
 struct str_app_type str_app[101];
 FILE *logfile;
+char buf2[MAX_STRING_LENGTH];
 static struct char_data *message_attacker, *message_victim;
 static char attacker_damage[128], victim_damage[128], room_damage[128];
+static char attacker_action[512], victim_action[512], room_action[512];
+static int attacker_count, victim_count, room_count;
 
 unsigned long circle_random(void) { return 20; }
 
@@ -28,28 +33,59 @@ void send_to_char(const char *text, struct char_data *ch)
 {
   if (!strstr(text, " damage"))
     return;
-  if (ch == message_attacker)
+  if (ch == message_attacker) {
     snprintf(attacker_damage, sizeof(attacker_damage), "%s", text);
-  else if (ch == message_victim)
+    attacker_count++;
+  } else if (ch == message_victim) {
     snprintf(victim_damage, sizeof(victim_damage), "%s", text);
+    victim_count++;
+  }
 }
 
 void act(const char *text, int hide, struct char_data *ch, struct obj_data *obj,
          const void *victim, int type)
 {
   (void)hide; (void)ch; (void)obj; (void)victim;
-  if (type == TO_NOTVICT && strstr(text, " damage"))
-    snprintf(room_damage, sizeof(room_damage), "%s", text);
+  if (type == TO_CHAR)
+    snprintf(attacker_action, sizeof(attacker_action), "%s", text);
+  if ((type & ~TO_SLEEP) == TO_VICT)
+    snprintf(victim_action, sizeof(victim_action), "%s", text);
+  if (type == TO_NOTVICT) {
+    snprintf(room_action, sizeof(room_action), "%s", text);
+    if (strstr(text, " damage")) {
+      snprintf(room_damage, sizeof(room_damage), "%s", text);
+      room_count++;
+    }
+  }
 }
 
-static void test_melee_skill_messages(void)
+static void reset_damage_messages(void)
+{
+  attacker_damage[0] = victim_damage[0] = room_damage[0] = '\0';
+  attacker_action[0] = victim_action[0] = room_action[0] = '\0';
+  attacker_count = victim_count = room_count = 0;
+}
+
+static void test_attack_messages(void)
 {
   struct char_data attacker = {0}, victim = {0};
   struct player_special_data attacker_specials = {0}, victim_specials = {0};
   struct msg_type messages = {"attacker", "victim", "room"};
   struct message_type entry = {messages, messages, messages, messages, NULL};
-  int skills[] = {SKILL_KNEE, SKILL_ELBOW, SKILL_KISHOT};
+  int skills[] = {
+    SKILL_BACKSTAB, SKILL_SWEEP, SKILL_TAILWHIP, SKILL_KNEE, SKILL_ELBOW,
+    SKILL_ROUNDHOUSE, SKILL_ZANELB, SKILL_HELLF, SKILL_KAMEHAME,
+    SKILL_BIGBANG, SKILL_FINALFLASH, SKILL_CHOUKAME, SKILL_DISK,
+    SKILL_MASENKO, SKILL_RENZO, SKILL_MAKANKO, SKILL_KISHOT, SKILL_KIKOHO,
+    SKILL_DBALL, SKILL_KOUSEN, SKILL_KIBLAST
+  };
+  struct { int skill, message_type; } legacy[] = {
+    {SKILL_DISK, 5}, {SKILL_KIKOHO, 6}, {SKILL_MASENKO, 8},
+    {SKILL_DBALL, 10}, {SKILL_HELLF, 22}, {SKILL_KAMEHAME, 32},
+    {SKILL_MAKANKO, 54}, {SKILL_CHOUKAME, 55}, {SKILL_BIGBANG, 56}
+  };
   size_t i;
+  int registered;
 
   attacker.player_specials = &attacker_specials;
   victim.player_specials = &victim_specials;
@@ -58,35 +94,57 @@ static void test_melee_skill_messages(void)
   fight_messages[0].number_of_attacks = 1;
   fight_messages[0].msg = &entry;
   for (i = 0; i < sizeof(skills) / sizeof(skills[0]); i++) {
-    fight_messages[0].a_type = skills[i];
-    GET_POS(&victim) = POS_FIGHTING;
-    attacker_damage[0] = victim_damage[0] = room_damage[0] = '\0';
-    assert(skill_message(1250000, &attacker, &victim, skills[i]));
-    assert(strstr(attacker_damage, "1,250,000 damage") != NULL);
-    assert(strcmp(attacker_damage, victim_damage) == 0);
-    if (skills[i] == SKILL_KISHOT)
+    for (registered = 0; registered <= 1; registered++) {
+      fight_messages[0].a_type = registered ? skills[i] : 0;
+      GET_POS(&victim) = POS_FIGHTING;
+      reset_damage_messages();
+      assert(skill_message(1250000, &attacker, &victim, skills[i]));
+      assert(strstr(attacker_damage, "1,250,000 damage") != NULL);
+      assert(strcmp(attacker_damage, victim_damage) == 0);
       assert(strstr(room_damage, "1,250,000 damage") != NULL);
-    else
-      assert(!room_damage[0]);
+      assert(attacker_count == 1 && victim_count == 1 && room_count == 1);
+      assert(attacker_action[0]);
 
-    GET_POS(&victim) = POS_DEAD;
-    attacker_damage[0] = victim_damage[0] = room_damage[0] = '\0';
-    assert(skill_message(625000, &attacker, &victim, skills[i]));
-    assert(strstr(attacker_damage, "625,000 damage") != NULL);
-    assert(strcmp(attacker_damage, victim_damage) == 0);
-    if (skills[i] == SKILL_KISHOT)
+      GET_POS(&victim) = POS_DEAD;
+      reset_damage_messages();
+      assert(skill_message(625000, &attacker, &victim, skills[i]));
+      assert(strstr(attacker_damage, "625,000 damage") != NULL);
+      assert(strcmp(attacker_damage, victim_damage) == 0);
       assert(strstr(room_damage, "625,000 damage") != NULL);
-    else
-      assert(!room_damage[0]);
+      assert(attacker_count == 1 && victim_count == 1 && room_count == 1);
 
-    GET_POS(&victim) = POS_FIGHTING;
-    attacker_damage[0] = victim_damage[0] = room_damage[0] = '\0';
-    assert(skill_message(0, &attacker, &victim, skills[i]));
-    assert(!attacker_damage[0] && !victim_damage[0] && !room_damage[0]);
+      GET_POS(&victim) = POS_FIGHTING;
+      reset_damage_messages();
+      assert(skill_message(0, &attacker, &victim, skills[i]));
+      assert(!attacker_damage[0] && !victim_damage[0] && !room_damage[0]);
+      assert(attacker_action[0]);
+    }
   }
-  fight_messages[0].a_type = SKILL_TAILWHIP;
-  assert(skill_message(1250000, &attacker, &victim, SKILL_TAILWHIP));
-  assert(!attacker_damage[0] && !victim_damage[0]);
+  for (i = 0; i < sizeof(legacy) / sizeof(legacy[0]); i++) {
+    fight_messages[0].a_type = legacy[i].message_type;
+    reset_damage_messages();
+    assert(skill_message(1250000, &attacker, &victim, legacy[i].skill));
+    assert(strcmp(attacker_action, "attacker") == 0);
+    assert(attacker_count == 1 && victim_count == 1 && room_count == 1);
+  }
+
+  fight_messages[0].a_type = TYPE_HIT;
+  reset_damage_messages();
+  assert(skill_message(625000, &attacker, &victim, TYPE_HIT));
+  assert(attacker_count == 1 && victim_count == 1 && room_count == 1);
+  reset_damage_messages();
+  dam_message(625000, &attacker, &victim, TYPE_HIT);
+  assert(strstr(attacker_action, "[&14625000") != NULL);
+  assert(strstr(victim_action, "[&09625000") != NULL);
+  assert(strstr(room_action, "[&14625000") != NULL);
+  reset_damage_messages();
+  dam_message(0, &attacker, &victim, TYPE_HIT);
+  assert(strstr(room_action, "[&14") == NULL);
+
+  fight_messages[0].a_type = SPELL_POISON;
+  reset_damage_messages();
+  assert(skill_message(1250000, &attacker, &victim, SPELL_POISON));
+  assert(!attacker_damage[0] && !victim_damage[0] && !room_damage[0]);
   message_attacker = message_victim = NULL;
 }
 
@@ -189,6 +247,6 @@ int main(void)
   GET_MAX_HIT(&attacker) = INT_MAX;
   assert(player_combat_damage(&attacker, &mob, 10000) == INT_MAX);
   test_melee_attack_bonuses();
-  test_melee_skill_messages();
+  test_attack_messages();
   return 0;
 }

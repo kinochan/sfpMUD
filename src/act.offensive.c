@@ -721,8 +721,7 @@ ACMD(do_roundhouse)
 ACMD(do_kamehame)
 {
   struct char_data *vict;
-  int percent, prob, damage_dealt = 0;
-  char buf[256];
+  int percent, prob;
   if (!PLR_FLAGGED(ch, PLR_LARM) && !PLR_FLAGGED(ch, PLR_LARM)) {
      send_to_char("You have no arms!\r\n", ch);
      return;
@@ -753,21 +752,10 @@ ACMD(do_kamehame)
   }
   percent = ((10 - (GET_AC(vict) / 10)) * 2) + number(1, 101);  /* 101% is a complete failure */
   prob = GET_SKILL(ch, SKILL_KAMEHAME);
-  damage_dealt = damage(ch, vict,
-                        percent > prob ? 0 : technique_hit(ch, GET_UBS(ch), 10),
-                        SKILL_KAMEHAME);
+  damage(ch, vict, percent > prob ? 0 : technique_hit(ch, GET_UBS(ch), 10),
+         SKILL_KAMEHAME);
   WAIT_STATE(ch, PULSE_VIOLENCE * 1);
   GET_MANA(ch) -= 100;
-  if (damage_dealt <= 0)
-    return;
-
- // Use sprintf to create the messages with the damage_dealt value
-  sprintf(buf, "&15Your &01ka&06me&04ha&06me&01ha&15 hits &12$N&15 full force for &14[&09%d&14] &15damage!&00", damage_dealt);
-  act(buf, FALSE, ch, 0, vict, TO_CHAR);
-  sprintf(buf, "&15You stagger as a &01ka&06me&04ha&06me&01ha&15 from &01$n&15 hits you for &14[&09%d&14] &15damage!&00", damage_dealt);
-  act(buf, FALSE, ch, 0, vict, TO_VICT);
-  sprintf(buf, "&01$n&15 blasts a &01ka&06me&04ha&06me&01ha&15 at &12$N&15 who staggers under the blow taking &14[&09%d&14] &15damage!&00", damage_dealt);
-  act(buf, FALSE, ch, 0, vict, TO_ROOM);
 }
 
 /*  if (percent > prob && GET_MANA(ch) >= 100) {
@@ -786,8 +774,7 @@ GET_MANA(ch) = GET_MANA(ch) - 100;
 ACMD(do_bigbang)
 {
   struct char_data *vict;
-  int percent, prob, damage_dealt = 0;
-  char buf[256];
+  int percent, prob;
   if (!PLR_FLAGGED(ch, PLR_LARM) && !PLR_FLAGGED(ch, PLR_LARM)) {
      send_to_char("You have no arms!\r\n", ch);
      return;
@@ -819,21 +806,10 @@ ACMD(do_bigbang)
   percent = ((10 - (GET_AC(vict) / 10)) * 2) + number(1, 101);  /* 101% is a complete
                                                                  * failure */
   prob = GET_SKILL(ch, SKILL_BIGBANG);
-  damage_dealt = damage(ch, vict,
-                        percent > prob ? 0 : technique_hit(ch, GET_UBS(ch), 32),
-                        SKILL_BIGBANG);
+  damage(ch, vict, percent > prob ? 0 : technique_hit(ch, GET_UBS(ch), 32),
+         SKILL_BIGBANG);
   WAIT_STATE(ch, PULSE_VIOLENCE * 1);
   GET_MANA(ch) -= 75;
-  if (damage_dealt <= 0)
-    return;
-
- // Use sprintf to create the messages with the damage_dealt value
-  sprintf(buf, "&15Your &16Big Bang Attack! &15hits &12$N&15 full force!&00 for &14[&09%d&14] &15damage!&00", damage_dealt);
-  act(buf, FALSE, ch, 0, vict, TO_CHAR);
-  sprintf(buf, "&15You stagger as &01$n's&00 &16Big Bang Attack! hits you fOR &14[&09%d&14] &15damage!&00", damage_dealt);
-  act(buf, FALSE, ch, 0, vict, TO_VICT);
-  sprintf(buf, "&01$n&15 blasts a &16Big Bang Attack!&15 at &12$N&15 who staggers under the blow taking &14[&09%d&14] &15damage!&00", damage_dealt);
-  act(buf, FALSE, ch, 0, vict, TO_ROOM);
 }
 /*
   if (percent > prob && GET_MANA(ch) >= 75) {
@@ -852,8 +828,7 @@ GET_MANA(ch) = GET_MANA(ch) - 75;
 ACMD(do_finalflash)
 {
   struct char_data *vict;
-  int percent, prob, damage_dealt = 0;
-  char buf[256]; // Add a buffer for the messages
+  int percent, prob;
 if (!PLR_FLAGGED(ch, PLR_LARM) && !PLR_FLAGGED(ch, PLR_LARM)) {
      send_to_char("You have no arms!\r\n", ch);
      return;
@@ -886,22 +861,10 @@ if (!PLR_FLAGGED(ch, PLR_LARM) && !PLR_FLAGGED(ch, PLR_LARM)) {
                                                                  * failure */
   prob = GET_SKILL(ch, SKILL_FINALFLASH);
 
-  damage_dealt = damage(ch, vict,
-                        percent > prob ? 0 : technique_hit(ch, GET_UBS(ch), 28),
-                        SKILL_FINALFLASH);
+  damage(ch, vict, percent > prob ? 0 : technique_hit(ch, GET_UBS(ch), 28),
+         SKILL_FINALFLASH);
   WAIT_STATE(ch, PULSE_VIOLENCE * 1);
   GET_MANA(ch) -= 125;
-  if (damage_dealt <= 0)
-    return;
-
-  // Use sprintf to create the messages with the damage_dealt value
-  sprintf(buf, "&14Your &04Final Flash&15 hits &12$N&15 full force for &14[&09%d&14] &15damage!&00", damage_dealt);
-  act(buf, FALSE, ch, 0, vict, TO_CHAR);
-  sprintf(buf, "&15You stagger as a &04Final Flash&15 from &01$n&15 hits you for &14[&09%d&14] &15damage!&00", damage_dealt);
-  act(buf, FALSE, ch, 0, vict, TO_VICT);
-  sprintf(buf, "&01$n&15 blasts a &04Final Flash&15 at &12$N&15 who staggers under the blow taking &14[&10%d&14] &15damage!&00", damage_dealt);
-  act(buf, FALSE, ch, 0, vict, TO_ROOM);
-
 }
 
 /*  if (percent > prob && GET_MANA(ch) >= 125) {
@@ -918,8 +881,7 @@ GET_MANA(ch) = GET_MANA(ch) - 125;
 ACMD(do_choukame)
 {
   struct char_data *vict;
-  int percent, prob, damage_dealt = 0;
-  char buf[256];
+  int percent, prob;
   if (!PLR_FLAGGED(ch, PLR_LARM) && !PLR_FLAGGED(ch, PLR_LARM)) {
      send_to_char("You have no arms!\r\n", ch);
      return;
@@ -951,28 +913,17 @@ ACMD(do_choukame)
   percent = ((10 - (GET_AC(vict) / 10)) * 2) + number(1, 101);  /* 101% is a complete
                                                                  * failure */
   prob = GET_SKILL(ch, SKILL_CHOUKAME);
-  damage_dealt = damage(ch, vict,
-                        percent > prob ? 0 : technique_hit(ch, GET_UBS(ch), 1),
-                        SKILL_CHOUKAME);
+  damage(ch, vict, percent > prob ? 0 : technique_hit(ch, GET_UBS(ch), 1),
+         SKILL_CHOUKAME);
   WAIT_STATE(ch, PULSE_VIOLENCE * 2);
   GET_MANA(ch) -= 150;
-  if (damage_dealt <= 0)
-    return;
-  // Use sprintf to create the messages with the damage_dealt value
-  sprintf(buf, "&15Your &11Chou &01ka&06me&04ha&06me&01ha&15 hits &12$N&15 full force for &14[&09%d&14] &15damage!&00", damage_dealt);
-  act(buf, FALSE, ch, 0, vict, TO_CHAR);
-  sprintf(buf, "&15You stagger as a &11Chou &01ka&06me&04ha&06me&01ha&15 from &01$n&15 hits you for &14[&09%d&14] &15damage!&00", damage_dealt);
-  act(buf, FALSE, ch, 0, vict, TO_VICT);
-  sprintf(buf, "&01$n&15 blasts a &11Chou &01ka&06me&04ha&06me&01ha&15 at &12$N&15 who staggers under the blow&00");
-  act(buf, FALSE, ch, 0, vict, TO_ROOM);
 }
 
 
 ACMD(do_disk)
 {
   struct char_data *vict;
-  int percent, prob, damage_dealt = 0;
-  char buf[256];
+  int percent, prob;
   if (!PLR_FLAGGED(ch, PLR_LARM) && !PLR_FLAGGED(ch, PLR_LARM)) {
      send_to_char("You have no arms!\r\n", ch);
      return;
@@ -1004,22 +955,10 @@ ACMD(do_disk)
   percent = ((10 - (GET_AC(vict) / 10)) * 2) + number(1, 101);  /* 101% is a complete
                                                                  * failure */
   prob = GET_SKILL(ch, SKILL_DISK);
-  damage_dealt = damage(ch, vict,
-                        percent > prob ? 0 : technique_hit(ch, GET_UBS(ch), 32),
-                        SKILL_DISK);
+  damage(ch, vict, percent > prob ? 0 : technique_hit(ch, GET_UBS(ch), 32),
+         SKILL_DISK);
   WAIT_STATE(ch, PULSE_VIOLENCE * 1);
   GET_MANA(ch) -= 75;
-  if (damage_dealt <= 0)
-    return;
-
-  // Use sprintf to create the messages with the damage_dealt value
-  sprintf(buf, "&15You hit &12$N&15 with your &03destructo disk&15 dead on for &14[&09%d&14] &15damage!&00", damage_dealt);
-  act(buf, FALSE, ch, 0, vict, TO_CHAR);
-  sprintf(buf, "&15You are hit full force by &01$n&15's &03destructo disk&15 for &14[&09%d&14] &15damage!&00", damage_dealt);
-  act(buf, FALSE, ch, 0, vict, TO_VICT);
-  sprintf(buf, "&12$N is hit by &01$n&15's &03destructo disk&15 taking &14[&10%d&14] &09damage!&00", damage_dealt);
-  act(buf, FALSE, ch, 0, vict, TO_ROOM);
-
 }
 
 /*
@@ -1438,8 +1377,7 @@ ACMD(do_hellf)
 ACMD(do_kiblast)
 {
   struct char_data *vict;
-  int percent, prob, damage_dealt = 0;
-  char buf[256];
+  int percent, prob;
   if (!PLR_FLAGGED(ch, PLR_LARM) && !PLR_FLAGGED(ch, PLR_LARM)) {
      send_to_char("You have no arms!\r\n", ch);
      return;
@@ -1471,22 +1409,10 @@ ACMD(do_kiblast)
   percent = ((10 - (GET_AC(vict) / 10)) * 2) + number(1, 101);  /* 101% is a complete
                                                                  * failure */
   prob = GET_SKILL(ch, SKILL_KIBLAST);
-  damage_dealt = damage(ch, vict,
-                        percent > prob ? 0 : technique_hit(ch, GET_UBS(ch), 5),
-                        SKILL_KIBLAST);
+  damage(ch, vict, percent > prob ? 0 : technique_hit(ch, GET_UBS(ch), 5),
+         SKILL_KIBLAST);
   WAIT_STATE(ch, PULSE_VIOLENCE * 1);
   GET_MANA(ch) -= 300;
-  if (damage_dealt <= 0)
-    return;
-
-  // Use sprintf to create the messages with the damage_dealt value
-  sprintf(buf, "&15Your &11Ki Blast&00 hits &12$N&15 full force for &14[&09%d&14] &15damage!&00", damage_dealt);
-  act(buf, FALSE, ch, 0, vict, TO_CHAR);
-  sprintf(buf, "&15You stagger as a &11Ki Blast&00 from &01$n&15 hits you for &14[&09%d&14] &15damage!&00", damage_dealt);
-  act(buf, FALSE, ch, 0, vict, TO_VICT);
-  sprintf(buf, "&01$n&15 blasts a &11Ki Blast&00 at &12$N&15 who staggers under the blow dealing &14[&09%d&14] &15damage!&00", damage_dealt);
-  act(buf, FALSE, ch, 0, vict, TO_ROOM);
-
 }
 
 /*

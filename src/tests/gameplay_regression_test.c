@@ -16,6 +16,7 @@ struct room_data *world = &room;
 static struct char_data *target;
 static int damage_result, damage_calls, requested_damage, requested_skill, act_calls, combat_mode;
 static int hit_calls, kill_calls;
+static int attack_roll = 1;
 int pk_allowed = 1;
 static char last_act[MAX_STRING_LENGTH], last_speech[MAX_INPUT_LENGTH];
 static char last_message[MAX_STRING_LENGTH];
@@ -50,7 +51,7 @@ char *one_argument(char *argument, char *first_arg)
 }
 int number(int from, int to)
 {
-  if (from == 1 && to == 101) return 1;
+  if (from == 1 && to == 101) return attack_roll;
   if (from == 1 && to == 100) return 100;
   return from;
 }
@@ -100,6 +101,12 @@ ACMD(do_charge);
 ACMD(do_kill);
 ACMD(do_knee);
 ACMD(do_elbow);
+ACMD(do_sweep);
+ACMD(do_tailwhip);
+ACMD(do_roundhouse);
+ACMD(do_zanelb);
+ACMD(do_hellf);
+ACMD(do_kikoho);
 
 static void init_player(struct char_data *ch, struct player_special_data *specials)
 {
@@ -172,8 +179,7 @@ static void test_attacks(void)
   damage_result = 7;
   act_calls = 0;
   do_finalflash(&ch, argument, 0, 0);
-  assert(damage_calls == 1 && GET_MANA(&ch) == 0 && act_calls == 3);
-  assert(strstr(last_act, "[&107&14]") != NULL);
+  assert(damage_calls == 1 && GET_MANA(&ch) == 0 && act_calls == 0);
 
   GET_MANA(&ch) = 125;
   damage_result = 0;
@@ -217,6 +223,60 @@ static void test_attacks(void)
   damage_result = -1;
   do_kishot(&ch, argument, 0, 0);
   assert(target == NULL && GET_MANA(&ch) == 0);
+  combat_mode = 0;
+}
+
+static void test_attack_damage_paths(void)
+{
+  struct char_data ch;
+  struct player_special_data specials;
+  struct descriptor_data desc = {0};
+  struct attack {
+    void (*command)(struct char_data *, char *, int, int);
+    int skill, cost;
+  } attacks[] = {
+    {do_sweep, SKILL_SWEEP, 0}, {do_tailwhip, SKILL_TAILWHIP, 0},
+    {do_knee, SKILL_KNEE, 0}, {do_elbow, SKILL_ELBOW, 0},
+    {do_roundhouse, SKILL_ROUNDHOUSE, 0}, {do_zanelb, SKILL_ZANELB, 0},
+    {do_hellf, SKILL_HELLF, 0}, {do_kamehame, SKILL_KAMEHAME, 100},
+    {do_bigbang, SKILL_BIGBANG, 75}, {do_finalflash, SKILL_FINALFLASH, 125},
+    {do_choukame, SKILL_CHOUKAME, 150}, {do_disk, SKILL_DISK, 75},
+    {do_masenko, SKILL_MASENKO, 100}, {do_renzo, SKILL_RENZO, 50},
+    {do_makanko, SKILL_MAKANKO, 150}, {do_kishot, SKILL_KISHOT, 25},
+    {do_kikoho, SKILL_KIKOHO, 0}, {do_dball, SKILL_DBALL, 200},
+    {do_kousen, SKILL_KOUSEN, 75}, {do_kiblast, SKILL_KIBLAST, 300}
+  };
+  size_t i;
+  int outcome;
+
+  combat_mode = 1;
+  for (i = 0; i < sizeof(attacks) / sizeof(attacks[0]); i++) {
+    for (outcome = 0; outcome < 3; outcome++) {
+      init_player(&ch, &specials);
+      ch.desc = &desc;
+      desc.wait = 0;
+      SET_BIT(PLR_FLAGS(&ch), PLR_LLEG | PLR_RLEG | PLR_TAIL);
+      GET_SKILL(&ch, attacks[i].skill) = 100;
+      GET_MANA(&ch) = 10000;
+      GET_HIT(&ch) = 100000;
+      GET_LBS(&ch) = 40;
+      target = calloc(1, sizeof(*target));
+      assert(target);
+      target->player.name = "Target";
+      attack_roll = outcome == 1 ? 101 : 1;
+      damage_result = outcome == 0 ? 7 : outcome == 1 ? 0 : -1;
+      damage_calls = act_calls = 0;
+      attacks[i].command(&ch, "target", 0, 0);
+      assert(damage_calls == 1 && requested_skill == attacks[i].skill);
+      assert((requested_damage > 0) == (outcome != 1));
+      assert(GET_MANA(&ch) == 10000 - attacks[i].cost && desc.wait > 0);
+      assert(act_calls == 0);
+      if (target)
+        free(target);
+      target = NULL;
+    }
+  }
+  attack_roll = 1;
   combat_mode = 0;
 }
 
@@ -385,6 +445,7 @@ static void test_training(void)
 int main(void)
 {
   test_attacks();
+  test_attack_damage_paths();
   test_speech();
   test_melee_skills();
   test_kill_self();

@@ -936,7 +936,11 @@ void dam_message(int dam, struct char_data * ch, struct char_data * victim,
   /* damage message to onlookers */
   buf = replace_string(dam_weapons[msgnum].to_room,
 	  attack_hit_text[w_type].singular, attack_hit_text[w_type].plural);
-  act(buf, FALSE, ch, NULL, victim, TO_NOTVICT);
+  if (dam > 0) {
+    sprintf(buf2, "%s &16[&14%d&16]&00", buf, dam);
+    act(buf2, FALSE, ch, NULL, victim, TO_NOTVICT);
+  } else
+    act(buf, FALSE, ch, NULL, victim, TO_NOTVICT);
 
    /* damage message to damager */
   send_to_char(CCYEL(ch, C_CMP), ch);
@@ -955,6 +959,64 @@ void dam_message(int dam, struct char_data * ch, struct char_data * victim,
   send_to_char(CCNRM(victim, C_CMP), victim);
 }
 
+static const char *offensive_attack_name(int attacktype)
+{
+  switch (attacktype) {
+  case SKILL_BACKSTAB: return "backstab";
+  case SKILL_SWEEP: return "sweep";
+  case SKILL_TAILWHIP: return "tailwhip";
+  case SKILL_KNEE: return "knee";
+  case SKILL_ELBOW: return "elbow";
+  case SKILL_ROUNDHOUSE: return "roundhouse";
+  case SKILL_ZANELB: return "zanzoken elbow";
+  case SKILL_HELLF: return "hell's flash";
+  case SKILL_KAMEHAME: return "kamehameha";
+  case SKILL_BIGBANG: return "big bang attack";
+  case SKILL_FINALFLASH: return "final flash";
+  case SKILL_CHOUKAME: return "chou kamehameha";
+  case SKILL_DISK: return "destructo disk";
+  case SKILL_MASENKO: return "masenko";
+  case SKILL_RENZO: return "renzokou energy dan";
+  case SKILL_MAKANKO: return "makankosappo";
+  case SKILL_KISHOT: return "kishot";
+  case SKILL_KIKOHO: return "kikoho";
+  case SKILL_DBALL: return "death ball";
+  case SKILL_KOUSEN: return "kousengan";
+  case SKILL_KIBLAST: return "ki blast";
+  default: return NULL;
+  }
+}
+
+/* Older attack messages in misc/messages use the original spell numbers. */
+static int legacy_attack_message(int attacktype)
+{
+  switch (attacktype) {
+  case SKILL_DISK: return 5;
+  case SKILL_KIKOHO: return 6;
+  case SKILL_MASENKO: return 8;
+  case SKILL_DBALL: return 10;
+  case SKILL_HELLF: return 22;
+  case SKILL_KAMEHAME: return 32;
+  case SKILL_MAKANKO: return 54;
+  case SKILL_CHOUKAME: return 55;
+  case SKILL_BIGBANG: return 56;
+  default: return 0;
+  }
+}
+
+static void show_attack_damage(int dam, struct char_data *ch,
+                               struct char_data *vict)
+{
+  char amount[COMMA_NUMBER_SIZE], message[COMMA_NUMBER_SIZE + 40];
+
+  snprintf(message, sizeof(message), "&16[&14%s damage&16]&00\r\n",
+           format_number_with_commas(dam, amount));
+  send_to_char(message, ch);
+  send_to_char(message, vict);
+  snprintf(message, sizeof(message), "&16[&14%s damage&16]&00", amount);
+  act(message, FALSE, ch, NULL, vict, TO_NOTVICT);
+}
+
 
 /*
  * message for doing damage with a spell or skill
@@ -965,6 +1027,7 @@ int skill_message(int dam, struct char_data * ch, struct char_data * vict,
 {
   int i, j, nr;
   struct message_type *msg;
+  const char *attack_name = offensive_attack_name(attacktype);
 
   struct obj_data *weap = GET_EQ(ch, WEAR_WIELD);
 
@@ -1012,21 +1075,33 @@ int skill_message(int dam, struct char_data * ch, struct char_data * vict,
 
 	act(msg->miss_msg.room_msg, FALSE, ch, weap, vict, TO_NOTVICT);
       }
-      if (dam > 0 && (attacktype == SKILL_KNEE || attacktype == SKILL_ELBOW ||
-                      attacktype == SKILL_KISHOT)) {
-	char amount[COMMA_NUMBER_SIZE], message[COMMA_NUMBER_SIZE + 40];
-
-	snprintf(message, sizeof(message), "&16[&14%s damage&16]&00\r\n",
-		 format_number_with_commas(dam, amount));
-	send_to_char(message, ch);
-	send_to_char(message, vict);
-	if (attacktype == SKILL_KISHOT) {
-	  snprintf(message, sizeof(message), "&16[&14%s damage&16]&00", amount);
-	  act(message, FALSE, ch, weap, vict, TO_NOTVICT);
-	}
-      }
+      if (dam > 0 && (attack_name || IS_WEAPON(attacktype)))
+	show_attack_damage(dam, ch, vict);
       return 1;
     }
+  }
+  if (attack_name) {
+    char message[128];
+    int legacy = legacy_attack_message(attacktype);
+
+    if (legacy && skill_message(dam, ch, vict, legacy)) {
+      if (dam > 0)
+	show_attack_damage(dam, ch, vict);
+      return 1;
+    }
+
+    snprintf(message, sizeof(message), "Your %s %s $N.", attack_name,
+             dam > 0 ? "hits" : "misses");
+    act(message, FALSE, ch, weap, vict, TO_CHAR);
+    snprintf(message, sizeof(message), "$n's %s %s you.", attack_name,
+             dam > 0 ? "hits" : "misses");
+    act(message, FALSE, ch, weap, vict, TO_VICT | TO_SLEEP);
+    snprintf(message, sizeof(message), "$n's %s %s $N.", attack_name,
+             dam > 0 ? "hits" : "misses");
+    act(message, FALSE, ch, weap, vict, TO_NOTVICT);
+    if (dam > 0)
+      show_attack_damage(dam, ch, vict);
+    return 1;
   }
   return 0;
 }
