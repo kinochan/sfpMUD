@@ -2711,6 +2711,10 @@ void init_char(struct char_data * ch)
       SET_SKILL(ch, i, 100);
   }
 
+  SET_SKILL(ch, SKILL_KNEE, 100);
+  SET_SKILL(ch, SKILL_ELBOW, 100);
+  SET_SKILL(ch, SKILL_SWEEP, 100);
+
   ch->char_specials.saved.affected_by = 0;
 
   for (i = 0; i < 5; i++)
