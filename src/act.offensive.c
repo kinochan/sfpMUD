@@ -1131,12 +1131,9 @@ ACMD(do_kishot)
     send_to_char("Aren't we funny today...\r\n", ch);
     return;
   }
-  percent = ((10 - (GET_AC(vict) / 10)) * 2) + number(1, 101);  /* 101% 
-is a complete
-                                                                 * 
-failure */
+  percent = ((10 - (GET_AC(vict) / 10)) * 2) + number(1, 101);  /* 101% is a complete failure */
   prob = GET_SKILL(ch, SKILL_KISHOT);
-  damage(ch, vict, percent > prob ? 0 : technique_hit(ch, GET_UBS(ch), 38),
+  damage(ch, vict, percent > prob ? 0 : technique_hit(ch, GET_UBS(ch), 58),
          SKILL_KISHOT);
   WAIT_STATE(ch, PULSE_VIOLENCE * 1);
   GET_MANA(ch) -= 25;
@@ -1176,8 +1173,7 @@ ACMD(do_kikoho)
     send_to_char("Aren't we funny today...\r\n", ch);
     return;
   }
-  percent = ((10 - (GET_AC(vict) / 10)) * 2) + number(1, 101);  /* 101% is a complete
-                                                                 * failure */
+  percent = ((10 - (GET_AC(vict) / 10)) * 2) + number(1, 101);  /* 101% is a complete failure */
   prob = GET_SKILL(ch, SKILL_KIKOHO);
 
   if (percent > prob) {
