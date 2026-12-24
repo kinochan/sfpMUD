@@ -211,6 +211,9 @@ int main(void)
   equal = player_combat_damage(&attacker, &victim, 100);
   assert(equal == 1000000);
   assert(player_combat_damage(&attacker, &victim, 200) == 2 * equal);
+  assert(player_technique_damage(&attacker, &victim, 1, SKILL_KISHOT) == 1800000);
+  assert(player_technique_damage(&attacker, &victim, 1, SKILL_RENZO) == 1400000);
+  assert(player_technique_damage(&attacker, &victim, 1, SKILL_FINALFLASH) == 2200000);
   assert(player_technique_damage(&attacker, &victim, 1, SKILL_KNEE) == 1250000);
   assert(player_technique_damage(&attacker, &victim, 1, SKILL_ELBOW) == 1250000);
   GET_HIT(&victim) = 30000000;
@@ -219,19 +222,22 @@ int main(void)
   assert(GET_HIT(&victim) == 29375000);
   REMOVE_BIT(AFF_FLAGS(&victim), AFF_BARRIER);
   GET_HIT(&victim) = 30000000;
-  assert(apply_combat_damage(&attacker, &victim, 1, SKILL_KAMEHAME) == 2200000);
-  assert(GET_HIT(&victim) == 27800000);
+  assert(apply_combat_damage(&attacker, &victim, 1, SKILL_KAMEHAME) == 2500000);
+  assert(GET_HIT(&victim) == 27500000);
   SET_BIT(AFF_FLAGS(&victim), AFF_BARRIER);
-  assert(apply_combat_damage(&attacker, &victim, 1, SKILL_KAMEHAME) == 1100000);
-  assert(GET_HIT(&victim) == 26700000);
+  assert(apply_combat_damage(&attacker, &victim, 1, SKILL_KAMEHAME) == 1250000);
+  assert(GET_HIT(&victim) == 26250000);
   REMOVE_BIT(AFF_FLAGS(&victim), AFF_BARRIER);
   GET_HIT(&victim) = INT_MIN;
-  assert(apply_combat_damage(&attacker, &victim, 1, SKILL_KAMEHAME) == 2200000);
+  assert(apply_combat_damage(&attacker, &victim, 1, SKILL_KAMEHAME) == 2500000);
   assert(GET_HIT(&victim) == INT_MIN);
   SET_BIT(AFF_FLAGS(&attacker), AFF_CHARGEM);
   assert(player_technique_damage(&attacker, &victim, 1, SKILL_KAMEHAME) ==
-         player_combat_damage(&attacker, &victim, 330));
+         player_combat_damage(&attacker, &victim, 375));
   assert(!AFF_FLAGGED(&attacker, AFF_CHARGEM));
+  SET_BIT(AFF_FLAGS(&attacker), AFF_CHARGEH);
+  assert(player_technique_damage(&attacker, &victim, 1, SKILL_KISHOT) == 3600000);
+  assert(!AFF_FLAGGED(&attacker, AFF_CHARGEH));
   SET_BIT(AFF_FLAGS(&attacker), AFF_CHARGEH);
   assert(player_technique_damage(&attacker, &victim, 0, SKILL_KAMEHAME) == 0);
   assert(!AFF_FLAGGED(&attacker, AFF_CHARGEH));

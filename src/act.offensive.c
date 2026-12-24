@@ -1133,7 +1133,7 @@ ACMD(do_kishot)
   }
   percent = ((10 - (GET_AC(vict) / 10)) * 2) + number(1, 101);  /* 101% is a complete failure */
   prob = GET_SKILL(ch, SKILL_KISHOT);
-  damage(ch, vict, percent > prob ? 0 : technique_hit(ch, GET_UBS(ch), 58),
+  damage(ch, vict, percent > prob ? 0 : technique_hit(ch, GET_UBS(ch), 38),
          SKILL_KISHOT);
   WAIT_STATE(ch, PULSE_VIOLENCE * 1);
   GET_MANA(ch) -= 25;

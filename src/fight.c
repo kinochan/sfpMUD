@@ -96,13 +96,15 @@ static int technique_multiplier(int type)
   case SKILL_KNEE: case SKILL_ELBOW: case SKILL_TAILWHIP:
   case SKILL_ZANELB: return 125;
   case SKILL_ROUNDHOUSE: return 150;
-  case SKILL_KISHOT: case SKILL_RENZO: return 140;
+  case SKILL_RENZO: return 140;
   case SKILL_KIBLAST: case SKILL_DISK: case SKILL_MASENKO:
   case SKILL_KOUSEN: case SKILL_HELLF: return 160;
+  case SKILL_KISHOT: return 180;
   case SKILL_BIGBANG: case SKILL_MAKANKO: case SKILL_DBALL:
-  case SKILL_KIKOHO: return 200;
-  case SKILL_KAMEHAME: case SKILL_FINALFLASH: return 220;
-  case SKILL_CHOUKAME: return 300;
+  case SKILL_KIKOHO: return 210;
+  case SKILL_FINALFLASH: return 230;
+  case SKILL_KAMEHAME: return 250;
+  case SKILL_CHOUKAME: return 350;
   default: return 0;
   }
 }
