@@ -240,6 +240,8 @@ send_to_char("You feel your speed improving!\r\n", ch);
   was_in = ch->in_room;
   char_from_room(ch);
   char_to_room(ch, world[was_in].dir_option[dir]->to_room);
+  if (!IS_NPC(ch))
+    ch->player_specials->needs_activity = MIN(3, ch->player_specials->needs_activity + 1);
   if (GET_POS(ch) == POS_FLOATING)
     act("$n &14floats&00 into the room.", TRUE, ch, 0, 0, TO_ROOM);
   if (!AFF_FLAGGED(ch, AFF_SWIFTNESS) && GET_POS(ch) == POS_STANDING)

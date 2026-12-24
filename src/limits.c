@@ -362,6 +362,27 @@ void gain_condition(struct char_data * ch, int condition, int value)
 
 }
 
+void update_needs(struct char_data *ch)
+{
+  int activity;
+
+  if (IS_NPC(ch))
+    return;
+
+  activity = MIN(ch->player_specials->needs_activity, 3);
+  if (FIGHTING(ch))
+    activity = 3;
+  ch->player_specials->needs_activity = 0;
+  ch->player_specials->needs_progress += 2 + activity;
+  if (ch->player_specials->needs_progress >= 20) {
+    ch->player_specials->needs_progress -= 20;
+    if (GET_COND(ch, FULL) > 0)
+      gain_condition(ch, FULL, -1);
+    if (GET_COND(ch, THIRST) > 0)
+      gain_condition(ch, THIRST, -1);
+  }
+}
+
 
 void check_idling(struct char_data * ch)
 {
@@ -414,9 +435,8 @@ void point_update(void)
   for (i = character_list; i; i = next_char) {
     next_char = i->next;
 	
-    gain_condition(i, FULL, -1);
+    update_needs(i);
     gain_condition(i, DRUNK, -1);
-    gain_condition(i, THIRST, -1);
 	
     if (GET_POS(i) >= POS_STUNNED) {
       GET_HIT(i) = MIN(GET_HIT(i) + hit_gain(i), GET_MAX_HIT(i));

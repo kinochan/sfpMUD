@@ -12585,7 +12585,7 @@ winner.
 
 
 #0
-LEARN LEARNED PRACTICE
+LEARN LEARNED PRACTICE SKILLS
 Learn is used to learn techniques.
 
 Usage: learn [techniques]
@@ -12596,9 +12596,16 @@ For earn techniques that take a lot of points you will need to save points as yo
 
 If you type learn and not a technique you will get a list of techniques you can learn and the cost of them to learn.
 
-LEARNED
+SKILLS
 
-If you type learned you will get a listing all the the techniques you learned through out your game playing.
+Type skills to list the techniques you have learned.  Learned remains an alias.
+
+Use a technique by typing its command, for example kino or barrier.
+Multi-word techniques generally use one word: energyshield,
+instanttransmission, solarflare, burningsouls, kinotsurugi, mutateskin,
+and formsword.  Use kiheal [target] for the heal technique; heal is
+reserved for healing tanks.  Flight is also available as fly.
+The older focus '<technique>' [target] syntax remains available.
 
 
 
@@ -12676,7 +12683,7 @@ If you type learned you will get a listing all the the techniques you learned th
 
 
 #0
-LEARN LEARNED
+LEARN LEARNED SKILLS
 Learn is used to learn techniques.
 
 Usage: learn [techniques]
@@ -12687,9 +12694,12 @@ For earn techniques that take a lot of points you will need to save points as yo
 
 If you type learn and not a technique you will get a list of techniques you can learn and the cost of them to learn.
 
-LEARNED
+SKILLS
 
-If you type learned you will get a listing all the the techniques you learned through out your game playing.
+Type skills to list your learned techniques; learned remains an alias.
+Use technique commands such as kino or barrier.  Multi-word names generally
+omit spaces, such as kinotsurugi.  Use kiheal for the heal technique.
+The older focus '<technique>' [target] syntax remains available.
 
 
 
@@ -12767,7 +12777,7 @@ If you type learned you will get a listing all the the techniques you learned th
 
 
 #0
-LEARN LEARNED
+LEARN LEARNED SKILLS
 Learn is used to learn techniques.
 
 Usage: learn [techniques]
@@ -12778,9 +12788,12 @@ For earn techniques that take a lot of points you will need to save points as yo
 
 If you type learn and not a technique you will get a list of techniques you can learn and the cost of them to learn.
 
-LEARNED
+SKILLS
 
-If you type learned you will get a listing all the the techniques you learned through out your game playing.
+Type skills to list your learned techniques; learned remains an alias.
+Use technique commands such as kino or barrier.  Multi-word names generally
+omit spaces, such as kinotsurugi.  Use kiheal for the heal technique.
+The older focus '<technique>' [target] syntax remains available.
 
 
 
@@ -23608,6 +23621,9 @@ Usage: eat <item>
        sip [from] <item>
 
 If you're hungry or thirsty, these commands are for you!
+
+From full, hunger and thirst normally take about five real hours.  Sustained
+movement, exercise, or fighting can shorten this to about two hours.
 
   > eat bread
   > taste bread
@@ -36096,10 +36112,9 @@ Usage: focus '<Technique>' [target]
 
 Note that the name of the technique must be enclosed by "'"s.
 
-Example: focus 'kamehameha' <player>
+Example: focus 'barrier'
 
-See also: help on indivifual techniques.
-Example: help kamehameha
+Learned techniques can also be used as commands.  See help skills.
 
 
 

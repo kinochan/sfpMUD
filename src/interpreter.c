@@ -143,6 +143,7 @@ ACMD(do_roundhouse);
 ACMD(do_recall);
 ACMD(do_relevel);
 ACMD(do_focus);
+ACMD(do_skill_technique);
 ACMD(do_choukame);
 ACMD(do_color);
 ACMD(do_commands);
@@ -652,6 +653,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "sip"      , "sip"	, POS_RESTING , do_drink    , 0, SCMD_SIP },
   { "sit"      , "sit"	, POS_RESTING , do_sit      , 0, 0 },
   { "situp"    ,"situp"  , POS_STANDING, do_situp , 1, 0 },
+  { "skills"   , "skills", POS_RESTING, do_learned, 1, 0 },
   { "skillset" , "skillse" , POS_SLEEPING, do_skillset , LVL_GRGOD, 0 },
   { "sleep"    , "sl"	, POS_SLEEPING, do_sleep    , 0, 0 },
   { "slowns"   , "slown", POS_DEAD    , do_gen_tog  , LVL_IMPL, SCMD_SLOWNS },
@@ -713,10 +715,35 @@ cpp_extern const struct command_info cmd_info[] = {
   { "wizlist"  , "wizl"	, POS_DEAD    , do_gen_ps   , 0, SCMD_WIZLIST },
   { "wizlock"  , "wizlo", POS_DEAD    , do_wizlock  , LVL_IMPL, 0 },
   { "write"    , "wr"	, POS_STANDING, do_write    , 1, 0 },
+  { "zanzoken", "zanzoken", POS_SITTING, do_skill_technique, 1, SPELL_ZANZOKEN },
   { "zanzokenelbow", "zan", POS_FIGHTING, do_zanelb , 0, 0 },
 
   { "zedit"    , "zed"	, POS_DEAD    , do_olc      , LVL_IMMORT, SCMD_OLC_ZEDIT},
   { "zreset"   , "zre"	, POS_DEAD    , do_zreset   , LVL_IMMORT, 0 },
+
+  /* Direct commands for learnable techniques formerly used through focus. */
+  { "energyshield", "energyshield", POS_SITTING, do_skill_technique, 1, SPELL_armor },
+  { "instanttransmission", "instanttransmission", POS_SITTING, do_skill_technique, 1, SPELL_TELEPORT },
+  { "solarflare", "solarflare", POS_SITTING, do_skill_technique, 1, SPELL_SOLAR_FLARE },
+  { "majin", "majin", POS_SITTING, do_skill_technique, 1, SPELL_MAJIN },
+  { "multiform", "multiform", POS_SITTING, do_skill_technique, 1, SPELL_MULTIFORM },
+  { "hasshuken", "hasshuken", POS_SITTING, do_skill_technique, 1, SPELL_HASSHUKEN },
+  { "burningsouls", "burningsouls", POS_SITTING, do_skill_technique, 1, SPELL_BURNING_SOULS },
+  { "kiheal", "kiheal", POS_SITTING, do_skill_technique, 1, SPELL_HEAL },
+  { "invisibility", "invisibility", POS_SITTING, do_skill_technique, 1, SPELL_INVISIBLE },
+  { "barrier", "barrier", POS_SITTING, do_skill_technique, 1, SPELL_BARRIER },
+  { "yoikominminken", "yoikominminken", POS_SITTING, do_skill_technique, 1, SPELL_YOIKOMINMINKEN },
+  { "summon", "summon", POS_SITTING, do_skill_technique, 1, SPELL_SUMMON },
+  { "infravision", "infravision", POS_SITTING, do_skill_technique, 1, SPELL_INFRAVISION },
+  { "kino", "kino", POS_SITTING, do_skill_technique, 1, SPELL_TSURUGI },
+  { "kinotsurugi", "kinotsurugi", POS_SITTING, do_skill_technique, 1, SPELL_TSURUGI },
+  { "reproduce", "reproduce", POS_SITTING, do_skill_technique, 1, SPELL_REPRODUCE },
+  { "kyodaika", "kyodaika", POS_SITTING, do_skill_technique, 1, SPELL_KYODAIKA },
+  { "blademorph", "blademorph", POS_SITTING, do_skill_technique, 1, SPELL_BLADEMORPH },
+  { "mutateskin", "mutateskin", POS_SITTING, do_skill_technique, 1, SPELL_MUTATE },
+  { "formsword", "formsword", POS_SITTING, do_skill_technique, 1, SPELL_SWORD },
+  { "flight", "flight", POS_RESTING, do_fly, 1, 0 },
+  { "renzokouenergydan", "renzokouenergydan", POS_FIGHTING, do_renzo, 1, 0 },
 
 
   /* DG trigger commands */
@@ -811,6 +838,8 @@ void command_interpreter(struct char_data *ch, char *argument)
   for (cmd = 0; *complete_cmd_info[cmd].command != '\n'; cmd++) {
     if (!strncmp(complete_cmd_info[cmd].command, arg, length) &&
         GET_LEVEL(ch) >= complete_cmd_info[cmd].minimum_level &&
+        (complete_cmd_info[cmd].command_pointer != do_skill_technique ||
+         length == strlen(complete_cmd_info[cmd].command)) &&
         complete_cmd_info[cmd].command_pointer != do_action) {
       command_found = 1;
       break;
@@ -862,8 +891,18 @@ void command_interpreter(struct char_data *ch, char *argument)
     case POS_FIGHTING:
       send_to_char("No way!  You're fighting for your life!\r\n", ch);
       break;
-  } else if (no_specials || !special(ch, cmd, line))
-    ((*complete_cmd_info[cmd].command_pointer) (ch, line, cmd, complete_cmd_info[cmd].subcmd));
+  } else if (no_specials || !special(ch, cmd, line)) {
+    void (*command)(struct char_data *, char *, int, int) = complete_cmd_info[cmd].command_pointer;
+    int exercise = !IS_NPC(ch) &&
+      (command == do_pushup || command == do_situp ||
+       command == do_sparkick || command == do_sparpunch || command == do_sparknee ||
+       command == do_sparelbow || command == do_sparkiblast);
+    long long move_before = exercise ? GET_MOVE(ch) : 0;
+
+    (*command)(ch, line, cmd, complete_cmd_info[cmd].subcmd);
+    if (exercise && GET_MOVE(ch) < move_before)
+      ch->player_specials->needs_activity = 3;
+  }
 }
 
 /**************************************************************************

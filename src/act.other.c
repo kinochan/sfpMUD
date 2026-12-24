@@ -1509,9 +1509,8 @@ ACMD(do_learn) {
 
 	send_to_char("&15o&12---------------------------------------------------------&15o&00\r\n", ch);
 	sprintf(buf, "&15You have &09%d &15learning points.&00\r\n"
-			"&15Please note that certian non-combat commands require&00\n"
-			"&15you to use the &09 focus &15 command&00\n"
-			"&15Example: to use barrier you type &09focus 'barrier'&00\r\n", GET_PRACTICES(ch));
+			"&15Type &09skills &15to see your learned skills; "
+			"type &09help skills &15for usage.&00\r\n", GET_PRACTICES(ch));
 	send_to_char(buf, ch);
 }
 
@@ -1520,7 +1519,7 @@ ACMD(do_learned) {
 	const char *previous = NULL;
 	int col = 0, count = 0, pos;
 
-	send_to_char("&10You know the following techniques:&00\r\n", ch);
+	send_to_char("&10You know the following skills:&00\r\n", ch);
 	for (pos = 1; pos < MAX_SKILLS; ++pos) {
 		int i = spell_sort_info[pos], length;
 		const char *color;

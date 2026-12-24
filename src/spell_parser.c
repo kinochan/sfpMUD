@@ -316,13 +316,16 @@ struct syllable syls[] = {
 
 int mag_manacost(struct char_data * ch, int spellnum)
 {
-  int mana;
+  long long levels, mana;
 
-  mana = MAX(SINFO.mana_max - (SINFO.mana_change *
-		    (GET_LEVEL(ch) - SINFO.min_level[(int) GET_CLASS(ch)])),
-	     SINFO.mana_min);
+  levels = GET_LEVEL(ch) - SINFO.min_level[(int) GET_CLASS(ch)];
+  if (levels < 0)
+    levels = 0;
+  mana = (long long)SINFO.mana_max - SINFO.mana_change * levels;
+  if (mana < SINFO.mana_min)
+    mana = SINFO.mana_min;
 
-  return mana;
+  return (int)mana;
 }
 
 
@@ -736,39 +739,17 @@ int focus_spell(struct char_data * ch, struct char_data * tch,
  * passes control to focus_spell().
  */
 
-ACMD(do_focus)
+static void use_technique(struct char_data *ch, int spellnum, char *t)
 {
   struct char_data *tch = NULL;
   struct obj_data *tobj = NULL;
-  char *s, *t;
-  int mana, spellnum, i, target = 0;
+  int mana, i, target = 0;
 
   if (IS_NPC(ch))
     return;
 
-  /* get: blank, spell name, target name */
-  s = strtok(argument, "'");
-
-  if (s == NULL) {
-    send_to_char("Focus What Where?\r\n", ch);
-    return;
-  }
-  s = strtok(NULL, "'");
-  if (s == NULL) {
-    send_to_char("Need to be in symbols: ''\r\n", ch);
-    return;
-  }
-  t = strtok(NULL, "\0");
-
-  /* spellnum = search_block(s, spells, 0); */
-  spellnum = find_skill_num(s);
-
   if ((spellnum < 1) || (spellnum > MAX_SPELLS)) {
     send_to_char("Focus what?!?\r\n", ch);
-    return;
-  }
-  if (GET_LEVEL(ch) < SINFO.min_level[(int) GET_CLASS(ch)]) {
-    send_to_char("You do not know how to do that!\r\n", ch);
     return;
   }
   if (GET_SKILL(ch, spellnum) == 0) {
@@ -866,6 +847,32 @@ ACMD(do_focus)
 	GET_MANA(ch) = MAX(0, MIN(GET_MAX_MANA(ch), GET_MANA(ch) - mana));
     }
   }
+}
+
+ACMD(do_skill_technique)
+{
+  use_technique(ch, subcmd, argument);
+}
+
+ACMD(do_focus)
+{
+  char *s, *t;
+
+  if (IS_NPC(ch))
+    return;
+
+  s = strtok(argument, "'");
+  if (s == NULL) {
+    send_to_char("Focus What Where?\r\n", ch);
+    return;
+  }
+  s = strtok(NULL, "'");
+  if (s == NULL) {
+    send_to_char("Need to be in symbols: ''\r\n", ch);
+    return;
+  }
+  t = strtok(NULL, "\0");
+  use_technique(ch, find_skill_num(s), t);
 }
 
 

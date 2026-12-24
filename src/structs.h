@@ -1040,6 +1040,8 @@ struct player_special_data {
    struct alias_data *aliases;	/* Character's aliases			*/
    int aliases_load_failed;     /* Don't overwrite a file that failed to load. */
    unsigned int self_kill_message;
+   int needs_progress;
+   int needs_activity;
    long last_tell;		/* idnum of last tell from		*/
    void *last_olc_targ;		/* olc control				*/
    int last_olc_mode;		/* olc control				*/

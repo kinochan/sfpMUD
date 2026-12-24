@@ -1424,6 +1424,8 @@ void perform_violence(void)
       stop_fighting(ch);
       continue;
     }
+    if (!IS_NPC(ch))
+      ch->player_specials->needs_activity = MIN(3, ch->player_specials->needs_activity + 1);
 
     if (IS_NPC(ch)) {
       if (GET_MOB_WAIT(ch) > 0) {
