@@ -735,7 +735,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "yoikominminken", "yoikominminken", POS_SITTING, do_skill_technique, 1, SPELL_YOIKOMINMINKEN },
   { "summon", "summon", POS_SITTING, do_skill_technique, 1, SPELL_SUMMON },
   { "infravision", "infravision", POS_SITTING, do_skill_technique, 1, SPELL_INFRAVISION },
-  { "kino", "kino", POS_SITTING, do_skill_technique, 1, SPELL_TSURUGI },
+  { "kinots", "kinots", POS_SITTING, do_skill_technique, 1, SPELL_TSURUGI },
   { "kinotsurugi", "kinotsurugi", POS_SITTING, do_skill_technique, 1, SPELL_TSURUGI },
   { "reproduce", "reproduce", POS_SITTING, do_skill_technique, 1, SPELL_REPRODUCE },
   { "kyodaika", "kyodaika", POS_SITTING, do_skill_technique, 1, SPELL_KYODAIKA },

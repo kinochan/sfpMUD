@@ -1098,9 +1098,7 @@ ACMD(do_makanko)
   } else
     damage(ch, vict, technique_hit(ch, GET_UBS(ch), 25), SKILL_MAKANKO);
   WAIT_STATE(ch, PULSE_VIOLENCE * 1);
-
 GET_MANA(ch) = GET_MANA(ch) - 150;
-
 }
 ACMD(do_kishot)
 {
