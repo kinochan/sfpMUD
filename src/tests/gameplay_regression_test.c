@@ -470,6 +470,10 @@ static void test_training(void)
     {ROOM_GRAV100, 150}, {ROOM_GRAV200, 250},
     {ROOM_GRAV300, 350}, {ROOM_GRAV400, 450}
   };
+  const struct { int flag, cost; } situp_levels[] = {
+    {ROOM_GRAV10, 10}, {ROOM_GRAV100, 30}, {ROOM_GRAV200, 40},
+    {ROOM_GRAV300, 80}, {ROOM_GRAV400, 150}
+  };
   size_t i, j;
 
   for (i = 0; i < sizeof(commands) / sizeof(commands[0]); i++) {
@@ -495,6 +499,23 @@ static void test_training(void)
     assert(GET_MOVE(&ch) == 6 && GET_EXP(&ch) > 0);
   }
 
+  for (i = 0; i < sizeof(situp_levels) / sizeof(situp_levels[0]); i++) {
+    init_player(&ch, &specials);
+    room.room_flags = situp_levels[i].flag;
+    ch.real_abils.ubs = 40;
+    ch.real_abils.lbs = 40;
+    GET_MOVE(&ch) = situp_levels[i].cost - 1;
+    do_situp(&ch, "", 0, 0);
+    assert(GET_MOVE(&ch) == situp_levels[i].cost - 1 && GET_EXP(&ch) == 0);
+    assert(specials.saved.strength_training_actions == 0);
+
+    GET_MOVE(&ch) = situp_levels[i].cost;
+    do_situp(&ch, "", 0, 0);
+    assert(GET_MOVE(&ch) == 0 && GET_EXP(&ch) > 0);
+    assert(specials.saved.strength_training_actions == 1);
+    assert(ch.real_abils.ubs == 40 && ch.real_abils.lbs == 40);
+  }
+
   init_player(&ch, &specials);
   room.room_flags = ROOM_SPIRIT;
   GET_MOVE(&ch) = 549;
@@ -511,6 +532,39 @@ static void test_training(void)
   GET_MOVE(&ch) = 16;
   do_situp(&ch, "", 0, 0);
   assert(specials.saved.strength_training_actions == 2);
+  GET_MOVE(&ch) = 16;
+  do_benchpress(&ch, "", 0, 0);
+  assert(specials.saved.strength_training_actions == 3);
+
+  init_player(&ch, &specials);
+  ch.real_abils.ubs = ch.real_abils.lbs = 40;
+  GET_UBS(&ch) = GET_LBS(&ch) = 40;
+  GET_MOVE(&ch) = 60;
+  GET_EXP(&ch) = GET_LEVEL(&ch) * 2000;
+  SET_BIT(PRF_FLAGS(&ch), PRF_CAMP);
+  strength_training_roll = 1;
+  do_pushup(&ch, "", 0, 0);
+  assert(GET_LEVEL(&ch) == 100 && GET_EXP(&ch) == 200000);
+  assert(ch.real_abils.ubs == 40 && ch.real_abils.lbs == 40);
+  assert(specials.saved.strength_training_actions == 0);
+
+  init_player(&ch, &specials);
+  GET_MOVE(&ch) = 9;
+  GET_EXP(&ch) = GET_LEVEL(&ch) * 2000;
+  do_pushup(&ch, "", 0, 0);
+  assert(GET_LEVEL(&ch) == 100 && GET_EXP(&ch) == 200000);
+  assert(specials.saved.strength_training_actions == 0);
+  strength_training_roll = 100;
+
+  init_player(&ch, &specials);
+  ch.real_abils.ubs = ch.real_abils.lbs = 40;
+  GET_UBS(&ch) = GET_LBS(&ch) = 40;
+  GET_MOVE(&ch) = 10;
+  GET_EXP(&ch) = GET_LEVEL(&ch) * 2000 - 1;
+  do_situp(&ch, "", 0, 0);
+  assert(GET_LEVEL(&ch) == 101 && GET_EXP(&ch) == 1);
+  assert(ch.real_abils.ubs == 40 && ch.real_abils.lbs == 40);
+  assert(strstr(last_message, "new level") != NULL);
 }
 
 static void test_strength_training_growth(void)

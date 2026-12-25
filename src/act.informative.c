@@ -1975,32 +1975,41 @@ ACMD(do_commands)
 }
 
 
-ACMD(do_pushup)	
-   {   
-int is_altered = FALSE;
-int num_levels = 0;
+static void complete_workout(struct char_data *ch, int move_cost, int exp_gain,
+                             int trains_upper_body)
+{
+  if (trains_upper_body && number(1, 100) < 10 &&
+      GET_MOVE(ch) >= 50 && GET_LBS(ch) > 10) {
+    send_to_char("You feel your upper body strengthening!\r\n", ch);
+    ch->real_abils.ubs += 1;
+    ch->real_abils.lbs -= 1;
+    affect_total(ch);
+  }
+
+  GET_MOVE(ch) -= move_cost;
+  GET_EXP(ch) += exp_gain;
+  strength_training_action(ch, TRUE);
+
+  if (!IS_NPC(ch) && GET_LEVEL(ch) < LVL_IMMORT &&
+      GET_EXP(ch) >= GET_LEVEL(ch) * 2000) {
+    GET_LEVEL(ch)++;
+    GET_EXP(ch) = 1;
+    advance_level(ch);
+    send_to_char("Your hard training helps you reach a new level!\r\n", ch);
+  }
+}
+
+ACMD(do_pushup)
+{
    int MOVE = 0, EXP = 0;
     if (IS_ANDROID(ch)) {
     send_to_char("&15Androids have no use for pushups, you won't get stronger.&00\r\n", ch);
     return;
 }
-          if (number(1, 100) < 10 && GET_MOVE(ch) >= 50 && GET_LBS(ch) > 10) {
-send_to_char("You feel your upper body strenghtening!\r\n", ch);
-         ch->real_abils.ubs += 1;
-         ch->real_abils.lbs -= 1;
-         affect_total(ch);
-        }
 if (PRF_FLAGGED(ch, PRF_CAMP)) {
       send_to_char("You can't do this while camped!\r\n", ch);
       return;
     }
-if (!IS_NPC(ch) && GET_LEVEL(ch) < LVL_IMMORT && GET_EXP(ch) >= GET_LEVEL(ch)*2000) {
-GET_LEVEL(ch) += 1;
-GET_EXP(ch) = 1;
-num_levels++;                                                                   advance_level(ch);                                                           
-is_altered = TRUE;
-send_to_char("You seem to have grown surprisingly stronger with that pushup!\r\n", ch);
-}
    if (IS_SET(ROOM_FLAGS(ch->in_room), ROOM_GRAV10) && GET_MOVE(ch) >= 51)
       {
 send_to_char("You do some pushups and feel yourself getting stronger.\r\n", ch);
@@ -2008,9 +2017,7 @@ act("&11$n&00 does some pushups.", TRUE, ch, 0, 0, TO_ROOM);
 
   MOVE = number(50, 50);
   EXP = number(GET_LEVEL(ch)*5+100, GET_LEVEL(ch)*40+100);
-  GET_MOVE(ch) = GET_MOVE(ch) - MOVE;
-  GET_EXP(ch) = GET_EXP(ch) + EXP;
-  strength_training_action(ch, TRUE);
+  complete_workout(ch, MOVE, EXP, TRUE);
   return;
 }
   if (IS_SET(ROOM_FLAGS(ch->in_room), ROOM_GRAV100) && GET_MOVE(ch) >= 150)
@@ -2021,9 +2028,7 @@ act("&11$n&00 does some pushups.", TRUE, ch, 0, 0, TO_ROOM);
   MOVE = number(150, 150);
   EXP = number(GET_LEVEL(ch)*10+100, GET_LEVEL(ch)*100+100);
 
-  GET_MOVE(ch) = GET_MOVE(ch) - MOVE;
-  GET_EXP(ch) = GET_EXP(ch) + EXP;
-  strength_training_action(ch, TRUE);
+  complete_workout(ch, MOVE, EXP, TRUE);
   return;
 }
 if (IS_SET(ROOM_FLAGS(ch->in_room), ROOM_GRAV200) && GET_MOVE(ch) >= 250)
@@ -2034,9 +2039,7 @@ act("&11$n&00 does some pushups.", TRUE, ch, 0, 0, TO_ROOM);
   MOVE = number(250, 250);
   EXP = number(GET_LEVEL(ch)*20+100, GET_LEVEL(ch)*200+100);
 
-  GET_MOVE(ch) = GET_MOVE(ch) - MOVE;
-  GET_EXP(ch) = GET_EXP(ch) + EXP;
-  strength_training_action(ch, TRUE);
+  complete_workout(ch, MOVE, EXP, TRUE);
   return;
 }
 if (IS_SET(ROOM_FLAGS(ch->in_room), ROOM_GRAV300) && GET_MOVE(ch) >= 350)
@@ -2046,10 +2049,7 @@ act("&11$n&00 does some pushups.", TRUE, ch, 0, 0, TO_ROOM);
 
   MOVE = number(350, 350);
   EXP = number(GET_LEVEL(ch)*30+100, GET_LEVEL(ch)*300+100);
-
-  GET_MOVE(ch) = GET_MOVE(ch) - MOVE;
-  GET_EXP(ch) = GET_EXP(ch) + EXP;
-  strength_training_action(ch, TRUE);
+  complete_workout(ch, MOVE, EXP, TRUE);
   return;
 }
 if (IS_SET(ROOM_FLAGS(ch->in_room), ROOM_GRAV400) && GET_MOVE(ch) >= 450)
@@ -2059,10 +2059,7 @@ act("&11$n&00 does some pushups.", TRUE, ch, 0, 0, TO_ROOM);
 
   MOVE = number(450, 450);
   EXP = number(GET_LEVEL(ch)*40+100, GET_LEVEL(ch)*400+100);
-
-  GET_MOVE(ch) = GET_MOVE(ch) - MOVE;
-  GET_EXP(ch) = GET_EXP(ch) + EXP;
-  strength_training_action(ch, TRUE);
+  complete_workout(ch, MOVE, EXP, TRUE);
   return;
 }
  if (GET_MOVE(ch) >= 16 &&
@@ -2079,9 +2076,7 @@ act("&11$n&00 does some pushups.", TRUE, ch, 0, 0, TO_ROOM);
   MOVE = number(10, 10);
   EXP = number(GET_LEVEL(ch)+100, GET_LEVEL(ch)+100);
 
-  GET_MOVE(ch) = GET_MOVE(ch) - MOVE;
-  GET_EXP(ch) = GET_EXP(ch) + EXP;
-  strength_training_action(ch, TRUE);
+  complete_workout(ch, MOVE, EXP, TRUE);
   return;
     }
 
@@ -2093,11 +2088,8 @@ act("&11$n&00 does some pushups.", TRUE, ch, 0, 0, TO_ROOM);
 
    }
 
-ACMD(do_situp)	
-   {
-
-   int is_altered = FALSE;
-   int num_levels = 0;
+ACMD(do_situp)
+{
    int MOVE = 0, EXP = 0;
        if (IS_ANDROID(ch)) {
     send_to_char("&15Androids have no use for situps, you won't get stronger.&00\r\n", ch);
@@ -2107,20 +2099,7 @@ if (PRF_FLAGGED(ch, PRF_CAMP)) {
       send_to_char("You can't do this while camped!\r\n", ch);
       return;
     }
-if (!IS_NPC(ch) && GET_LEVEL(ch) < LVL_IMMORT && GET_EXP(ch) >= GET_LEVEL(ch)*2000) {
-GET_LEVEL(ch) += 1;
-GET_EXP(ch) = 1;
-num_levels++;                                                                   advance_level(ch);                                                           
-is_altered = TRUE;
-send_to_char("You seem to have grown surprisingly stronger with that pushup!\r\n", ch);
-}
-          if (number(1, 100) < 10 && GET_MOVE(ch) >= 50 && GET_LBS(ch) > 10) {
-send_to_char("You feel your upper body strenghtening!\r\n", ch);
-         ch->real_abils.ubs += 1;
-         ch->real_abils.lbs -= 1;
-         affect_total(ch);
-        }
-   if (IS_SET(ROOM_FLAGS(ch->in_room), ROOM_GRAV10) && GET_MOVE(ch) >= 16)
+   if (IS_SET(ROOM_FLAGS(ch->in_room), ROOM_GRAV10) && GET_MOVE(ch) >= 10)
       {
 send_to_char("You do some situps and feel yourself getting stronger.\r\n", ch);
 act("&11$n&00 does some situps.", TRUE, ch, 0, 0, TO_ROOM);
@@ -2128,12 +2107,10 @@ act("&11$n&00 does some situps.", TRUE, ch, 0, 0, TO_ROOM);
   MOVE = number(10, 10);
   EXP = number(GET_LEVEL(ch)*5+100, GET_LEVEL(ch)*5+100);
 
-  GET_MOVE(ch) = GET_MOVE(ch) - MOVE;
-  GET_EXP(ch) = GET_EXP(ch) + EXP;
-  strength_training_action(ch, TRUE);
+  complete_workout(ch, MOVE, EXP, FALSE);
   return;
 }
-  if (IS_SET(ROOM_FLAGS(ch->in_room), ROOM_GRAV100) && GET_MOVE(ch) >= 51)
+  if (IS_SET(ROOM_FLAGS(ch->in_room), ROOM_GRAV100) && GET_MOVE(ch) >= 30)
       {
 send_to_char("You do some situps and feel yourself getting stronger.\r\n", ch);
 act("&11$n&00 does some situps.", TRUE, ch, 0, 0, TO_ROOM);
@@ -2141,12 +2118,10 @@ act("&11$n&00 does some situps.", TRUE, ch, 0, 0, TO_ROOM);
   MOVE = number(30, 30);
   EXP = number(GET_LEVEL(ch)*10+100, GET_LEVEL(ch)*10+100);
 
-  GET_MOVE(ch) = GET_MOVE(ch) - MOVE;
-  GET_EXP(ch) = GET_EXP(ch) + EXP;
-  strength_training_action(ch, TRUE);
+  complete_workout(ch, MOVE, EXP, FALSE);
   return;
 }
-if (IS_SET(ROOM_FLAGS(ch->in_room), ROOM_GRAV200) && GET_MOVE(ch) >= 101)
+if (IS_SET(ROOM_FLAGS(ch->in_room), ROOM_GRAV200) && GET_MOVE(ch) >= 40)
       {
 send_to_char("You do some situps and feel yourself getting stronger.\r\n", ch);
 act("&11$n&00 does some situps.", TRUE, ch, 0, 0, TO_ROOM);
@@ -2154,12 +2129,10 @@ act("&11$n&00 does some situps.", TRUE, ch, 0, 0, TO_ROOM);
   MOVE = number(40, 40);
   EXP = number(GET_LEVEL(ch)*20+100, GET_LEVEL(ch)*20+100);
 
-  GET_MOVE(ch) = GET_MOVE(ch) - MOVE;
-  GET_EXP(ch) = GET_EXP(ch) + EXP;
-  strength_training_action(ch, TRUE);
+  complete_workout(ch, MOVE, EXP, FALSE);
   return;
 }
-if (IS_SET(ROOM_FLAGS(ch->in_room), ROOM_GRAV300) && GET_MOVE(ch) >= 201)
+if (IS_SET(ROOM_FLAGS(ch->in_room), ROOM_GRAV300) && GET_MOVE(ch) >= 80)
       {
 send_to_char("You do some situps and feel yourself getting stronger.\r\n", ch);
 act("&11$n&00 does some situps.", TRUE, ch, 0, 0, TO_ROOM);
@@ -2167,12 +2140,10 @@ act("&11$n&00 does some situps.", TRUE, ch, 0, 0, TO_ROOM);
   MOVE = number(80, 80);
   EXP = number(GET_LEVEL(ch)*30+100, GET_LEVEL(ch)*30+100);
 
-  GET_MOVE(ch) = GET_MOVE(ch) - MOVE;
-  GET_EXP(ch) = GET_EXP(ch) + EXP;
-  strength_training_action(ch, TRUE);
+  complete_workout(ch, MOVE, EXP, FALSE);
   return;
 }
-if (IS_SET(ROOM_FLAGS(ch->in_room), ROOM_GRAV400) && GET_MOVE(ch) >= 301)
+if (IS_SET(ROOM_FLAGS(ch->in_room), ROOM_GRAV400) && GET_MOVE(ch) >= 150)
       {
 send_to_char("You do some situps and feel yourself getting stronger.\r\n", ch);
 act("&11$n&00 does some situps.", TRUE, ch, 0, 0, TO_ROOM);
@@ -2180,12 +2151,10 @@ act("&11$n&00 does some situps.", TRUE, ch, 0, 0, TO_ROOM);
   MOVE = number(150, 150);
   EXP = number(GET_LEVEL(ch)*40+00, GET_LEVEL(ch)*40+100);
 
-  GET_MOVE(ch) = GET_MOVE(ch) - MOVE;
-  GET_EXP(ch) = GET_EXP(ch) + EXP;
-  strength_training_action(ch, TRUE);
+  complete_workout(ch, MOVE, EXP, FALSE);
   return;
 }
-   if (GET_MOVE(ch) >= 16 &&
+   if (GET_MOVE(ch) >= 10 &&
             !IS_SET(ROOM_FLAGS(ch->in_room), ROOM_GRAV10) &&
             !IS_SET(ROOM_FLAGS(ch->in_room), ROOM_GRAV100) &&
             !IS_SET(ROOM_FLAGS(ch->in_room), ROOM_GRAV200) &&
@@ -2199,9 +2168,7 @@ act("&11$n&00 does some &12situps&00.", TRUE, ch, 0, 0, TO_ROOM);
   MOVE = number(10, 10);
   EXP = number(GET_LEVEL(ch)+100, GET_LEVEL(ch)+100);
 
-  GET_MOVE(ch) = GET_MOVE(ch) - MOVE;
-  GET_EXP(ch) = GET_EXP(ch) + EXP;
-  strength_training_action(ch, TRUE);
+  complete_workout(ch, MOVE, EXP, FALSE);
   return;
     }
   else
@@ -2311,33 +2278,16 @@ if (!*argument) {
 
 }
 ACMD(do_benchpress)
-
-   {
-int is_altered = FALSE;
-int num_levels = 0;
+{
    int MOVE = 0, EXP = 0;
     if (IS_ANDROID(ch)) {
     send_to_char("&15Androids have no use for benchpresses, you won't get stronger.&00\r\n", ch);
     return;
 }
-          if (number(1, 100) < 10 && GET_MOVE(ch) >= 50 && GET_LBS(ch) > 10) {
-send_to_char("You feel your upper body strenghtening!\r\n", ch);
-         ch->real_abils.ubs += 1;
-         ch->real_abils.lbs -= 1;
-         affect_total(ch);
-        }
-
 if (PRF_FLAGGED(ch, PRF_CAMP)) {
       send_to_char("You can't do this while camped!\r\n", ch);
       return;
     }
-if (!IS_NPC(ch) && GET_LEVEL(ch) < LVL_IMMORT && GET_EXP(ch) >= GET_LEVEL(ch)*2000) {
-GET_LEVEL(ch) += 1;
-GET_EXP(ch) = 1;
-num_levels++;                                                                   advance_level(ch);                           
-is_altered = TRUE;
-send_to_char("You seem to have grown surprisingly stronger with that pushup!\r\n", ch);
-}
    if (IS_SET(ROOM_FLAGS(ch->in_room), ROOM_GRAV10) && GET_MOVE(ch) >= 51)
       {
 send_to_char("You do some benchpresses and feel yourself getting stronger.\r\n", ch);
@@ -2345,8 +2295,7 @@ act("&11$n&00 does some benchpresses.", TRUE, ch, 0, 0, TO_ROOM);
 
   MOVE = number(50, 50);
   EXP = number(GET_LEVEL(ch)*5+100, GET_LEVEL(ch)*40+100);
-  GET_MOVE(ch) = GET_MOVE(ch) - MOVE;
-  GET_EXP(ch) = GET_EXP(ch) + EXP;
+  complete_workout(ch, MOVE, EXP, TRUE);
   return;
 }
   if (IS_SET(ROOM_FLAGS(ch->in_room), ROOM_GRAV100) && GET_MOVE(ch) >= 150)
@@ -2357,8 +2306,7 @@ act("&11$n&00 does some benchpresses.", TRUE, ch, 0, 0, TO_ROOM);
   MOVE = number(150, 150);
   EXP = number(GET_LEVEL(ch)*10+100, GET_LEVEL(ch)*100+100);
 
-  GET_MOVE(ch) = GET_MOVE(ch) - MOVE;
-  GET_EXP(ch) = GET_EXP(ch) + EXP;
+  complete_workout(ch, MOVE, EXP, TRUE);
   return;
 }
 if (IS_SET(ROOM_FLAGS(ch->in_room), ROOM_GRAV200) && GET_MOVE(ch) >= 250)
@@ -2369,8 +2317,7 @@ act("&11$n&00 does some benchpresses.", TRUE, ch, 0, 0, TO_ROOM);
   MOVE = number(250, 250);
   EXP = number(GET_LEVEL(ch)*20+100, GET_LEVEL(ch)*200+100);
 
-  GET_MOVE(ch) = GET_MOVE(ch) - MOVE;
-  GET_EXP(ch) = GET_EXP(ch) + EXP;
+  complete_workout(ch, MOVE, EXP, TRUE);
   return;
 }
 if (IS_SET(ROOM_FLAGS(ch->in_room), ROOM_GRAV300) && GET_MOVE(ch) >= 350)
@@ -2380,9 +2327,7 @@ act("&11$n&00 does some benchpresses.", TRUE, ch, 0, 0, TO_ROOM);
 
   MOVE = number(350, 350);
   EXP = number(GET_LEVEL(ch)*30+100, GET_LEVEL(ch)*300+100);
-
-  GET_MOVE(ch) = GET_MOVE(ch) - MOVE;
-  GET_EXP(ch) = GET_EXP(ch) + EXP;
+  complete_workout(ch, MOVE, EXP, TRUE);
   return;
 }
 if (IS_SET(ROOM_FLAGS(ch->in_room), ROOM_GRAV400) && GET_MOVE(ch) >= 450)
@@ -2392,9 +2337,7 @@ act("&11$n&00 does some benchpresses.", TRUE, ch, 0, 0, TO_ROOM);
 
   MOVE = number(450, 450);
   EXP = number(GET_LEVEL(ch)*40+100, GET_LEVEL(ch)*400+100);
-
-  GET_MOVE(ch) = GET_MOVE(ch) - MOVE;
-  GET_EXP(ch) = GET_EXP(ch) + EXP;
+  complete_workout(ch, MOVE, EXP, TRUE);
   return;
 }
 if (IS_SET(ROOM_FLAGS(ch->in_room), ROOM_SPIRIT) && GET_MOVE(ch) >= 550)
@@ -2405,8 +2348,7 @@ act("&11$n&00 does some benchpresses.", TRUE, ch, 0, 0, TO_ROOM);
   MOVE = number(550, 550);
   EXP = number(GET_LEVEL(ch)*100+100, GET_LEVEL(ch)*800+100);
 
-  GET_MOVE(ch) = GET_MOVE(ch) - MOVE;
-  GET_EXP(ch) = GET_EXP(ch) + EXP;
+  complete_workout(ch, MOVE, EXP, TRUE);
   return;
 }
  if (GET_MOVE(ch) >= 16 &&
@@ -2423,8 +2365,7 @@ act("&11$n&00 does some benchpresses.", TRUE, ch, 0, 0, TO_ROOM);
   MOVE = number(10, 10);
   EXP = number(GET_LEVEL(ch)+100, GET_LEVEL(ch)+100);
 
-  GET_MOVE(ch) = GET_MOVE(ch) - MOVE;
-  GET_EXP(ch) = GET_EXP(ch) + EXP;
+  complete_workout(ch, MOVE, EXP, TRUE);
   return;
     }
 
