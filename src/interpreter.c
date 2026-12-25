@@ -215,7 +215,7 @@ ACMD(do_regenerate);
 ACMD(do_kill);
 //
 ACMD(do_kiblast);
-//
+ACMD(do_benchpress);
 ACMD(do_last);
 ACMD(do_leave);
 ACMD(do_learn);
@@ -602,6 +602,8 @@ cpp_extern const struct command_info cmd_info[] = {
   { "pushup"   ,"pushu" , POS_STANDING, do_pushup , 1, 0 },
   { "jog"      ,"jo"    , POS_STANDING, do_jog    , 1, 0 },
   { "purge"    , "pur"	, POS_DEAD    , do_purge    , LVL_IMMORT, 0 },
+
+  { "benchpress" , "bench" , POS_STANDING, do_benchpress , 1, 0 },
 
   { "plant"    , "pl"	, POS_RESTING , do_use      , 0, SCMD_PLANT },
   { "qui"      , "qui"	, POS_DEAD    , do_quit     , 0, 0 },
