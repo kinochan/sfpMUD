@@ -99,6 +99,7 @@ ACMD(do_kousen);
 ACMD(do_say);
 ACMD(do_osay);
 ACMD(do_pushup);
+ACMD(do_situp);
 ACMD(do_benchpress);
 ACMD(do_charge);
 ACMD(do_kill);
@@ -507,6 +508,9 @@ static void test_training(void)
   GET_MOVE(&ch) = 16;
   do_pushup(&ch, "", 0, 0);
   assert(specials.saved.strength_training_actions == 1);
+  GET_MOVE(&ch) = 16;
+  do_situp(&ch, "", 0, 0);
+  assert(specials.saved.strength_training_actions == 2);
 }
 
 static void test_strength_training_growth(void)

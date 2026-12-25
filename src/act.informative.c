@@ -2130,6 +2130,7 @@ act("&11$n&00 does some situps.", TRUE, ch, 0, 0, TO_ROOM);
 
   GET_MOVE(ch) = GET_MOVE(ch) - MOVE;
   GET_EXP(ch) = GET_EXP(ch) + EXP;
+  strength_training_action(ch, TRUE);
   return;
 }
   if (IS_SET(ROOM_FLAGS(ch->in_room), ROOM_GRAV100) && GET_MOVE(ch) >= 51)
@@ -2142,6 +2143,7 @@ act("&11$n&00 does some situps.", TRUE, ch, 0, 0, TO_ROOM);
 
   GET_MOVE(ch) = GET_MOVE(ch) - MOVE;
   GET_EXP(ch) = GET_EXP(ch) + EXP;
+  strength_training_action(ch, TRUE);
   return;
 }
 if (IS_SET(ROOM_FLAGS(ch->in_room), ROOM_GRAV200) && GET_MOVE(ch) >= 101)
@@ -2154,6 +2156,7 @@ act("&11$n&00 does some situps.", TRUE, ch, 0, 0, TO_ROOM);
 
   GET_MOVE(ch) = GET_MOVE(ch) - MOVE;
   GET_EXP(ch) = GET_EXP(ch) + EXP;
+  strength_training_action(ch, TRUE);
   return;
 }
 if (IS_SET(ROOM_FLAGS(ch->in_room), ROOM_GRAV300) && GET_MOVE(ch) >= 201)
@@ -2166,6 +2169,7 @@ act("&11$n&00 does some situps.", TRUE, ch, 0, 0, TO_ROOM);
 
   GET_MOVE(ch) = GET_MOVE(ch) - MOVE;
   GET_EXP(ch) = GET_EXP(ch) + EXP;
+  strength_training_action(ch, TRUE);
   return;
 }
 if (IS_SET(ROOM_FLAGS(ch->in_room), ROOM_GRAV400) && GET_MOVE(ch) >= 301)
@@ -2178,6 +2182,7 @@ act("&11$n&00 does some situps.", TRUE, ch, 0, 0, TO_ROOM);
 
   GET_MOVE(ch) = GET_MOVE(ch) - MOVE;
   GET_EXP(ch) = GET_EXP(ch) + EXP;
+  strength_training_action(ch, TRUE);
   return;
 }
    if (GET_MOVE(ch) >= 16 &&
@@ -2196,6 +2201,7 @@ act("&11$n&00 does some &12situps&00.", TRUE, ch, 0, 0, TO_ROOM);
 
   GET_MOVE(ch) = GET_MOVE(ch) - MOVE;
   GET_EXP(ch) = GET_EXP(ch) + EXP;
+  strength_training_action(ch, TRUE);
   return;
     }
   else
