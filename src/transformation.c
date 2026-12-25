@@ -713,13 +713,13 @@ void perform_ssj_transform_messages(void)
     switch (ch->char_specials.pending_ssj_message_pulses) {
       case PASSES_PER_SEC:
         send_ssj1_message(ch,
-            "The earth trembles and shakes as you begin to transform into Super Saiya-jin!\r\n",
-            "The earth trembles and shakes as $n begins to transform into Super Saiya-jin!");
+            "&15The &10earth &12trembles &15and &12shakes &15as you begin to transform into &11Super Saiya-jin&15!&00\r\n",
+            "&15The &10earth &12trembles &15and &12shakes &15as $n begins to transform into &11Super Saiya-jin&15!&00");
         break;
       case 2 * PASSES_PER_SEC:
         send_ssj1_message(ch,
-            "A yellow glow begins to appear around you as loose rocks rise from the ground around you.\r\n",
-            "A yellow glow begins to appear around $n as loose rocks rise from the ground around $m.");
+            "&15A &11yellow glow &15begins to appear around you as &07loose rocks &15rise from the ground around you.&00\r\n",
+            "&15A &11yellow glow &15begins to appear around $n as &07loose rocks &15rise from the ground around $m.&00");
         break;
     }
   }
@@ -747,8 +747,8 @@ void perform_ssj_transform_tick(void)
       ch->char_specials.pending_ssj_message_pulses = 0;
       if (!already_transformed && PLR_FLAGGED(ch, PLR_trans1)) {
         send_ssj1_message(ch,
-            "You feel your power grow substantially as you achieve your first Super Saiya-jin form!\r\n",
-            "$n's power grows substantially as $e achieves the first Super Saiya-jin form!");
+            "&15You feel your &11power grow substantially &15as you achieve your first &11Super Saiya-jin &15form!&00\r\n",
+            "&15$n's &11power grows substantially &15as $e achieves the first &11Super Saiya-jin &15form!&00");
       }
     }
   }

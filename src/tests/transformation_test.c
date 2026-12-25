@@ -647,20 +647,26 @@ static void test_ssj1_buildup_messages(void)
     if (pulse < PASSES_PER_SEC)
       assert(last_message[0] == '\0');
     if (pulse == PASSES_PER_SEC) {
-      assert(strstr(last_message, "earth trembles and shakes as you begin"));
-      assert(strstr(last_observer_message, "earth trembles and shakes as $n begins"));
+      assert(strstr(last_message, "&10earth &12trembles &15and &12shakes"));
+      assert(strstr(last_observer_message, "as $n begins to transform into &11Super Saiya-jin"));
     }
     if (pulse == 2 * PASSES_PER_SEC) {
-      assert(strstr(last_message, "yellow glow begins to appear around you"));
-      assert(strstr(last_observer_message, "yellow glow begins to appear around $n"));
+      assert(strstr(last_message, "&11yellow glow &15begins to appear around you"));
+      assert(strstr(last_observer_message, "&11yellow glow &15begins to appear around $n"));
+    }
+    if (pulse == PASSES_PER_SEC || pulse == 2 * PASSES_PER_SEC) {
+      assert(strstr(last_message, "&00\r\n"));
+      assert(strcmp(last_observer_message + strlen(last_observer_message) - 3, "&00") == 0);
     }
   }
   perform_ssj_transform_tick();
   perform_ssj_transform_tick();
   perform_ssj_transform_tick();
   assert(PLR_FLAGGED(&ch, PLR_trans1));
-  assert(strstr(last_message, "power grow substantially as you achieve"));
-  assert(strstr(last_observer_message, "$n's power grows substantially"));
+  assert(strstr(last_message, "&11power grow substantially &15as you achieve"));
+  assert(strstr(last_observer_message, "$n's &11power grows substantially"));
+  assert(strstr(last_message, "&00\r\n"));
+  assert(strcmp(last_observer_message + strlen(last_observer_message) - 3, "&00") == 0);
   assert(viewer_messages[0] == 3 && viewer_messages[1] == 3);
   assert(viewer_messages[2] == 0 && viewer_messages[3] == 0 && viewer_messages[4] == 0);
   assert(global_messages == 0);
