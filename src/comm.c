@@ -948,6 +948,7 @@ void  process_program_output();
 
   if (!(pulse % PULSE_MOBILE))
     mobile_activity();
+  perform_ssj_transform_messages();
   if (!(pulse % PULSE_VIOLENCE))
     perform_violence();
   if (!(pulse % PULSE_VIOLENCE))

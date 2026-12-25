@@ -16,11 +16,16 @@ FILE *logfile;
 const char *class_abbrevs[] = {[CLASS_saiyan] = "Saiyan", [CLASS_HALF_BREED] = "&14Half&09-&14Breed&00"};
 const char *god[] = {"None"};
 static char last_message[MAX_STRING_LENGTH];
+static char last_room_message[MAX_STRING_LENGTH];
+static char last_global_message[MAX_STRING_LENGTH];
+static int room_messages, global_messages;
 
 void send_to_char(const char *msg, struct char_data *ch)
 { (void)ch; snprintf(last_message, sizeof(last_message), "%s", msg); }
-void send_to_room(const char *msg, int room) { (void)msg; (void)room; }
-void send_to_all(const char *msg) { (void)msg; }
+void send_to_room(const char *msg, int room)
+{ (void)room; snprintf(last_room_message, sizeof(last_room_message), "%s", msg); room_messages++; }
+void send_to_all(const char *msg)
+{ snprintf(last_global_message, sizeof(last_global_message), "%s", msg); global_messages++; }
 void act(const char *str, int hide, struct char_data *ch,
          struct obj_data *obj, const void *vict, int type)
 {
@@ -581,6 +586,73 @@ static void test_ssj1_death_cancels_buildup(void)
   character_list = NULL;
 }
 
+static void test_ssj1_buildup_messages(void)
+{
+  struct char_data ch;
+  struct player_special_data specials;
+  char first[] = "first";
+  int pulse;
+
+  init_char(&ch, &specials, CLASS_saiyan);
+  GET_LEVEL(&ch) = 4;
+  GET_MANA(&ch) = 100000;
+  GET_RAGE(&ch) = 100;
+  do_ssj(&ch, first, 0, 0);
+  character_list = &ch;
+  room_messages = global_messages = 0;
+  last_message[0] = '\0';
+
+  for (pulse = 1; pulse <= 3 * PASSES_PER_SEC; pulse++) {
+    perform_ssj_transform_messages();
+    assert(!PLR_FLAGGED(&ch, PLR_trans1));
+    assert(room_messages == (pulse >= PASSES_PER_SEC));
+    assert(global_messages == (pulse >= 3 * PASSES_PER_SEC));
+    if (pulse < 2 * PASSES_PER_SEC)
+      assert(last_message[0] == '\0');
+    if (pulse == PASSES_PER_SEC)
+      assert(strstr(last_room_message, "Tester&15 begins to transform"));
+    if (pulse == 2 * PASSES_PER_SEC)
+      assert(strstr(last_message, "You begin to transform"));
+    if (pulse == 3 * PASSES_PER_SEC)
+      assert(strstr(last_global_message, "trembles"));
+  }
+  perform_ssj_transform_tick();
+  perform_ssj_transform_tick();
+  perform_ssj_transform_tick();
+  assert(PLR_FLAGGED(&ch, PLR_trans1));
+  assert(strstr(last_message, "You have transformed"));
+  assert(room_messages == 1 && global_messages == 1);
+  perform_ssj_transform_messages();
+  assert(room_messages == 1 && global_messages == 1);
+
+  init_char(&ch, &specials, CLASS_saiyan);
+  GET_LEVEL(&ch) = 4;
+  GET_MANA(&ch) = 100000;
+  GET_RAGE(&ch) = 100;
+  do_ssj(&ch, first, 0, 0);
+  room_messages = global_messages = 0;
+  for (pulse = 0; pulse < PASSES_PER_SEC; pulse++)
+    perform_ssj_transform_messages();
+  assert(room_messages == 1);
+  cancel_ssj_transform(&ch);
+  for (pulse = 0; pulse < 3 * PASSES_PER_SEC; pulse++)
+    perform_ssj_transform_messages();
+  assert(room_messages == 1 && global_messages == 0);
+  assert(strstr(last_message, "interrupted"));
+
+  init_char(&ch, &specials, CLASS_saiyan);
+  GET_LEVEL(&ch) = 4;
+  GET_MANA(&ch) = 100000;
+  GET_RAGE(&ch) = 100;
+  do_ssj(&ch, first, 0, 0);
+  GET_POS(&ch) = POS_DEAD;
+  perform_ssj_transform_messages();
+  assert(!ch.char_specials.pending_ssj1_transform);
+  assert(strstr(last_message, "interrupted"));
+  assert(room_messages == 1 && global_messages == 0);
+  character_list = NULL;
+}
+
 int main(void)
 {
   struct char_data ch;
@@ -638,6 +710,7 @@ int main(void)
   test_other_form_views();
   test_form_thresholds();
   test_ssj1_death_cancels_buildup();
+  test_ssj1_buildup_messages();
   fclose(logfile);
   return 0;
 }

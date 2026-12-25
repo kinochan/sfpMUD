@@ -973,6 +973,7 @@ struct char_special_data {
    int pending_ki_skill;
    int pending_ssj1_transform;
    int pending_ssj_transform_pulses;
+   int pending_ssj_message_pulses;
 
    int	carry_weight;		/* Carried weight			*/
    byte carry_items;		/* Number of items carried		*/

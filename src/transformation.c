@@ -619,14 +619,16 @@ if (power_level < max_powerlevel) {
   GET_DAMROLL(ch) += damroll;
   GET_DEX(ch) += dex;
 
-  sprintf(buf, "&09%s&15 begins to transform into %s!&00\r\n", GET_NAME(ch), name);
-  send_to_room(buf, ch->in_room);
+  if (level != 1 || !ch->char_specials.pending_ssj1_transform) {
+    sprintf(buf, "&09%s&15 begins to transform into %s!&00\r\n", GET_NAME(ch), name);
+    send_to_room(buf, ch->in_room);
 
-  sprintf(buf, "&15You begin to transform into %s!&00\r\n", name);
-  send_to_char(buf, ch);
+    sprintf(buf, "&15You begin to transform into %s!&00\r\n", name);
+    send_to_char(buf, ch);
 
-  sprintf(buf, "&15The &10earth &12trembles &15and &12shakes&15 as someone transforms into %s!&00\r\n", name);
-  send_to_all(buf);
+    sprintf(buf, "&15The &10earth &12trembles &15and &12shakes&15 as someone transforms into %s!&00\r\n", name);
+    send_to_all(buf);
+  }
 // Debug Code
 /*sprintf(buf, "Calculated power level: %u, Required power level: %d", power_level, max_powerlevel);
 send_to_char(buf, ch);*/
@@ -653,6 +655,7 @@ static void begin_ssj1_transform(struct char_data *ch)
 
   ch->char_specials.pending_ssj1_transform = TRUE;
   ch->char_specials.pending_ssj_transform_pulses = 3;
+  ch->char_specials.pending_ssj_message_pulses = 0;
   ch->char_specials.combat_wait = 3;
   WAIT_STATE(ch, PULSE_VIOLENCE * 3);
   send_to_char("You begin gathering power for your first Super Saiya-jin form.\r\n",
@@ -668,8 +671,40 @@ void cancel_ssj_transform(struct char_data *ch)
 
   ch->char_specials.pending_ssj1_transform = FALSE;
   ch->char_specials.pending_ssj_transform_pulses = 0;
+  ch->char_specials.pending_ssj_message_pulses = 0;
   ch->char_specials.combat_wait = 0;
   send_to_char("Your transformation buildup is interrupted.\r\n", ch);
+}
+
+void perform_ssj_transform_messages(void)
+{
+  struct char_data *ch;
+
+  for (ch = character_list; ch; ch = ch->next) {
+    if (!ch->char_specials.pending_ssj1_transform)
+      continue;
+    if (GET_POS(ch) == POS_DEAD) {
+      cancel_ssj_transform(ch);
+      continue;
+    }
+    if (ch->char_specials.pending_ssj_message_pulses >= 3 * PASSES_PER_SEC)
+      continue;
+    ch->char_specials.pending_ssj_message_pulses++;
+    switch (ch->char_specials.pending_ssj_message_pulses) {
+      case PASSES_PER_SEC:
+        snprintf(buf, sizeof(buf),
+                 "&09%s&15 begins to transform into &11Super Saiya-jin&00!&00\r\n",
+                 GET_NAME(ch));
+        send_to_room(buf, ch->in_room);
+        break;
+      case 2 * PASSES_PER_SEC:
+        send_to_char("&15You begin to transform into &11Super Saiya-jin&00!&00\r\n", ch);
+        break;
+      case 3 * PASSES_PER_SEC:
+        send_to_all("&15The &10earth &12trembles &15and &12shakes&15 as someone transforms into &11Super Saiya-jin&00!&00\r\n");
+        break;
+    }
+  }
 }
 
 void perform_ssj_transform_tick(void)
@@ -686,9 +721,16 @@ void perform_ssj_transform_tick(void)
     if (ch->char_specials.pending_ssj_transform_pulses > 0)
       ch->char_specials.pending_ssj_transform_pulses--;
     if (ch->char_specials.pending_ssj_transform_pulses == 0) {
-      ch->char_specials.pending_ssj1_transform = FALSE;
+      int already_transformed = PLR_FLAGGED(ch, PLR_trans1);
+
       ch->char_specials.combat_wait = 0;
       transform(ch, 1, 2, 2, 5, 5, 0, 0, 40, 100000);
+      ch->char_specials.pending_ssj1_transform = FALSE;
+      ch->char_specials.pending_ssj_message_pulses = 0;
+      if (!already_transformed && PLR_FLAGGED(ch, PLR_trans1)) {
+        send_to_char("&15You have transformed into &11Super Saiya-jin&15!&00\r\n", ch);
+        act("$n has transformed into Super Saiya-jin!", TRUE, ch, 0, 0, TO_ROOM);
+      }
     }
   }
 }
