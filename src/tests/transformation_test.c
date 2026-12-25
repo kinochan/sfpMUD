@@ -12,20 +12,37 @@
 char buf[MAX_STRING_LENGTH];
 char arg[MAX_STRING_LENGTH];
 struct char_data *character_list;
+struct descriptor_data *descriptor_list;
+static struct room_data test_rooms[3];
+struct room_data *world = test_rooms;
 FILE *logfile;
 const char *class_abbrevs[] = {[CLASS_saiyan] = "Saiyan", [CLASS_HALF_BREED] = "&14Half&09-&14Breed&00"};
 const char *god[] = {"None"};
 static char last_message[MAX_STRING_LENGTH];
-static char last_room_message[MAX_STRING_LENGTH];
-static char last_global_message[MAX_STRING_LENGTH];
-static int room_messages, global_messages;
+static char last_observer_message[MAX_STRING_LENGTH];
+static struct char_data *message_viewers[5];
+static int viewer_messages[5], global_messages;
 
 void send_to_char(const char *msg, struct char_data *ch)
 { (void)ch; snprintf(last_message, sizeof(last_message), "%s", msg); }
 void send_to_room(const char *msg, int room)
-{ (void)room; snprintf(last_room_message, sizeof(last_room_message), "%s", msg); room_messages++; }
+{ (void)msg; (void)room; }
 void send_to_all(const char *msg)
-{ snprintf(last_global_message, sizeof(last_global_message), "%s", msg); global_messages++; }
+{ (void)msg; global_messages++; }
+void perform_act(const char *str, struct char_data *ch, struct obj_data *obj,
+                 const void *vict, struct char_data *to)
+{
+  int i;
+
+  (void)ch; (void)obj; (void)vict;
+  for (i = 0; i < 5; i++)
+    if (to == message_viewers[i]) {
+      viewer_messages[i]++;
+      snprintf(last_observer_message, sizeof(last_observer_message), "%s", str);
+      return;
+    }
+  assert(0 && "unexpected transformation message recipient");
+}
 void act(const char *str, int hide, struct char_data *ch,
          struct obj_data *obj, const void *vict, int type)
 {
@@ -588,59 +605,106 @@ static void test_ssj1_death_cancels_buildup(void)
 
 static void test_ssj1_buildup_messages(void)
 {
-  struct char_data ch;
+  struct char_data ch, viewers[5];
   struct player_special_data specials;
+  struct player_special_data viewer_specials[5];
+  struct descriptor_data descriptors[6] = {{0}};
   char first[] = "first";
-  int pulse;
+  int pulse, i;
 
   init_char(&ch, &specials, CLASS_saiyan);
+  ch.in_room = 0;
+  ch.desc = &descriptors[0];
+  descriptors[0].character = &ch;
+  test_rooms[0].zone = test_rooms[1].zone = 0;
+  test_rooms[2].zone = 1;
+  for (i = 0; i < 5; i++) {
+    init_char(&viewers[i], &viewer_specials[i], CLASS_Human);
+    viewers[i].in_room = i == 3 ? NOWHERE : i == 4 ? 0 : i;
+    viewers[i].desc = &descriptors[i + 1];
+    descriptors[i + 1].character = &viewers[i];
+    descriptors[i].next = &descriptors[i + 1];
+    message_viewers[i] = &viewers[i];
+  }
+  descriptors[5].connected = CON_CLOSE;
+  descriptor_list = &descriptors[0];
   GET_LEVEL(&ch) = 4;
   GET_MANA(&ch) = 100000;
   GET_RAGE(&ch) = 100;
   do_ssj(&ch, first, 0, 0);
   character_list = &ch;
-  room_messages = global_messages = 0;
+  memset(viewer_messages, 0, sizeof(viewer_messages));
+  global_messages = 0;
   last_message[0] = '\0';
 
   for (pulse = 1; pulse <= 3 * PASSES_PER_SEC; pulse++) {
     perform_ssj_transform_messages();
     assert(!PLR_FLAGGED(&ch, PLR_trans1));
-    assert(room_messages == (pulse >= PASSES_PER_SEC));
-    assert(global_messages == (pulse >= 3 * PASSES_PER_SEC));
-    if (pulse < 2 * PASSES_PER_SEC)
+    assert(viewer_messages[0] == (pulse >= PASSES_PER_SEC) + (pulse >= 2 * PASSES_PER_SEC));
+    assert(viewer_messages[1] == viewer_messages[0]);
+    assert(viewer_messages[2] == 0 && viewer_messages[3] == 0 && viewer_messages[4] == 0);
+    assert(global_messages == 0);
+    if (pulse < PASSES_PER_SEC)
       assert(last_message[0] == '\0');
-    if (pulse == PASSES_PER_SEC)
-      assert(strstr(last_room_message, "Tester&15 begins to transform"));
-    if (pulse == 2 * PASSES_PER_SEC)
-      assert(strstr(last_message, "You begin to transform"));
-    if (pulse == 3 * PASSES_PER_SEC)
-      assert(strstr(last_global_message, "trembles"));
+    if (pulse == PASSES_PER_SEC) {
+      assert(strstr(last_message, "earth trembles and shakes as you begin"));
+      assert(strstr(last_observer_message, "earth trembles and shakes as $n begins"));
+    }
+    if (pulse == 2 * PASSES_PER_SEC) {
+      assert(strstr(last_message, "yellow glow begins to appear around you"));
+      assert(strstr(last_observer_message, "yellow glow begins to appear around $n"));
+    }
   }
   perform_ssj_transform_tick();
   perform_ssj_transform_tick();
   perform_ssj_transform_tick();
   assert(PLR_FLAGGED(&ch, PLR_trans1));
-  assert(strstr(last_message, "You have transformed"));
-  assert(room_messages == 1 && global_messages == 1);
+  assert(strstr(last_message, "power grow substantially as you achieve"));
+  assert(strstr(last_observer_message, "$n's power grows substantially"));
+  assert(viewer_messages[0] == 3 && viewer_messages[1] == 3);
+  assert(viewer_messages[2] == 0 && viewer_messages[3] == 0 && viewer_messages[4] == 0);
+  assert(global_messages == 0);
   perform_ssj_transform_messages();
-  assert(room_messages == 1 && global_messages == 1);
+  assert(viewer_messages[0] == 3 && viewer_messages[1] == 3);
 
   init_char(&ch, &specials, CLASS_saiyan);
+  ch.in_room = 0;
+  ch.desc = &descriptors[0];
   GET_LEVEL(&ch) = 4;
   GET_MANA(&ch) = 100000;
   GET_RAGE(&ch) = 100;
   do_ssj(&ch, first, 0, 0);
-  room_messages = global_messages = 0;
+  memset(viewer_messages, 0, sizeof(viewer_messages));
   for (pulse = 0; pulse < PASSES_PER_SEC; pulse++)
     perform_ssj_transform_messages();
-  assert(room_messages == 1);
+  assert(viewer_messages[0] == 1 && viewer_messages[1] == 1);
   cancel_ssj_transform(&ch);
   for (pulse = 0; pulse < 3 * PASSES_PER_SEC; pulse++)
     perform_ssj_transform_messages();
-  assert(room_messages == 1 && global_messages == 0);
+  assert(viewer_messages[0] == 1 && viewer_messages[1] == 1 && global_messages == 0);
   assert(strstr(last_message, "interrupted"));
 
   init_char(&ch, &specials, CLASS_saiyan);
+  ch.in_room = 0;
+  ch.desc = &descriptors[0];
+  GET_LEVEL(&ch) = 4;
+  GET_MANA(&ch) = 100000;
+  GET_RAGE(&ch) = 100;
+  do_ssj(&ch, first, 0, 0);
+  memset(viewer_messages, 0, sizeof(viewer_messages));
+  for (pulse = 0; pulse < 2 * PASSES_PER_SEC; pulse++)
+    perform_ssj_transform_messages();
+  GET_RAGE(&ch) = 0;
+  perform_ssj_transform_tick();
+  perform_ssj_transform_tick();
+  perform_ssj_transform_tick();
+  assert(!PLR_FLAGGED(&ch, PLR_trans1));
+  assert(strstr(last_message, "RAGE"));
+  assert(viewer_messages[0] == 2 && viewer_messages[1] == 2);
+
+  init_char(&ch, &specials, CLASS_saiyan);
+  ch.in_room = 0;
+  ch.desc = &descriptors[0];
   GET_LEVEL(&ch) = 4;
   GET_MANA(&ch) = 100000;
   GET_RAGE(&ch) = 100;
@@ -649,8 +713,9 @@ static void test_ssj1_buildup_messages(void)
   perform_ssj_transform_messages();
   assert(!ch.char_specials.pending_ssj1_transform);
   assert(strstr(last_message, "interrupted"));
-  assert(room_messages == 1 && global_messages == 0);
+  assert(viewer_messages[0] == 2 && viewer_messages[1] == 2 && global_messages == 0);
   character_list = NULL;
+  descriptor_list = NULL;
 }
 
 int main(void)

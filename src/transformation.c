@@ -42,6 +42,9 @@ ACMD(do_majinmorph);
 int has_any_transformation_flag(struct char_data *ch);
 int transformation_requirements_met(struct char_data *ch, int target_flag);
 
+extern struct descriptor_data *descriptor_list;
+extern struct room_data *world;
+
 int MAX_HIT = 0, MAX_MANA = 0, HITROLL = 0, DAMROLL = 0, DEX = 0, STR = 0, RAGE = 0;
 // SSJ Transformations
 struct transformation_attributes ssj1_attributes = {
@@ -658,10 +661,27 @@ static void begin_ssj1_transform(struct char_data *ch)
   ch->char_specials.pending_ssj_message_pulses = 0;
   ch->char_specials.combat_wait = 3;
   WAIT_STATE(ch, PULSE_VIOLENCE * 3);
-  send_to_char("You begin gathering power for your first Super Saiya-jin form.\r\n",
-               ch);
-  act("$n begins gathering power for a transformation.", TRUE, ch, 0, 0,
-      TO_ROOM);
+}
+
+static void send_ssj1_message(struct char_data *ch, const char *personal,
+                              const char *observers)
+{
+  struct descriptor_data *d;
+
+  send_to_char(personal, ch);
+  if (IN_ROOM(ch) == NOWHERE)
+    return;
+
+  for (d = descriptor_list; d; d = d->next) {
+    struct char_data *viewer = d->character;
+
+    if (STATE(d) != CON_PLAYING || !viewer || d == ch->desc || viewer == ch ||
+        IN_ROOM(viewer) == NOWHERE || !AWAKE(viewer) ||
+        PLR_FLAGGED(viewer, PLR_WRITING) ||
+        world[IN_ROOM(viewer)].zone != world[IN_ROOM(ch)].zone)
+      continue;
+    perform_act(observers, ch, NULL, NULL, viewer);
+  }
 }
 
 void cancel_ssj_transform(struct char_data *ch)
@@ -687,21 +707,19 @@ void perform_ssj_transform_messages(void)
       cancel_ssj_transform(ch);
       continue;
     }
-    if (ch->char_specials.pending_ssj_message_pulses >= 3 * PASSES_PER_SEC)
+    if (ch->char_specials.pending_ssj_message_pulses >= 2 * PASSES_PER_SEC)
       continue;
     ch->char_specials.pending_ssj_message_pulses++;
     switch (ch->char_specials.pending_ssj_message_pulses) {
       case PASSES_PER_SEC:
-        snprintf(buf, sizeof(buf),
-                 "&09%s&15 begins to transform into &11Super Saiya-jin&00!&00\r\n",
-                 GET_NAME(ch));
-        send_to_room(buf, ch->in_room);
+        send_ssj1_message(ch,
+            "The earth trembles and shakes as you begin to transform into Super Saiya-jin!\r\n",
+            "The earth trembles and shakes as $n begins to transform into Super Saiya-jin!");
         break;
       case 2 * PASSES_PER_SEC:
-        send_to_char("&15You begin to transform into &11Super Saiya-jin&00!&00\r\n", ch);
-        break;
-      case 3 * PASSES_PER_SEC:
-        send_to_all("&15The &10earth &12trembles &15and &12shakes&15 as someone transforms into &11Super Saiya-jin&00!&00\r\n");
+        send_ssj1_message(ch,
+            "A yellow glow begins to appear around you as loose rocks rise from the ground around you.\r\n",
+            "A yellow glow begins to appear around $n as loose rocks rise from the ground around $m.");
         break;
     }
   }
@@ -728,8 +746,9 @@ void perform_ssj_transform_tick(void)
       ch->char_specials.pending_ssj1_transform = FALSE;
       ch->char_specials.pending_ssj_message_pulses = 0;
       if (!already_transformed && PLR_FLAGGED(ch, PLR_trans1)) {
-        send_to_char("&15You have transformed into &11Super Saiya-jin&15!&00\r\n", ch);
-        act("$n has transformed into Super Saiya-jin!", TRUE, ch, 0, 0, TO_ROOM);
+        send_ssj1_message(ch,
+            "You feel your power grow substantially as you achieve your first Super Saiya-jin form!\r\n",
+            "$n's power grows substantially as $e achieves the first Super Saiya-jin form!");
       }
     }
   }
