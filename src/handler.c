@@ -20,6 +20,7 @@
 #include "interpreter.h"
 #include "spells.h"
 #include "dg_scripts.h"
+#include "transformation.h"
 
 /* external vars */
 extern int top_of_world;
@@ -415,6 +416,8 @@ void char_from_room(struct char_data * ch)
     log("SYSERR: NULL character or NOWHERE in %s, char_from_room", __FILE__);
     exit(1);
   }
+
+  cancel_ssj_transform(ch);
 
   if (FIGHTING(ch) != NULL)
     stop_fighting(ch);

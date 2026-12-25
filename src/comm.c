@@ -950,6 +950,8 @@ void  process_program_output();
     mobile_activity();
   if (!(pulse % PULSE_VIOLENCE))
     perform_violence();
+  if (!(pulse % PULSE_VIOLENCE))
+    perform_ssj_transform_tick();
   if (!(pulse % PULSE_SSJ3_TICK))
     perform_ssj3_tick();
 

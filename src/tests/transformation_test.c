@@ -85,6 +85,7 @@ static void init_char(struct char_data *ch, struct player_special_data *specials
   ch->player.name = "Tester";
   ch->player.chclass = class;
   ch->player_specials = specials;
+  GET_POS(ch) = POS_STANDING;
   GET_MAX_HIT(ch) = 100;
   GET_MAX_MANA(ch) = 100;
   GET_HITROLL(ch) = 3;
@@ -474,6 +475,7 @@ static void test_form_thresholds(void)
 {
   struct char_data ch;
   struct player_special_data specials;
+  struct descriptor_data desc = {0};
   const struct {
     void (*command)(struct char_data *, char *, int, int);
     int class, previous, flag;
@@ -525,18 +527,58 @@ static void test_form_thresholds(void)
     for (above = 0; above <= 1; ++above) {
       int power = cases[i].minimum - 1 + above;
       init_char(&ch, &specials, cases[i].class);
+      ch.desc = &desc;
+      desc.wait = 0;
       GET_LEVEL(&ch) = 4;
       GET_RAGE(&ch) = 100;
       GET_MANA(&ch) = power - power % 4;
       GET_DAMROLL(&ch) = power % 4;
       SET_BIT(PLR_FLAGS(&ch), cases[i].previous);
       cases[i].command(&ch, cases[i].argument, 0, 0);
+      if (cases[i].command == do_ssj &&
+          strcmp(cases[i].argument, "first") == 0 && above) {
+        int pulse;
+        assert(ch.char_specials.pending_ssj1_transform);
+        assert(!PLR_FLAGGED(&ch, PLR_trans1));
+        assert(desc.wait == PULSE_VIOLENCE * 3);
+        GET_POS(&ch) = POS_STUNNED;
+        character_list = &ch;
+        for (pulse = 0; pulse < 2; ++pulse) {
+          perform_ssj_transform_tick();
+          assert(!PLR_FLAGGED(&ch, PLR_trans1));
+        }
+        perform_ssj_transform_tick();
+        assert(PLR_FLAGGED(&ch, PLR_trans1));
+        assert(!ch.char_specials.pending_ssj1_transform);
+        character_list = NULL;
+      }
       if (cases[i].command == do_mystic)
         assert(!!PRF_FLAGGED(&ch, cases[i].flag) == above);
       else
         assert(!!PLR_FLAGGED(&ch, cases[i].flag) == above);
     }
   }
+}
+
+static void test_ssj1_death_cancels_buildup(void)
+{
+  struct char_data ch;
+  struct player_special_data specials;
+  char first[] = "first";
+
+  init_char(&ch, &specials, CLASS_saiyan);
+  GET_LEVEL(&ch) = 4;
+  GET_MANA(&ch) = 100000;
+  GET_RAGE(&ch) = 100;
+  do_ssj(&ch, first, 0, 0);
+  assert(ch.char_specials.pending_ssj1_transform);
+
+  character_list = &ch;
+  GET_POS(&ch) = POS_DEAD;
+  perform_ssj_transform_tick();
+  assert(!ch.char_specials.pending_ssj1_transform);
+  assert(!PLR_FLAGGED(&ch, PLR_trans1));
+  character_list = NULL;
 }
 
 int main(void)
@@ -595,6 +637,7 @@ int main(void)
   test_status_and_ssj_views();
   test_other_form_views();
   test_form_thresholds();
+  test_ssj1_death_cancels_buildup();
   fclose(logfile);
   return 0;
 }

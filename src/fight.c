@@ -1309,7 +1309,8 @@ return dam;
 
   /* stop someone from fighting if they're stunned or worse */
   if ((GET_POS(victim) <= POS_STUNNED) && (FIGHTING(victim) != NULL) &&
-      !victim->char_specials.pending_ki_skill)
+      !victim->char_specials.pending_ki_skill &&
+      !victim->char_specials.pending_ssj1_transform)
     stop_fighting(victim);
 
   /* Uh oh.  Victim died. */
@@ -1488,6 +1489,11 @@ void perform_violence(void)
 
     if (!IS_NPC(ch) && advance_charged_ki_attack(ch))
       continue;
+    if (!IS_NPC(ch) && ch->char_specials.pending_ssj1_transform) {
+      if (ch->char_specials.combat_wait > 0)
+        ch->char_specials.combat_wait--;
+      continue;
+    }
 
     if (GET_POS(ch) < POS_FIGHTING) {
       send_to_char("You can't fight while sitting!!\r\n", ch);

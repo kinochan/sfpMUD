@@ -971,6 +971,8 @@ struct char_special_data {
    int combat_wait;		/* Combat pulses to skip after an action	*/
    struct char_data *pending_ki_target;
    int pending_ki_skill;
+   int pending_ssj1_transform;
+   int pending_ssj_transform_pulses;
 
    int	carry_weight;		/* Carried weight			*/
    byte carry_items;		/* Number of items carried		*/

@@ -490,20 +490,26 @@ void perform_ssj3_tick(void) {
   }
 }
 //------------------   Super Saiyan Transfomrations 
-void transform(struct char_data *ch, int level, int max_hit, int max_mana, int damroll, int hitroll, int dex, int str, int rage, int max_powerlevel) {
+static int validate_saiyan_transform(
+    struct char_data *ch, int level, int max_hit, int max_mana, int rage,
+    char **name_out, int *flag_out,
+    struct transformation_attributes **attributes_out)
+{
   char *name;
   int flag;
+  int active_flag, prev_flag;
   struct transformation_attributes *attributes;
+
   // Check if the character is a half-breed and trying to go past SSJ 3
   if (IS_HALF_BREED(ch) && level > 3) {
     send_to_char("\r\n&15You can't go past &11Super Saiya-jin 3&00\r\n", ch);
-    return;
+    return FALSE;
   }
   if (IS_HALF_BREED(ch) && PRF_FLAGGED(ch, PRF_MYSTIC) && PLR_FLAGGED(ch, PLR_trans2)) {
-   send_to_char("\r\n&15You can't go past &11Super Saiya-jin 2 &15while in &10Mystic &15form! You'll blow up the damn world!", ch);
-  return;
-}
-switch (level) {
+    send_to_char("\r\n&15You can't go past &11Super Saiya-jin 2 &15while in &10Mystic &15form! You'll blow up the damn world!", ch);
+    return FALSE;
+  }
+  switch (level) {
     case 1:
       name = "&11Super Saiya-jin&00";
       flag = PLR_trans1;
@@ -526,53 +532,72 @@ switch (level) {
       break;
     default:
       send_to_char("&15Invalid transformation level.&00\r\n", ch);
-      return;
+      return FALSE;
   }
   // Check if the player already has the desired transformation
   if (PLR_FLAGGED(ch, flag)) {
     sprintf(buf, "&15You already have the power of %s.&00", name);
     send_to_char(buf, ch);
-    return;
+    return FALSE;
   }
   if (GET_RAGE(ch) < rage) {
-sprintf(buf, "&15You don't have the &09RAGE&15 to go %s!&00", name);
-        send_to_char(buf, ch);
-    return;
+    sprintf(buf, "&15You don't have the &09RAGE&15 to go %s!&00", name);
+    send_to_char(buf, ch);
+    return FALSE;
   }
 
-// Check if the transformation requirements are met
-  int active_flag = has_any_transformation_flag(ch);
+  active_flag = has_any_transformation_flag(ch);
   if (active_flag && !transformation_requirements_met(ch, flag)) {
     sprintf(buf, "\r\n&15You cannot attain the form of %s due to unmet transformation requirements.&00", name);
     send_to_char(buf, ch);
-    return;
+    return FALSE;
   }
 
-// Remove previous transformation flag if any
-  int prev_flag = has_any_transformation_flag(ch);
+  prev_flag = has_any_transformation_flag(ch);
   attributes = prev_flag ? get_transformation_attributes(ch) : NULL;
   if (prev_flag && attributes == NULL) {
-  log("SYSERR: Unknown Saiyan transformation flag %d for %s.", prev_flag, GET_NAME(ch));
-  send_to_char("Unable to change your current transformation.\r\n", ch);
-  return;
+    log("SYSERR: Unknown Saiyan transformation flag %d for %s.",
+        prev_flag, GET_NAME(ch));
+    send_to_char("Unable to change your current transformation.\r\n", ch);
+    return FALSE;
   }
   if (max_hit <= 0 || max_mana <= 0 || GET_MAX_HIT(ch) < 0 || GET_MAX_MANA(ch) < 0 ||
       (long long)(GET_MAX_HIT(ch) / (attributes ? attributes->max_hit : 1)) * max_hit > INT_MAX ||
       (long long)(GET_MAX_MANA(ch) / (attributes ? attributes->max_mana : 1)) * max_mana > INT_MAX) {
     log("SYSERR: Saiyan transformation would overflow maximum stats for %s.", GET_NAME(ch));
     send_to_char("Your maximum health or Ki is too high for that transformation.\r\n", ch);
-    return;
+    return FALSE;
   }
+
+  *name_out = name;
+  *flag_out = flag;
+  *attributes_out = attributes;
+  return TRUE;
+}
+
+void transform(struct char_data *ch, int level, int max_hit, int max_mana,
+               int damroll, int hitroll, int dex, int str, int rage,
+               int max_powerlevel)
+{
+  char *name;
+  int flag, prev_flag;
+  struct transformation_attributes *attributes;
+
+  if (!validate_saiyan_transform(ch, level, max_hit, max_mana, rage,
+                                 &name, &flag, &attributes))
+    return;
+
+  prev_flag = has_any_transformation_flag(ch);
   if (attributes != NULL) {
-  GET_MAX_HIT(ch) /= attributes->max_hit;
-  GET_MAX_MANA(ch) /= attributes->max_mana;
-  GET_HITROLL(ch) -= attributes->hitroll;
-  GET_DAMROLL(ch) -= attributes->damroll;
-  GET_DEX(ch) -= attributes->dex;
-  GET_STR(ch) -= attributes->str;
-  GET_RAGE(ch) -= attributes->rage;
+    GET_MAX_HIT(ch) /= attributes->max_hit;
+    GET_MAX_MANA(ch) /= attributes->max_mana;
+    GET_HITROLL(ch) -= attributes->hitroll;
+    GET_DAMROLL(ch) -= attributes->damroll;
+    GET_DEX(ch) -= attributes->dex;
+    GET_STR(ch) -= attributes->str;
+    GET_RAGE(ch) -= attributes->rage;
     // Remove transformation flag 
-   REMOVE_BIT(PLR_FLAGS(ch), prev_flag);
+    REMOVE_BIT(PLR_FLAGS(ch), prev_flag);
   }
   /*int power_level = ((GET_STR(ch) * 2) + ((GET_MANA(ch) / 4) * GET_LEVEL(ch)) + GET_DAMROLL(ch));
 if (power_level < max_powerlevel) {
@@ -594,18 +619,78 @@ if (power_level < max_powerlevel) {
   GET_DAMROLL(ch) += damroll;
   GET_DEX(ch) += dex;
 
-sprintf(buf, "&09%s&15 begins to transform into %s!&00\r\n", GET_NAME(ch), name);
-        send_to_room(buf, ch->in_room);
+  sprintf(buf, "&09%s&15 begins to transform into %s!&00\r\n", GET_NAME(ch), name);
+  send_to_room(buf, ch->in_room);
 
-sprintf(buf, "&15You begin to transform into %s!&00\r\n", name);
-        send_to_char(buf, ch);
+  sprintf(buf, "&15You begin to transform into %s!&00\r\n", name);
+  send_to_char(buf, ch);
 
-sprintf(buf, "&15The &10earth &12trembles &15and &12shakes&15 as someone transforms into %s!&00\r\n", name);
-        send_to_all(buf);
+  sprintf(buf, "&15The &10earth &12trembles &15and &12shakes&15 as someone transforms into %s!&00\r\n", name);
+  send_to_all(buf);
 // Debug Code
 /*sprintf(buf, "Calculated power level: %u, Required power level: %d", power_level, max_powerlevel);
 send_to_char(buf, ch);*/
 // End Debug Code
+}
+
+static void begin_ssj1_transform(struct char_data *ch)
+{
+  char *name;
+  int flag;
+  struct transformation_attributes *attributes;
+
+  if (GET_POS(ch) == POS_DEAD) {
+    send_to_char("You cannot transform while dead.\r\n", ch);
+    return;
+  }
+  if (ch->char_specials.pending_ssj1_transform) {
+    send_to_char("You are already building up to transform.\r\n", ch);
+    return;
+  }
+  if (!validate_saiyan_transform(ch, 1, 2, 2, 40, &name, &flag,
+                                 &attributes))
+    return;
+
+  ch->char_specials.pending_ssj1_transform = TRUE;
+  ch->char_specials.pending_ssj_transform_pulses = 3;
+  ch->char_specials.combat_wait = 3;
+  WAIT_STATE(ch, PULSE_VIOLENCE * 3);
+  send_to_char("You begin gathering power for your first Super Saiya-jin form.\r\n",
+               ch);
+  act("$n begins gathering power for a transformation.", TRUE, ch, 0, 0,
+      TO_ROOM);
+}
+
+void cancel_ssj_transform(struct char_data *ch)
+{
+  if (!ch || !ch->char_specials.pending_ssj1_transform)
+    return;
+
+  ch->char_specials.pending_ssj1_transform = FALSE;
+  ch->char_specials.pending_ssj_transform_pulses = 0;
+  ch->char_specials.combat_wait = 0;
+  send_to_char("Your transformation buildup is interrupted.\r\n", ch);
+}
+
+void perform_ssj_transform_tick(void)
+{
+  struct char_data *ch;
+
+  for (ch = character_list; ch; ch = ch->next) {
+    if (!ch->char_specials.pending_ssj1_transform)
+      continue;
+    if (GET_POS(ch) == POS_DEAD) {
+      cancel_ssj_transform(ch);
+      continue;
+    }
+    if (ch->char_specials.pending_ssj_transform_pulses > 0)
+      ch->char_specials.pending_ssj_transform_pulses--;
+    if (ch->char_specials.pending_ssj_transform_pulses == 0) {
+      ch->char_specials.pending_ssj1_transform = FALSE;
+      ch->char_specials.combat_wait = 0;
+      transform(ch, 1, 2, 2, 5, 5, 0, 0, 40, 100000);
+    }
+  }
 }
 
 // Boost Transformations
@@ -1086,6 +1171,10 @@ else if (!*argument)
   send_to_char(output, ch);
   return;
 }
+if (ch->char_specials.pending_ssj1_transform) {
+  send_to_char("You are still gathering power for your transformation.\r\n", ch);
+  return;
+}
  // Oozaru checks - cannot transform while in oozaru form
   if (PRF_FLAGGED(ch, PRF_OOZARU)) {
     act("&15You can't transform into a Super Saiyan while in Oozaru form!&00", TRUE, ch, 0, 0, TO_CHAR);
@@ -1165,7 +1254,7 @@ long long power_level = calculate_power_level(ch, FALSE);
 // level, max_hit, max_mana, hitroll, damroll, dex, str, rage, max_powerlevel
 if (!str_cmp(arg, "first")) {
 	if (power_level >= 100000) {
-  transform(ch, 1, 2, 2, 5, 5, 0, 0, 40, 100000);
+    begin_ssj1_transform(ch);
   } else {
 	  send_to_char("\r\n&15You do not have the power to attain that form.&00\r\n", ch);
   }
