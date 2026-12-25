@@ -10,6 +10,11 @@
 
 int player_combat_damage(const struct char_data *ch,
                          const struct char_data *victim, int multiplier);
+void strength_training_action(struct char_data *ch, int strenuous)
+{
+  (void)ch;
+  (void)strenuous;
+}
 int player_technique_damage(struct char_data *ch, struct char_data *victim,
                             int dam, int attacktype);
 int apply_combat_damage(struct char_data *ch, struct char_data *victim,

@@ -79,6 +79,7 @@ int	mana_gain(struct char_data *ch);
 int	hit_gain(struct char_data *ch);
 int	move_gain(struct char_data *ch);
 void	advance_level(struct char_data *ch);
+void	strength_training_action(struct char_data *ch, int strenuous);
 void	set_title(struct char_data *ch, char *title);
 void	gain_exp(struct char_data *ch, int gain);
 void	gain_exp_regardless(struct char_data *ch, int gain);

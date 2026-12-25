@@ -31,6 +31,33 @@ extern int pk_allowed;
 void raw_kill(struct char_data * ch, struct char_data * killer);
 void check_killer(struct char_data * ch, struct char_data * vict);
 
+void strength_training_action(struct char_data *ch, int strenuous)
+{
+  int *action_count;
+
+  if (!ch || IS_NPC(ch) || !ch->player_specials ||
+      ch->real_abils.str >= 100)
+    return;
+
+  if (strenuous) {
+    action_count = &ch->player_specials->saved.strength_training_actions;
+    if (*action_count < 0 || *action_count >= 100)
+      *action_count = 0;
+    (*action_count)++;
+    if (*action_count < 100)
+      return;
+    *action_count = 0;
+    if (number(1, 100) > 20)
+      return;
+  } else if (number(1, 10000) != 1) {
+    return;
+  }
+
+  ch->real_abils.str++;
+  affect_total(ch);
+  send_to_char("Your strength increases!\r\n", ch);
+}
+
 /* local functions */
 ACMD(do_assist);
 ACMD(do_hit);

@@ -18,6 +18,7 @@ static int damage_result, damage_calls, requested_damage, requested_skill, act_c
 static int hit_calls, hit_type, kill_calls;
 static struct char_data *hit_victim;
 static int attack_roll = 1;
+static int strength_training_roll = 100, strength_combat_roll = 10000;
 int pk_allowed = 1;
 static char last_act[MAX_STRING_LENGTH], last_speech[MAX_INPUT_LENGTH];
 static char last_message[MAX_STRING_LENGTH];
@@ -52,8 +53,9 @@ char *one_argument(char *argument, char *first_arg)
 }
 int number(int from, int to)
 {
+  if (from == 1 && to == 100) return strength_training_roll;
+  if (from == 1 && to == 10000) return strength_combat_roll;
   if (from == 1 && to == 101) return attack_roll;
-  if (from == 1 && to == 100) return 100;
   return from;
 }
 void advance_level(struct char_data *ch) { (void)ch; }
@@ -500,6 +502,48 @@ static void test_training(void)
   GET_MOVE(&ch) = 550;
   do_benchpress(&ch, "", 0, 0);
   assert(GET_MOVE(&ch) == 0 && GET_EXP(&ch) > 0);
+
+  init_player(&ch, &specials);
+  GET_MOVE(&ch) = 16;
+  do_pushup(&ch, "", 0, 0);
+  assert(specials.saved.strength_training_actions == 1);
+}
+
+static void test_strength_training_growth(void)
+{
+  struct char_data ch;
+  struct player_special_data specials;
+  int i;
+
+  init_player(&ch, &specials);
+  ch.real_abils.str = 15;
+  strength_training_roll = 20;
+  for (i = 0; i < 99; i++)
+    strength_training_action(&ch, TRUE);
+  assert(ch.real_abils.str == 15);
+  assert(specials.saved.strength_training_actions == 99);
+  strength_training_action(&ch, TRUE);
+  assert(ch.real_abils.str == 16);
+  assert(specials.saved.strength_training_actions == 0);
+
+  strength_training_roll = 21;
+  for (i = 0; i < 100; i++)
+    strength_training_action(&ch, TRUE);
+  assert(ch.real_abils.str == 16);
+  assert(specials.saved.strength_training_actions == 0);
+
+  strength_combat_roll = 10000;
+  strength_training_action(&ch, FALSE);
+  assert(ch.real_abils.str == 16);
+  strength_combat_roll = 1;
+  strength_training_action(&ch, FALSE);
+  assert(ch.real_abils.str == 17);
+
+  ch.real_abils.str = 100;
+  strength_training_action(&ch, FALSE);
+  assert(ch.real_abils.str == 100);
+  strength_training_roll = 100;
+  strength_combat_roll = 10000;
 }
 
 int main(void)
@@ -511,6 +555,7 @@ int main(void)
   test_melee_skills();
   test_kill_self();
   test_training();
+  test_strength_training_growth();
   test_charge();
   return 0;
 }

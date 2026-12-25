@@ -1009,7 +1009,7 @@ struct player_special_data_saved {
    int spells_to_learn;		/* How many can you learn yet this level*/
    int pc_attacks;
    int clan;
-   int spare9;
+   int strength_training_actions; /* Progress toward a strength gain */
    int spare10;
    int spare11;
    int spare12;

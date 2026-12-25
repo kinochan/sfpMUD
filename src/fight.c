@@ -1169,6 +1169,12 @@ int damage(struct char_data * ch, struct char_data * victim, int dam, int attack
     if (PLR_FLAGGED(ch, PLR_KILLER) && (ch != victim))
       dam = 0;
   }
+  if (IS_WEAPON(attacktype)) {
+    strength_training_action(ch, attacktype == TYPE_PUNCH ||
+                             attacktype == TYPE_KICK);
+  } else if (attacktype == SKILL_KNEE || attacktype == SKILL_ELBOW) {
+    strength_training_action(ch, TRUE);
+  }
   dam = apply_combat_damage(ch, victim, dam, attacktype);
 
   /* Gain exp for the hit */
