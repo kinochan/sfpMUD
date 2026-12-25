@@ -102,6 +102,78 @@ static int technique_hit(const struct char_data *ch, int stat, int divisor)
   return amount <= 0 ? 0 : (int)amount;
 }
 
+static void begin_charged_ki_attack(struct char_data *ch,
+                                    struct char_data *vict, int skill,
+                                    int cost, int pulses)
+{
+  if (ch->char_specials.pending_ki_skill) {
+    send_to_char("You are already charging a Ki attack.\r\n", ch);
+    return;
+  }
+
+  ch->char_specials.pending_ki_target = vict;
+  ch->char_specials.pending_ki_skill = skill;
+  ch->char_specials.combat_wait = pulses;
+  GET_MANA(ch) -= cost;
+  if (!FIGHTING(ch))
+    set_fighting(ch, vict);
+  WAIT_STATE(ch, PULSE_VIOLENCE * pulses);
+  if (skill == SKILL_KAMEHAME)
+    send_to_char("You begin gathering Ki for a Kamehameha.\r\n", ch);
+  else if (skill == SKILL_CHOUKAME)
+    send_to_char("You begin gathering Ki for a Chou Kamehameha.\r\n", ch);
+  else if (skill == SKILL_BIGBANG)
+    send_to_char("You begin gathering Ki for a Big Bang Attack.\r\n", ch);
+  else
+    send_to_char("You begin gathering Ki for a Ki Blast.\r\n", ch);
+  act("$n begins gathering Ki for an attack.", TRUE, ch, 0, 0, TO_ROOM);
+}
+
+void cancel_charged_ki_attack(struct char_data *ch)
+{
+  if (!ch || !ch->char_specials.pending_ki_skill)
+    return;
+
+  ch->char_specials.pending_ki_target = NULL;
+  ch->char_specials.pending_ki_skill = 0;
+  ch->char_specials.combat_wait = 0;
+}
+
+static void release_charged_ki_attack(struct char_data *ch)
+{
+  struct char_data *vict = ch->char_specials.pending_ki_target;
+  int skill = ch->char_specials.pending_ki_skill;
+  int divisor, percent, prob;
+
+  cancel_charged_ki_attack(ch);
+  if (!vict || vict->in_room != ch->in_room || GET_POS(vict) == POS_DEAD) {
+    send_to_char("Your target is no longer here; your Ki attack dissipates.\r\n",
+                 ch);
+    return;
+  }
+
+  divisor = skill == SKILL_KAMEHAME ? 10 :
+            skill == SKILL_BIGBANG ? 32 :
+            skill == SKILL_CHOUKAME ? 1 : 5;
+  percent = ((10 - (GET_AC(vict) / 10)) * 2) + number(1, 101);
+  prob = GET_SKILL(ch, skill);
+  damage(ch, vict, percent > prob ? 0 : technique_hit(ch, GET_UBS(ch), divisor),
+         skill);
+}
+
+int advance_charged_ki_attack(struct char_data *ch)
+{
+  if (!ch->char_specials.pending_ki_skill)
+    return FALSE;
+
+  if (ch->char_specials.combat_wait > 0)
+    ch->char_specials.combat_wait--;
+  if (ch->char_specials.combat_wait == 0)
+    release_charged_ki_attack(ch);
+
+  return TRUE;
+}
+
 ACMD(do_assist)
 {
   struct char_data *helpee, *opponent;
@@ -738,7 +810,6 @@ ACMD(do_roundhouse)
 ACMD(do_kamehame)
 {
   struct char_data *vict;
-  int percent, prob;
   if (!PLR_FLAGGED(ch, PLR_LARM) && !PLR_FLAGGED(ch, PLR_LARM)) {
      send_to_char("You have no arms!\r\n", ch);
      return;
@@ -767,12 +838,7 @@ ACMD(do_kamehame)
     send_to_char("Aren't we funny today...\r\n", ch);
     return;
   }
-  percent = ((10 - (GET_AC(vict) / 10)) * 2) + number(1, 101);  /* 101% is a complete failure */
-  prob = GET_SKILL(ch, SKILL_KAMEHAME);
-  damage(ch, vict, percent > prob ? 0 : technique_hit(ch, GET_UBS(ch), 10),
-         SKILL_KAMEHAME);
-  WAIT_STATE(ch, PULSE_VIOLENCE * 1);
-  GET_MANA(ch) -= 100;
+  begin_charged_ki_attack(ch, vict, SKILL_KAMEHAME, 100, 2);
 }
 
 /*  if (percent > prob && GET_MANA(ch) >= 100) {
@@ -791,7 +857,6 @@ GET_MANA(ch) = GET_MANA(ch) - 100;
 ACMD(do_bigbang)
 {
   struct char_data *vict;
-  int percent, prob;
   if (!PLR_FLAGGED(ch, PLR_LARM) && !PLR_FLAGGED(ch, PLR_LARM)) {
      send_to_char("You have no arms!\r\n", ch);
      return;
@@ -820,13 +885,7 @@ ACMD(do_bigbang)
     send_to_char("Aren't we funny today...\r\n", ch);
     return;
   }
-  percent = ((10 - (GET_AC(vict) / 10)) * 2) + number(1, 101);  /* 101% is a complete
-                                                                 * failure */
-  prob = GET_SKILL(ch, SKILL_BIGBANG);
-  damage(ch, vict, percent > prob ? 0 : technique_hit(ch, GET_UBS(ch), 32),
-         SKILL_BIGBANG);
-  WAIT_STATE(ch, PULSE_VIOLENCE * 1);
-  GET_MANA(ch) -= 75;
+  begin_charged_ki_attack(ch, vict, SKILL_BIGBANG, 75, 2);
 }
 /*
   if (percent > prob && GET_MANA(ch) >= 75) {
@@ -898,7 +957,6 @@ GET_MANA(ch) = GET_MANA(ch) - 125;
 ACMD(do_choukame)
 {
   struct char_data *vict;
-  int percent, prob;
   if (!PLR_FLAGGED(ch, PLR_LARM) && !PLR_FLAGGED(ch, PLR_LARM)) {
      send_to_char("You have no arms!\r\n", ch);
      return;
@@ -927,13 +985,7 @@ ACMD(do_choukame)
     send_to_char("Aren't we funny today...\r\n", ch);
     return;
   }
-  percent = ((10 - (GET_AC(vict) / 10)) * 2) + number(1, 101);  /* 101% is a complete
-                                                                 * failure */
-  prob = GET_SKILL(ch, SKILL_CHOUKAME);
-  damage(ch, vict, percent > prob ? 0 : technique_hit(ch, GET_UBS(ch), 1),
-         SKILL_CHOUKAME);
-  WAIT_STATE(ch, PULSE_VIOLENCE * 2);
-  GET_MANA(ch) -= 150;
+  begin_charged_ki_attack(ch, vict, SKILL_CHOUKAME, 150, 3);
 }
 
 
@@ -1388,7 +1440,6 @@ ACMD(do_hellf)
 ACMD(do_kiblast)
 {
   struct char_data *vict;
-  int percent, prob;
   if (!PLR_FLAGGED(ch, PLR_LARM) && !PLR_FLAGGED(ch, PLR_LARM)) {
      send_to_char("You have no arms!\r\n", ch);
      return;
@@ -1417,13 +1468,7 @@ ACMD(do_kiblast)
     send_to_char("Aren't we funny today...\r\n", ch);
     return;
   }
-  percent = ((10 - (GET_AC(vict) / 10)) * 2) + number(1, 101);  /* 101% is a complete
-                                                                 * failure */
-  prob = GET_SKILL(ch, SKILL_KIBLAST);
-  damage(ch, vict, percent > prob ? 0 : technique_hit(ch, GET_UBS(ch), 5),
-         SKILL_KIBLAST);
-  WAIT_STATE(ch, PULSE_VIOLENCE * 1);
-  GET_MANA(ch) -= 300;
+  begin_charged_ki_attack(ch, vict, SKILL_KIBLAST, 300, 1);
 }
 
 /*

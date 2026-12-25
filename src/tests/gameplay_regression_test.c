@@ -35,6 +35,11 @@ void raw_kill(struct char_data *victim, struct char_data *ch)
 { (void)victim; (void)ch; kill_calls++; }
 void check_killer(struct char_data *ch, struct char_data *victim)
 { (void)ch; (void)victim; }
+void set_fighting(struct char_data *ch, struct char_data *victim)
+{
+  FIGHTING(ch) = victim;
+  GET_POS(ch) = POS_FIGHTING;
+}
 void act(const char *str, int hide, struct char_data *ch, struct obj_data *obj,
          const void *vict, int type)
 {
@@ -115,6 +120,17 @@ ACMD(do_kikoho);
 ACMD(do_kick);
 ACMD(do_punch);
 
+static int charged_attack_pulses(int skill)
+{
+  switch (skill) {
+  case SKILL_KIBLAST: return 1;
+  case SKILL_KAMEHAME:
+  case SKILL_BIGBANG: return 2;
+  case SKILL_CHOUKAME: return 3;
+  default: return 0;
+  }
+}
+
 static void init_player(struct char_data *ch, struct player_special_data *specials)
 {
   memset(ch, 0, sizeof(*ch));
@@ -154,6 +170,7 @@ static void test_attacks(void)
   };
   char argument[] = "target";
   size_t i;
+  int delay, pulse;
 
   combat_mode = 1;
   for (i = 0; i < sizeof(attacks) / sizeof(attacks[0]); i++) {
@@ -165,10 +182,25 @@ static void test_attacks(void)
     target = calloc(1, sizeof(*target));
     assert(target);
     target->player.name = "Target";
+    GET_POS(target) = POS_STANDING;
+    target->in_room = ch.in_room;
     damage_result = -1;
     damage_calls = act_calls = 0;
     attacks[i].command(&ch, argument, 0, 0);
-    assert(damage_calls == 1 && target == NULL && act_calls == 0);
+    delay = charged_attack_pulses(attacks[i].skill);
+    if (delay) {
+      assert(damage_calls == 0);
+      assert(ch.char_specials.pending_ki_skill == attacks[i].skill);
+      assert(ch.char_specials.combat_wait == delay);
+      assert(desc.wait == PULSE_VIOLENCE * delay);
+      assert(GET_MANA(&ch) == 0);
+      for (pulse = 0; pulse < delay; pulse++) {
+        assert(advance_charged_ki_attack(&ch));
+        if (pulse < delay - 1)
+          assert(damage_calls == 0);
+      }
+    }
+    assert(damage_calls == 1 && target == NULL && act_calls == (delay ? 1 : 0));
     assert(GET_MANA(&ch) == 0 && desc.wait > 0);
   }
 
@@ -233,6 +265,36 @@ static void test_attacks(void)
   combat_mode = 0;
 }
 
+static void test_charged_attack_lost_target(void)
+{
+  struct char_data ch;
+  struct player_special_data specials;
+  struct descriptor_data desc = {0};
+
+  init_player(&ch, &specials);
+  ch.desc = &desc;
+  GET_SKILL(&ch, SKILL_KAMEHAME) = 100;
+  GET_MANA(&ch) = 500;
+  target = calloc(1, sizeof(*target));
+  assert(target);
+  target->player.name = "Target";
+  GET_POS(target) = POS_STANDING;
+  target->in_room = ch.in_room;
+
+  damage_calls = 0;
+  do_kamehame(&ch, "target", 0, 0);
+  assert(GET_MANA(&ch) == 400);
+  assert(advance_charged_ki_attack(&ch));
+  target->in_room++;
+  assert(advance_charged_ki_attack(&ch));
+  assert(damage_calls == 0);
+  assert(ch.char_specials.pending_ki_skill == 0);
+  assert(strstr(last_message, "target is no longer here") != NULL);
+
+  free(target);
+  target = NULL;
+}
+
 static void test_attack_damage_paths(void)
 {
   struct char_data ch;
@@ -254,7 +316,7 @@ static void test_attack_damage_paths(void)
     {do_kousen, SKILL_KOUSEN, 75}, {do_kiblast, SKILL_KIBLAST, 300}
   };
   size_t i;
-  int outcome;
+  int outcome, delay, pulse;
 
   combat_mode = 1;
   for (i = 0; i < sizeof(attacks) / sizeof(attacks[0]); i++) {
@@ -270,14 +332,22 @@ static void test_attack_damage_paths(void)
       target = calloc(1, sizeof(*target));
       assert(target);
       target->player.name = "Target";
+      GET_POS(target) = POS_STANDING;
+      target->in_room = ch.in_room;
       attack_roll = outcome == 1 ? 101 : 1;
       damage_result = outcome == 0 ? 7 : outcome == 1 ? 0 : -1;
       damage_calls = act_calls = 0;
       attacks[i].command(&ch, "target", 0, 0);
+      delay = charged_attack_pulses(attacks[i].skill);
+      if (delay) {
+        assert(damage_calls == 0);
+        for (pulse = 0; pulse < delay; pulse++)
+          assert(advance_charged_ki_attack(&ch));
+      }
       assert(damage_calls == 1 && requested_skill == attacks[i].skill);
       assert((requested_damage > 0) == (outcome != 1));
       assert(GET_MANA(&ch) == 10000 - attacks[i].cost && desc.wait > 0);
-      assert(act_calls == 0);
+      assert(act_calls == (delay ? 1 : 0));
       if (target)
         free(target);
       target = NULL;
@@ -649,6 +719,7 @@ static void test_strength_training_growth(void)
 int main(void)
 {
   test_attacks();
+  test_charged_attack_lost_target();
   test_attack_damage_paths();
   test_basic_attacks();
   test_speech();

@@ -107,6 +107,8 @@ void	Crash_save_all(void);
 /* prototypes from fight.c */
 void	set_fighting(struct char_data *ch, struct char_data *victim);
 void	stop_fighting(struct char_data *ch);
+void	cancel_charged_ki_attack(struct char_data *ch);
+int	advance_charged_ki_attack(struct char_data *ch);
 void	stop_follower(struct char_data *ch);
 void	hit(struct char_data *ch, struct char_data *victim, int type);
 void	forget(struct char_data *ch, struct char_data *victim);

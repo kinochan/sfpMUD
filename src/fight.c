@@ -429,6 +429,9 @@ void stop_fighting(struct char_data * ch)
   REMOVE_FROM_LIST(ch, combat_list, next_fighting);
   ch->next_fighting = NULL;
   FIGHTING(ch) = NULL;
+  if (ch->char_specials.pending_ki_skill)
+    send_to_char("Your charged Ki attack dissipates as combat ends.\r\n", ch);
+  cancel_charged_ki_attack(ch);
   ch->char_specials.combat_wait = 0;
   GET_POS(ch) = POS_STANDING;
   update_pos(ch);
@@ -1305,7 +1308,8 @@ return dam;
   }
 
   /* stop someone from fighting if they're stunned or worse */
-  if ((GET_POS(victim) <= POS_STUNNED) && (FIGHTING(victim) != NULL))
+  if ((GET_POS(victim) <= POS_STUNNED) && (FIGHTING(victim) != NULL) &&
+      !victim->char_specials.pending_ki_skill)
     stop_fighting(victim);
 
   /* Uh oh.  Victim died. */
@@ -1481,6 +1485,9 @@ void perform_violence(void)
 	act("$n scrambles to $s feet!", TRUE, ch, 0, 0, TO_ROOM);
       }
     }
+
+    if (!IS_NPC(ch) && advance_charged_ki_attack(ch))
+      continue;
 
     if (GET_POS(ch) < POS_FIGHTING) {
       send_to_char("You can't fight while sitting!!\r\n", ch);

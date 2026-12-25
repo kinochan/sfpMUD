@@ -952,6 +952,11 @@ void extract_char(struct char_data * ch)
 
   for (k = combat_list; k; k = temp) {
     temp = k->next_fighting;
+    if (k->char_specials.pending_ki_target == ch) {
+      send_to_char("Your target is gone; your charged Ki attack dissipates.\r\n",
+                   k);
+      cancel_charged_ki_attack(k);
+    }
     if (FIGHTING(k) == ch)
       stop_fighting(k);
   }
