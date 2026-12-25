@@ -111,7 +111,7 @@ ACMD(do_xname);
 ACMD(do_glance);
 ACMD(do_boost);
 ACMD(do_namechange);
-
+//
 ACMD(do_absorb);
 ACMD(do_arestore);
 ACMD(do_asave);
@@ -228,7 +228,6 @@ ACMD(do_look);
 ACMD(do_halt);
 ACMD(do_upgrade);
 /* ACMD(do_move); -- interpreter.h */
-//ACMD(do_namechange);
 ACMD(do_not_here);
 ACMD(do_offer);
 ACMD(do_olc);
@@ -433,7 +432,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "commands" 	, "comm"	, POS_DEAD    	, do_commands 	, 0, SCMD_COMMANDS },
   { "compact"	, "comp"	, POS_DEAD    	, do_gen_tog  	, 0, SCMD_COMPACT },
   { "copyover" 	, "copyo"	, POS_DEAD    	, do_copyover 	, LVL_COIMP, 0 },
-  { "charge"   	, "ch"		, POS_STANDING 	, do_charge  	, 1, 0 },
+  { "charge"   	, "ch"		, POS_FIGHTING 	, do_charge  	, 1, 0 },
   { "credits"  	, "cre"		, POS_DEAD    	, do_gen_ps   	, 0, SCMD_CREDITS },
 
   { "deckmeout"	, "deckm"	, POS_DEAD    	, do_deckmeout	, 0, 0 },
@@ -595,7 +594,7 @@ cpp_extern const struct command_info cmd_info[] = {
 //  { "poofin"   , "poofi", POS_DEAD    , do_poofset  , LVL_IMMORT, SCMD_POOFIN },
 //  { "poofout"  , "poofo", POS_DEAD    , do_poofset  , LVL_IMMORT, SCMD_POOFOUT },
   { "pour"     , "pour" , POS_STANDING, do_pour     , 0, SCMD_POUR },
-  { "powerup"  , "pow"  , POS_STANDING, do_powerup  , 0, 0 },
+  { "powerup"  , "pow"  , POS_FIGHTING, do_powerup  , 0, 0 },
   { "powerdown" , "powerd"  , POS_STANDING, do_powerdown  , 0, 0 },
   { "prompt"   , "promp", POS_DEAD    , do_display  , 0, 0 },
   { "punch"    , "pun"  , POS_FIGHTING, do_punch    , 1, 0 },

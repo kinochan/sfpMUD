@@ -968,6 +968,7 @@ struct char_special_data {
    struct char_data *hunting;	/* Char hunted by this char		*/
 
    byte position;		/* Standing, fighting, sleeping, etc.	*/
+   int combat_wait;		/* Combat pulses to skip after an action	*/
 
    int	carry_weight;		/* Carried weight			*/
    byte carry_items;		/* Number of items carried		*/

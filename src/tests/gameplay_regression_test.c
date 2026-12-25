@@ -102,6 +102,7 @@ ACMD(do_pushup);
 ACMD(do_situp);
 ACMD(do_benchpress);
 ACMD(do_charge);
+ACMD(do_powerup);
 ACMD(do_kill);
 ACMD(do_knee);
 ACMD(do_elbow);
@@ -444,21 +445,62 @@ static void test_charge(void)
 {
   struct char_data ch;
   struct player_special_data specials;
+  struct char_data opponent = {0};
+  struct descriptor_data desc = {0};
 
   init_player(&ch, &specials);
   GET_MANA(&ch) = GET_MAX_MANA(&ch) = 1000;
+  ch.desc = &desc;
+  FIGHTING(&ch) = &opponent;
   do_charge(&ch, "low", 0, 0);
   assert(GET_MANA(&ch) == 900 && AFF_FLAGGED(&ch, AFF_CHARGEL));
+  assert(ch.char_specials.combat_wait == 2);
+  assert(desc.wait == PULSE_VIOLENCE * 2);
   do_charge(&ch, "high", 0, 0);
   assert(GET_MANA(&ch) == 700 && AFF_FLAGGED(&ch, AFF_CHARGEH));
   assert(!AFF_FLAGGED(&ch, AFF_CHARGEL | AFF_CHARGEM));
   do_charge(&ch, "invert", 0, 0);
   assert(GET_MANA(&ch) == 1000);
+  assert(ch.char_specials.combat_wait == 2);
+  assert(desc.wait == PULSE_VIOLENCE * 2);
   assert(!AFF_FLAGGED(&ch, AFF_CHARGEL | AFF_CHARGEM | AFF_CHARGEH));
+  ch.char_specials.combat_wait = 0;
+  desc.wait = 0;
   GET_MANA(&ch) = 299;
   do_charge(&ch, "high", 0, 0);
   assert(GET_MANA(&ch) == 299);
+  assert(ch.char_specials.combat_wait == 0 && desc.wait == 0);
   assert(!AFF_FLAGGED(&ch, AFF_CHARGEL | AFF_CHARGEM | AFF_CHARGEH));
+}
+
+static void test_powerup_combat_delay(void)
+{
+  struct char_data ch, opponent = {0};
+  struct player_special_data specials;
+  struct descriptor_data desc = {0};
+
+  init_player(&ch, &specials);
+  ch.desc = &desc;
+  FIGHTING(&ch) = &opponent;
+  SET_SKILL(&ch, SKILL_POWERUP, 100);
+  GET_MAX_MANA(&ch) = 1000;
+  GET_MANA(&ch) = 500;
+  do_powerup(&ch, "", 0, 0);
+  assert(GET_MANA(&ch) == GET_MAX_MANA(&ch));
+  assert(ch.char_specials.combat_wait == 2);
+  assert(desc.wait == PULSE_VIOLENCE * 2);
+
+  ch.char_specials.combat_wait = 0;
+  desc.wait = 0;
+  GET_MANA(&ch) = GET_MAX_MANA(&ch);
+  do_powerup(&ch, "", 0, 0);
+  assert(ch.char_specials.combat_wait == 0 && desc.wait == 0);
+
+  FIGHTING(&ch) = NULL;
+  GET_MANA(&ch) = 500;
+  do_powerup(&ch, "", 0, 0);
+  assert(GET_MANA(&ch) == GET_MAX_MANA(&ch));
+  assert(ch.char_specials.combat_wait == 0 && desc.wait == 0);
 }
 
 static void test_training(void)
@@ -615,5 +657,6 @@ int main(void)
   test_training();
   test_strength_training_growth();
   test_charge();
+  test_powerup_combat_delay();
   return 0;
 }

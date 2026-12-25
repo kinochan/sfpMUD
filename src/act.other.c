@@ -1586,6 +1586,14 @@ ACMD(do_land)
    return; }
   }
 
+static void delay_combat_action(struct char_data *ch)
+{
+  if (!IS_NPC(ch) && FIGHTING(ch)) {
+    ch->char_specials.combat_wait = 2;
+    WAIT_STATE(ch, PULSE_VIOLENCE * 2);
+  }
+}
+
 ACMD(do_powerup)	
 {   
 
@@ -1624,6 +1632,7 @@ ACMD(do_powerup)
   break;
   }
   GET_MANA(ch) = GET_MAX_MANA(ch);
+  delay_combat_action(ch);
 /*  GET_MANA(ch) = GET_MAX_MANA(ch);*/
   return;
     }
@@ -2452,6 +2461,7 @@ ACMD(do_charge)
      REMOVE_BIT(AFF_FLAGS(ch), AFF_CHARGEL | AFF_CHARGEM | AFF_CHARGEH);
      act("You absorb your charged energy.", TRUE, ch, 0, 0, TO_CHAR);
      act("$n absorbs their charged energy.", TRUE, ch, 0, 0, TO_NOTVICT);
+     delay_combat_action(ch);
      return;
    }
    desired = !str_cmp(arg, "low") ? 1 : !str_cmp(arg, "medium") ? 2 :
@@ -2476,6 +2486,7 @@ ACMD(do_charge)
                           desired == 2 ? AFF_CHARGEM : AFF_CHARGEH);
    act("You charge energy into your hands.", TRUE, ch, 0, 0, TO_CHAR);
    act("$n charges energy into their hands.", TRUE, ch, 0, 0, TO_NOTVICT);
+   delay_combat_action(ch);
 }
 
 ACMD(do_halt)

@@ -429,6 +429,7 @@ void stop_fighting(struct char_data * ch)
   REMOVE_FROM_LIST(ch, combat_list, next_fighting);
   ch->next_fighting = NULL;
   FIGHTING(ch) = NULL;
+  ch->char_specials.combat_wait = 0;
   GET_POS(ch) = POS_STANDING;
   update_pos(ch);
 }
@@ -1483,6 +1484,10 @@ void perform_violence(void)
 
     if (GET_POS(ch) < POS_FIGHTING) {
       send_to_char("You can't fight while sitting!!\r\n", ch);
+      continue;
+    }
+    if (!IS_NPC(ch) && ch->char_specials.combat_wait > 0) {
+      ch->char_specials.combat_wait--;
       continue;
     }
 	for (i = 0; i < attacks; i++) 
