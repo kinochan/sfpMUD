@@ -119,8 +119,7 @@ static void begin_charged_ki_attack(struct char_data *ch,
     set_fighting(ch, vict);
   WAIT_STATE(ch, PULSE_VIOLENCE * pulses);
   if (skill == SKILL_KAMEHAME)
-    send_to_char("You begin gathering Ki for a Kamehameha.\r\n", ch);
-    send_to_char("Ka-me-ha-me-ha!\r\n", ch);
+    send_to_char("You begin gathering Ki for a Kamehameha.\r\n Ka-me-ha-me-ha!", ch);
   else if (skill == SKILL_CHOUKAME)
     send_to_char("You begin gathering Ki for a Chou Kamehameha.\r\n", ch);
   else if (skill == SKILL_BIGBANG)
