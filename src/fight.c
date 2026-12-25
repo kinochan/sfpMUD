@@ -123,10 +123,11 @@ static int ki_technique(int type)
   }
 }
 
-int player_combat_damage(const struct char_data *ch,
-                         const struct char_data *victim, int multiplier)
+static int scaled_player_combat_damage(const struct char_data *ch,
+                                       const struct char_data *victim,
+                                       int multiplier, double power,
+                                       double power_fraction)
 {
-  double power = (double)calculate_power_level(ch, FALSE);
   double opposing_power, stamina, result;
 
   if (power < 0)
@@ -149,10 +150,39 @@ int player_combat_damage(const struct char_data *ch,
   /* Equal-power fighters at full stamina average 30 unmodified hits. */
   result = (double)MAX(GET_MAX_HIT(ch), 1) / 30.0 *
            (2.0 * power / (power + opposing_power)) *
-           (0.25 + 0.75 * stamina) * multiplier / 100.0;
+           (0.25 + 0.75 * stamina) * power_fraction * multiplier / 100.0;
   if (result >= INT_MAX)
     return INT_MAX;
   return result < 1 ? 1 : (int)result;
+}
+
+int player_combat_damage(const struct char_data *ch,
+                         const struct char_data *victim, int multiplier)
+{
+  return scaled_player_combat_damage(ch, victim, multiplier,
+                                     (double)calculate_power_level(ch, FALSE),
+                                     1.0);
+}
+
+static int player_ki_combat_damage(const struct char_data *ch,
+                                   const struct char_data *victim,
+                                   int multiplier)
+{
+  int max_mana = GET_MAX_MANA(ch);
+  double ki_power, current_ki_fraction;
+
+  if (max_mana <= 0 || GET_MANA(ch) <= 0) {
+    current_ki_fraction = 0.0;
+  } else if (GET_MANA(ch) >= max_mana) {
+    current_ki_fraction = 1.0;
+  } else {
+    current_ki_fraction = (double)GET_MANA(ch) / max_mana;
+  }
+
+  /* Ki techniques use potential Ki power, scaled by the remaining Ki reserve. */
+  ki_power = (double)MAX(max_mana, 0) / 4.0 * GET_LEVEL(ch);
+  return scaled_player_combat_damage(ch, victim, multiplier, ki_power,
+                                     current_ki_fraction);
 }
 
 static long long normal_hit_damage(struct char_data *ch, struct char_data *victim,
@@ -211,7 +241,11 @@ int player_technique_damage(struct char_data *ch, struct char_data *victim,
       send_to_char("You release your charged energy!\r\n", ch);
     }
   }
-  return dam > 0 ? player_combat_damage(ch, victim, multiplier) : dam;
+  if (dam <= 0)
+    return dam;
+  if (ki_technique(attacktype))
+    return player_ki_combat_damage(ch, victim, multiplier);
+  return player_combat_damage(ch, victim, multiplier);
 }
 
 int apply_combat_damage(struct char_data *ch, struct char_data *victim,

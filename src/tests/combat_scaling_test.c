@@ -218,9 +218,20 @@ int main(void)
   assert(player_combat_damage(&attacker, &victim, 200) == 2 * equal);
   assert(player_technique_damage(&attacker, &victim, 1, SKILL_KISHOT) == 1800000);
   assert(player_technique_damage(&attacker, &victim, 1, SKILL_RENZO) == 1400000);
-  assert(player_technique_damage(&attacker, &victim, 1, SKILL_FINALFLASH) == 2200000);
+  assert(player_technique_damage(&attacker, &victim, 1, SKILL_FINALFLASH) == 2300000);
   assert(player_technique_damage(&attacker, &victim, 1, SKILL_KNEE) == 1250000);
   assert(player_technique_damage(&attacker, &victim, 1, SKILL_ELBOW) == 1250000);
+  GET_STR(&attacker) = 1000;
+  assert(player_technique_damage(&attacker, &victim, 1, SKILL_KISHOT) == 1800000);
+  GET_STR(&attacker) = 0;
+  GET_MANA(&attacker) /= 2;
+  assert(player_technique_damage(&attacker, &victim, 1, SKILL_KISHOT) == 900000);
+  GET_MANA(&attacker) = GET_MAX_MANA(&attacker);
+  GET_MAX_MANA(&attacker) *= 2;
+  GET_MANA(&attacker) = GET_MAX_MANA(&attacker);
+  assert(player_technique_damage(&attacker, &victim, 1, SKILL_KISHOT) > 1800000);
+  GET_MAX_MANA(&attacker) /= 2;
+  GET_MANA(&attacker) = GET_MAX_MANA(&attacker);
   GET_HIT(&victim) = 30000000;
   SET_BIT(AFF_FLAGS(&victim), AFF_BARRIER);
   assert(apply_combat_damage(&attacker, &victim, 1, SKILL_KNEE) == 625000);
@@ -238,7 +249,7 @@ int main(void)
   assert(GET_HIT(&victim) == INT_MIN);
   SET_BIT(AFF_FLAGS(&attacker), AFF_CHARGEM);
   assert(player_technique_damage(&attacker, &victim, 1, SKILL_KAMEHAME) ==
-         player_combat_damage(&attacker, &victim, 375));
+         3750000);
   assert(!AFF_FLAGGED(&attacker, AFF_CHARGEM));
   SET_BIT(AFF_FLAGS(&attacker), AFF_CHARGEH);
   assert(player_technique_damage(&attacker, &victim, 1, SKILL_KISHOT) == 3600000);
