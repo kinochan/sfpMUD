@@ -512,6 +512,216 @@ void perform_ssj3_tick(void) {
 #define SSJ4_REQUIRED_POWER 50000000
 #define SSJ_BLUE_MASTERY_MS (24L * 60 * 60 * 1000)
 #define SSJ_BLUE_BASE_POWER 46500000
+#define FORM_PENDING 5
+#define FORM_MASTERY_MS (20LL * 60 * 1000)
+#define FORM_SLOTS 35
+
+enum form_family {
+  FORM_BOOST = 1, FORM_NAMEK, FORM_DEMON, FORM_ICER,
+  FORM_BIODROID, FORM_MAJIN, FORM_MYSTIC
+};
+
+static int form_index(int family, int stage)
+{
+  if (family < FORM_BOOST || family > FORM_MYSTIC || stage < 1 || stage > 5)
+    return -1;
+  return (family - 1) * 5 + stage - 1;
+}
+
+static int form_mastery_filename(const char *name, long id, char *filename, size_t size)
+{
+  char base[MAX_STRING_LENGTH];
+  int length;
+
+  if (!get_filename(name, base, MASTERY_FILE))
+    return FALSE;
+  length = snprintf(filename, size, "%s.%ld", base, id);
+  return length >= 0 && (size_t)length < size;
+}
+
+static int load_form_mastery(struct char_data *ch)
+{
+  struct player_special_data *specials = ch->player_specials;
+  char filename[MAX_STRING_LENGTH], extra;
+  long id;
+  int family, class_id, i;
+  long long values[FORM_SLOTS];
+  FILE *file;
+
+  if (specials->form_mastery_state)
+    return specials->form_mastery_state > 0;
+  if (!form_mastery_filename(GET_NAME(ch), GET_IDNUM(ch), filename, sizeof(filename))) {
+    log("SYSERR: Cannot determine transformation mastery filename for %s.", GET_NAME(ch));
+    goto error;
+  }
+  file = fopen(filename, "r");
+  if (!file) {
+    if (errno == ENOENT) {
+      specials->form_mastery_state = 1;
+      return TRUE;
+    }
+    log("SYSERR: Cannot open transformation mastery file '%s': %s.", filename, strerror(errno));
+    goto error;
+  }
+  if (fscanf(file, "FORM1 %ld %d %d", &id, &family, &class_id) != 3 ||
+      id != GET_IDNUM(ch) || family < 0 || family > FORM_MAJIN ||
+      class_id < 0 || class_id >= NUM_CLASSES)
+    goto malformed;
+  for (i = 0; i < FORM_SLOTS; i++)
+    if (fscanf(file, "%lld", &values[i]) != 1 || values[i] < 0)
+      goto malformed;
+  if (fscanf(file, " %c", &extra) != EOF || ferror(file))
+    goto malformed;
+  if (fclose(file) == EOF) {
+    log("SYSERR: Cannot close transformation mastery file '%s': %s.", filename, strerror(errno));
+    goto error;
+  }
+  memcpy(specials->form_mastery_ms, values, sizeof(values));
+  specials->form_active_family = family;
+  specials->form_active_class = class_id;
+  specials->form_mastery_state = 1;
+  return TRUE;
+
+malformed:
+  log("SYSERR: Invalid transformation mastery file '%s' for %s.", filename, GET_NAME(ch));
+  fclose(file);
+error:
+  specials->form_mastery_state = -1;
+  send_to_char("Your transformation mastery could not be loaded; please contact an administrator.\r\n", ch);
+  return FALSE;
+}
+
+void save_form_mastery(struct char_data *ch)
+{
+  struct player_special_data *specials;
+  char filename[MAX_STRING_LENGTH], temporary[MAX_STRING_LENGTH + 16];
+  FILE *file;
+  int fd, i, error = 0;
+
+  if (!ch || IS_NPC(ch) || !ch->player_specials)
+    return;
+  specials = ch->player_specials;
+  if (specials->form_mastery_state != 1 || !specials->form_mastery_dirty)
+    return;
+  if (!form_mastery_filename(GET_NAME(ch), GET_IDNUM(ch), filename, sizeof(filename))) {
+    log("SYSERR: Cannot determine transformation mastery filename for %s.", GET_NAME(ch));
+    send_to_char("Your transformation mastery could not be saved; please contact an administrator.\r\n", ch);
+    return;
+  }
+  snprintf(temporary, sizeof(temporary), "%s.tmp.XXXXXX", filename);
+  if ((fd = mkstemp(temporary)) < 0) {
+    error = errno;
+    goto save_error;
+  }
+  if (!(file = fdopen(fd, "w"))) {
+    error = errno;
+    close(fd);
+    goto remove_temporary;
+  }
+  if (fprintf(file, "FORM1 %ld %d %d\n", GET_IDNUM(ch),
+              specials->form_active_family, specials->form_active_class) < 0)
+    error = errno ? errno : EIO;
+  for (i = 0; i < FORM_SLOTS && !error; i++)
+    if (fprintf(file, "%lld\n", specials->form_mastery_ms[i]) < 0)
+      error = errno ? errno : EIO;
+  if (fflush(file) == EOF && !error)
+    error = errno ? errno : EIO;
+  if (fclose(file) == EOF && !error)
+    error = errno ? errno : EIO;
+  if (!error && rename(temporary, filename) == 0) {
+    specials->form_mastery_dirty = 0;
+    return;
+  }
+  if (!error)
+    error = errno;
+remove_temporary:
+  if (remove(temporary) < 0 && errno != ENOENT)
+    log("SYSERR: Cannot remove temporary mastery file '%s': %s.", temporary, strerror(errno));
+save_error:
+  log("SYSERR: Cannot save transformation mastery for %s in '%s': %s.",
+      GET_NAME(ch), filename, strerror(error));
+  send_to_char("Your transformation mastery could not be saved; please contact an administrator.\r\n", ch);
+}
+
+void delete_form_mastery(const char *name, long id)
+{
+  char filename[MAX_STRING_LENGTH];
+
+  if (!form_mastery_filename(name, id, filename, sizeof(filename))) {
+    log("SYSERR: Cannot determine transformation mastery filename for %s.", name);
+    return;
+  }
+  if (remove(filename) < 0 && errno != ENOENT)
+    log("SYSERR: Cannot delete transformation mastery file '%s': %s.", filename, strerror(errno));
+}
+
+static int default_form_family(struct char_data *ch)
+{
+  if (IS_Namek(ch)) return FORM_NAMEK;
+  if (IS_icer(ch)) return FORM_ICER;
+  if (IS_BIODROID(ch)) return FORM_BIODROID;
+  if (IS_MAJIN(ch)) return FORM_MAJIN;
+  if (IS_demon(ch) || IS_saiyan(ch) || IS_HALF_BREED(ch) || IS_ANDROID(ch))
+    return 0;
+  return FORM_BOOST;
+}
+
+static int active_form_stage(struct char_data *ch)
+{
+  switch (get_transformed(ch)) {
+    case PLR_trans1: return 1;
+    case PLR_trans2: return 2;
+    case PLR_trans3: return 3;
+    case PLR_trans4: return 4;
+    case PLR_trans5: return 5;
+    default: return 0;
+  }
+}
+
+static void add_form_time(struct player_special_data *specials, int index, long long elapsed)
+{
+  long long *time = &specials->form_mastery_ms[index - 1];
+  *time = elapsed >= LLONG_MAX - *time ? LLONG_MAX : *time + elapsed;
+  specials->form_mastery_dirty = 1;
+}
+
+static void update_form_time(struct char_data *ch, long long now_ms)
+{
+  struct player_special_data *specials = ch->player_specials;
+  int stage, family, index = 0, mystic;
+  long long elapsed;
+
+  if (!ch->desc) {
+    specials->form_last_update_ms = 0;
+    specials->form_tracked_index = 0;
+    specials->form_tracked_mystic = 0;
+    return;
+  }
+  if (!now_ms)
+    return;
+  stage = active_form_stage(ch);
+  mystic = PRF_FLAGGED(ch, PRF_MYSTIC);
+  if (!specials->form_mastery_state && !mystic &&
+      (!stage || IS_saiyan(ch) || IS_HALF_BREED(ch) || IS_ANDROID(ch)))
+    return;
+  if (!load_form_mastery(ch))
+    return;
+  if (specials->form_last_update_ms && now_ms > specials->form_last_update_ms) {
+    elapsed = now_ms - specials->form_last_update_ms;
+    if (specials->form_tracked_index)
+      add_form_time(specials, specials->form_tracked_index, elapsed);
+    if (specials->form_tracked_mystic)
+      add_form_time(specials, form_index(FORM_MYSTIC, 1) + 1, elapsed);
+  }
+  family = specials->form_active_class == GET_CLASS(ch) ? specials->form_active_family : 0;
+  if (!family)
+    family = default_form_family(ch);
+  if (stage && family && !IS_saiyan(ch) && !IS_HALF_BREED(ch) && !IS_ANDROID(ch))
+    index = form_index(family, stage) + 1;
+  specials->form_tracked_index = index;
+  specials->form_tracked_mystic = mystic;
+  specials->form_last_update_ms = (index || mystic) ? now_ms : 0;
+}
 
 static long long ssj_now_ms(void)
 {
@@ -556,6 +766,7 @@ void update_ssj_time(struct char_data *ch, long long now_ms)
   if (!ch || IS_NPC(ch) || !ch->player_specials)
     return;
 
+  update_form_time(ch, now_ms);
   specials = ch->player_specials;
   if (!ch->desc || !(IS_saiyan(ch) || IS_HALF_BREED(ch))) {
     specials->ssj_last_update_ms = 0;
@@ -809,6 +1020,80 @@ static const struct ssj_buildup_data {
   {&ssj4_attributes, 80, SSJ4_REQUIRED_POWER}
 };
 
+struct form_buildup_data {
+  void (*command)(struct char_data *, char *, int, int);
+  const char *arguments[5];
+};
+
+static const struct form_buildup_data form_buildups[] = {
+  {NULL, {NULL}},
+  {do_boost, {"powerup", "super", "ultimate", "final", NULL}},
+  {do_snamek, {"first", "second", "third", "ultimate", NULL}},
+  {do_janemba, {"first", "second", "third", "fourth", NULL}},
+  {do_transform, {"first", "second", "third", "fourth", "gold"}},
+  {do_perfection, {"hatch", "imperfect", "perfect", "super", NULL}},
+  {do_majinmorph, {"good", "evil", "super", "panks", NULL}},
+  {do_mystic, {"powerup", NULL}}
+};
+
+static int form_stage_flag(int stage)
+{
+  switch (stage) {
+    case 1: return PLR_trans1;
+    case 2: return PLR_trans2;
+    case 3: return PLR_trans3;
+    case 4: return PLR_trans4;
+    case 5: return PLR_trans5;
+    default: return 0;
+  }
+}
+
+static int begin_form_transform(struct char_data *ch, int family, int stage)
+{
+  int index = form_index(family, stage), flag = form_stage_flag(stage), pulses;
+
+  if (IS_NPC(ch))
+    return FALSE;
+  if (ch->char_specials.completing_form)
+    return FALSE;
+  if (index < 0 || !form_buildups[family].arguments[stage - 1]) {
+    log("SYSERR: Invalid transformation buildup %d/%d.", family, stage);
+    send_to_char("Unable to start your transformation; please contact an administrator.\r\n", ch);
+    return TRUE;
+  }
+  if (GET_POS(ch) == POS_DEAD) {
+    send_to_char("You cannot transform while dead.\r\n", ch);
+    return TRUE;
+  }
+  if (ch->char_specials.pending_ssj_transform) {
+    send_to_char("You are already building up to transform.\r\n", ch);
+    return TRUE;
+  }
+  if (family != FORM_MYSTIC && PLR_FLAGGED(ch, flag)) {
+    send_to_char("You already have that transformation.\r\n", ch);
+    return TRUE;
+  }
+  if (family <= FORM_ICER && has_any_transformation_flag(ch) &&
+      !transformation_requirements_met(ch, flag)) {
+    send_to_char("You do not meet the requirements for that transformation.\r\n", ch);
+    return TRUE;
+  }
+  if (!load_form_mastery(ch)) {
+    send_to_char("Your transformation mastery is unavailable; please contact an administrator.\r\n", ch);
+    return TRUE;
+  }
+  pulses = ch->player_specials->form_mastery_ms[index] > FORM_MASTERY_MS ? 1 : 3;
+  ch->char_specials.pending_ssj_transform = FORM_PENDING;
+  ch->char_specials.pending_form_family = family;
+  ch->char_specials.pending_form_stage = stage;
+  ch->char_specials.pending_form_class = GET_CLASS(ch);
+  ch->char_specials.pending_ssj_transform_pulses = pulses;
+  ch->char_specials.pending_ssj_message_pulses = 0;
+  ch->char_specials.combat_wait = pulses;
+  WAIT_STATE(ch, PULSE_VIOLENCE * pulses);
+  return TRUE;
+}
+
 static void begin_ssj_transform(struct char_data *ch, int level)
 {
   char *name;
@@ -842,6 +1127,10 @@ static void begin_ssj_transform(struct char_data *ch, int level)
   ch->char_specials.pending_ssj_transform = level;
   ch->char_specials.pending_ssj_transform_pulses = pulses;
   ch->char_specials.pending_ssj_message_pulses = 0;
+  ch->char_specials.pending_form_family = 0;
+  ch->char_specials.pending_form_stage = 0;
+  ch->char_specials.pending_form_class = 0;
+  ch->char_specials.completing_form = 0;
   ch->char_specials.combat_wait = pulses;
   WAIT_STATE(ch, PULSE_VIOLENCE * pulses);
 }
@@ -900,6 +1189,10 @@ void cancel_ssj_transform(struct char_data *ch)
   ch->char_specials.pending_ssj_transform = 0;
   ch->char_specials.pending_ssj_transform_pulses = 0;
   ch->char_specials.pending_ssj_message_pulses = 0;
+  ch->char_specials.pending_form_family = 0;
+  ch->char_specials.pending_form_stage = 0;
+  ch->char_specials.pending_form_class = 0;
+  ch->char_specials.completing_form = 0;
   ch->char_specials.combat_wait = 0;
   send_to_char("Your transformation buildup is interrupted.\r\n", ch);
 }
@@ -911,13 +1204,23 @@ void perform_ssj_transform_messages(void)
   for (ch = character_list; ch; ch = ch->next) {
     if (!ch->char_specials.pending_ssj_transform)
       continue;
-    if (GET_POS(ch) == POS_DEAD) {
+    if (GET_POS(ch) == POS_DEAD ||
+        (ch->char_specials.pending_ssj_transform == FORM_PENDING && !ch->desc)) {
       cancel_ssj_transform(ch);
       continue;
     }
     if (ch->char_specials.pending_ssj_message_pulses >= 2 * PASSES_PER_SEC)
       continue;
     ch->char_specials.pending_ssj_message_pulses++;
+    if (ch->char_specials.pending_ssj_transform == FORM_PENDING) {
+      if (ch->char_specials.pending_ssj_message_pulses == PASSES_PER_SEC)
+        send_ssj_message(ch, "&15Your aura surges as you gather power to transform!&00\r\n",
+                         "&15$n's aura surges as $e gathers power to transform!&00");
+      else if (ch->char_specials.pending_ssj_message_pulses == 2 * PASSES_PER_SEC)
+        send_ssj_message(ch, "&15Your power rises as you approach your new form!&00\r\n",
+                         "&15$n's power rises as $e approaches a new form!&00");
+      continue;
+    }
     if (ch->char_specials.pending_ssj_transform != 1) {
       if (ch->char_specials.pending_ssj_message_pulses == PASSES_PER_SEC)
         send_higher_ssj_message(ch, ch->char_specials.pending_ssj_transform, 1);
@@ -947,7 +1250,8 @@ void perform_ssj_transform_tick(void)
   for (ch = character_list; ch; ch = ch->next) {
     if (!ch->char_specials.pending_ssj_transform)
       continue;
-    if (GET_POS(ch) == POS_DEAD) {
+    if (GET_POS(ch) == POS_DEAD ||
+        (ch->char_specials.pending_ssj_transform == FORM_PENDING && !ch->desc)) {
       cancel_ssj_transform(ch);
       continue;
     }
@@ -955,6 +1259,28 @@ void perform_ssj_transform_tick(void)
       ch->char_specials.pending_ssj_transform_pulses--;
     if (ch->char_specials.pending_ssj_transform_pulses == 0) {
       int level = ch->char_specials.pending_ssj_transform;
+      if (level == FORM_PENDING) {
+        int family = ch->char_specials.pending_form_family;
+        int stage = ch->char_specials.pending_form_stage;
+        char argument[MAX_INPUT_LENGTH];
+
+        if (!ch->desc || GET_CLASS(ch) != ch->char_specials.pending_form_class ||
+            form_index(family, stage) < 0 || !form_buildups[family].arguments[stage - 1]) {
+          cancel_ssj_transform(ch);
+          continue;
+        }
+        strcpy(argument, form_buildups[family].arguments[stage - 1]);
+        ch->char_specials.completing_form = 1;
+        ch->char_specials.combat_wait = 0;
+        form_buildups[family].command(ch, argument, 0, 0);
+        ch->char_specials.completing_form = 0;
+        ch->char_specials.pending_ssj_transform = 0;
+        ch->char_specials.pending_ssj_message_pulses = 0;
+        ch->char_specials.pending_form_family = 0;
+        ch->char_specials.pending_form_stage = 0;
+        ch->char_specials.pending_form_class = 0;
+        continue;
+      }
       const struct ssj_buildup_data *buildup = &ssj_buildups[level];
       struct transformation_attributes *attributes = buildup->attributes;
       int already_transformed = PLR_FLAGGED(ch, attributes->flag);
@@ -1358,7 +1684,7 @@ struct form_info {
 static void show_form_info(struct char_data *ch, const char *title,
                            const struct form_info *forms, size_t count,
                            const char *current_label, const char *current,
-                           const char *note)
+                           const char *note, int mastery)
 {
   char output[MAX_STRING_LENGTH], number[COMMA_NUMBER_SIZE];
   size_t used = 0, i;
@@ -1382,6 +1708,8 @@ static void show_form_info(struct char_data *ch, const char *title,
   ok &= info_box_line(output, sizeof(output), &used, "&12%s: &15%s&00", current_label, current);
   if (note)
     ok &= info_box_line(output, sizeof(output), &used, "&15%s&00", note);
+  if (mastery)
+    ok &= info_box_line(output, sizeof(output), &used, "&15For buildup details, see HELP FORMMASTERY.&00");
   ok &= info_box_line(output, sizeof(output), &used, NULL);
   if (!ok) {
     log("SYSERR: Unable to format %s for %s.", title, GET_NAME(ch));
@@ -1598,7 +1926,7 @@ transform(ch, 6, 4, 4, 25, 25, 0, 0, 80, 46500000);
 };
 // End SSJ Transfomration
 // Begin MYSTIC Transformation
-ACMD(do_mystic)
+static ACMD(do_mystic_impl)
 {
 
   int MAX_MANA = 0, MAX_HIT = 0, MAX_MOVE = 0;
@@ -1610,7 +1938,7 @@ ACMD(do_mystic)
   static const struct form_info forms[] = {{"Powerup", 100000001, 0}};
   show_form_info(ch, "MYSTIC FORM", forms, sizeof(forms) / sizeof(forms[0]),
                  "Current Form", PRF_FLAGGED(ch, PRF_MYSTIC) ? "Mystic" : "None",
-                 "To revert, use: mystic revert");
+                 "To revert, use: mystic revert", TRUE);
   return;
 }
 
@@ -1665,6 +1993,7 @@ if ((!str_cmp(arg,"powerup") && IS_saiyan(ch)) || (IS_HALF_BREED(ch) && PLR_FLAG
   }
 
  if (!str_cmp(arg,"powerup") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch)>= 100000000) {
+     if (begin_form_transform(ch, FORM_MYSTIC, 1)) return;
      SET_BIT(PRF_FLAGS(ch), PRF_MYSTIC);
 
   MAX_HIT = number(10, 10);
@@ -1686,7 +2015,7 @@ return;
 }
 // END MYSTIC Transformation
 // Begin Human Transformation
-ACMD(do_boost)
+static ACMD(do_boost_impl)
 {
  int MAX_MANA = 0, MAX_HIT = 0, HITROLL = 0, DAMROLL = 0;
     
@@ -1703,7 +2032,7 @@ ACMD(do_boost)
     {"Ultimate", 12000000, PLR_trans3}, {"Final", 50000000, PLR_trans4}
   };
   show_form_info(ch, "BOOST FORMS", forms, sizeof(forms) / sizeof(forms[0]),
-                 "Current Form", NULL, NULL);
+                 "Current Form", NULL, NULL, TRUE);
   return;
 }
 /*------------------  Checks to see if already in that stage     -----------------*/
@@ -1764,6 +2093,7 @@ long long power_level = calculate_power_level(ch, FALSE);
 // level, max_hit, max_mana, hitroll, damroll, max_powerlevel
 if (!str_cmp(arg, "powerup")) {
 	if (power_level >= 800000) {
+  if (begin_form_transform(ch, FORM_BOOST, 1)) return;
   transform_boost(ch, 1, 2, 2, 5, 2, 800000);
   } else  {
 			send_to_char("\r\n&15You do not have the power to obtain that form&00\r\n", ch);
@@ -1772,6 +2102,7 @@ if (!str_cmp(arg, "powerup")) {
     else if
 (!str_cmp(arg, "super")) {
 	if (power_level >= 4000000) {
+    if (begin_form_transform(ch, FORM_BOOST, 2)) return;
 	transform_boost(ch, 2, 3, 3, 10, 2, 4000000);
         } else {
 			send_to_char("\r\n&15You do not have the power to obtain that form&00\r\n", ch);
@@ -1780,6 +2111,7 @@ if (!str_cmp(arg, "powerup")) {
             else if
 (!str_cmp(arg, "ultimate")) {
 	if (power_level >= 12000000) {
+if (begin_form_transform(ch, FORM_BOOST, 3)) return;
 transform_boost(ch, 3, 2, 2, 15, 2, 12000000);
 } else {
 	send_to_char("\r\n&15You do not have the power to obtain that form&00\r\n", ch);
@@ -1788,6 +2120,7 @@ transform_boost(ch, 3, 2, 2, 15, 2, 12000000);
                 else if
 (!str_cmp(arg, "final")) {
 	if (power_level >= 50000000) {
+if (begin_form_transform(ch, FORM_BOOST, 4)) return;
 transform_boost(ch, 4, 2, 2, 20, 2, 50000000);
                 } else {
 		send_to_char("\r\n&15You do not have the power to obtain that form&00\r\n", ch);
@@ -1796,7 +2129,7 @@ transform_boost(ch, 4, 2, 2, 20, 2, 50000000);
 		}
 // End Human Transformation
 // Begin Super Namek Transfomration
-ACMD(do_snamek)
+static ACMD(do_snamek_impl)
 {
 	int MAX_MANA = 0, MAX_HIT = 0, HITROLL = 0, DAMROLL = 0, DEX = 0;
 	one_argument(argument, arg);
@@ -1812,7 +2145,7 @@ ACMD(do_snamek)
     {"Third", 30000000, PLR_trans3}, {"Ultimate", 200000000, PLR_trans4}
   };
   show_form_info(ch, "NAMEK FORMS", forms, sizeof(forms) / sizeof(forms[0]),
-                 "Current Form", NULL, NULL);
+                 "Current Form", NULL, NULL, TRUE);
   return;
 }
 //  Checks to see if already in that stage 
@@ -1872,6 +2205,7 @@ long long power_level = calculate_power_level(ch, FALSE);
 // level, max_hit, max_mana, hitroll, damroll, dex, max_powerlevel
 if (!str_cmp(arg, "first")) {
     if (power_level >= 1000000) {
+        if (begin_form_transform(ch, FORM_NAMEK, 1)) return;
         transform_namek(ch, 1, 2, 2, 5, 2, 2, 1000000);
     } else {
         send_to_char("\r\n&15You do not have the power to obtain that form.&00\r\n", ch);
@@ -1879,6 +2213,7 @@ if (!str_cmp(arg, "first")) {
 }
 else if (!str_cmp(arg, "second")) {
     if (power_level >= 2000000) {
+        if (begin_form_transform(ch, FORM_NAMEK, 2)) return;
         transform_namek(ch, 2, 3, 3, 10, 2, 2, 2000000);
     } else {
         send_to_char("\r\n&15You do not have the power to obtain that form.&00\r\n", ch);
@@ -1886,6 +2221,7 @@ else if (!str_cmp(arg, "second")) {
 }
 else if (!str_cmp(arg, "third")) {
     if (power_level >= 30000000) {
+        if (begin_form_transform(ch, FORM_NAMEK, 3)) return;
         transform_namek(ch, 3, 2, 2, 15, 2, 2, 30000000);
     } else {
         send_to_char("\r\n&15You do not have the power to obtain that form.&00\r\n", ch);
@@ -1893,6 +2229,7 @@ else if (!str_cmp(arg, "third")) {
 }
 else if (!str_cmp(arg, "ultimate")) {
     if (power_level >= 200000000) {
+        if (begin_form_transform(ch, FORM_NAMEK, 4)) return;
         transform_namek(ch, 4, 2, 2, 20, 2, 2, 200000000);
     } else {
         send_to_char("\r\n&15You do not have the power to obtain that form.&00\r\n", ch);
@@ -1901,7 +2238,7 @@ else if (!str_cmp(arg, "ultimate")) {
 }
 // End Super Namek Transfomration
 // Begin Janemba Transformation
-ACMD(do_janemba)
+static ACMD(do_janemba_impl)
 {
  	int MAX_MANA = 0, MAX_HIT = 0, HITROLL = 0, DAMROLL = 0, DEX = 0;
     one_argument(argument, arg);
@@ -1917,7 +2254,7 @@ else if (!*argument)
     {"Third", 10000000, PLR_trans3}, {"Fourth", 25000000, PLR_trans4}
   };
   show_form_info(ch, "JANEMBA FORMS", forms, sizeof(forms) / sizeof(forms[0]),
-                 "Current Form", NULL, NULL);
+                 "Current Form", NULL, NULL, TRUE);
   return;
 }  
 //  Checks to see if already in that stage 
@@ -1976,6 +2313,7 @@ long long power_level = calculate_power_level(ch, FALSE);
 // level, max_hit, max_mana, hitroll, damroll, dex, max_powerlevel
 if (!str_cmp(arg, "first")) {
     if (power_level >= 800000) {
+        if (begin_form_transform(ch, FORM_DEMON, 1)) return;
         transform_janemba(ch, 1, 5000, 5000, 5, 2, 2, 800000);
     } else {
         send_to_char("\r\n&15You do not have the power to obtain that form.&00\r\n", ch);
@@ -1983,6 +2321,7 @@ if (!str_cmp(arg, "first")) {
 }
 else if (!str_cmp(arg, "second")) {
     if (power_level >= 5000000) {
+        if (begin_form_transform(ch, FORM_DEMON, 2)) return;
         transform_janemba(ch, 2, 15000, 15000, 10, 2, 2, 5000000);
     } else {
         send_to_char("\r\n&15You do not have the power to obtain that form.&00\r\n", ch);
@@ -1990,6 +2329,7 @@ else if (!str_cmp(arg, "second")) {
 }
 else if (!str_cmp(arg, "third")) {
     if (power_level >= 10000000) {
+        if (begin_form_transform(ch, FORM_DEMON, 3)) return;
         transform_janemba(ch, 3, 35000, 35000, 15, 2, 2, 10000000);
 		} else {
         send_to_char("\r\n&15You do not have the power to obtain that form.&00\r\n", ch);
@@ -1997,6 +2337,7 @@ else if (!str_cmp(arg, "third")) {
 }
 else if (!str_cmp(arg, "fourth")) {
     if (power_level >= 25000000) {
+        if (begin_form_transform(ch, FORM_DEMON, 4)) return;
         transform_janemba(ch, 4, 80000, 80000, 20, 2, 2, 25000000);
     } else {
         send_to_char("\r\n&15You do not have the power to obtain that form.&00\r\n", ch);
@@ -2005,7 +2346,7 @@ else if (!str_cmp(arg, "fourth")) {
 }
 // End Super janemba Transfomration
 // Begin ICER Transformation
-ACMD(do_transform)	
+static ACMD(do_transform_impl)
 {
  int MAX_MANA = 0, MAX_HIT = 0, HITROLL = 0, DAMROLL = 0;
     
@@ -2023,7 +2364,7 @@ ACMD(do_transform)
     {"Gold", 1000000000, PLR_trans5}
   };
   show_form_info(ch, "ICER FORMS", forms, sizeof(forms) / sizeof(forms[0]),
-                 "Current Form", NULL, NULL);
+                 "Current Form", NULL, NULL, TRUE);
   return;
 }    
   /*------------------  Checks to see if already in that stage     -----------------*/
@@ -2088,6 +2429,7 @@ long long power_level = calculate_power_level(ch, FALSE);
 // level, max_hit, max_mana, hitroll, damroll, max_powerlevel
 if (!str_cmp(arg, "first")) {
 	if (power_level >= 800000) {
+  if (begin_form_transform(ch, FORM_ICER, 1)) return;
   transform_icer(ch, 1, 2, 2, 5, 2, 800000);
          act("&11$n&14 kneels over as they grow in a mass of energy and &12horns&14 protrude from the top of $s skull!&00", TRUE, ch, 0, 0, TO_ROOM);
 
@@ -2099,6 +2441,7 @@ if (!str_cmp(arg, "first")) {
     else if
 (!str_cmp(arg, "second")) {
 	if (power_level >= 1600000) {
+    if (begin_form_transform(ch, FORM_ICER, 2)) return;
 	transform_icer(ch, 2, 3, 3, 10, 2, 1600000);
         } else {
 			send_to_char("\r\n&15You do not have the power to obtain that form&00\r\n", ch);
@@ -2107,6 +2450,7 @@ if (!str_cmp(arg, "first")) {
             else if
 (!str_cmp(arg, "third")) {
 	if (power_level >= 3500000) {
+if (begin_form_transform(ch, FORM_ICER, 3)) return;
 transform_icer(ch, 3, 2, 2, 15, 2, 3500000);
 } else {
 	send_to_char("\r\n&15You do not have the power to obtain that form&00\r\n", ch);
@@ -2115,6 +2459,7 @@ transform_icer(ch, 3, 2, 2, 15, 2, 3500000);
                 else if
 (!str_cmp(arg, "fourth")) {
 	if (power_level >= 50000000) {
+if (begin_form_transform(ch, FORM_ICER, 4)) return;
 transform_icer(ch, 4, 2, 2, 20, 2, 50000000);
                 } else {
 	send_to_char("\r\n&15You do not have the power to obtain that form&00\r\n", ch);
@@ -2123,6 +2468,7 @@ transform_icer(ch, 4, 2, 2, 20, 2, 50000000);
     else if
 (!str_cmp(arg, "gold")) {
 	if (power_level >= 1000000000) {
+if (begin_form_transform(ch, FORM_ICER, 5)) return;
 transform_icer(ch, 5, 2, 2, 20, 2, 1000000000);
                 } else {
     send_to_char("\r\n&15You do not have the power to obtain that form&00\r\n", ch);
@@ -2150,7 +2496,7 @@ ACMD(do_upgrade)
       {"5.0", 128000001, PLR_trans5}, {"6.0", 128050001, PLR_trans6}
     };
     show_form_info(ch, "ANDROID UPGRADES", forms, sizeof(forms) / sizeof(forms[0]),
-                   "Highest Upgrade", NULL, "Use 'upgrade latest' for version information.");
+                   "Highest Upgrade", NULL, "Use 'upgrade latest' for version information.", FALSE);
     return;
      }
 
@@ -2328,7 +2674,7 @@ return;
 }
 // End Android Transformation
 // Begin Bio Android Transformation
-ACMD(do_perfection)
+static ACMD(do_perfection_impl)
  {
 
    int MAX_MANA = 0, MAX_HIT = 0;
@@ -2348,7 +2694,7 @@ ACMD(do_perfection)
      {"Perfect", 40000004, PLR_trans3}, {"Super", 200000008, PLR_trans4}
    };
    show_form_info(ch, "PERFECTION FORMS", forms, sizeof(forms) / sizeof(forms[0]),
-                  "Current Form", NULL, NULL);
+                  "Current Form", NULL, NULL, TRUE);
    return;
  }
  /*------------------  Checks to see if already in Morphing stage.   -----------------*/
@@ -2440,6 +2786,7 @@ ACMD(do_perfection)
    }
 
   if (!str_cmp(arg,"hatch") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch)>= 800000) {
+      if (begin_form_transform(ch, FORM_BIODROID, 1)) return;
       SET_BIT(PLR_FLAGS(ch), PLR_trans1);
 
    MAX_HIT = number(5000, 5000);
@@ -2469,6 +2816,7 @@ ACMD(do_perfection)
    }
 
   if (!str_cmp(arg,"imperfect") && (GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch))/2>= 5000000) {
+      if (begin_form_transform(ch, FORM_BIODROID, 2)) return;
       SET_BIT(PLR_FLAGS(ch), PLR_trans2);
 
    MAX_HIT = number(10000, 10000);
@@ -2498,6 +2846,7 @@ ACMD(do_perfection)
    }
 
   if (!str_cmp(arg,"perfect") && (GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch))/4>= 10000000) {
+      if (begin_form_transform(ch, FORM_BIODROID, 3)) return;
       SET_BIT(PLR_FLAGS(ch), PLR_trans3);
 
    MAX_HIT = number(20000, 20000);
@@ -2528,6 +2877,7 @@ ACMD(do_perfection)
    }
 
   if (!str_cmp(arg,"super") && (GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch))/8>= 25000000) {
+      if (begin_form_transform(ch, FORM_BIODROID, 4)) return;
       SET_BIT(PLR_FLAGS(ch), PLR_trans4);
 
   MAX_HIT = number(45000, 45000);
@@ -2545,7 +2895,7 @@ ACMD(do_perfection)
 }
 // End Bio Android Transfomration
 // Begin Majin Transformation
-ACMD(do_majinmorph)
+static ACMD(do_majinmorph_impl)
 {
 
   int MAX_MANA = 0, MAX_HIT = 0;
@@ -2564,7 +2914,7 @@ ACMD(do_majinmorph)
     {"Super", 10000001, PLR_trans3}, {"Panks", 25000001, PLR_trans4}
   };
   show_form_info(ch, "MAJIN FORMS", forms, sizeof(forms) / sizeof(forms[0]),
-                 "Current Form", NULL, NULL);
+                 "Current Form", NULL, NULL, TRUE);
   return;
 }
 /*------------------  Checks to see if already in that stage if ssj   -----------------*/
@@ -2658,6 +3008,7 @@ if (!str_cmp(arg,"good") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMRO
   }
 
  if (!str_cmp(arg,"good") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch)>= 800000) {
+     if (begin_form_transform(ch, FORM_MAJIN, 1)) return;
      SET_BIT(PLR_FLAGS(ch), PLR_trans1);
 
   MAX_HIT = number(5000, 5000);
@@ -2686,6 +3037,7 @@ if (!str_cmp(arg,"evil") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMRO
   }
 
  if (!str_cmp(arg,"evil") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch)>= 5000000) {
+     if (begin_form_transform(ch, FORM_MAJIN, 2)) return;
      SET_BIT(PLR_FLAGS(ch), PLR_trans2);
 
   MAX_HIT = number(10000, 10000);
@@ -2714,6 +3066,7 @@ if (!str_cmp(arg,"super") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMR
   }
 
  if (!str_cmp(arg,"super") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch)>= 10000000) {
+     if (begin_form_transform(ch, FORM_MAJIN, 3)) return;
      SET_BIT(PLR_FLAGS(ch), PLR_trans3);
 
   MAX_HIT = number(20000, 20000);
@@ -2742,6 +3095,7 @@ if (!str_cmp(arg,"panks") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMR
   }
 
  if (!str_cmp(arg,"panks") && GET_STR(ch)*2+GET_MANA(ch)/4*GET_LEVEL(ch)+GET_DAMROLL(ch)>= 25000000) {
+     if (begin_form_transform(ch, FORM_MAJIN, 4)) return;
      SET_BIT(PLR_FLAGS(ch), PLR_trans4);
 
   MAX_HIT = number(45000, 45000);
@@ -2759,3 +3113,44 @@ return;
 
 }
 // End Majin Transfomration
+
+static void run_form_command(struct char_data *ch, char *argument, int cmd, int subcmd,
+                             int family, void (*command)(struct char_data *, char *, int, int))
+{
+  int stage = ch->char_specials.pending_form_stage;
+  int completing = ch->char_specials.completing_form &&
+                   ch->char_specials.pending_form_family == family;
+  int flag = form_stage_flag(stage);
+  int was_active = family == FORM_MYSTIC ? PRF_FLAGGED(ch, PRF_MYSTIC) :
+                   flag && PLR_FLAGGED(ch, flag);
+
+  if (ch->char_specials.pending_ssj_transform && !ch->char_specials.completing_form &&
+      argument && *argument) {
+    send_to_char("You are still gathering power for your transformation.\r\n", ch);
+    return;
+  }
+  sync_ssj_time(ch);
+  command(ch, argument, cmd, subcmd);
+  if (completing && family != FORM_MYSTIC && !was_active && flag &&
+      PLR_FLAGGED(ch, flag)) {
+    ch->player_specials->form_active_family = family;
+    ch->player_specials->form_active_class = GET_CLASS(ch);
+    ch->player_specials->form_mastery_dirty = 1;
+  }
+  sync_ssj_time(ch);
+}
+
+ACMD(do_mystic)
+{ run_form_command(ch, argument, cmd, subcmd, FORM_MYSTIC, do_mystic_impl); }
+ACMD(do_boost)
+{ run_form_command(ch, argument, cmd, subcmd, FORM_BOOST, do_boost_impl); }
+ACMD(do_snamek)
+{ run_form_command(ch, argument, cmd, subcmd, FORM_NAMEK, do_snamek_impl); }
+ACMD(do_janemba)
+{ run_form_command(ch, argument, cmd, subcmd, FORM_DEMON, do_janemba_impl); }
+ACMD(do_transform)
+{ run_form_command(ch, argument, cmd, subcmd, FORM_ICER, do_transform_impl); }
+ACMD(do_perfection)
+{ run_form_command(ch, argument, cmd, subcmd, FORM_BIODROID, do_perfection_impl); }
+ACMD(do_majinmorph)
+{ run_form_command(ch, argument, cmd, subcmd, FORM_MAJIN, do_majinmorph_impl); }

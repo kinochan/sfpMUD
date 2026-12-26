@@ -8,6 +8,9 @@
 #include "transformation.h"
 #include <assert.h>
 #include <limits.h>
+#ifdef CIRCLE_UNIX
+#include <sys/stat.h>
+#endif
 
 char buf[MAX_STRING_LENGTH];
 char arg[MAX_STRING_LENGTH];
@@ -509,6 +512,10 @@ static void test_other_form_views(void)
     assert(strstr(output, cases[i].title));
     assert(strstr(output, "Power Level Required:"));
     assert(strstr(output, "None"));
+    if (cases[i].class == CLASS_ANDROID)
+      assert(!strstr(output, "FORMMASTERY"));
+    else
+      assert(strstr(output, "HELP FORMMASTERY"));
     for (j = 0; cases[i].stages[j]; ++j)
       assert(strstr(output, cases[i].stages[j]));
     if (cases[i].second_form) {
@@ -608,12 +615,16 @@ static void test_form_thresholds(void)
       GET_DAMROLL(&ch) = power % 4;
       SET_BIT(PLR_FLAGS(&ch), cases[i].previous);
       cases[i].command(&ch, cases[i].argument, 0, 0);
-      if (cases[i].command == do_ssj &&
+      if (above && ((cases[i].command == do_ssj &&
           (cases[i].flag == PLR_trans1 || cases[i].flag == PLR_trans2 ||
-           cases[i].flag == PLR_trans3 || cases[i].flag == PLR_trans4) && above) {
+           cases[i].flag == PLR_trans3 || cases[i].flag == PLR_trans4)) ||
+          (cases[i].command != do_ssj && cases[i].command != do_upgrade))) {
         int pulse;
         assert(ch.char_specials.pending_ssj_transform);
-        assert(!PLR_FLAGGED(&ch, cases[i].flag));
+        if (cases[i].command == do_mystic)
+          assert(!PRF_FLAGGED(&ch, cases[i].flag));
+        else
+          assert(!PLR_FLAGGED(&ch, cases[i].flag));
         if (cases[i].previous)
           assert(PLR_FLAGGED(&ch, cases[i].previous));
         assert(desc.wait == PULSE_VIOLENCE * 3);
@@ -621,10 +632,16 @@ static void test_form_thresholds(void)
         character_list = &ch;
         for (pulse = 0; pulse < 2; ++pulse) {
           perform_ssj_transform_tick();
-          assert(!PLR_FLAGGED(&ch, cases[i].flag));
+          if (cases[i].command == do_mystic)
+            assert(!PRF_FLAGGED(&ch, cases[i].flag));
+          else
+            assert(!PLR_FLAGGED(&ch, cases[i].flag));
         }
         perform_ssj_transform_tick();
-        assert(PLR_FLAGGED(&ch, cases[i].flag));
+        if (cases[i].command == do_mystic)
+          assert(PRF_FLAGGED(&ch, cases[i].flag));
+        else
+          assert(PLR_FLAGGED(&ch, cases[i].flag));
         assert(!ch.char_specials.pending_ssj_transform);
         character_list = NULL;
       }
@@ -1039,6 +1056,209 @@ static void test_ssj4_and_blue_time(void)
   assert(specials.saved.ssj4_time_ms == LONG_MAX);
 }
 
+static void test_other_form_mastery(void)
+{
+  static const struct {
+    int class_id, index;
+    void (*command)(struct char_data *, char *, int, int);
+    char *argument;
+  } mastered_forms[] = {
+    {CLASS_Human, 0, do_boost, "powerup"},
+    {CLASS_Namek, 5, do_snamek, "first"},
+    {CLASS_demon, 10, do_janemba, "first"},
+    {CLASS_icer, 15, do_transform, "first"},
+    {CLASS_BIODROID, 20, do_perfection, "hatch"},
+    {CLASS_MAJIN, 25, do_majinmorph, "good"},
+    {CLASS_HALF_BREED, 30, do_mystic, "powerup"}
+  };
+  struct char_data ch;
+  struct player_special_data specials;
+  struct descriptor_data desc = {0};
+  size_t i;
+
+  for (i = 0; i < sizeof(mastered_forms) / sizeof(mastered_forms[0]); i++) {
+    init_char(&ch, &specials, mastered_forms[i].class_id);
+    ch.desc = &desc;
+    GET_LEVEL(&ch) = 4;
+    GET_MANA(&ch) = 1000000000;
+    specials.form_mastery_state = 1;
+    specials.form_mastery_ms[mastered_forms[i].index] = 1200001;
+    mastered_forms[i].command(&ch, mastered_forms[i].argument, 0, 0);
+    assert(ch.char_specials.pending_ssj_transform_pulses == 1);
+    finish_ssj_buildup(&ch);
+    if (mastered_forms[i].index == 30)
+      assert(PRF_FLAGGED(&ch, PRF_MYSTIC));
+    else
+      assert(PLR_FLAGGED(&ch, PLR_trans1));
+  }
+
+  init_char(&ch, &specials, CLASS_Human);
+  ch.desc = &desc;
+  GET_LEVEL(&ch) = 4;
+  GET_MANA(&ch) = 800000;
+  do_boost(&ch, "powerup", 0, 0);
+  assert(ch.char_specials.pending_ssj_transform_pulses == 3);
+  character_list = &ch;
+  for (int i = 0; i < PASSES_PER_SEC; i++)
+    perform_ssj_transform_messages();
+  assert(strstr(last_message, "gather power to transform"));
+  character_list = NULL;
+  finish_ssj_buildup(&ch);
+  assert(PLR_FLAGGED(&ch, PLR_trans1));
+  assert(specials.form_tracked_index == 1);
+  specials.form_last_update_ms = 1000;
+  update_ssj_time(&ch, 1201000);
+  assert(specials.form_mastery_ms[0] == 1200000);
+  ch.desc = NULL;
+  update_ssj_time(&ch, 0);
+  ch.desc = &desc;
+  update_ssj_time(&ch, 5000000);
+  update_ssj_time(&ch, 5000001);
+  assert(specials.form_mastery_ms[0] == 1200001);
+  specials.form_last_update_ms = 0;
+  do_boost(&ch, "revert", 0, 0);
+  specials.form_mastery_ms[0] = 1200000;
+  do_boost(&ch, "powerup", 0, 0);
+  assert(ch.char_specials.pending_ssj_transform_pulses == 3);
+  cancel_ssj_transform(&ch);
+  specials.form_mastery_ms[0] = 1200001;
+  do_boost(&ch, "powerup", 0, 0);
+  assert(ch.char_specials.pending_ssj_transform_pulses == 1);
+  finish_ssj_buildup(&ch);
+  GET_MANA(&ch) = 4000000;
+  do_boost(&ch, "super", 0, 0);
+  assert(ch.char_specials.pending_ssj_transform_pulses == 3);
+  cancel_ssj_transform(&ch);
+
+  init_char(&ch, &specials, CLASS_demon);
+  ch.desc = &desc;
+  GET_LEVEL(&ch) = 4;
+  GET_MANA(&ch) = 800000;
+  SET_BIT(PLR_FLAGS(&ch), PLR_trans1);
+  update_ssj_time(&ch, 1000);
+  update_ssj_time(&ch, 2000);
+  assert(specials.form_tracked_index == 0);
+  REMOVE_BIT(PLR_FLAGS(&ch), PLR_trans1);
+  specials.form_last_update_ms = 0;
+  specials.form_mastery_ms[0] = 1200001;
+  do_boost(&ch, "powerup", 0, 0);
+  assert(ch.char_specials.pending_ssj_transform_pulses == 1);
+  finish_ssj_buildup(&ch);
+  assert(specials.form_active_family == 1);
+  do_boost(&ch, "revert", 0, 0);
+  do_janemba(&ch, "first", 0, 0);
+  assert(ch.char_specials.pending_ssj_transform_pulses == 3);
+  finish_ssj_buildup(&ch);
+  assert(specials.form_active_family == 3);
+  assert(specials.form_mastery_ms[10] < 1200001);
+
+  init_char(&ch, &specials, CLASS_HALF_BREED);
+  ch.desc = &desc;
+  SET_BIT(PLR_FLAGS(&ch), PLR_trans1);
+  SET_BIT(PRF_FLAGS(&ch), PRF_MYSTIC);
+  update_ssj_time(&ch, 1000);
+  update_ssj_time(&ch, 2000);
+  assert(specials.saved.ssj1_seconds == 1);
+  assert(specials.form_mastery_ms[30] == 1000);
+  REMOVE_BIT(PRF_FLAGS(&ch), PRF_MYSTIC);
+  update_ssj_time(&ch, 2500);
+  update_ssj_time(&ch, 3000);
+  assert(specials.saved.ssj1_seconds == 2);
+  assert(specials.form_mastery_ms[30] == 1500);
+
+  init_char(&ch, &specials, CLASS_Namek);
+  ch.desc = &desc;
+  GET_LEVEL(&ch) = 4;
+  GET_MANA(&ch) = 1000000;
+  do_snamek(&ch, "first", 0, 0);
+  GET_MANA(&ch) = 0;
+  finish_ssj_buildup(&ch);
+  assert(!has_any_transformation_flag(&ch));
+  GET_MANA(&ch) = 1000000;
+  do_snamek(&ch, "first", 0, 0);
+  GET_POS(&ch) = POS_DEAD;
+  finish_ssj_buildup(&ch);
+  assert(!ch.char_specials.pending_ssj_transform);
+  assert(!has_any_transformation_flag(&ch));
+
+  GET_POS(&ch) = POS_STANDING;
+  do_snamek(&ch, "first", 0, 0);
+  ch.desc = NULL;
+  finish_ssj_buildup(&ch);
+  assert(!ch.char_specials.pending_ssj_transform);
+  assert(!has_any_transformation_flag(&ch));
+  ch.desc = &desc;
+  do_snamek(&ch, "first", 0, 0);
+  GET_CLASS(&ch) = CLASS_Human;
+  finish_ssj_buildup(&ch);
+  assert(!ch.char_specials.pending_ssj_transform);
+  assert(!has_any_transformation_flag(&ch));
+}
+
+#ifdef CIRCLE_UNIX
+static void test_other_form_persistence(void)
+{
+  char directory[] = "/tmp/sfp-form-mastery-XXXXXX";
+  char original[MAX_STRING_LENGTH];
+  struct char_data ch, loaded;
+  struct player_special_data specials, loaded_specials;
+  struct descriptor_data desc = {0};
+  FILE *file;
+
+  assert(getcwd(original, sizeof(original)) && mkdtemp(directory));
+  assert(chdir(directory) == 0);
+  assert(mkdir("plrobjs", 0700) == 0 && mkdir("plrobjs/P-T", 0700) == 0);
+  init_char(&ch, &specials, CLASS_demon);
+  ch.desc = &desc;
+  GET_IDNUM(&ch) = 123;
+  specials.form_mastery_state = 1;
+  specials.form_mastery_dirty = 1;
+  specials.form_active_class = CLASS_demon;
+  specials.form_active_family = 3;
+  specials.form_mastery_ms[0] = 1200001;
+  specials.form_mastery_ms[10] = 1234567;
+  specials.form_mastery_ms[30] = 7654321;
+  save_form_mastery(&ch);
+  assert(!specials.form_mastery_dirty);
+
+  init_char(&loaded, &loaded_specials, CLASS_demon);
+  loaded.desc = &desc;
+  GET_IDNUM(&loaded) = 123;
+  SET_BIT(PLR_FLAGS(&loaded), PLR_trans1);
+  update_ssj_time(&loaded, 1000);
+  assert(loaded_specials.form_mastery_state == 1);
+  assert(loaded_specials.form_active_family == 3);
+  assert(loaded_specials.form_mastery_ms[0] == 1200001);
+  assert(loaded_specials.form_mastery_ms[10] == 1234567);
+  assert(loaded_specials.form_mastery_ms[30] == 7654321);
+  update_ssj_time(&loaded, 1500);
+  save_form_mastery(&loaded);
+  assert(!loaded_specials.form_mastery_dirty);
+  init_char(&loaded, &loaded_specials, CLASS_demon);
+  loaded.desc = &desc;
+  GET_IDNUM(&loaded) = 123;
+  SET_BIT(PLR_FLAGS(&loaded), PLR_trans1);
+  update_ssj_time(&loaded, 2000);
+  assert(loaded_specials.form_mastery_ms[10] == 1235067);
+
+  file = fopen("plrobjs/P-T/tester.mastery.123", "w");
+  assert(file && fputs("invalid\n", file) >= 0 && fclose(file) == 0);
+  init_char(&loaded, &loaded_specials, CLASS_demon);
+  loaded.desc = &desc;
+  GET_IDNUM(&loaded) = 123;
+  SET_BIT(PLR_FLAGS(&loaded), PLR_trans1);
+  update_ssj_time(&loaded, 1000);
+  assert(loaded_specials.form_mastery_state == -1);
+  loaded_specials.form_mastery_dirty = 1;
+  save_form_mastery(&loaded);
+  file = fopen("plrobjs/P-T/tester.mastery.123", "r");
+  assert(file && fgetc(file) == 'i' && fclose(file) == 0);
+  delete_form_mastery("Tester", 123);
+  assert(rmdir("plrobjs/P-T") == 0 && rmdir("plrobjs") == 0);
+  assert(chdir(original) == 0 && rmdir(directory) == 0);
+}
+#endif
+
 static void test_ssj1_buildup_messages(void)
 {
   struct char_data ch, viewers[5];
@@ -1221,6 +1441,10 @@ int main(void)
   test_higher_ssj_mastery();
   test_ssj4_and_blue();
   test_ssj4_and_blue_time();
+  test_other_form_mastery();
+#ifdef CIRCLE_UNIX
+  test_other_form_persistence();
+#endif
   test_ssj1_buildup_messages();
   fclose(logfile);
   return 0;

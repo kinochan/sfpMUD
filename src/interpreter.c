@@ -2278,6 +2278,7 @@ GET_NAME(d->character));
       save_char(d->character, NOWHERE);
       Crash_delete_file(GET_NAME(d->character));
 	delete_aliases(GET_NAME(d->character));
+      delete_form_mastery(GET_NAME(d->character), GET_IDNUM(d->character));
       sprintf(buf, "Character '%s' deleted!\r\n"
 	      "Goodbye.\r\n", GET_NAME(d->character));
       SEND_TO_Q(buf, d);

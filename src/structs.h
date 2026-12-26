@@ -974,6 +974,10 @@ struct char_special_data {
    int pending_ssj_transform;
    int pending_ssj_transform_pulses;
    int pending_ssj_message_pulses;
+   int pending_form_family;
+   int pending_form_stage;
+   int pending_form_class;
+   int completing_form;
 
    int	carry_weight;		/* Carried weight			*/
    byte carry_items;		/* Number of items carried		*/
@@ -1050,6 +1054,14 @@ struct player_special_data {
    int needs_activity;
    long long ssj_last_update_ms;
    int ssj_tracked_level;
+   long long form_mastery_ms[35];
+   long long form_last_update_ms;
+   int form_tracked_index;
+   int form_tracked_mystic;
+   int form_active_family;
+   int form_active_class;
+   int form_mastery_state;
+   int form_mastery_dirty;
    long last_tell;		/* idnum of last tell from		*/
    void *last_olc_targ;		/* olc control				*/
    int last_olc_mode;		/* olc control				*/

@@ -47,6 +47,7 @@
 #define SUF_OBJS	"objs"
 #define SUF_TEXT	"text"
 #define SUF_ALIAS	"alias"
+#define SUF_MASTERY	"mastery"
 
 #if defined(CIRCLE_AMIGA)
 #define EXE_FILE "/bin/circle" /* maybe use argv[0] but it's not reliable */

@@ -103,6 +103,7 @@ void	update_pos(struct char_data *victim);
 #define CRASH_FILE	0
 #define ETEXT_FILE	1
 #define ALIAS_FILE	2
+#define MASTERY_FILE	3
 
 /* breadth-first searching */
 #define BFS_ERROR		-1

@@ -77,6 +77,8 @@ void perform_ssj_transform_tick(void);
 void perform_ssj_transform_messages(void);
 void update_ssj_time(struct char_data *ch, long long now_ms);
 void sync_ssj_time(struct char_data *ch);
+void save_form_mastery(struct char_data *ch);
+void delete_form_mastery(const char *name, long id);
 void perform_ssj_time_update(void);
 void cancel_ssj_transform(struct char_data *ch);
 void transform_boost(struct char_data *ch, int level, int max_hit, int max_mana, int damroll, int hitroll, int max_powerlevel);

@@ -51971,4 +51971,14 @@ that attack. The energy is released even if the attack misses. You
 cannot move while holding a charge. CHARGE INVERT returns stored KI
 instead, up to your maximum.
 #0
+formmastery
+Boost, Namek, Janemba, Icer, Bio-Android, Majin and Mystic transformations
+initially require three combat ticks of buildup. Time spent in each form
+accumulates separately while connected, including across sessions. After
+more than 20 minutes in a form, its buildup takes one combat tick.
+
+Moving or dying interrupts a buildup. Requirements must still be met when
+it finishes. Android upgrades are permanent and do not use this system.
+Boost and Janemba mastery are separate for demons.
+#0
 $~

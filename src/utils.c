@@ -511,6 +511,10 @@ int get_filename(const char *orig_name, char *filename, int mode)
     prefix = LIB_PLROBJS;
     suffix = SUF_ALIAS;
     break;
+  case MASTERY_FILE:
+    prefix = LIB_PLROBJS;
+    suffix = SUF_MASTERY;
+    break;
   default:
     return 0;
   }

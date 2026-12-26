@@ -2130,6 +2130,7 @@ void save_char(struct char_data * ch, sh_int load_room)
 */
 
   sync_ssj_time(ch);
+  save_form_mastery(ch);
   char_to_store(ch, &st);
 
   strncpy(st.host, ch->desc->host, HOST_LENGTH);
