@@ -107,15 +107,16 @@ char *format_number_with_commas(long long value, char output[COMMA_NUMBER_SIZE])
 
 int info_box_line(char *output, size_t size, size_t *used, const char *format, ...)
 {
-  static const char border[] =
-      "&12o----------------------------------------------------------------------o&00\r\n";
+  static const char dashes[] =
+      "------------------------------------------------------------";
   char content[512];
   size_t i, visible = 0;
   int length;
   va_list args;
 
   if (!format) {
-    length = snprintf(output + *used, size - *used, "%s", border);
+    length = snprintf(output + *used, size - *used, "&15o&12%s&15o&00\r\n",
+                      dashes);
   } else {
     va_start(args, format);
     length = vsnprintf(content, sizeof(content), format, args);
@@ -129,10 +130,10 @@ int info_box_line(char *output, size_t size, size_t *used, const char *format, .
       else
         ++visible;
     }
-    if (visible > 68)
+    if (visible > 58)
       return FALSE;
     length = snprintf(output + *used, size - *used, "&12|&00 %s%*s &12|&00\r\n",
-                      content, (int)(68 - visible), "");
+                      content, (int)(58 - visible), "");
   }
   if (length < 0 || (size_t)length >= size - *used)
     return FALSE;

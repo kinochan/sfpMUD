@@ -920,19 +920,19 @@ ACMD(do_score)
                    format_number_with_commas(calculate_power_level(ch, TRUE), number1));
   ok &= info_box_line(buf, sizeof(buf), &used, NULL);
   ok &= info_box_line(buf, sizeof(buf), &used, "&14ATTRIBUTES&00");
-  ok &= info_box_line(buf, sizeof(buf), &used, "&12%-21s &15%-15s &12%-14s &15%s&00",
+  ok &= info_box_line(buf, sizeof(buf), &used, "&12%-21s &15%-6s &12%-14s &15%s&00",
                    "Strength:", format_number_with_commas(GET_STR(ch), number1), "Dexterity:", format_number_with_commas(GET_DEX(ch), number2));
-  ok &= info_box_line(buf, sizeof(buf), &used, "&12%-21s &15%-15s &12%-14s &15%s&00",
+  ok &= info_box_line(buf, sizeof(buf), &used, "&12%-21s &15%-6s &12%-14s &15%s&00",
                    "Upper Body Strength:", format_number_with_commas(GET_UBS(ch), number1), "Constitution:", format_number_with_commas(GET_CON(ch), number2));
-  ok &= info_box_line(buf, sizeof(buf), &used, "&12%-21s &15%-15s &12%-14s &15%s&00",
+  ok &= info_box_line(buf, sizeof(buf), &used, "&12%-21s &15%-6s &12%-14s &15%s&00",
                    "Lower Body Strength:", format_number_with_commas(GET_LBS(ch), number1), "Hitroll:", format_number_with_commas(GET_HITROLL(ch), number2));
-  ok &= info_box_line(buf, sizeof(buf), &used, "&12%-21s &15%-15s &12%-14s &15%s&00",
+  ok &= info_box_line(buf, sizeof(buf), &used, "&12%-21s &15%-6s &12%-14s &15%s&00",
                    "Wisdom:", format_number_with_commas(GET_WIS(ch), number1), "Damroll:", format_number_with_commas(GET_DAMROLL(ch), number2));
-  ok &= info_box_line(buf, sizeof(buf), &used, "&12%-21s &15%-15s &12%-14s &15%s&00",
+  ok &= info_box_line(buf, sizeof(buf), &used, "&12%-21s &15%-6s &12%-14s &15%s&00",
                    "Intelligence:", format_number_with_commas(GET_INT(ch), number1), "Rage:", format_number_with_commas(GET_RAGE(ch), number2));
-  ok &= info_box_line(buf, sizeof(buf), &used, "&12%-21s &15%-15s &12%-14s &15%s&00",
+  ok &= info_box_line(buf, sizeof(buf), &used, "&12%-21s &15%-6s &12%-14s &15%s&00",
                    "Age:", format_number_with_commas(GET_AGE(ch), number1), "Height:", format_number_with_commas(GET_HEIGHT(ch), number2));
-  ok &= info_box_line(buf, sizeof(buf), &used, "&12%-21s &15%-15s &12%-14s &15%s&00",
+  ok &= info_box_line(buf, sizeof(buf), &used, "&12%-21s &15%-6s &12%-14s &15%s&00",
                    "Charisma:", format_number_with_commas(GET_CHA(ch), number1), "Armor Class:", format_number_with_commas(GET_AC(ch), number2));
   ok &= info_box_line(buf, sizeof(buf), &used, "&12Str+: &15%s&00", format_number_with_commas(GET_ADD(ch), number1));
   ok &= info_box_line(buf, sizeof(buf), &used, NULL);

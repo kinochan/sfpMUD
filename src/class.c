@@ -108,13 +108,13 @@ const char *pc_class_types[] = {
 /* The menu for choosing a class in interpreter.c: */
 const char *class_menu =
 "\r\n"
-"\x1B[1;37mo\x1B[1;31m-----------------------------------------------------\x1B[1;37mo\x1B[0;0m\r\n"
-"\x1B[1;31m|  \x1B[1;34m(\x1B[1;33m1\x1B[1;34m)\x1B[0;0m Human       \x1B[1;34m(\x1B[1;33m6\x1B[1;34m)\x1B[0;0m Android       \x1B[1;34m(\x1B[1;33mA\x1B[1;34m)\x1B[0;0m Alien        \x1B[1;31m|\r\n"
-"\x1B[1;31m|  \x1B[1;34m(\x1B[1;33m2\x1B[1;34m)\x1B[0;0m Namek       \x1B[1;34m(\x1B[1;33m7\x1B[1;34m)\x1B[0;0m Makyo-Jin     \x1B[1;34m(\x1B[1;33mB\x1B[1;34m)\x1B[0;0m Demon                     \x1B[1;31m|\r\n"
-"\x1B[1;31m|  \x1B[1;34m(\x1B[1;33m3\x1B[1;34m)\x1B[0;0m Saiyan      \x1B[1;34m(\x1B[1;33m8\x1B[1;34m)\x1B[0;0m Half-Breed    \x1B[1;34m(\x1B[1;33mC\x1B[1;34m)\x1B[0;0m Changeling   \x1B[1;31m|\r\n"
-"\x1B[1;31m|  \x1B[1;34m(\x1B[1;33m4\x1B[1;34m)\x1B[0;0m Icer        \x1B[1;34m(\x1B[1;33m9\x1B[1;34m)\x1B[0;0m Bio-Android   \x1B[1;34m(\x1B[1;33mD\x1B[1;34m)\x1B[0;0m Tuguil       \x1B[1;31m|\r\n"  
-"\x1B[1;31m|  \x1B[1;34m(\x1B[1;33m5\x1B[1;34m)\x1B[0;0m Majin       \x1B[1;34m(\x1B[1;33m0\x1B[1;34m)\x1B[0;0m Konatsu       \x1B[1;34m(\x1B[1;33mE\x1B[1;34m)\x1B[0;0m Truffle      \x1B[1;31m|\r\n"
-"\x1B[1;37mo\x1B[1;31m-----------------------------------------------------\x1B[1;37mo\x1B[0;0m\r\n";
+"\x1B[1;37mo\x1B[1;34m------------------------------------------------------------\x1B[1;37mo\x1B[0;0m\r\n"
+"\x1B[1;34m|  \x1B[1;34m(\x1B[1;33m1\x1B[1;34m)\x1B[0;0m Human       \x1B[1;34m(\x1B[1;33m6\x1B[1;34m)\x1B[0;0m Android       \x1B[1;34m(\x1B[1;33mA\x1B[1;34m)\x1B[0;0m Alien               \x1B[1;34m|\r\n"
+"\x1B[1;34m|  \x1B[1;34m(\x1B[1;33m2\x1B[1;34m)\x1B[0;0m Namek       \x1B[1;34m(\x1B[1;33m7\x1B[1;34m)\x1B[0;0m Makyo-Jin     \x1B[1;34m(\x1B[1;33mB\x1B[1;34m)\x1B[0;0m Demon               \x1B[1;34m|\r\n"
+"\x1B[1;34m|  \x1B[1;34m(\x1B[1;33m3\x1B[1;34m)\x1B[0;0m Saiyan      \x1B[1;34m(\x1B[1;33m8\x1B[1;34m)\x1B[0;0m Half-Breed    \x1B[1;34m(\x1B[1;33mC\x1B[1;34m)\x1B[0;0m Changeling          \x1B[1;34m|\r\n"
+"\x1B[1;34m|  \x1B[1;34m(\x1B[1;33m4\x1B[1;34m)\x1B[0;0m Icer        \x1B[1;34m(\x1B[1;33m9\x1B[1;34m)\x1B[0;0m Bio-Android   \x1B[1;34m(\x1B[1;33mD\x1B[1;34m)\x1B[0;0m Tuguil              \x1B[1;34m|\r\n"
+"\x1B[1;34m|  \x1B[1;34m(\x1B[1;33m5\x1B[1;34m)\x1B[0;0m Majin       \x1B[1;34m(\x1B[1;33m0\x1B[1;34m)\x1B[0;0m Konatsu       \x1B[1;34m(\x1B[1;33mE\x1B[1;34m)\x1B[0;0m Truffle             \x1B[1;34m|\r\n"
+"\x1B[1;37mo\x1B[1;34m------------------------------------------------------------\x1B[1;37mo\x1B[0;0m\r\n";
 //"\x1B[1;31mSaiyans and Half-Breeds are currently closed, you have to apply for the race.\x1B[0;0m\r\n";
 
 

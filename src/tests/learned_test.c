@@ -1,4 +1,4 @@
-/* macOS, from src/: clang -Wno-deprecated-declarations -Wno-format -fsanitize=address,undefined -ffunction-sections -fdata-sections -I. tests/learned_test.c act.other.c spell_parser.c spec_procs.c -Wl,-dead_strip -o /tmp/learned_test && /tmp/learned_test */
+/* macOS, from src/: clang -Wno-deprecated-declarations -Wno-format -fsanitize=address,undefined -ffunction-sections -fdata-sections -I. tests/learned_test.c act.other.c spell_parser.c spec_procs.c utils.c -Wl,-dead_strip -o /tmp/learned_test && /tmp/learned_test */
 #include "conf.h"
 #include "sysdep.h"
 #include "structs.h"
@@ -14,8 +14,8 @@ ACMD(do_learn);
 
 static char output[32768];
 static size_t output_length;
+FILE *logfile;
 
-void basic_mud_log(const char *format, ...) { (void)format; }
 char *one_argument(char *argument, char *first_arg)
 {
   strcpy(first_arg, argument);
@@ -64,16 +64,40 @@ int main(void)
   struct char_data ch = {0};
   struct player_special_data specials = {0};
   char *first, *second;
-  int i, hell = find_skill("hellsflash", 0);
+  int i, borders, hell = find_skill("hellsflash", 0);
   int duplicate = find_skill("hellsflash", hell);
 
+  logfile = tmpfile();
+  assert(logfile);
   ch.player.name = "Tester";
   ch.player_specials = &specials;
   ch.player.chclass = CLASS_saiyan;
   sort_spells();
 
-  do_learn(&ch, "", 0, 0);
-  assert(strstr(output, "punch") == NULL);
+  for (i = 0; i < NUM_CLASSES; i++) {
+    ch.player.chclass = i;
+    reset_output();
+    do_learn(&ch, "", 0, 0);
+    assert(strstr(output, "&15o&12------------------------------------------------------------&15o&00\r\n"));
+    strip_colors(output);
+    if (i == CLASS_saiyan) {
+      assert(strstr(output, "punch") == NULL);
+      assert(strstr(output, "instant transmission"));
+    }
+    borders = 0;
+    for (first = output; *first && borders < 3; first = second + 2) {
+      second = strstr(first, "\r\n");
+      assert(second && second - first == 62);
+      if (*first == 'o') {
+        assert(second[-1] == 'o');
+        borders++;
+      } else {
+        assert(*first == '|' && second[-1] == '|');
+      }
+    }
+    assert(borders == 3);
+  }
+  ch.player.chclass = CLASS_saiyan;
   reset_output();
   do_learn(&ch, "punch", 0, 0);
   assert(strstr(output, "does not need to be learned") != NULL);
@@ -113,5 +137,6 @@ int main(void)
     GET_SKILL(&ch, i) = 100;
   do_learned(&ch, "", 0, 0);
   assert(strstr(output, "zanzokenelbow") != NULL);
+  fclose(logfile);
   return 0;
 }

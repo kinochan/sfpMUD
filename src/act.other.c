@@ -1436,6 +1436,7 @@ ACMD(do_learn) {
 	char buf[1024];
 	int r = 1 << GET_CLASS(ch);
 	int i = 0;
+	size_t used = 0;
 	
 	argument = one_argument(argument, buf);
 
@@ -1475,43 +1476,45 @@ ACMD(do_learn) {
 		return;
 	}
 
-	send_to_char("&15o&12---------------------------------------------------------&15o&00\r\n", ch);
-	send_to_char("&15&12|&11Technique:          &14Cost:                                &12|&00\r\n", ch);
-        send_to_char("&15o&12---------------------------------------------------------&15o&00\r\n", ch);
+	if (!info_box_line(buf, sizeof(buf), &used, NULL) ||
+	    !info_box_line(buf, sizeof(buf), &used, "&11Technique:          &14Cost:&00") ||
+	    !info_box_line(buf, sizeof(buf), &used, NULL))
+		goto display_error;
+	send_to_char(buf, ch);
 	while (spells[i].name[0] != '\n') {
-		if ((spells[i].races & r) && (GET_SKILL(ch, i) == 0) &&  spells[i].type == SPELL_OFFENSIVE) {
-			sprintf(buf, "&12|%s%-20s&02%3d&12%35s&09\r\n", spells[i].type ? "&09" : "&09", 
-						spells[i].name, spells[i].cost, "|");
-			send_to_char(buf, ch);
+		const char *color = NULL;
+		if ((spells[i].races & r) && GET_SKILL(ch, i) == 0) {
+			switch (spells[i].type) {
+			case SPELL_OFFENSIVE: color = "&09"; break;
+			case SPELL_DEFENSIVE: color = "&12"; break;
+			case SPELL_ENHANCE: color = "&10"; break;
+			case SPELL_OTHER: color = "&15"; break;
+			case SPELL_HEALSPELL: color = "&13"; break;
+			}
 		}
-		else if ((spells[i].races & r) && (GET_SKILL(ch, i) == 0) &&  spells[i].type == SPELL_DEFENSIVE) {
-			sprintf(buf, "&12|%s%-20s&02%3d&12%35s&09\r\n", spells[i].type ? "&12" : "&12", 
-						spells[i].name, spells[i].cost, "|");
-			send_to_char(buf, ch);
-		}
-		else if ((spells[i].races & r) && (GET_SKILL(ch, i) == 0) &&  spells[i].type == SPELL_ENHANCE) {
-			sprintf(buf, "&12|%s%-20s&02%3d&12%35s&09\r\n", spells[i].type ? "&10" : "&10", 
-						spells[i].name, spells[i].cost, "|");
-			send_to_char(buf, ch);
-		}
-		else if ((spells[i].races & r) && (GET_SKILL(ch, i) == 0) &&  spells[i].type == SPELL_OTHER) {
-			sprintf(buf, "&12|%s%-20s&02%3d&12%35s&09\r\n", spells[i].type ? "&15" : "&15", 
-						spells[i].name, spells[i].cost, "|");
-			send_to_char(buf, ch);
-		}
-		else if ((spells[i].races & r) && (GET_SKILL(ch, i) == 0) &&  spells[i].type == SPELL_HEALSPELL) {
-			sprintf(buf, "&12|%s%-20s&02%3d&12%35s&09\r\n", spells[i].type ? "&13" : "&13", 
-						spells[i].name, spells[i].cost, "|");
+		if (color) {
+			used = 0;
+			if (!info_box_line(buf, sizeof(buf), &used, "%s%-20s&02%3d&00",
+			                   color, spells[i].name, spells[i].cost))
+				goto display_error;
 			send_to_char(buf, ch);
 		}
 		++i;
 	}
 
-	send_to_char("&15o&12---------------------------------------------------------&15o&00\r\n", ch);
+	used = 0;
+	if (!info_box_line(buf, sizeof(buf), &used, NULL))
+		goto display_error;
+	send_to_char(buf, ch);
 	sprintf(buf, "&15You have &09%d &15learning points.&00\r\n"
 			"&15Type &09skills &15to see your learned skills; "
 			"type &09help skills &15for usage.&00\r\n", GET_PRACTICES(ch));
 	send_to_char(buf, ch);
+	return;
+
+display_error:
+	log("SYSERR: Unable to format learn list for %s.", GET_NAME(ch));
+	send_to_char("Unable to display the technique list.\r\n", ch);
 }
 
 ACMD(do_learned) {

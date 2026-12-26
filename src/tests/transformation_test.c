@@ -19,7 +19,7 @@ struct descriptor_data *descriptor_list;
 static struct room_data test_rooms[3];
 struct room_data *world = test_rooms;
 FILE *logfile;
-const char *class_abbrevs[] = {[CLASS_saiyan] = "Saiyan", [CLASS_HALF_BREED] = "&14Half&09-&14Breed&00"};
+const char *class_abbrevs[] = {[CLASS_Human] = "Human", [CLASS_saiyan] = "Saiyan", [CLASS_HALF_BREED] = "&14Half&09-&14Breed&00"};
 const char *god[] = {"None"};
 static char last_message[MAX_STRING_LENGTH];
 static char last_observer_message[MAX_STRING_LENGTH];
@@ -70,11 +70,12 @@ ACMD(do_majinmorph);
 ACMD(do_score);
 ACMD(do_status);
 
-static void check_box(char *output)
+static void check_box_width(char *output, size_t width)
 {
   const char *src = last_message;
   char *dst = output, *line, *end;
 
+  assert(strstr(src, "&15o&12------------------------------------------------------------&15o&00\r\n"));
   while (*src) {
     if (src[0] == '&' && isdigit((unsigned char)src[1]) &&
         isdigit((unsigned char)src[2]))
@@ -85,11 +86,16 @@ static void check_box(char *output)
   *dst = '\0';
   for (line = output; *line; line = end + 2) {
     end = strstr(line, "\r\n");
-    assert(end && end - line == 72);
+    assert(end && (size_t)(end - line) == width);
     assert((line[0] == '|' && end[-1] == '|') ||
            (line[0] == 'o' && end[-1] == 'o'));
   }
   assert(output[0] == 'o');
+}
+
+static void check_box(char *output)
+{
+  check_box_width(output, 62);
 }
 
 static void compact_spaces(char *text)
@@ -469,6 +475,37 @@ static void test_status_and_ssj_views(void)
   check_box(output);
   compact_spaces(output);
   assert(strstr(output, "Current Form: Super Saiya-jin 2"));
+}
+
+static void test_compact_score_extremes(void)
+{
+  struct char_data ch;
+  struct player_special_data specials;
+  char output[MAX_STRING_LENGTH];
+
+  init_char(&ch, &specials, CLASS_HALF_BREED);
+  GET_LEVEL(&ch) = 4;
+  GET_HIT(&ch) = INT_MIN;
+  GET_MAX_HIT(&ch) = INT_MAX;
+  GET_HITROLL(&ch) = INT_MIN;
+  GET_DAMROLL(&ch) = INT_MIN;
+  GET_AC(&ch) = INT_MIN;
+  GET_EXP(&ch) = LLONG_MAX;
+  do_score(&ch, "", 0, 0);
+  check_box(output);
+  compact_spaces(output);
+  assert(strstr(output, "Health: -2,147,483,648 / 2,147,483,647"));
+  assert(strstr(output, "Hitroll: -2,147,483,648"));
+  assert(strstr(output, "Damroll: -2,147,483,648"));
+  assert(strstr(output, "Armor Class: -2,147,483,648"));
+  assert(strstr(output, "Experience: 9,223,372,036,854,775,807"));
+
+  init_char(&ch, &specials, CLASS_Human);
+  SET_BIT(PLR_FLAGS(&ch), PLR_trans3);
+  do_score(&ch, "", 0, 0);
+  check_box(output);
+  compact_spaces(output);
+  assert(strstr(output, "Transformation: Unlocked Power Boost Ultimate level"));
 }
 
 static void test_other_form_views(void)
@@ -1538,6 +1575,7 @@ int main(void)
   test_ssj3_drain();
   test_power_and_revert();
   test_status_and_ssj_views();
+  test_compact_score_extremes();
   test_other_form_views();
   test_status_mastery();
   test_form_thresholds();

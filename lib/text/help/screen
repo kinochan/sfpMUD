@@ -1,26 +1,31 @@
-o-------------o----------o-------------------------o------------------------o
-| &09Races:&00      | &09Training:&00| &09Movement:&00               | &09Other:&00                 |
-| Saiyan      | Pushup   | North South East West   | House Scouter Rage     |
-| Half-Breed  | Situp    | Up Down Exits Look      | Supersaiyan  Transform |
-| Majin       | Spar     | Enter Leave Lock        | Senzu Saibamen Plant   |
-| Human       | Jogging  | Open Close              | Swallow Areas          |
-| Icer        o----------o--o----------------------o------o-----------------o
-| Namek       | &09Skills:&00     |&12  ____  	____   ___  ___	  &00| &09Staff:&00	    |			    
-| Tuguil      | (skillname) |&12 |  _ \   |    \  \  \/  /   &00| Kastion, Nakusku|
-| Android     | Focus       |&12 | | | |  |  O /   \    /    &00| Memnoch, Sheer  |
-| Konatsu     | Kill        |&12 | |_| |  |  O \   /    \    &00| Oblivion, ReBeL |
-| Changeling  | Wield       |&12 |____/   |____/  /__/ \__\  &00| Mask, 
-| Alien       | Flee        |				     &00|  
-| Arlian      o-------------o-----------------------------o-----------------o
-| Truffle     | &09Comunication:&00       					    |
-| Demon       | Say Gsay Shout Holler Tell Ask Whisper Mail Receive Check   |
-| Kaio        | Telepathy Grats Ooc Notell Noshout Notelepathy Nooc         |
-o-------------o-------------------------------------------------------------o
-| &09Objects:&00                           | &09Information:&00                         |
-| Get Drop Junk Donate Put Give Wear | Score Help Info Who News Time Weather|
-| Grab Inventory Equipment Remove    | Where  Skill PowerLevel Wizlist      |
-| Examine Eat Drink Taste Sip Pour   | Credits Toggle Flags Wizhelp         |
-o---------------------------------------------------------------------------o
-
-
-   
+&15o&12------------------------------------------------------------&15o&00
+&12|&00 &09Races:&00                                                     &12|&00
+&12|&00 Saiyan, Half-Breed, Majin, Human, Icer, Namek, Tuguil,     &12|&00
+&12|&00 Android, Konatsu, Changeling, Alien, Arlian, Truffle,      &12|&00
+&12|&00 Demon, Kaio                                                &12|&00
+&15o&12------------------------------------------------------------&15o&00
+&12|&00 &09Training:&00 Pushup, Situp, Spar, Jogging                     &12|&00
+&12|&00 &09Movement:&00 North, South, East, West, Up, Down, Exits,       &12|&00
+&12|&00 Look, Enter, Leave, Lock, Open, Close                      &12|&00
+&12|&00 &09Other:&00 House, Scouter, Rage, Supersaiyan, Transform,       &12|&00
+&12|&00 Senzu, Saibamen, Plant, Swallow, Areas                     &12|&00
+&12|&00 &09Skills:&00 (skillname), Focus, Kill, Wield, Flee              &12|&00
+&15o&12------------------------------------------------------------&15o&00
+&12|&00 &09Communication:&00 Say, Gsay, Shout, Holler, Tell, Ask,        &12|&00
+&12|&00 Whisper, Mail, Receive, Check, Telepathy, Grats, Ooc,      &12|&00
+&12|&00 Notell, Noshout, Notelepathy, Nooc                         &12|&00
+&12|&00 &09Objects:&00 Get, Drop, Junk, Donate, Put, Give, Wear,         &12|&00
+&12|&00 Grab, Inventory, Equipment, Remove, Examine, Eat,          &12|&00
+&12|&00 Drink, Taste, Sip, Pour                                    &12|&00
+&12|&00 &09Information:&00 Score, Help, Info, Who, News, Time,           &12|&00
+&12|&00 Weather, Where, Skill, PowerLevel, Wizlist, Credits,       &12|&00
+&12|&00 Toggle, Flags, Wizhelp                                     &12|&00
+&15o&12------------------------------------------------------------&15o&00
+&12|&00 &09Staff:&00 Kastion, Nakusku, Memnoch, Sheer, Oblivion,         &12|&00
+&12|&00 ReBeL, Mask                                                &12|&00
+&12|&00 &12  ____    ____   ___  ___ &00                                 &12|&00
+&12|&00 &12 |  _ \  |    \  \  \/  / &00                                 &12|&00
+&12|&00 &12 | | | | |  O /   \    /  &00                                 &12|&00
+&12|&00 &12 | |_| | |  O \   /    \  &00                                 &12|&00
+&12|&00 &12 |____/  |____/  /__/ \__\ &00                                &12|&00
+&15o&12------------------------------------------------------------&15o&00
