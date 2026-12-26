@@ -19958,8 +19958,10 @@ Stamina drains every 10 seconds, based on its maximum:
 SSJ3 upkeep does not drain Ki. Stamina exhaustion returns you to SSJ2.
 Reversion preserves health, even above the new maximum.
 
-SSJ1-4 time accumulates separately across connected sessions. More than
-20 minutes in a form reduces its transformation buildup to one tick.
+SSJ1-4 and God initially take three combat ticks to transform. Time in
+each form accumulates separately across connected sessions. More than
+20, 40, 60, 60, and 80 minutes respectively reduces that form's
+transformation buildup to one tick.
 Use STATUS to see your progress for each form.
 SSJ4 branches from SSJ3 and must revert to SSJ3 before changing forms.
 Use SSJ REVERT to revert; other forms revert to base.
@@ -51976,7 +51978,9 @@ formmastery
 Boost, Namek, Janemba, Icer, Bio-Android, Majin and Mystic transformations
 initially require three combat ticks of buildup. Time spent in each form
 accumulates separately while connected, including across sessions. After
-more than 20 minutes in a form, its buildup takes one combat tick.
+more than 20, 40, 60, 80, or 100 minutes in stages 1 through 5
+respectively, that form's buildup takes one combat tick. Mystic requires
+more than 20 minutes.
 
 Moving or dying interrupts a buildup. Requirements must still be met when
 it finishes. Android upgrades are permanent and do not use this system.

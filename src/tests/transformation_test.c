@@ -607,19 +607,22 @@ static void test_status_mastery(void)
   init_char(&ch, &specials, CLASS_saiyan);
   specials.saved.ssj1_seconds = 599;
   specials.saved.ssj1_milliseconds = 999;
-  specials.saved.ssj2_seconds = 1200;
-  specials.saved.ssj3_seconds = 1200;
+  specials.saved.ssj2_seconds = 2400;
+  specials.saved.ssj3_seconds = 3600;
   specials.saved.ssj3_milliseconds = 1;
-  specials.saved.ssj4_time_ms = 1200001;
+  specials.saved.ssj4_time_ms = 3600001;
   specials.saved.ssj_blue_time_ms = 86399000;
+  specials.form_mastery_state = 1;
+  specials.form_mastery_ms[31] = 4800000;
   do_status(&ch, "", 0, 0);
   check_box(output);
   compact_spaces(output);
   assert(strstr(output, "TRANSFORMATION MASTERY"));
   assert(strstr(output, "SSJ 1 09:59 / >20:00"));
-  assert(strstr(output, "SSJ 2 20:00 / >20:00"));
+  assert(strstr(output, "SSJ 2 40:00 / >40:00"));
   assert(strstr(output, "SSJ 3 Mastered"));
   assert(strstr(output, "SSJ 4 Mastered"));
+  assert(strstr(output, "SSJ God 80:00 / >80:00"));
   assert(strstr(output, "Blue shortcut time 23:59:59 / 24:00:00"));
   assert(strstr(output, "46,500,000 base power"));
   assert(!strstr(output, "Mystic"));
@@ -628,6 +631,17 @@ static void test_status_mastery(void)
   check_box(output);
   compact_spaces(output);
   assert(strstr(output, "Blue shortcut time 24 hours reached"));
+  specials.form_mastery_ms[31]++;
+  do_status(&ch, "", 0, 0);
+  check_box(output);
+  compact_spaces(output);
+  assert(strstr(output, "SSJ God Mastered"));
+  specials.form_mastery_state = -1;
+  do_status(&ch, "", 0, 0);
+  check_box(output);
+  compact_spaces(output);
+  assert(strstr(output, "SSJ God Unavailable"));
+  assert(strstr(output, "SSJ 3 Mastered"));
 
   init_char(&ch, &specials, CLASS_HALF_BREED);
   specials.form_mastery_state = 1;
@@ -635,7 +649,7 @@ static void test_status_mastery(void)
   do_status(&ch, "", 0, 0);
   check_box(output);
   compact_spaces(output);
-  assert(strstr(output, "SSJ 3 00:00 / >20:00"));
+  assert(strstr(output, "SSJ 3 00:00 / >60:00"));
   assert(strstr(output, "Mystic Mastered"));
   assert(!strstr(output, "SSJ 4"));
   assert(!strstr(output, "Blue shortcut"));
@@ -648,15 +662,25 @@ static void test_status_mastery(void)
   check_box(output);
   compact_spaces(output);
   assert(strstr(output, "Boost Powerup 01:00 / >20:00"));
+  assert(strstr(output, "Boost Super 00:00 / >40:00"));
+  assert(strstr(output, "Boost Final 00:00 / >80:00"));
   assert(strstr(output, "Janemba First Mastered"));
   assert(strstr(output, "Mystic 00:00 / >20:00"));
   assert(!strstr(output, "Namek First"));
+
+  init_char(&ch, &specials, CLASS_icer);
+  specials.form_mastery_state = 1;
+  do_status(&ch, "", 0, 0);
+  check_box(output);
+  compact_spaces(output);
+  assert(strstr(output, "Icer Gold 00:00 / >100:00"));
 
   for (i = 0; i < sizeof(forms) / sizeof(forms[0]); i++) {
     char expected[80];
     init_char(&ch, &specials, forms[i].class_id);
     specials.form_mastery_state = 1;
-    specials.form_mastery_ms[forms[i].index] = 1200001;
+    specials.form_mastery_ms[forms[i].index] =
+        (forms[i].index % 5 + 1) * 1200000LL + 1;
     do_status(&ch, "", 0, 0);
     check_box(output);
     compact_spaces(output);
@@ -755,7 +779,8 @@ static void test_form_thresholds(void)
       cases[i].command(&ch, cases[i].argument, 0, 0);
       if (above && ((cases[i].command == do_ssj &&
           (cases[i].flag == PLR_trans1 || cases[i].flag == PLR_trans2 ||
-           cases[i].flag == PLR_trans3 || cases[i].flag == PLR_trans4)) ||
+           cases[i].flag == PLR_trans3 || cases[i].flag == PLR_trans4 ||
+           cases[i].flag == PLR_ssjg)) ||
           (cases[i].command != do_ssj && cases[i].command != do_upgrade))) {
         int pulse;
         assert(ch.char_specials.pending_ssj_transform);
@@ -949,8 +974,8 @@ static void test_higher_ssj_mastery(void)
     GET_RAGE(&ch) = 100;
     SET_BIT(PLR_FLAGS(&ch), previous);
     specials.saved.ssj1_seconds = 1201;
-    specials.saved.ssj2_seconds = level == 3 ? 1201 : 1200;
-    specials.saved.ssj3_seconds = level == 2 ? 1201 : 1200;
+    specials.saved.ssj2_seconds = 2400;
+    specials.saved.ssj3_seconds = 3600;
     seconds = level == 2 ? &specials.saved.ssj2_seconds : &specials.saved.ssj3_seconds;
     milliseconds = level == 2 ? &specials.saved.ssj2_milliseconds : &specials.saved.ssj3_milliseconds;
 
@@ -969,7 +994,7 @@ static void test_higher_ssj_mastery(void)
     assert(PLR_FLAGGED(&ch, previous) && !PLR_FLAGGED(&ch, target));
     cancel_ssj_transform(&ch);
 
-    *seconds = 1200;
+    *seconds = level == 2 ? 2400 : 3600;
     *milliseconds = 1;
     do_ssj(&ch, command, 0, 0);
     assert(ch.char_specials.pending_ssj_transform_pulses == 1);
@@ -1046,7 +1071,7 @@ static void test_ssj4_and_blue(void)
   do_ssj(&ch, "fourth", 0, 0);
   assert(!ch.char_specials.pending_ssj_transform);
   GET_RAGE(&ch) = 80;
-  specials.saved.ssj4_time_ms = 1200000;
+  specials.saved.ssj4_time_ms = 3600000;
   do_ssj(&ch, "fourth", 0, 0);
   assert(ch.char_specials.pending_ssj_transform == 4);
   assert(ch.char_specials.pending_ssj_transform_pulses == 3);
@@ -1057,7 +1082,7 @@ static void test_ssj4_and_blue(void)
   cancel_ssj_transform(&ch);
   assert(PLR_FLAGGED(&ch, PLR_trans3) && !PLR_FLAGGED(&ch, PLR_trans4));
 
-  specials.saved.ssj4_time_ms = 1200001;
+  specials.saved.ssj4_time_ms = 3600001;
   do_ssj(&ch, "fourth", 0, 0);
   assert(ch.char_specials.pending_ssj_transform_pulses == 1);
   perform_ssj_transform_tick();
@@ -1076,12 +1101,13 @@ static void test_ssj4_and_blue(void)
   GET_MANA(&ch) = 8100;
   do_ssj(&ch, "revert", 0, 0);
   assert(PLR_FLAGGED(&ch, PLR_trans3) && !PLR_FLAGGED(&ch, PLR_trans4));
-  assert(specials.saved.ssj4_time_ms >= 1202501 && specials.ssj_tracked_level == 3);
+  assert(specials.saved.ssj4_time_ms >= 3602501 && specials.ssj_tracked_level == 3);
   assert(GET_MAX_HIT(&ch) == 2000 && GET_HIT(&ch) == 13500);
   assert(GET_MAX_MANA(&ch) == 2000 && GET_MANA(&ch) == 1012);
   assert(GET_HITROLL(&ch) == 18 && GET_DAMROLL(&ch) == 19);
   GET_MANA(&ch) = 100000000;
   do_ssj(&ch, "god", 0, 0);
+  finish_ssj_buildup(&ch);
   assert(PLR_FLAGGED(&ch, PLR_ssjg));
   do_ssj(&ch, "blue", 0, 0);
   assert(PLR_FLAGGED(&ch, PLR_ssjBlue));
@@ -1192,6 +1218,108 @@ static void test_ssj4_and_blue_time(void)
   update_ssj_time(&ch, 10000000);
   update_ssj_time(&ch, 10000010);
   assert(specials.saved.ssj4_time_ms == LONG_MAX);
+}
+
+static void test_god_mastery(void)
+{
+  struct char_data ch;
+  struct player_special_data specials;
+  struct descriptor_data desc = {0};
+
+  init_ssj3(&ch, &specials, CLASS_saiyan, 4);
+  ch.desc = &desc;
+  GET_MANA(&ch) = 50000000;
+  specials.form_mastery_state = 1;
+  specials.form_mastery_ms[31] = 4800000;
+  do_ssj(&ch, "god", 0, 0);
+  assert(ch.char_specials.pending_ssj_transform == 5);
+  assert(ch.char_specials.pending_ssj_transform_pulses == 3);
+  character_list = &ch;
+  for (int i = 0; i < PASSES_PER_SEC; i++)
+    perform_ssj_transform_messages();
+  assert(strstr(last_message, "Super Saiya-jin God"));
+  character_list = NULL;
+  cancel_ssj_transform(&ch);
+
+  specials.form_mastery_ms[31]++;
+  do_ssj(&ch, "god", 0, 0);
+  assert(ch.char_specials.pending_ssj_transform_pulses == 1);
+  finish_ssj_buildup(&ch);
+  assert(PLR_FLAGGED(&ch, PLR_ssjg) && specials.ssj_tracked_level == 5);
+  specials.ssj_last_update_ms = 1000;
+  update_ssj_time(&ch, 1500);
+  assert(specials.form_mastery_ms[31] == 4800501);
+  ch.desc = NULL;
+  update_ssj_time(&ch, 0);
+  ch.desc = &desc;
+  update_ssj_time(&ch, 100000);
+  update_ssj_time(&ch, 100250);
+  assert(specials.form_mastery_ms[31] == 4800751);
+  REMOVE_BIT(PLR_FLAGS(&ch), PLR_ssjg);
+  update_ssj_time(&ch, 100250);
+  update_ssj_time(&ch, 200000);
+  assert(specials.form_mastery_ms[31] == 4800751);
+
+  init_ssj3(&ch, &specials, CLASS_saiyan, 4);
+  ch.desc = &desc;
+  GET_MANA(&ch) = 50000000;
+  do_ssj(&ch, "god", 0, 0);
+  GET_MANA(&ch) = 0;
+  finish_ssj_buildup(&ch);
+  assert(PLR_FLAGGED(&ch, PLR_trans3) && !PLR_FLAGGED(&ch, PLR_ssjg));
+  GET_MANA(&ch) = 50000000;
+  do_ssj(&ch, "god", 0, 0);
+  ch.desc = NULL;
+  finish_ssj_buildup(&ch);
+  assert(!ch.char_specials.pending_ssj_transform && !PLR_FLAGGED(&ch, PLR_ssjg));
+  ch.desc = &desc;
+  do_ssj(&ch, "god", 0, 0);
+  GET_RAGE(&ch) = 69;
+  finish_ssj_buildup(&ch);
+  assert(PLR_FLAGGED(&ch, PLR_trans3) && !PLR_FLAGGED(&ch, PLR_ssjg));
+  GET_RAGE(&ch) = 100;
+  do_ssj(&ch, "god", 0, 0);
+  GET_CLASS(&ch) = CLASS_Human;
+  finish_ssj_buildup(&ch);
+  assert(!ch.char_specials.pending_ssj_transform && !PLR_FLAGGED(&ch, PLR_ssjg));
+
+  init_ssj3(&ch, &specials, CLASS_saiyan, 4);
+  ch.desc = &desc;
+  GET_MANA(&ch) = 50000000;
+  specials.form_mastery_state = -1;
+  last_message[0] = '\0';
+  do_ssj(&ch, "god", 0, 0);
+  assert(!ch.char_specials.pending_ssj_transform);
+  assert(strstr(last_message, "mastery is unavailable"));
+}
+
+static void test_other_stage_mastery_thresholds(void)
+{
+  static const int flags[] = {0, PLR_trans1, PLR_trans2, PLR_trans3,
+                              PLR_trans4, PLR_trans5};
+  static char *const arguments[] = {NULL, "first", "second", "third", "fourth", "gold"};
+  struct char_data ch;
+  struct player_special_data specials;
+  struct descriptor_data desc = {0};
+  int stage;
+
+  for (stage = 2; stage <= 5; stage++) {
+    init_char(&ch, &specials, CLASS_icer);
+    ch.desc = &desc;
+    GET_LEVEL(&ch) = 4;
+    GET_MANA(&ch) = 1000000000;
+    SET_BIT(PLR_FLAGS(&ch), flags[stage - 1]);
+    specials.form_mastery_state = 1;
+    specials.form_mastery_ms[15 + stage - 1] = stage * 1200000LL;
+    do_transform(&ch, arguments[stage], 0, 0);
+    assert(ch.char_specials.pending_ssj_transform_pulses == 3);
+    cancel_ssj_transform(&ch);
+    specials.form_mastery_ms[15 + stage - 1]++;
+    do_transform(&ch, arguments[stage], 0, 0);
+    assert(ch.char_specials.pending_ssj_transform_pulses == 1);
+    finish_ssj_buildup(&ch);
+    assert(PLR_FLAGGED(&ch, flags[stage]));
+  }
 }
 
 static void test_other_form_mastery(void)
@@ -1356,6 +1484,7 @@ static void test_other_form_persistence(void)
   specials.form_mastery_ms[0] = 1200001;
   specials.form_mastery_ms[10] = 1234567;
   specials.form_mastery_ms[30] = 7654321;
+  specials.form_mastery_ms[31] = 4800001;
   save_form_mastery(&ch);
   assert(!specials.form_mastery_dirty);
 
@@ -1372,6 +1501,7 @@ static void test_other_form_persistence(void)
   assert(loaded_specials.form_mastery_ms[0] == 1200001);
   assert(loaded_specials.form_mastery_ms[10] == 1234567);
   assert(loaded_specials.form_mastery_ms[30] == 7654321);
+  assert(loaded_specials.form_mastery_ms[31] == 4800001);
   update_ssj_time(&loaded, 1500);
   save_form_mastery(&loaded);
   assert(!loaded_specials.form_mastery_dirty);
@@ -1381,6 +1511,13 @@ static void test_other_form_persistence(void)
   SET_BIT(PLR_FLAGS(&loaded), PLR_trans1);
   update_ssj_time(&loaded, 2000);
   assert(loaded_specials.form_mastery_ms[10] == 1235067);
+
+  init_char(&loaded, &loaded_specials, CLASS_saiyan);
+  loaded.desc = &desc;
+  GET_IDNUM(&loaded) = 123;
+  do_status(&loaded, "", 0, 0);
+  assert(strstr(last_message, "SSJ God") && strstr(last_message, "Mastered"));
+  assert(loaded_specials.form_mastery_ms[31] == 4800001);
 
   file = fopen("plrobjs/P-T/tester.mastery.123", "w");
   assert(file && fputs("invalid\n", file) >= 0 && fclose(file) == 0);
@@ -1584,6 +1721,8 @@ int main(void)
   test_higher_ssj_mastery();
   test_ssj4_and_blue();
   test_ssj4_and_blue_time();
+  test_god_mastery();
+  test_other_stage_mastery_thresholds();
   test_other_form_mastery();
 #ifdef CIRCLE_UNIX
   test_other_form_persistence();

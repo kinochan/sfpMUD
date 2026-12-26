@@ -508,13 +508,14 @@ void perform_ssj3_tick(void) {
   }
 }
 //------------------   Super Saiyan Transfomrations 
-#define SSJ_MASTERY_SECONDS (20 * 60)
 #define SSJ4_REQUIRED_POWER 50000000
 #define SSJ_BLUE_MASTERY_MS (24L * 60 * 60 * 1000)
 #define SSJ_BLUE_BASE_POWER 46500000
-#define FORM_PENDING 5
-#define FORM_MASTERY_MS (20LL * 60 * 1000)
+#define FORM_PENDING 7
+#define FORM_STAGE_MASTERY_MS (20LL * 60 * 1000)
 #define FORM_SLOTS 35
+/* Mystic has only one stage; reserve its unused second slot for SSJ God. */
+#define SSJ_GOD_MASTERY_INDEX 31
 
 enum form_family {
   FORM_BOOST = 1, FORM_NAMEK, FORM_DEMON, FORM_ICER,
@@ -526,6 +527,17 @@ static int form_index(int family, int stage)
   if (family < FORM_BOOST || family > FORM_MYSTIC || stage < 1 || stage > 5)
     return -1;
   return (family - 1) * 5 + stage - 1;
+}
+
+static long long ssj_mastery_threshold_ms(int level)
+{
+  static const int minutes[] = {0, 20, 40, 60, 60, 80};
+  return (long long)minutes[level] * 60 * 1000;
+}
+
+static long long form_mastery_threshold_ms(int stage)
+{
+  return stage * FORM_STAGE_MASTERY_MS;
 }
 
 static int form_mastery_filename(const char *name, long id, char *filename, size_t size)
@@ -782,6 +794,7 @@ void update_ssj_time(struct char_data *ch, long long now_ms)
     case PLR_trans2: level = 2; break;
     case PLR_trans3: level = 3; break;
     case PLR_trans4: level = 4; break;
+    case PLR_ssjg: if (IS_saiyan(ch)) level = 5; break;
     case PLR_ssjBlue: level = 6; break;
   }
   if (specials->ssj_tracked_level && specials->ssj_last_update_ms &&
@@ -798,6 +811,9 @@ void update_ssj_time(struct char_data *ch, long long now_ms)
         *time_ms = LONG_MAX;
       else
         *time_ms += (long)elapsed;
+    } else if (specials->ssj_tracked_level == 5) {
+      if (load_form_mastery(ch))
+        add_form_time(specials, SSJ_GOD_MASTERY_INDEX + 1, elapsed);
     } else {
       if (!ssj_time_fields(specials, specials->ssj_tracked_level, &seconds, &milliseconds)) {
         specials->ssj_tracked_level = 0;
@@ -846,8 +862,9 @@ static int mastery_status_line(char *output, size_t size, size_t *used,
   if (inclusive)
     return info_box_line(output, size, used, "&12%-19s &15%02lld:%02lld:%02lld / 24:00:00&00",
                          name, seconds / 3600, seconds / 60 % 60, seconds % 60);
-  return info_box_line(output, size, used, "&12%-19s &15%02lld:%02lld / >20:00&00",
-                       name, seconds / 60, seconds % 60);
+  return info_box_line(output, size, used, "&12%-19s &15%02lld:%02lld / >%02lld:%02lld&00",
+                       name, seconds / 60, seconds % 60,
+                       threshold / 60000, threshold / 1000 % 60);
 }
 
 int append_transformation_mastery(struct char_data *ch, char *output,
@@ -874,16 +891,22 @@ int append_transformation_mastery(struct char_data *ch, char *output,
   if (IS_saiyan(ch) || IS_HALF_BREED(ch)) {
     ok &= mastery_status_line(output, size, used, "SSJ 1",
                               (long long)specials->saved.ssj1_seconds * 1000 +
-                              specials->saved.ssj1_milliseconds, SSJ_MASTERY_SECONDS * 1000LL, FALSE);
+                              specials->saved.ssj1_milliseconds, ssj_mastery_threshold_ms(1), FALSE);
     ok &= mastery_status_line(output, size, used, "SSJ 2",
                               (long long)specials->saved.ssj2_seconds * 1000 +
-                              specials->saved.ssj2_milliseconds, SSJ_MASTERY_SECONDS * 1000LL, FALSE);
+                              specials->saved.ssj2_milliseconds, ssj_mastery_threshold_ms(2), FALSE);
     ok &= mastery_status_line(output, size, used, "SSJ 3",
                               (long long)specials->saved.ssj3_seconds * 1000 +
-                              specials->saved.ssj3_milliseconds, SSJ_MASTERY_SECONDS * 1000LL, FALSE);
+                              specials->saved.ssj3_milliseconds, ssj_mastery_threshold_ms(3), FALSE);
     if (IS_saiyan(ch)) {
       ok &= mastery_status_line(output, size, used, "SSJ 4", specials->saved.ssj4_time_ms,
-                                SSJ_MASTERY_SECONDS * 1000LL, FALSE);
+                                ssj_mastery_threshold_ms(4), FALSE);
+      if (load_form_mastery(ch))
+        ok &= mastery_status_line(output, size, used, "SSJ God",
+                                  specials->form_mastery_ms[SSJ_GOD_MASTERY_INDEX],
+                                  ssj_mastery_threshold_ms(5), FALSE);
+      else
+        ok &= info_box_line(output, size, used, "&12SSJ God             &09Unavailable&00");
       ok &= mastery_status_line(output, size, used, "Blue shortcut time",
                                 specials->saved.ssj_blue_time_ms, SSJ_BLUE_MASTERY_MS, TRUE);
       ok &= info_box_line(output, size, used, "&15Blue shortcut also requires 46,500,000 base power.&00");
@@ -904,11 +927,11 @@ int append_transformation_mastery(struct char_data *ch, char *output,
         for (stage = 1; stage <= 5 && names[family][stage - 1]; stage++)
           ok &= mastery_status_line(output, size, used, names[family][stage - 1],
                                     specials->form_mastery_ms[form_index(family, stage)],
-                                    FORM_MASTERY_MS, FALSE);
+                                    form_mastery_threshold_ms(stage), FALSE);
       }
       ok &= mastery_status_line(output, size, used, "Mystic",
                                 specials->form_mastery_ms[form_index(FORM_MYSTIC, 1)],
-                                FORM_MASTERY_MS, FALSE);
+                                form_mastery_threshold_ms(1), FALSE);
     }
   }
   ok &= info_box_line(output, size, used, NULL);
@@ -1103,7 +1126,8 @@ static const struct ssj_buildup_data {
   {&ssj1_attributes, 40, 100000},
   {&ssj2_attributes, 50, 450000},
   {&ssj3_attributes, 60, 2200000},
-  {&ssj4_attributes, 80, SSJ4_REQUIRED_POWER}
+  {&ssj4_attributes, 80, SSJ4_REQUIRED_POWER},
+  {&ssjgod_attributes, 70, 14150000}
 };
 
 struct form_buildup_data {
@@ -1168,7 +1192,7 @@ static int begin_form_transform(struct char_data *ch, int family, int stage)
     send_to_char("Your transformation mastery is unavailable; please contact an administrator.\r\n", ch);
     return TRUE;
   }
-  pulses = ch->player_specials->form_mastery_ms[index] > FORM_MASTERY_MS ? 1 : 3;
+  pulses = ch->player_specials->form_mastery_ms[index] > form_mastery_threshold_ms(stage) ? 1 : 3;
   ch->char_specials.pending_ssj_transform = FORM_PENDING;
   ch->char_specials.pending_form_family = family;
   ch->char_specials.pending_form_stage = stage;
@@ -1201,14 +1225,21 @@ static void begin_ssj_transform(struct char_data *ch, int level)
     return;
 
   if (level == 4) {
-    pulses = ch->player_specials->saved.ssj4_time_ms > SSJ_MASTERY_SECONDS * 1000L ? 1 : 3;
+    pulses = ch->player_specials->saved.ssj4_time_ms > ssj_mastery_threshold_ms(level) ? 1 : 3;
+  } else if (level == 5) {
+    if (!load_form_mastery(ch)) {
+      send_to_char("Your transformation mastery is unavailable; please contact an administrator.\r\n", ch);
+      return;
+    }
+    pulses = ch->player_specials->form_mastery_ms[SSJ_GOD_MASTERY_INDEX] >
+             ssj_mastery_threshold_ms(level) ? 1 : 3;
   } else {
     if (!ssj_time_fields(ch->player_specials, level, &seconds, &milliseconds)) {
       send_to_char("Unable to start your transformation; please contact an administrator.\r\n", ch);
       return;
     }
-    pulses = (*seconds > SSJ_MASTERY_SECONDS ||
-              (*seconds == SSJ_MASTERY_SECONDS && *milliseconds > 0)) ? 1 : 3;
+    pulses = (long long)*seconds * 1000 + *milliseconds >
+             ssj_mastery_threshold_ms(level) ? 1 : 3;
   }
   ch->char_specials.pending_ssj_transform = level;
   ch->char_specials.pending_ssj_transform_pulses = pulses;
@@ -1246,7 +1277,8 @@ static void send_higher_ssj_message(struct char_data *ch, int level, int phase)
 {
   char personal[256], observers[256];
   const char *form = level == 2 ? "Super Saiya-jin 2" :
-                     level == 3 ? "Super Saiya-jin 3" : "Super Saiya-jin 4";
+                     level == 3 ? "Super Saiya-jin 3" :
+                     level == 4 ? "Super Saiya-jin 4" : "Super Saiya-jin God";
 
   if (phase == 1) {
     snprintf(personal, sizeof(personal),
@@ -1291,7 +1323,8 @@ void perform_ssj_transform_messages(void)
     if (!ch->char_specials.pending_ssj_transform)
       continue;
     if (GET_POS(ch) == POS_DEAD ||
-        (ch->char_specials.pending_ssj_transform == FORM_PENDING && !ch->desc)) {
+        ((ch->char_specials.pending_ssj_transform == FORM_PENDING ||
+          ch->char_specials.pending_ssj_transform == 5) && !ch->desc)) {
       cancel_ssj_transform(ch);
       continue;
     }
@@ -1337,7 +1370,8 @@ void perform_ssj_transform_tick(void)
     if (!ch->char_specials.pending_ssj_transform)
       continue;
     if (GET_POS(ch) == POS_DEAD ||
-        (ch->char_specials.pending_ssj_transform == FORM_PENDING && !ch->desc)) {
+        ((ch->char_specials.pending_ssj_transform == FORM_PENDING ||
+          ch->char_specials.pending_ssj_transform == 5) && !ch->desc)) {
       cancel_ssj_transform(ch);
       continue;
     }
@@ -1996,7 +2030,7 @@ begin_ssj_transform(ch, 3);
                 else if
 (!str_cmp(arg, "god")) {
 	if (power_level >= 14150000) {
-transform(ch, 5, 2, 2, 20, 20, 0, 0, 70, 14150000);
+begin_ssj_transform(ch, 5);
                   } else {
 	  send_to_char("\r\n&15You do not have the power to attain that form.&00\r\n", ch);
   }
