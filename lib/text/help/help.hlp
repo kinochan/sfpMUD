@@ -19952,11 +19952,11 @@ Use SSJ to see each form's power requirement. SSJ4 requires 50,000,000
 current power in SSJ3 and 80 rage.
 
 SSJ3 UPKEEP
-Ki and stamina drain every 10 seconds, based on their maximums:
+Stamina drains every 10 seconds, based on its maximum:
   Below level 1,000: 5%
   Level 1,000-9,999: 3%; level 10,000+: 1%
-Exhaustion returns you to SSJ2. Reversion preserves health, even above
-the new maximum.
+SSJ3 upkeep does not drain Ki. Stamina exhaustion returns you to SSJ2.
+Reversion preserves health, even above the new maximum.
 
 SSJ1-4 time accumulates separately across connected sessions. More than
 20 minutes in a form reduces its transformation buildup to one tick.

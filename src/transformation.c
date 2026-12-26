@@ -494,18 +494,16 @@ void perform_ssj3_tick(void) {
   struct char_data *ch;
 
   for (ch = character_list; ch; ch = ch->next) {
-    int percent, mana_drain, move_drain;
+    int percent, move_drain;
 
     if ((!IS_saiyan(ch) && !IS_HALF_BREED(ch)) || get_transformed(ch) != PLR_trans3)
       continue;
 
     percent = GET_LEVEL(ch) < 1000 ? 5 : GET_LEVEL(ch) < 10000 ? 3 : 1;
-    mana_drain = ssj3_drain(GET_MAX_MANA(ch), percent);
     move_drain = ssj3_drain(GET_MAX_MOVE(ch), percent);
-    GET_MANA(ch) = GET_MANA(ch) <= mana_drain ? 0 : GET_MANA(ch) - mana_drain;
     GET_MOVE(ch) = GET_MOVE(ch) <= move_drain ? 0 : GET_MOVE(ch) - move_drain;
 
-    if (GET_MANA(ch) == 0 || GET_MOVE(ch) == 0)
+    if (GET_MOVE(ch) == 0)
       ssj3_exhausted(ch);
   }
 }

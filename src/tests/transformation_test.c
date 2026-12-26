@@ -165,11 +165,13 @@ static void test_ssj3_drain(void)
   size_t i;
 
   for (i = 0; i < sizeof(tiers) / sizeof(tiers[0]); i++) {
+    long long power;
     init_ssj3(&ch, &specials, i == 1 ? CLASS_HALF_BREED : CLASS_saiyan,
               tiers[i].level);
+    power = calculate_power_level(&ch, FALSE);
     character_list = &ch;
     perform_ssj3_tick();
-    assert(GET_MANA(&ch) == 2000 - 20 * tiers[i].percent);
+    assert(GET_MANA(&ch) == 2000 && calculate_power_level(&ch, FALSE) == power);
     assert(GET_MOVE(&ch) == 1000 - 10 * tiers[i].percent);
     assert(get_transformed(&ch) == PLR_trans3);
   }
@@ -178,20 +180,27 @@ static void test_ssj3_drain(void)
   character_list = &ch;
   GET_MOVE(&ch) = 50;
   perform_ssj3_tick();
-  assert(GET_MOVE(&ch) == 0 && GET_MANA(&ch) == 2850);
+  assert(GET_MOVE(&ch) == 0 && GET_MANA(&ch) == 3000);
   assert(get_transformed(&ch) == PLR_trans2 && !PLR_FLAGGED(&ch, PLR_trans3));
   assert(GET_MAX_HIT(&ch) == 3000 && GET_MAX_MANA(&ch) == 3000);
   assert(GET_HIT(&ch) == 2000);
   assert(GET_HITROLL(&ch) == 13 && GET_DAMROLL(&ch) == 14);
   perform_ssj3_tick();
-  assert(GET_MOVE(&ch) == 0 && GET_MANA(&ch) == 2850);
+  assert(GET_MOVE(&ch) == 0 && GET_MANA(&ch) == 3000);
 
   transform(&ch, 3, 2, 2, 15, 15, 0, 0, 60, 2200000);
   GET_HIT(&ch) = 4000;
   GET_MANA(&ch) = 100;
   GET_MOVE(&ch) = 1000;
   perform_ssj3_tick();
-  assert(GET_MANA(&ch) == 0 && GET_MOVE(&ch) == 950);
+  assert(GET_MANA(&ch) == 100 && GET_MOVE(&ch) == 950);
+  assert(get_transformed(&ch) == PLR_trans3);
+  GET_MANA(&ch) = 0;
+  perform_ssj3_tick();
+  assert(GET_MANA(&ch) == 0 && GET_MOVE(&ch) == 900);
+  assert(get_transformed(&ch) == PLR_trans3);
+  GET_MOVE(&ch) = 0;
+  perform_ssj3_tick();
   assert(get_transformed(&ch) == PLR_trans2);
   assert(GET_HIT(&ch) == 4000 && GET_MAX_HIT(&ch) == 3000);
   do_ssj(&ch, revert, 0, 0);
@@ -200,11 +209,11 @@ static void test_ssj3_drain(void)
   assert(GET_HITROLL(&ch) == 3 && GET_DAMROLL(&ch) == 4);
 
   init_ssj3(&ch, &specials, CLASS_saiyan, 10000);
-  GET_MAX_MANA(&ch) = GET_MANA(&ch) = 1;
+  GET_MANA(&ch) = 1;
   GET_MAX_MOVE(&ch) = GET_MOVE(&ch) = 1;
   character_list = &ch;
   perform_ssj3_tick();
-  assert(GET_MANA(&ch) == 0 && GET_MOVE(&ch) == 0);
+  assert(GET_MANA(&ch) == 1 && GET_MOVE(&ch) == 0);
   assert(get_transformed(&ch) == PLR_trans2);
 
   init_ssj3(&ch, &specials, CLASS_saiyan, 999);
@@ -212,7 +221,11 @@ static void test_ssj3_drain(void)
   GET_MAX_MOVE(&ch) = GET_MOVE(&ch) = 101;
   character_list = &ch;
   perform_ssj3_tick();
-  assert(GET_MANA(&ch) == INT_MAX - 107374182 && GET_MOVE(&ch) == 96);
+  assert(GET_MANA(&ch) == INT_MAX && GET_MOVE(&ch) == 96);
+
+  GET_MAX_MOVE(&ch) = GET_MOVE(&ch) = INT_MAX;
+  perform_ssj3_tick();
+  assert(GET_MANA(&ch) == INT_MAX && GET_MOVE(&ch) == INT_MAX - 107374182);
 
   init_ssj3(&ch, &specials, CLASS_saiyan, 999);
   GET_MAX_HIT(&ch) = INT_MAX;
@@ -250,7 +263,7 @@ static void test_ssj3_drain(void)
   assert(get_transformed(&ch) == PLR_trans3);
   character_list = &ch;
   perform_ssj3_tick();
-  assert(GET_MANA(&ch) == 298000 && GET_MOVE(&ch) == 990);
+  assert(GET_MANA(&ch) == 300000 && GET_MOVE(&ch) == 990);
   character_list = NULL;
 }
 
