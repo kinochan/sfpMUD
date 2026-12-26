@@ -10,7 +10,9 @@
 
 void update_needs(struct char_data *ch);
 void point_update(void);
+void check_idling(struct char_data *ch);
 static int hungry, thirsty;
+static int idle_test, idle_saved, idle_extracted;
 static struct room_data room;
 static struct time_info_data player_age = {.year = 30};
 struct room_data *world = &room;
@@ -31,15 +33,16 @@ void act(const char *text, int hide, struct char_data *ch, struct obj_data *obj,
 int damage(struct char_data *ch, struct char_data *victim, int amount, int type)
 { (void)ch; (void)victim; (void)amount; (void)type; assert(0); return 0; }
 void stop_fighting(struct char_data *ch) { (void)ch; assert(0); }
-void char_from_room(struct char_data *ch) { (void)ch; assert(0); }
-void char_to_room(struct char_data *ch, room_rnum room_num) { (void)ch; (void)room_num; assert(0); }
-void extract_char(struct char_data *ch) { (void)ch; assert(0); }
-void save_char(struct char_data *ch, sh_int room_num) { (void)ch; (void)room_num; assert(0); }
+void char_from_room(struct char_data *ch) { assert(idle_test); ch->in_room = NOWHERE; }
+void char_to_room(struct char_data *ch, room_rnum room_num) { assert(idle_test); ch->in_room = room_num; }
+void extract_char(struct char_data *ch) { assert(idle_test && idle_saved && !ch->desc); idle_extracted++; }
+void save_char(struct char_data *ch, sh_int room_num)
+{ assert(idle_test && ch->desc && room_num == NOWHERE); idle_saved++; }
 void Crash_crashsave(struct char_data *ch) { (void)ch; assert(0); }
-void Crash_idlesave(struct char_data *ch) { (void)ch; assert(0); }
+void Crash_idlesave(struct char_data *ch) { assert(idle_test && idle_saved && !ch->desc); }
 void Crash_rentsave(struct char_data *ch, int cost) { (void)ch; (void)cost; assert(0); }
 void mudlog(const char *text, int type, long long level, int file)
-{ (void)text; (void)type; (void)level; (void)file; assert(0); }
+{ (void)text; (void)type; (void)level; (void)file; assert(idle_test); }
 void obj_from_obj(struct obj_data *obj) { (void)obj; assert(0); }
 void obj_to_obj(struct obj_data *obj, struct obj_data *to) { (void)obj; (void)to; assert(0); }
 void obj_to_room(struct obj_data *obj, room_rnum room_num) { (void)obj; (void)room_num; assert(0); }
@@ -116,5 +119,20 @@ int main(void)
   mag_points(1, &ch, &ch, SPELL_HEAL, 0);
   assert(GET_HIT(&ch) == 100);
   character_list = NULL;
+
+  {
+    struct descriptor_data desc = {0};
+    idle_test = 1;
+    ch.player.name = "Idle";
+    ch.desc = &desc;
+    desc.character = &ch;
+    ch.in_room = 0;
+    GET_WAS_IN(&ch) = 0;
+    ch.char_specials.timer = 0;
+    idle_void = idle_rent_time = 0;
+    check_idling(&ch);
+    assert(idle_saved == 1 && idle_extracted == 1);
+    assert(desc.character == NULL && STATE(&desc) == CON_DISCONNECT);
+  }
   return 0;
 }

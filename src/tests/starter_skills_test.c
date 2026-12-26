@@ -67,11 +67,19 @@ int main(void)
     check_starter_skills(&ch);
     ch.player_specials->saved.ssj1_seconds = 1201;
     ch.player_specials->saved.ssj1_milliseconds = 437;
+    ch.player_specials->saved.ssj2_seconds = 789;
+    ch.player_specials->saved.ssj2_milliseconds = 123;
+    ch.player_specials->saved.ssj3_seconds = 2345;
+    ch.player_specials->saved.ssj3_milliseconds = 987;
     char_to_store(&ch, &saved);
     store_to_char(&saved, &loaded);
     check_starter_skills(&loaded);
     assert(loaded.player_specials->saved.ssj1_seconds == 1201);
     assert(loaded.player_specials->saved.ssj1_milliseconds == 437);
+    assert(loaded.player_specials->saved.ssj2_seconds == 789);
+    assert(loaded.player_specials->saved.ssj2_milliseconds == 123);
+    assert(loaded.player_specials->saved.ssj3_seconds == 2345);
+    assert(loaded.player_specials->saved.ssj3_milliseconds == 987);
     free(ch.player_specials);
     free_loaded_char(&loaded);
   }

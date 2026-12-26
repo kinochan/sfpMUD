@@ -2129,7 +2129,7 @@ void save_char(struct char_data * ch, sh_int load_room)
       fbprintf(fl, "Cont: %s\n", GET_CONTACT(ch));
 */
 
-  sync_ssj1_time(ch);
+  sync_ssj_time(ch);
   char_to_store(ch, &st);
 
   strncpy(st.host, ch->desc->host, HOST_LENGTH);

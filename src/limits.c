@@ -404,6 +404,7 @@ void check_idling(struct char_data * ch)
 	char_from_room(ch);
       char_to_room(ch, 3);
       if (ch->desc) {
+        save_char(ch, NOWHERE);
 	STATE(ch->desc) = CON_DISCONNECT;
 	/*
 	 * For the 'if (d->character)' test in close_socket().

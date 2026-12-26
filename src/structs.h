@@ -971,7 +971,7 @@ struct char_special_data {
    int combat_wait;		/* Combat pulses to skip after an action	*/
    struct char_data *pending_ki_target;
    int pending_ki_skill;
-   int pending_ssj1_transform;
+   int pending_ssj_transform;
    int pending_ssj_transform_pulses;
    int pending_ssj_message_pulses;
 
@@ -1018,10 +1018,10 @@ struct player_special_data_saved {
    int strength_training_actions; /* Progress toward a strength gain */
    int ssj1_seconds; /* Real seconds spent in SSJ1 */
    int ssj1_milliseconds; /* Fractional SSJ1 second, from 0 to 999 */
-   int spare12;
-   int spare13;
-   int spare14;
-   int spare15;
+   int ssj2_seconds;
+   int ssj2_milliseconds;
+   int ssj3_seconds;
+   int ssj3_milliseconds;
    int spare16;
    long	bdy;
    long	spare18;
@@ -1048,7 +1048,8 @@ struct player_special_data {
    unsigned int self_kill_message;
    int needs_progress;
    int needs_activity;
-   long long ssj1_last_update_ms;
+   long long ssj_last_update_ms;
+   int ssj_tracked_level;
    long last_tell;		/* idnum of last tell from		*/
    void *last_olc_targ;		/* olc control				*/
    int last_olc_mode;		/* olc control				*/
