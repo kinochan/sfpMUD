@@ -453,13 +453,12 @@ static int scale_ssj_resource(struct char_data *ch, int value, int old_max,
 
 static void ssj3_exhausted(struct char_data *ch)
 {
-  int old_max_hit = GET_MAX_HIT(ch), old_max_mana = GET_MAX_MANA(ch);
+  int old_max_mana = GET_MAX_MANA(ch);
 
   GET_MAX_HIT(ch) = ssj2_maximum(ch, GET_MAX_HIT(ch), ssj3_attributes.max_hit,
                                  ssj2_attributes.max_hit, "hit");
   GET_MAX_MANA(ch) = ssj2_maximum(ch, GET_MAX_MANA(ch), ssj3_attributes.max_mana,
                                   ssj2_attributes.max_mana, "mana");
-  GET_HIT(ch) = scale_ssj_resource(ch, GET_HIT(ch), old_max_hit, GET_MAX_HIT(ch), "health");
   GET_MANA(ch) = scale_ssj_resource(ch, GET_MANA(ch), old_max_mana, GET_MAX_MANA(ch), "ki");
   GET_HITROLL(ch) += ssj2_attributes.hitroll - ssj3_attributes.hitroll;
   GET_DAMROLL(ch) += ssj2_attributes.damroll - ssj3_attributes.damroll;
@@ -493,6 +492,74 @@ void perform_ssj3_tick(void) {
   }
 }
 //------------------   Super Saiyan Transfomrations 
+#define SSJ1_MASTERY_SECONDS (20 * 60)
+
+static long long ssj1_now_ms(void)
+{
+  struct timespec now;
+
+  if (timespec_get(&now, TIME_UTC) != TIME_UTC) {
+    log("SYSERR: Unable to read the clock for SSJ1 time tracking.");
+    return 0;
+  }
+  return (long long)now.tv_sec * 1000 + now.tv_nsec / 1000000;
+}
+
+void update_ssj1_time(struct char_data *ch, long long now_ms)
+{
+  struct player_special_data *specials;
+  long long elapsed, total_ms;
+
+  if (!ch || IS_NPC(ch) || !ch->player_specials)
+    return;
+
+  specials = ch->player_specials;
+  if (!ch->desc || !(IS_saiyan(ch) || IS_HALF_BREED(ch)) ||
+      !PLR_FLAGGED(ch, PLR_trans1)) {
+    specials->ssj1_last_update_ms = 0;
+    return;
+  }
+
+  if (!now_ms)
+    return;
+
+  if (specials->ssj1_last_update_ms && now_ms > specials->ssj1_last_update_ms) {
+    elapsed = now_ms - specials->ssj1_last_update_ms;
+    if (specials->saved.ssj1_seconds < 0 ||
+        specials->saved.ssj1_milliseconds < 0 ||
+        specials->saved.ssj1_milliseconds >= 1000) {
+      log("SYSERR: Invalid SSJ1 time for %s.", GET_NAME(ch));
+      specials->saved.ssj1_seconds = 0;
+      specials->saved.ssj1_milliseconds = 0;
+    }
+    total_ms = (long long)specials->saved.ssj1_seconds * 1000 +
+               specials->saved.ssj1_milliseconds;
+    if (elapsed >= (long long)INT_MAX * 1000 - total_ms) {
+      specials->saved.ssj1_seconds = INT_MAX;
+      specials->saved.ssj1_milliseconds = 0;
+    } else {
+      total_ms += elapsed;
+      specials->saved.ssj1_seconds = (int)(total_ms / 1000);
+      specials->saved.ssj1_milliseconds = (int)(total_ms % 1000);
+    }
+  }
+  specials->ssj1_last_update_ms = now_ms;
+}
+
+void sync_ssj1_time(struct char_data *ch)
+{
+  update_ssj1_time(ch, ssj1_now_ms());
+}
+
+void perform_ssj1_time_update(void)
+{
+  struct char_data *ch;
+  long long now_ms = ssj1_now_ms();
+
+  for (ch = character_list; ch; ch = ch->next)
+    update_ssj1_time(ch, now_ms);
+}
+
 static int validate_saiyan_transform(
     struct char_data *ch, int level, int max_hit, int max_mana, int rage,
     char **name_out, int *flag_out,
@@ -590,6 +657,7 @@ void transform(struct char_data *ch, int level, int max_hit, int max_mana,
                                  &name, &flag, &attributes))
     return;
 
+  sync_ssj1_time(ch);
   prev_flag = has_any_transformation_flag(ch);
   if (attributes != NULL) {
     GET_MAX_HIT(ch) /= attributes->max_hit;
@@ -615,6 +683,7 @@ if (power_level < max_powerlevel) {
 }*/
 
   SET_BIT(PLR_FLAGS(ch), flag);
+  sync_ssj1_time(ch);
 
   GET_MAX_HIT(ch) *= max_hit;
   GET_MAX_MANA(ch) *= max_mana;
@@ -641,7 +710,7 @@ send_to_char(buf, ch);*/
 static void begin_ssj1_transform(struct char_data *ch)
 {
   char *name;
-  int flag;
+  int flag, pulses;
   struct transformation_attributes *attributes;
 
   if (GET_POS(ch) == POS_DEAD) {
@@ -656,11 +725,14 @@ static void begin_ssj1_transform(struct char_data *ch)
                                  &attributes))
     return;
 
+  pulses = (ch->player_specials->saved.ssj1_seconds > SSJ1_MASTERY_SECONDS ||
+            (ch->player_specials->saved.ssj1_seconds == SSJ1_MASTERY_SECONDS &&
+             ch->player_specials->saved.ssj1_milliseconds > 0)) ? 1 : 3;
   ch->char_specials.pending_ssj1_transform = TRUE;
-  ch->char_specials.pending_ssj_transform_pulses = 3;
+  ch->char_specials.pending_ssj_transform_pulses = pulses;
   ch->char_specials.pending_ssj_message_pulses = 0;
-  ch->char_specials.combat_wait = 3;
-  WAIT_STATE(ch, PULSE_VIOLENCE * 3);
+  ch->char_specials.combat_wait = pulses;
+  WAIT_STATE(ch, PULSE_VIOLENCE * pulses);
 }
 
 static void send_ssj1_message(struct char_data *ch, const char *personal,
@@ -1220,7 +1292,10 @@ else if (!*argument)
   ok &= info_box_line(output, sizeof(output), &used, "&15Below level 1,000: 5%%&00");
   ok &= info_box_line(output, sizeof(output), &used, "&15Level 1,000-9,999: 3%%; level 10,000+: 1%%&00");
   ok &= info_box_line(output, sizeof(output), &used, "&15Exhaustion returns you to SSJ2.&00");
+  ok &= info_box_line(output, sizeof(output), &used, "&15Reversion preserves health, even above the new maximum.&00");
   ok &= info_box_line(output, sizeof(output), &used, NULL);
+  ok &= info_box_line(output, sizeof(output), &used, "&15SSJ1 time accumulates while connected, even across sessions.&00");
+  ok &= info_box_line(output, sizeof(output), &used, "&15Over 20 minutes reduces future buildups to one combat tick.&00");
   ok &= info_box_line(output, sizeof(output), &used, "&12Current Form: &15%s&00", form);
   ok &= info_box_line(output, sizeof(output), &used, "&09Rage is required to transform.&00");
   ok &= info_box_line(output, sizeof(output), &used, NULL);
@@ -1284,8 +1359,10 @@ const struct ssj_revert_data ssj_revert_table[] = {
     // Revert from transformation
     for (int i = 0; i < sizeof(ssj_revert_table) / sizeof(ssj_revert_table[0]); i++) {
       if (PLR_FLAGGED(ch, ssj_revert_table[i].flag)) {
-        int old_max_hit = GET_MAX_HIT(ch), old_max_mana = GET_MAX_MANA(ch);
+        int old_max_mana = GET_MAX_MANA(ch);
+        sync_ssj1_time(ch);
         REMOVE_BIT(PLR_FLAGS(ch), ssj_revert_table[i].flag);
+        sync_ssj1_time(ch);
         MAX_HIT = number(ssj_revert_table[i].max_hit, ssj_revert_table[i].max_hit);
         MAX_MANA = number(ssj_revert_table[i].max_mana, ssj_revert_table[i].max_mana);
         HITROLL = number(ssj_revert_table[i].hitroll, ssj_revert_table[i].hitroll);
@@ -1295,7 +1372,6 @@ const struct ssj_revert_data ssj_revert_table[] = {
        	RAGE = number(ssj_revert_table[i].rage, ssj_revert_table[i].rage);
 		GET_MAX_HIT(ch) = GET_MAX_HIT(ch) / MAX_HIT;
         GET_MAX_MANA(ch) = GET_MAX_MANA(ch) / MAX_MANA;
-        GET_HIT(ch) = scale_ssj_resource(ch, GET_HIT(ch), old_max_hit, GET_MAX_HIT(ch), "health");
         GET_MANA(ch) = scale_ssj_resource(ch, GET_MANA(ch), old_max_mana, GET_MAX_MANA(ch), "ki");
         GET_HITROLL(ch) = GET_HITROLL(ch) - HITROLL;
         GET_DAMROLL(ch) = GET_DAMROLL(ch) - DAMROLL;

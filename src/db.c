@@ -24,6 +24,7 @@
 #include "interpreter.h"
 #include "house.h"
 #include "dg_scripts.h"
+#include "transformation.h"
 
 /**************************************************************************
 *  declarations of most of the 'global' variables                         *
@@ -2128,6 +2129,7 @@ void save_char(struct char_data * ch, sh_int load_room)
       fbprintf(fl, "Cont: %s\n", GET_CONTACT(ch));
 */
 
+  sync_ssj1_time(ch);
   char_to_store(ch, &st);
 
   strncpy(st.host, ch->desc->host, HOST_LENGTH);
@@ -2225,7 +2227,8 @@ void store_to_char(struct char_file_u * st, struct char_data * ch)
 
   if (!AFF_FLAGGED(ch, AFF_POISON) &&
       (((long) (time(0) - st->last_logon)) >= SECS_PER_REAL_HOUR)) {
-    GET_HIT(ch) = GET_MAX_HIT(ch);
+    if (GET_HIT(ch) < GET_MAX_HIT(ch))
+      GET_HIT(ch) = GET_MAX_HIT(ch);
     GET_MOVE(ch) = GET_MAX_MOVE(ch);
     GET_MANA(ch) = GET_MAX_MANA(ch);
   }

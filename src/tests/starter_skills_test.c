@@ -65,9 +65,13 @@ int main(void)
     ch.player.chclass = class;
     init_char(&ch);
     check_starter_skills(&ch);
+    ch.player_specials->saved.ssj1_seconds = 1201;
+    ch.player_specials->saved.ssj1_milliseconds = 437;
     char_to_store(&ch, &saved);
     store_to_char(&saved, &loaded);
     check_starter_skills(&loaded);
+    assert(loaded.player_specials->saved.ssj1_seconds == 1201);
+    assert(loaded.player_specials->saved.ssj1_milliseconds == 437);
     free(ch.player_specials);
     free_loaded_char(&loaded);
   }
@@ -82,6 +86,23 @@ int main(void)
     assert(GET_SKILL(&existing, SKILL_ELBOW) == 0);
     assert(GET_SKILL(&existing, SKILL_SWEEP) == 0);
     free_loaded_char(&existing);
+  }
+
+  {
+    struct char_file_u saved = {0};
+    struct char_data loaded = {0};
+    strcpy(saved.name, "OverMax");
+    saved.points.max_hit = 100;
+    saved.points.hit = 150;
+    saved.last_logon = time(NULL) - 2 * SECS_PER_REAL_HOUR;
+    store_to_char(&saved, &loaded);
+    assert(GET_MAX_HIT(&loaded) == 100 && GET_HIT(&loaded) == 150);
+    free_loaded_char(&loaded);
+    memset(&loaded, 0, sizeof(loaded));
+    saved.points.hit = 80;
+    store_to_char(&saved, &loaded);
+    assert(GET_MAX_HIT(&loaded) == 100 && GET_HIT(&loaded) == 100);
+    free_loaded_char(&loaded);
   }
 
   return 0;

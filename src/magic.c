@@ -848,7 +848,8 @@ void mag_points(int level, struct char_data * ch, struct char_data * victim,
     send_to_char("You feel completely refreshed and strong again.\r\n", victim);
     break;
   }
-  GET_HIT(victim) = MIN(GET_MAX_HIT(victim), GET_HIT(victim) + hit);
+  if (GET_HIT(victim) < GET_MAX_HIT(victim))
+    GET_HIT(victim) = MIN(GET_MAX_HIT(victim), GET_HIT(victim) + hit);
   GET_MANA(victim) = MIN(GET_MAX_MANA(victim), GET_MANA(victim) + mana);
   update_pos(victim);
 }

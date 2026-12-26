@@ -170,16 +170,19 @@ static void test_ssj3_drain(void)
   assert(GET_MOVE(&ch) == 0 && GET_MANA(&ch) == 2850);
   assert(get_transformed(&ch) == PLR_trans2 && !PLR_FLAGGED(&ch, PLR_trans3));
   assert(GET_MAX_HIT(&ch) == 3000 && GET_MAX_MANA(&ch) == 3000);
+  assert(GET_HIT(&ch) == 2000);
   assert(GET_HITROLL(&ch) == 13 && GET_DAMROLL(&ch) == 14);
   perform_ssj3_tick();
   assert(GET_MOVE(&ch) == 0 && GET_MANA(&ch) == 2850);
 
   transform(&ch, 3, 2, 2, 15, 15, 0, 0, 60, 2200000);
+  GET_HIT(&ch) = 4000;
   GET_MANA(&ch) = 100;
   GET_MOVE(&ch) = 1000;
   perform_ssj3_tick();
   assert(GET_MANA(&ch) == 0 && GET_MOVE(&ch) == 950);
   assert(get_transformed(&ch) == PLR_trans2);
+  assert(GET_HIT(&ch) == 4000 && GET_MAX_HIT(&ch) == 3000);
   do_ssj(&ch, revert, 0, 0);
   assert(!has_any_transformation_flag(&ch));
   assert(GET_MAX_HIT(&ch) == 1000 && GET_MAX_MANA(&ch) == 1000);
@@ -290,7 +293,7 @@ static void test_power_and_revert(void)
   for (i = 0; i < sizeof(fields) / sizeof(fields[0]); ++i)
     assert(strstr(score, fields[i]) != NULL);
   do_ssj(&ch, revert, 0, 0);
-  assert(GET_MAX_HIT(&ch) == 500091 && GET_HIT(&ch) == 250045);
+  assert(GET_MAX_HIT(&ch) == 500091 && GET_HIT(&ch) == 500091);
   assert(GET_MAX_MANA(&ch) == 600303 && GET_MANA(&ch) == 600303);
   do_score(&ch, "", 0, 0);
   check_box(score);
@@ -324,8 +327,15 @@ static void test_power_and_revert(void)
   GET_MAX_MANA(&ch) = 201;
   GET_MANA(&ch) = 402;
   do_ssj(&ch, revert, 0, 0);
-  assert(GET_MAX_HIT(&ch) == 100 && GET_HIT(&ch) == 50);
+  assert(GET_MAX_HIT(&ch) == 100 && GET_HIT(&ch) == 101);
   assert(GET_MAX_MANA(&ch) == 100 && GET_MANA(&ch) == 200);
+
+  init_char(&ch, &specials, CLASS_HALF_BREED);
+  SET_BIT(PLR_FLAGS(&ch), PLR_trans1);
+  GET_MAX_HIT(&ch) = 200;
+  GET_HIT(&ch) = 80;
+  do_ssj(&ch, revert, 0, 0);
+  assert(GET_MAX_HIT(&ch) == 100 && GET_HIT(&ch) == 80);
 
   init_char(&ch, &specials, CLASS_saiyan);
   GET_RAGE(&ch) = 100;
@@ -345,11 +355,12 @@ static void test_power_and_revert(void)
   init_char(&ch, &specials, CLASS_saiyan);
   GET_RAGE(&ch) = 100;
   transform(&ch, 1, 2, 2, 5, 5, 0, 0, 40, 100000);
-  GET_MAX_HIT(&ch) = 0;
+  GET_MAX_MANA(&ch) = 0;
   GET_HIT(&ch) = 17;
+  GET_MANA(&ch) = 17;
   log_size = ftell(logfile);
   do_ssj(&ch, revert, 0, 0);
-  assert(GET_HIT(&ch) == 17 && ftell(logfile) > log_size);
+  assert(GET_HIT(&ch) == 17 && GET_MANA(&ch) == 17 && ftell(logfile) > log_size);
 }
 
 static void test_status_and_ssj_views(void)
@@ -391,6 +402,9 @@ static void test_status_and_ssj_views(void)
   assert(strstr(output, "Below level 1,000: 5%"));
   assert(strstr(output, "Level 1,000-9,999: 3%; level 10,000+: 1%"));
   assert(strstr(output, "Exhaustion returns you to SSJ2."));
+  assert(strstr(output, "Reversion preserves health, even above the new maximum."));
+  assert(strstr(output, "SSJ1 time accumulates while connected, even across sessions."));
+  assert(strstr(output, "Over 20 minutes reduces future buildups to one combat tick."));
   assert(strstr(output, "Rage is required"));
 
   SET_BIT(PLR_FLAGS(&ch), PLR_trans1 | PLR_trans2 | PLR_trans3 |
@@ -603,6 +617,85 @@ static void test_ssj1_death_cancels_buildup(void)
   character_list = NULL;
 }
 
+static void test_ssj1_mastery(void)
+{
+  struct char_data ch;
+  struct player_special_data specials;
+  struct descriptor_data desc = {0};
+  char first[] = "first";
+  char revert[] = "revert";
+  int seconds;
+
+  init_char(&ch, &specials, CLASS_HALF_BREED);
+  ch.desc = &desc;
+  SET_BIT(PLR_FLAGS(&ch), PLR_trans1);
+  update_ssj1_time(&ch, 100000);
+  update_ssj1_time(&ch, 700000);
+  assert(specials.saved.ssj1_seconds == 600);
+
+  update_ssj1_time(&ch, 800400);
+  ch.desc = NULL;
+  update_ssj1_time(&ch, 0);
+  ch.desc = &desc;
+  update_ssj1_time(&ch, 5000000);
+  update_ssj1_time(&ch, 5499600);
+  assert(specials.saved.ssj1_seconds == 1200);
+  assert(specials.saved.ssj1_milliseconds == 0);
+  REMOVE_BIT(PLR_FLAGS(&ch), PLR_trans1);
+  update_ssj1_time(&ch, 5499600);
+  update_ssj1_time(&ch, 6000000);
+  assert(specials.saved.ssj1_seconds == 1200);
+
+  GET_LEVEL(&ch) = 4;
+  GET_MANA(&ch) = 100000;
+  GET_RAGE(&ch) = 100;
+  do_ssj(&ch, first, 0, 0);
+  assert(ch.char_specials.pending_ssj_transform_pulses == 3);
+  assert(desc.wait == 3 * PULSE_VIOLENCE);
+  cancel_ssj_transform(&ch);
+
+  SET_BIT(PLR_FLAGS(&ch), PLR_trans1);
+  update_ssj1_time(&ch, 6000000);
+  update_ssj1_time(&ch, 6000001);
+  REMOVE_BIT(PLR_FLAGS(&ch), PLR_trans1);
+  update_ssj1_time(&ch, 6000001);
+  assert(specials.saved.ssj1_seconds == 1200);
+  assert(specials.saved.ssj1_milliseconds == 1);
+  desc.wait = 0;
+  do_ssj(&ch, first, 0, 0);
+  assert(ch.char_specials.pending_ssj_transform_pulses == 1);
+  assert(ch.char_specials.combat_wait == 1);
+  assert(desc.wait == PULSE_VIOLENCE);
+  character_list = &ch;
+  perform_ssj_transform_tick();
+  assert(PLR_FLAGGED(&ch, PLR_trans1));
+  assert(!ch.char_specials.pending_ssj1_transform);
+  character_list = NULL;
+
+  seconds = specials.saved.ssj1_seconds;
+  ch.player.chclass = CLASS_Human;
+  update_ssj1_time(&ch, 7000000);
+  update_ssj1_time(&ch, 8000000);
+  assert(specials.saved.ssj1_seconds == seconds);
+
+  init_char(&ch, &specials, CLASS_saiyan);
+  ch.desc = &desc;
+  GET_RAGE(&ch) = 100;
+  transform(&ch, 1, 2, 2, 5, 5, 0, 0, 40, 100000);
+  assert(specials.ssj1_last_update_ms != 0);
+  specials.ssj1_last_update_ms -= 2500;
+  do_ssj(&ch, revert, 0, 0);
+  assert(specials.saved.ssj1_seconds >= 2);
+  assert(specials.ssj1_last_update_ms == 0);
+  seconds = specials.saved.ssj1_seconds;
+  transform(&ch, 1, 2, 2, 5, 5, 0, 0, 40, 100000);
+  specials.ssj1_last_update_ms -= 2500;
+  transform(&ch, 2, 3, 3, 10, 10, 0, 0, 50, 450000);
+  assert(specials.saved.ssj1_seconds >= seconds + 2);
+  assert(specials.ssj1_last_update_ms == 0);
+  assert(PLR_FLAGGED(&ch, PLR_trans2));
+}
+
 static void test_ssj1_buildup_messages(void)
 {
   struct char_data ch, viewers[5];
@@ -781,6 +874,7 @@ int main(void)
   test_other_form_views();
   test_form_thresholds();
   test_ssj1_death_cancels_buildup();
+  test_ssj1_mastery();
   test_ssj1_buildup_messages();
   fclose(logfile);
   return 0;

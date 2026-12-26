@@ -1016,8 +1016,8 @@ struct player_special_data_saved {
    int pc_attacks;
    int clan;
    int strength_training_actions; /* Progress toward a strength gain */
-   int spare10;
-   int spare11;
+   int ssj1_seconds; /* Real seconds spent in SSJ1 */
+   int ssj1_milliseconds; /* Fractional SSJ1 second, from 0 to 999 */
    int spare12;
    int spare13;
    int spare14;
@@ -1048,6 +1048,7 @@ struct player_special_data {
    unsigned int self_kill_message;
    int needs_progress;
    int needs_activity;
+   long long ssj1_last_update_ms;
    long last_tell;		/* idnum of last tell from		*/
    void *last_olc_targ;		/* olc control				*/
    int last_olc_mode;		/* olc control				*/

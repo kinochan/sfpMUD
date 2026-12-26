@@ -75,6 +75,9 @@ struct icer_transformation_attributes {
 void transform(struct char_data *ch, int level, int max_hit, int max_mana, int damroll, int hitroll, int dex, int str, int rage, int max_powerlevel);
 void perform_ssj_transform_tick(void);
 void perform_ssj_transform_messages(void);
+void update_ssj1_time(struct char_data *ch, long long now_ms);
+void sync_ssj1_time(struct char_data *ch);
+void perform_ssj1_time_update(void);
 void cancel_ssj_transform(struct char_data *ch);
 void transform_boost(struct char_data *ch, int level, int max_hit, int max_mana, int damroll, int hitroll, int max_powerlevel);
 void transform_namek(struct char_data *ch, int level, int max_hit, int max_mana, int damroll, int hitroll, int dex, int max_powerlevel);

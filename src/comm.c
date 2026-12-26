@@ -948,6 +948,8 @@ void  process_program_output();
 
   if (!(pulse % PULSE_MOBILE))
     mobile_activity();
+  if (!(pulse % PASSES_PER_SEC))
+    perform_ssj1_time_update();
   perform_ssj_transform_messages();
   if (!(pulse % PULSE_VIOLENCE))
     perform_violence();
@@ -2008,6 +2010,7 @@ void close_socket(struct descriptor_data *d)
       sprintf(buf, "Closing link to: %s.", GET_NAME(d->character));
       mudlog(buf, NRM, MAX(LVL_IMMORT, GET_INVIS_LEV(d->character)), TRUE);
       d->character->desc = NULL;
+      update_ssj1_time(d->character, 0);
     } else {
       sprintf(buf, "Losing player: %s.",
 	      GET_NAME(d->character) ? GET_NAME(d->character) : "<null>");
