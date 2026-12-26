@@ -13073,7 +13073,16 @@ transformation known as Oozaru, a 30' ape-like creature of destruction.
 
 &05<SSJ (level of ssj)>
 
-&06The levels are First, Second, Third, Fourth. To return to being a regular saiyan the command &05<SSJ REVERT> &06is used. To find out the pl thresholds for next level the command is &05<SSJ>&06.
+&06The forms are First, Second, Third, Fourth, God and Blue. Fourth branches
+from Third; use &05<SSJ REVERT> &06to return from Fourth to Third before
+changing forms. Fourth, God and Blue are available only to full Saiyans.
+Other forms revert to base with &05<SSJ REVERT>&06.
+
+Time in SSJ1-4 is tracked separately while connected. After more than 20
+minutes in a form, its transformation buildup becomes faster. After 24
+cumulative connected hours in Blue, a Saiyan with at least 46,500,000
+current base-form power can use &05<SSJ BLUE> &06directly from base.
+Use &05<SSJ> &06to see the power requirements for each form.
 
 
 

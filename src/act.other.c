@@ -2548,6 +2548,9 @@ ok &= info_box_line(output, sizeof(output), &used, "&12Eye Color:   &15&09B&16la
 else if (PLR_FLAGGED(ch, PLR_ssjg) && IS_saiyan(ch)) {
 ok &= info_box_line(output, sizeof(output), &used, "&12Eye Color:   &15&09B&16lac&09k&00");
 }
+else if (PLR_FLAGGED(ch, PLR_trans4) && IS_saiyan(ch)) {
+ok &= info_box_line(output, sizeof(output), &used, "&12Eye Color:   &15&11Yellow&00");
+}
 else if (PLR_FLAGGED(ch, PLR_trans1) && (IS_saiyan(ch) || IS_HALF_BREED(ch))) {
 ok &= info_box_line(output, sizeof(output), &used, "&12Eye Color:   &15&10Emerald&00");
 }
@@ -2586,6 +2589,9 @@ ok &= info_box_line(output, sizeof(output), &used, "&12Aura Color:  &15&12Blue&0
 else if (PLR_FLAGGED(ch, PLR_ssjg) && (IS_saiyan(ch))) {
 ok &= info_box_line(output, sizeof(output), &used, "&12Aura Color:  &15&09Red&00");
 }
+else if (PLR_FLAGGED(ch, PLR_trans4) && IS_saiyan(ch)) {
+ok &= info_box_line(output, sizeof(output), &used, "&12Aura Color:  &15&09Red&00");
+}
 else if (PLR_FLAGGED(ch, PLR_trans1) && (IS_saiyan(ch) || IS_HALF_BREED(ch))) {
 ok &= info_box_line(output, sizeof(output), &used, "&12Aura Color:  &15&11Golden&00");
 }
@@ -2620,6 +2626,9 @@ ok &= info_box_line(output, sizeof(output), &used, "&12Hair Length: &15Short Spi
 }
 else if (PLR_FLAGGED(ch, PLR_ssjg) && IS_saiyan(ch)) {
 ok &= info_box_line(output, sizeof(output), &used, "&12Hair Length: &15Short Spikey&00");
+}
+else if (PLR_FLAGGED(ch, PLR_trans4) && IS_saiyan(ch)) {
+ok &= info_box_line(output, sizeof(output), &used, "&12Hair Length: &15Long Spikes&00");
 }
 //
 else if (PLR_FLAGGED(ch, PLR_trans3) && IS_saiyan(ch)) {
@@ -2668,6 +2677,9 @@ ok &= info_box_line(output, sizeof(output), &used, "&12Hair Color:  &15&12Blue&0
 //
 else if (PLR_FLAGGED(ch, PLR_ssjg) && IS_saiyan(ch)) {
 ok &= info_box_line(output, sizeof(output), &used, "&12Hair Color:  &15&09Red&00");
+}
+else if (PLR_FLAGGED(ch, PLR_trans4) && IS_saiyan(ch)) {
+ok &= info_box_line(output, sizeof(output), &used, "&12Hair Color:  &15Black&00");
 }
 else if (PLR_FLAGGED(ch, PLR_trans1) && (IS_saiyan(ch) || IS_HALF_BREED(ch))) {
 ok &= info_box_line(output, sizeof(output), &used, "&12Hair Color:  &15&11Gold&00");
@@ -2742,8 +2754,13 @@ if (PLR_FLAGGED(ch, PLR_trans2) && !PLR_FLAGGED(ch, PLR_trans3) && (IS_saiyan(ch
 ok &= info_box_line(output, sizeof(output), &used, "&11You are in Super Saiya-Jin Form 2&00");
 effects = TRUE;
 }
-if (PLR_FLAGGED(ch, PLR_trans3) && !PLR_FLAGGED(ch, PLR_ssjg) && IS_saiyan(ch)) {
+if (PLR_FLAGGED(ch, PLR_trans3) && !PLR_FLAGGED(ch, PLR_trans4) &&
+    !PLR_FLAGGED(ch, PLR_ssjg) && (IS_saiyan(ch) || IS_HALF_BREED(ch))) {
 ok &= info_box_line(output, sizeof(output), &used, "&11You are in Super Saiya-Jin Form 3&00");
+effects = TRUE;
+}
+if (PLR_FLAGGED(ch, PLR_trans4) && IS_saiyan(ch)) {
+ok &= info_box_line(output, sizeof(output), &used, "&11You are in Super Saiya-Jin Form 4&00");
 effects = TRUE;
 }
 if (PLR_FLAGGED(ch, PLR_ssjg) && !PLR_FLAGGED(ch, PLR_ssjBlue) && IS_saiyan(ch)) {

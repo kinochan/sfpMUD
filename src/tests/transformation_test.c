@@ -222,7 +222,7 @@ static void test_ssj3_drain(void)
   assert(GET_MAX_HIT(&ch) == INT_MAX && get_transformed(&ch) == PLR_trans2);
 
   init_ssj3(&ch, &specials, CLASS_saiyan, 999);
-  transform(&ch, 4, 2, 2, 20, 20, 0, 0, 70, 14150000);
+  transform(&ch, 5, 2, 2, 20, 20, 0, 0, 70, 14150000);
   init_char(&other, &other_specials, CLASS_Human);
   SET_BIT(PLR_FLAGS(&other), PLR_trans3);
   GET_MANA(&other) = GET_MOVE(&other) = 100;
@@ -410,13 +410,14 @@ static void test_status_and_ssj_views(void)
   assert(strstr(output, "First 100,000"));
   assert(strstr(output, "Second 450,000"));
   assert(strstr(output, "Third 2,200,000"));
+  assert(strstr(output, "Fourth 300,000,000"));
   assert(strstr(output, "God 14,150,000"));
   assert(strstr(output, "Blue 46,500,000"));
   assert(strstr(output, "Below level 1,000: 5%"));
   assert(strstr(output, "Level 1,000-9,999: 3%; level 10,000+: 1%"));
   assert(strstr(output, "Exhaustion returns you to SSJ2."));
   assert(strstr(output, "Reversion preserves health, even above the new maximum."));
-  assert(strstr(output, "SSJ1-3 time accumulates separately across connected sessions."));
+  assert(strstr(output, "SSJ1-4 time accumulates separately across connected sessions."));
   assert(strstr(output, "Over 20 minutes in a form reduces its buildup to one tick."));
   assert(strstr(output, "Rage is required"));
 
@@ -436,6 +437,18 @@ static void test_status_and_ssj_views(void)
   check_box(output);
   compact_spaces(output);
   assert(strstr(output, "Current Form: Super Saiya-jin BLUE"));
+
+  init_char(&ch, &specials, CLASS_saiyan);
+  SET_BIT(PLR_FLAGS(&ch), PLR_trans4);
+  do_status(&ch, "", 0, 0);
+  check_box(output);
+  compact_spaces(output);
+  assert(strstr(output, "Super Saiya-Jin Form 4"));
+  assert(strstr(output, "Hair Color: Black"));
+  do_ssj(&ch, "", 0, 0);
+  check_box(output);
+  compact_spaces(output);
+  assert(strstr(output, "Current Form: Super Saiya-jin 4"));
 
   init_char(&ch, &specials, CLASS_HALF_BREED);
   SET_BIT(PLR_FLAGS(&ch), PLR_trans1 | PLR_trans2);
@@ -534,6 +547,7 @@ static void test_form_thresholds(void)
     {do_ssj, CLASS_saiyan, 0, PLR_trans1, "first", 100000},
     {do_ssj, CLASS_saiyan, PLR_trans1, PLR_trans2, "second", 450000},
     {do_ssj, CLASS_saiyan, PLR_trans2, PLR_trans3, "third", 2200000},
+    {do_ssj, CLASS_saiyan, PLR_trans3, PLR_trans4, "fourth", 300000000},
     {do_ssj, CLASS_saiyan, PLR_trans3, PLR_ssjg, "god", 14150000},
     {do_ssj, CLASS_saiyan, PLR_ssjg, PLR_ssjBlue, "blue", 46500000},
     {do_mystic, CLASS_Human, 0, PRF_MYSTIC, "powerup", 100000001},
@@ -586,7 +600,7 @@ static void test_form_thresholds(void)
       cases[i].command(&ch, cases[i].argument, 0, 0);
       if (cases[i].command == do_ssj &&
           (cases[i].flag == PLR_trans1 || cases[i].flag == PLR_trans2 ||
-           cases[i].flag == PLR_trans3) && above) {
+           cases[i].flag == PLR_trans3 || cases[i].flag == PLR_trans4) && above) {
         int pulse;
         assert(ch.char_specials.pending_ssj_transform);
         assert(!PLR_FLAGGED(&ch, cases[i].flag));
@@ -853,6 +867,168 @@ static void test_higher_ssj_mastery(void)
   character_list = NULL;
 }
 
+static void test_ssj4_and_blue(void)
+{
+  struct char_data ch;
+  struct player_special_data specials;
+  struct descriptor_data desc = {0};
+  int pulse;
+
+  init_ssj3(&ch, &specials, CLASS_saiyan, 4);
+  ch.desc = &desc;
+  GET_MANA(&ch) = 300000000;
+  GET_RAGE(&ch) = 79;
+  do_ssj(&ch, "fourth", 0, 0);
+  assert(!ch.char_specials.pending_ssj_transform);
+  GET_RAGE(&ch) = 80;
+  specials.saved.ssj4_time_ms = 1200000;
+  do_ssj(&ch, "fourth", 0, 0);
+  assert(ch.char_specials.pending_ssj_transform == 4);
+  assert(ch.char_specials.pending_ssj_transform_pulses == 3);
+  character_list = &ch;
+  for (pulse = 0; pulse < PASSES_PER_SEC; pulse++)
+    perform_ssj_transform_messages();
+  assert(strstr(last_message, "Super Saiya-jin 4"));
+  cancel_ssj_transform(&ch);
+  assert(PLR_FLAGGED(&ch, PLR_trans3) && !PLR_FLAGGED(&ch, PLR_trans4));
+
+  specials.saved.ssj4_time_ms = 1200001;
+  do_ssj(&ch, "fourth", 0, 0);
+  assert(ch.char_specials.pending_ssj_transform_pulses == 1);
+  perform_ssj_transform_tick();
+  character_list = NULL;
+  assert(PLR_FLAGGED(&ch, PLR_trans4) && !PLR_FLAGGED(&ch, PLR_trans3));
+  assert(GET_MAX_HIT(&ch) == 16000 && GET_MAX_MANA(&ch) == 16000);
+  assert(GET_HITROLL(&ch) == 53 && GET_DAMROLL(&ch) == 54);
+  specials.ssj_last_update_ms -= 2500;
+
+  specials.saved.ssj_blue_time_ms = 86400000;
+  do_ssj(&ch, "first", 0, 0);
+  do_ssj(&ch, "god", 0, 0);
+  do_ssj(&ch, "blue", 0, 0);
+  assert(PLR_FLAGGED(&ch, PLR_trans4) && !ch.char_specials.pending_ssj_transform);
+  GET_HIT(&ch) = 13500;
+  GET_MANA(&ch) = 8100;
+  do_ssj(&ch, "revert", 0, 0);
+  assert(PLR_FLAGGED(&ch, PLR_trans3) && !PLR_FLAGGED(&ch, PLR_trans4));
+  assert(specials.saved.ssj4_time_ms >= 1202501 && specials.ssj_tracked_level == 3);
+  assert(GET_MAX_HIT(&ch) == 2000 && GET_HIT(&ch) == 13500);
+  assert(GET_MAX_MANA(&ch) == 2000 && GET_MANA(&ch) == 1012);
+  assert(GET_HITROLL(&ch) == 18 && GET_DAMROLL(&ch) == 19);
+  GET_MANA(&ch) = 100000000;
+  do_ssj(&ch, "god", 0, 0);
+  assert(PLR_FLAGGED(&ch, PLR_ssjg));
+  do_ssj(&ch, "blue", 0, 0);
+  assert(PLR_FLAGGED(&ch, PLR_ssjBlue));
+
+  init_ssj3(&ch, &specials, CLASS_HALF_BREED, 4);
+  ch.desc = &desc;
+  GET_MANA(&ch) = 300000000;
+  do_ssj(&ch, "fourth", 0, 0);
+  assert(!ch.char_specials.pending_ssj_transform && PLR_FLAGGED(&ch, PLR_trans3));
+
+  init_ssj3(&ch, &specials, CLASS_saiyan, 4);
+  ch.desc = &desc;
+  GET_MANA(&ch) = 300000000;
+  do_ssj(&ch, "fourth", 0, 0);
+  GET_MANA(&ch) = 0;
+  finish_ssj_buildup(&ch);
+  assert(PLR_FLAGGED(&ch, PLR_trans3) && !PLR_FLAGGED(&ch, PLR_trans4));
+  GET_MANA(&ch) = 300000000;
+  do_ssj(&ch, "fourth", 0, 0);
+  GET_RAGE(&ch) = 79;
+  finish_ssj_buildup(&ch);
+  assert(PLR_FLAGGED(&ch, PLR_trans3) && !PLR_FLAGGED(&ch, PLR_trans4));
+
+  init_char(&ch, &specials, CLASS_saiyan);
+  ch.desc = &desc;
+  GET_LEVEL(&ch) = 4;
+  GET_RAGE(&ch) = 80;
+  GET_DAMROLL(&ch) = 0;
+  GET_MANA(&ch) = 46500000;
+  specials.saved.ssj_blue_time_ms = 86399999;
+  do_ssj(&ch, "blue", 0, 0);
+  assert(!has_any_transformation_flag(&ch));
+  specials.saved.ssj_blue_time_ms = 86400000;
+  GET_MANA(&ch) = 46499996;
+  GET_DAMROLL(&ch) = 3;
+  do_ssj(&ch, "blue", 0, 0);
+  assert(!has_any_transformation_flag(&ch));
+  GET_MANA(&ch) = 46500000;
+  GET_DAMROLL(&ch) = 0;
+  GET_RAGE(&ch) = 79;
+  do_ssj(&ch, "blue", 0, 0);
+  assert(!has_any_transformation_flag(&ch));
+  GET_RAGE(&ch) = 80;
+  SET_BIT(PLR_FLAGS(&ch), PLR_trans1);
+  do_ssj(&ch, "blue", 0, 0);
+  assert(PLR_FLAGGED(&ch, PLR_trans1) && !PLR_FLAGGED(&ch, PLR_ssjBlue));
+  REMOVE_BIT(PLR_FLAGS(&ch), PLR_trans1);
+  SET_BIT(PRF_FLAGS(&ch), PRF_MYSTIC);
+  do_ssj(&ch, "blue", 0, 0);
+  assert(!has_any_transformation_flag(&ch));
+  REMOVE_BIT(PRF_FLAGS(&ch), PRF_MYSTIC);
+  do_ssj(&ch, "blue", 0, 0);
+  assert(PLR_FLAGGED(&ch, PLR_ssjBlue));
+  assert(GET_MAX_HIT(&ch) == 400 && GET_MAX_MANA(&ch) == 400);
+  specials.saved.ssj_blue_time_ms = 86397499;
+  specials.ssj_last_update_ms -= 2501;
+  do_ssj(&ch, "revert", 0, 0);
+  assert(!has_any_transformation_flag(&ch));
+  assert(specials.saved.ssj_blue_time_ms >= 86400000);
+
+  init_char(&ch, &specials, CLASS_HALF_BREED);
+  ch.desc = &desc;
+  GET_LEVEL(&ch) = 4;
+  GET_RAGE(&ch) = 80;
+  GET_MANA(&ch) = 46500000;
+  specials.saved.ssj_blue_time_ms = 86400000;
+  do_ssj(&ch, "blue", 0, 0);
+  assert(!has_any_transformation_flag(&ch));
+}
+
+static void test_ssj4_and_blue_time(void)
+{
+  struct char_data ch;
+  struct player_special_data specials;
+  struct descriptor_data desc = {0};
+
+  init_char(&ch, &specials, CLASS_saiyan);
+  ch.desc = &desc;
+  SET_BIT(PLR_FLAGS(&ch), PLR_trans3);
+  update_ssj_time(&ch, 1000);
+  update_ssj_time(&ch, 2000);
+  REMOVE_BIT(PLR_FLAGS(&ch), PLR_trans3);
+  SET_BIT(PLR_FLAGS(&ch), PLR_trans4);
+  update_ssj_time(&ch, 2000);
+  update_ssj_time(&ch, 602500);
+  REMOVE_BIT(PLR_FLAGS(&ch), PLR_trans4);
+  SET_BIT(PLR_FLAGS(&ch), PLR_ssjBlue);
+  update_ssj_time(&ch, 602500);
+  update_ssj_time(&ch, 1203000);
+  assert(specials.saved.ssj3_seconds == 1);
+  assert(specials.saved.ssj4_time_ms == 600500);
+  assert(specials.saved.ssj_blue_time_ms == 600500);
+
+  ch.desc = NULL;
+  update_ssj_time(&ch, 0);
+  ch.desc = &desc;
+  update_ssj_time(&ch, 9000000);
+  update_ssj_time(&ch, 9000500);
+  assert(specials.saved.ssj_blue_time_ms == 601000);
+  REMOVE_BIT(PLR_FLAGS(&ch), PLR_ssjBlue);
+  update_ssj_time(&ch, 9000500);
+  update_ssj_time(&ch, 10000000);
+  assert(specials.saved.ssj4_time_ms == 600500);
+  assert(specials.saved.ssj_blue_time_ms == 601000);
+
+  SET_BIT(PLR_FLAGS(&ch), PLR_trans4);
+  specials.saved.ssj4_time_ms = LONG_MAX - 1;
+  update_ssj_time(&ch, 10000000);
+  update_ssj_time(&ch, 10000010);
+  assert(specials.saved.ssj4_time_ms == LONG_MAX);
+}
+
 static void test_ssj1_buildup_messages(void)
 {
   struct char_data ch, viewers[5];
@@ -1033,6 +1209,8 @@ int main(void)
   test_ssj1_death_cancels_buildup();
   test_ssj1_mastery();
   test_higher_ssj_mastery();
+  test_ssj4_and_blue();
+  test_ssj4_and_blue_time();
   test_ssj1_buildup_messages();
   fclose(logfile);
   return 0;

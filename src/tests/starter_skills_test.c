@@ -71,6 +71,8 @@ int main(void)
     ch.player_specials->saved.ssj2_milliseconds = 123;
     ch.player_specials->saved.ssj3_seconds = 2345;
     ch.player_specials->saved.ssj3_milliseconds = 987;
+    ch.player_specials->saved.ssj4_time_ms = 1200001;
+    ch.player_specials->saved.ssj_blue_time_ms = 86400000;
     char_to_store(&ch, &saved);
     store_to_char(&saved, &loaded);
     check_starter_skills(&loaded);
@@ -80,6 +82,8 @@ int main(void)
     assert(loaded.player_specials->saved.ssj2_milliseconds == 123);
     assert(loaded.player_specials->saved.ssj3_seconds == 2345);
     assert(loaded.player_specials->saved.ssj3_milliseconds == 987);
+    assert(loaded.player_specials->saved.ssj4_time_ms == 1200001);
+    assert(loaded.player_specials->saved.ssj_blue_time_ms == 86400000);
     free(ch.player_specials);
     free_loaded_char(&loaded);
   }

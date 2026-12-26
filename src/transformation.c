@@ -77,6 +77,16 @@ struct transformation_attributes ssj3_attributes = {
   .str = 0,
   .rage = 0,
 };
+struct transformation_attributes ssj4_attributes = {
+  .flag = PLR_trans4,
+  .max_hit = 16,
+  .max_mana = 16,
+  .hitroll = 50,
+  .damroll = 50,
+  .dex = 0,
+  .str = 0,
+  .rage = 0,
+};
 struct transformation_attributes ssjgod_attributes = {
   .flag = PLR_ssjg,
   .max_hit = 2,
@@ -109,6 +119,8 @@ struct transformation_attributes ssjBlue_attributes = {
       return &ssj2_attributes;
     case PLR_trans3:
       return &ssj3_attributes;
+    case PLR_trans4:
+      return &ssj4_attributes;
     case PLR_ssjg:
       return &ssjgod_attributes;
     case PLR_ssjBlue:
@@ -418,14 +430,14 @@ static int ssj3_drain(int maximum, int percent)
   return amount > 0 ? amount : 1;
 }
 
-static int ssj2_maximum(struct char_data *ch, int maximum, int ssj3_multiplier,
-                        int ssj2_multiplier, const char *stat)
+static int ssj_form_maximum(struct char_data *ch, int maximum, int old_multiplier,
+                            int new_multiplier, const char *stat)
 {
-  long long value = (long long)(maximum / ssj3_multiplier) * ssj2_multiplier;
+  long long value = (long long)(maximum / old_multiplier) * new_multiplier;
 
   if (value > INT_MAX) {
-    log("SYSERR: SSJ2 maximum %s exceeds INT_MAX for %s.", stat, GET_NAME(ch));
-    send_to_char("Your SSJ2 maximum stat was capped; please contact an administrator.\r\n", ch);
+    log("SYSERR: SSJ maximum %s exceeds INT_MAX for %s.", stat, GET_NAME(ch));
+    send_to_char("Your SSJ maximum stat was capped; please contact an administrator.\r\n", ch);
     return INT_MAX;
   }
   return (int)value;
@@ -451,23 +463,28 @@ static int scale_ssj_resource(struct char_data *ch, int value, int old_max,
   return (int)scaled;
 }
 
-static void ssj3_exhausted(struct char_data *ch)
+static void downgrade_ssj(struct char_data *ch,
+                          const struct transformation_attributes *from,
+                          const struct transformation_attributes *to)
 {
   int old_max_mana = GET_MAX_MANA(ch);
 
-  GET_MAX_HIT(ch) = ssj2_maximum(ch, GET_MAX_HIT(ch), ssj3_attributes.max_hit,
-                                 ssj2_attributes.max_hit, "hit");
-  GET_MAX_MANA(ch) = ssj2_maximum(ch, GET_MAX_MANA(ch), ssj3_attributes.max_mana,
-                                  ssj2_attributes.max_mana, "mana");
+  GET_MAX_HIT(ch) = ssj_form_maximum(ch, GET_MAX_HIT(ch), from->max_hit, to->max_hit, "hit");
+  GET_MAX_MANA(ch) = ssj_form_maximum(ch, GET_MAX_MANA(ch), from->max_mana, to->max_mana, "mana");
   GET_MANA(ch) = scale_ssj_resource(ch, GET_MANA(ch), old_max_mana, GET_MAX_MANA(ch), "ki");
-  GET_HITROLL(ch) += ssj2_attributes.hitroll - ssj3_attributes.hitroll;
-  GET_DAMROLL(ch) += ssj2_attributes.damroll - ssj3_attributes.damroll;
-  GET_DEX(ch) += ssj2_attributes.dex - ssj3_attributes.dex;
-  GET_STR(ch) += ssj2_attributes.str - ssj3_attributes.str;
-  GET_RAGE(ch) += ssj2_attributes.rage - ssj3_attributes.rage;
-  REMOVE_BIT(PLR_FLAGS(ch), PLR_trans3);
-  SET_BIT(PLR_FLAGS(ch), PLR_trans2);
+  GET_HITROLL(ch) += to->hitroll - from->hitroll;
+  GET_DAMROLL(ch) += to->damroll - from->damroll;
+  GET_DEX(ch) += to->dex - from->dex;
+  GET_STR(ch) += to->str - from->str;
+  GET_RAGE(ch) += to->rage - from->rage;
+  REMOVE_BIT(PLR_FLAGS(ch), from->flag);
+  SET_BIT(PLR_FLAGS(ch), to->flag);
   sync_ssj_time(ch);
+}
+
+static void ssj3_exhausted(struct char_data *ch)
+{
+  downgrade_ssj(ch, &ssj3_attributes, &ssj2_attributes);
   send_to_char("&15You can no longer maintain Super Saiya-jin 3 and drop to Super Saiya-jin 2!&00\r\n", ch);
   act("&15$n can no longer maintain Super Saiya-jin 3 and drops to Super Saiya-jin 2!&00",
       TRUE, ch, 0, 0, TO_ROOM);
@@ -494,6 +511,8 @@ void perform_ssj3_tick(void) {
 }
 //------------------   Super Saiyan Transfomrations 
 #define SSJ_MASTERY_SECONDS (20 * 60)
+#define SSJ_BLUE_MASTERY_MS (24L * 60 * 60 * 1000)
+#define SSJ_BLUE_BASE_POWER 46500000
 
 static long long ssj_now_ms(void)
 {
@@ -552,28 +571,43 @@ void update_ssj_time(struct char_data *ch, long long now_ms)
     case PLR_trans1: level = 1; break;
     case PLR_trans2: level = 2; break;
     case PLR_trans3: level = 3; break;
+    case PLR_trans4: level = 4; break;
+    case PLR_ssjBlue: level = 6; break;
   }
   if (specials->ssj_tracked_level && specials->ssj_last_update_ms &&
       now_ms > specials->ssj_last_update_ms) {
     elapsed = now_ms - specials->ssj_last_update_ms;
-    if (!ssj_time_fields(specials, specials->ssj_tracked_level, &seconds, &milliseconds)) {
-      specials->ssj_tracked_level = 0;
-      specials->ssj_last_update_ms = 0;
-      return;
-    }
-    if (*seconds < 0 || *milliseconds < 0 || *milliseconds >= 1000) {
-      log("SYSERR: Invalid SSJ%d time for %s.", specials->ssj_tracked_level, GET_NAME(ch));
-      *seconds = 0;
-      *milliseconds = 0;
-    }
-    total_ms = (long long)*seconds * 1000 + *milliseconds;
-    if (elapsed >= (long long)INT_MAX * 1000 - total_ms) {
-      *seconds = INT_MAX;
-      *milliseconds = 0;
+    if (specials->ssj_tracked_level == 4 || specials->ssj_tracked_level == 6) {
+      long *time_ms = specials->ssj_tracked_level == 4 ?
+          &specials->saved.ssj4_time_ms : &specials->saved.ssj_blue_time_ms;
+      if (*time_ms < 0) {
+        log("SYSERR: Invalid SSJ time for %s.", GET_NAME(ch));
+        *time_ms = 0;
+      }
+      if (elapsed >= (long long)LONG_MAX - *time_ms)
+        *time_ms = LONG_MAX;
+      else
+        *time_ms += (long)elapsed;
     } else {
-      total_ms += elapsed;
-      *seconds = (int)(total_ms / 1000);
-      *milliseconds = (int)(total_ms % 1000);
+      if (!ssj_time_fields(specials, specials->ssj_tracked_level, &seconds, &milliseconds)) {
+        specials->ssj_tracked_level = 0;
+        specials->ssj_last_update_ms = 0;
+        return;
+      }
+      if (*seconds < 0 || *milliseconds < 0 || *milliseconds >= 1000) {
+        log("SYSERR: Invalid SSJ%d time for %s.", specials->ssj_tracked_level, GET_NAME(ch));
+        *seconds = 0;
+        *milliseconds = 0;
+      }
+      total_ms = (long long)*seconds * 1000 + *milliseconds;
+      if (elapsed >= (long long)INT_MAX * 1000 - total_ms) {
+        *seconds = INT_MAX;
+        *milliseconds = 0;
+      } else {
+        total_ms += elapsed;
+        *seconds = (int)(total_ms / 1000);
+        *milliseconds = (int)(total_ms % 1000);
+      }
     }
   }
   specials->ssj_tracked_level = level;
@@ -594,6 +628,15 @@ void perform_ssj_time_update(void)
     update_ssj_time(ch, now_ms);
 }
 
+static int can_transform_directly_to_blue(struct char_data *ch)
+{
+  return IS_saiyan(ch) && ch->player_specials &&
+         !has_any_transformation_flag(ch) &&
+         !PRF_FLAGGED(ch, PRF_OOZARU | PRF_MYSTIC) &&
+         ch->player_specials->saved.ssj_blue_time_ms >= SSJ_BLUE_MASTERY_MS &&
+         calculate_power_level(ch, FALSE) >= SSJ_BLUE_BASE_POWER;
+}
+
 static int validate_saiyan_transform(
     struct char_data *ch, int level, int max_hit, int max_mana, int rage,
     char **name_out, int *flag_out,
@@ -607,6 +650,10 @@ static int validate_saiyan_transform(
   // Check if the character is a half-breed and trying to go past SSJ 3
   if (IS_HALF_BREED(ch) && level > 3) {
     send_to_char("\r\n&15You can't go past &11Super Saiya-jin 3&00\r\n", ch);
+    return FALSE;
+  }
+  if (level > 3 && !IS_saiyan(ch)) {
+    send_to_char("Only Saiyans can attain that form.\r\n", ch);
     return FALSE;
   }
   if (IS_HALF_BREED(ch) && PRF_FLAGGED(ch, PRF_MYSTIC) && PLR_FLAGGED(ch, PLR_trans2)) {
@@ -627,16 +674,24 @@ static int validate_saiyan_transform(
       flag = PLR_trans3;
       break;
     case 4:
+      name = "&11Super Saiya-jin 4&00";
+      flag = PLR_trans4;
+      break;
+    case 5:
       name = "&11Super Saiya-jin &09GOD&00";
       flag = PLR_ssjg;
       break;
-    case 5:
+    case 6:
       name = "&11Super Saiya-jin&12 Blue&00";
       flag = PLR_ssjBlue;
       break;
     default:
       send_to_char("&15Invalid transformation level.&00\r\n", ch);
       return FALSE;
+  }
+  if (PLR_FLAGGED(ch, PLR_trans4) && flag != PLR_trans4) {
+    send_to_char("Revert to SSJ3 before changing forms.\r\n", ch);
+    return FALSE;
   }
   // Check if the player already has the desired transformation
   if (PLR_FLAGGED(ch, flag)) {
@@ -651,7 +706,8 @@ static int validate_saiyan_transform(
   }
 
   active_flag = has_any_transformation_flag(ch);
-  if ((active_flag || level == 2 || level == 3) &&
+  if ((active_flag || level >= 2) &&
+      !(level == 6 && can_transform_directly_to_blue(ch)) &&
       !transformation_requirements_met(ch, flag)) {
     sprintf(buf, "\r\n&15You cannot attain the form of %s due to unmet transformation requirements.&00", name);
     send_to_char(buf, ch);
@@ -750,7 +806,8 @@ static const struct ssj_buildup_data {
   {NULL, 0, 0},
   {&ssj1_attributes, 40, 100000},
   {&ssj2_attributes, 50, 450000},
-  {&ssj3_attributes, 60, 2200000}
+  {&ssj3_attributes, 60, 2200000},
+  {&ssj4_attributes, 80, 300000000}
 };
 
 static void begin_ssj_transform(struct char_data *ch, int level)
@@ -773,12 +830,16 @@ static void begin_ssj_transform(struct char_data *ch, int level)
                                  &attributes))
     return;
 
-  if (!ssj_time_fields(ch->player_specials, level, &seconds, &milliseconds)) {
-    send_to_char("Unable to start your transformation; please contact an administrator.\r\n", ch);
-    return;
+  if (level == 4) {
+    pulses = ch->player_specials->saved.ssj4_time_ms > SSJ_MASTERY_SECONDS * 1000L ? 1 : 3;
+  } else {
+    if (!ssj_time_fields(ch->player_specials, level, &seconds, &milliseconds)) {
+      send_to_char("Unable to start your transformation; please contact an administrator.\r\n", ch);
+      return;
+    }
+    pulses = (*seconds > SSJ_MASTERY_SECONDS ||
+              (*seconds == SSJ_MASTERY_SECONDS && *milliseconds > 0)) ? 1 : 3;
   }
-  pulses = (*seconds > SSJ_MASTERY_SECONDS ||
-            (*seconds == SSJ_MASTERY_SECONDS && *milliseconds > 0)) ? 1 : 3;
   ch->char_specials.pending_ssj_transform = level;
   ch->char_specials.pending_ssj_transform_pulses = pulses;
   ch->char_specials.pending_ssj_message_pulses = 0;
@@ -810,7 +871,8 @@ static void send_ssj_message(struct char_data *ch, const char *personal,
 static void send_higher_ssj_message(struct char_data *ch, int level, int phase)
 {
   char personal[256], observers[256];
-  const char *form = level == 2 ? "Super Saiya-jin 2" : "Super Saiya-jin 3";
+  const char *form = level == 2 ? "Super Saiya-jin 2" :
+                     level == 3 ? "Super Saiya-jin 3" : "Super Saiya-jin 4";
 
   if (phase == 1) {
     snprintf(personal, sizeof(personal),
@@ -1375,6 +1437,7 @@ else if (!*argument)
   ok &= info_box_line(output, sizeof(output), &used, "&10First        &14100,000&00");
   ok &= info_box_line(output, sizeof(output), &used, "&10Second       &14450,000&00");
   ok &= info_box_line(output, sizeof(output), &used, "&10Third        &142,200,000&00");
+  ok &= info_box_line(output, sizeof(output), &used, "&10Fourth       &14300,000,000&00");
   ok &= info_box_line(output, sizeof(output), &used, "&10God          &1414,150,000&00");
   ok &= info_box_line(output, sizeof(output), &used, "&10Blue         &1446,500,000&00");
   ok &= info_box_line(output, sizeof(output), &used, NULL);
@@ -1385,8 +1448,11 @@ else if (!*argument)
   ok &= info_box_line(output, sizeof(output), &used, "&15Exhaustion returns you to SSJ2.&00");
   ok &= info_box_line(output, sizeof(output), &used, "&15Reversion preserves health, even above the new maximum.&00");
   ok &= info_box_line(output, sizeof(output), &used, NULL);
-  ok &= info_box_line(output, sizeof(output), &used, "&15SSJ1-3 time accumulates separately across connected sessions.&00");
+  ok &= info_box_line(output, sizeof(output), &used, "&15SSJ1-4 time accumulates separately across connected sessions.&00");
   ok &= info_box_line(output, sizeof(output), &used, "&15Over 20 minutes in a form reduces its buildup to one tick.&00");
+  ok &= info_box_line(output, sizeof(output), &used, "&15SSJ4 must revert to SSJ3 before changing forms.&00");
+  ok &= info_box_line(output, sizeof(output), &used, "&15After 24 hours in Blue, 46,500,000 base power allows direct Blue.&00");
+  ok &= info_box_line(output, sizeof(output), &used, "&15SSJ4, God, and Blue are Saiyan-only.&00");
   ok &= info_box_line(output, sizeof(output), &used, "&12Current Form: &15%s&00", form);
   ok &= info_box_line(output, sizeof(output), &used, "&09Rage is required to transform.&00");
   ok &= info_box_line(output, sizeof(output), &used, NULL);
@@ -1407,6 +1473,15 @@ if (ch->char_specials.pending_ssj_transform) {
     act("&15You can't transform into a Super Saiyan while in Oozaru form!&00", TRUE, ch, 0, 0, TO_CHAR);
     return;
   }
+  if (PLR_FLAGGED(ch, PLR_trans4) && !str_cmp(arg, "revert")) {
+    downgrade_ssj(ch, &ssj4_attributes, &ssj3_attributes);
+    act("&15You power down from SSJ4 to SSJ3.&00\r\n", TRUE, ch, 0, 0, TO_CHAR);
+    return;
+  }
+  if (PLR_FLAGGED(ch, PLR_trans4)) {
+    send_to_char("Revert to SSJ3 before changing forms.\r\n", ch);
+    return;
+  }
 
 /*------------------  Checks to see if already in that stage if ssj   -----------------*/
 
@@ -1418,12 +1493,17 @@ if (!str_cmp(arg,"third") && !PLR_FLAGGED(ch, PLR_trans2)) {
   act("&15You can't go straight to that form!&00", TRUE, ch, 0, 0, TO_CHAR);
   return;
   }
+if (!str_cmp(arg,"fourth") && !PLR_FLAGGED(ch, PLR_trans3)) {
+  act("&15You can't go straight to that form!&00", TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
 if (!str_cmp(arg,"god") && !PLR_FLAGGED(ch, PLR_trans3)) {
   act("&15You can't go straight to that form!&00", TRUE, ch, 0, 0, TO_CHAR);
   return;
   }
-if (!str_cmp(arg,"blue") && !PLR_FLAGGED(ch, PLR_ssjg)) {
-  act("&15You can't go straight to that form!&00", TRUE, ch, 0, 0, TO_CHAR);
+if (!str_cmp(arg,"blue") && !PLR_FLAGGED(ch, PLR_ssjg) &&
+    !can_transform_directly_to_blue(ch)) {
+  send_to_char("Direct Blue requires base form, 46,500,000 power, and 24 hours in Blue.\r\n", ch);
   return;
   }
 
@@ -1504,9 +1584,17 @@ begin_ssj_transform(ch, 3);
   }
 }
                 else if
+(!str_cmp(arg, "fourth")) {
+  if (power_level >= 300000000) {
+    begin_ssj_transform(ch, 4);
+  } else {
+    send_to_char("\r\n&15You do not have the power to attain that form.&00\r\n", ch);
+  }
+}
+                else if
 (!str_cmp(arg, "god")) {
 	if (power_level >= 14150000) {
-transform(ch, 4, 2, 2, 20, 20, 0, 0, 70, 14150000);
+transform(ch, 5, 2, 2, 20, 20, 0, 0, 70, 14150000);
                   } else {
 	  send_to_char("\r\n&15You do not have the power to attain that form.&00\r\n", ch);
   }
@@ -1514,7 +1602,7 @@ transform(ch, 4, 2, 2, 20, 20, 0, 0, 70, 14150000);
 			else if
 (!str_cmp(arg, "blue")) { 
 	if (power_level >= 46500000) {
-transform(ch, 5, 4, 4, 25, 25, 0, 0, 80, 46500000);
+transform(ch, 6, 4, 4, 25, 25, 0, 0, 80, 46500000);
                       } else {
 	  send_to_char("\r\n&15You do not have the power to attain that form.&00\r\n", ch);
   }

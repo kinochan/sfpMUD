@@ -69,6 +69,8 @@ const char *class_transformation_name(int flag, int class) {
                 return "Super Saiya-jin 2";
             case PLR_trans3:
                 return "Super Saiya-jin 3";
+            case PLR_trans4:
+                return class == CLASS_saiyan ? "Super Saiya-jin 4" : "You are not transformed";
             case PLR_ssjg:
                 return "Super Saiya-jin GOD";
             case PLR_ssjBlue:
@@ -424,6 +426,8 @@ struct player_special_data;
     sprintf(buf, "&14%s &15%s &16(&09SSJBlue&16)&15", i->player.name, i->player.title);
   else if (PLR_FLAGGED(i, PLR_ssjg) && (IS_saiyan(i) || IS_HALF_BREED(i)))
     sprintf(buf, "&14%s &15%s &16(&14SSJGOD&16)&15", i->player.name, i->player.title);
+  else if (PLR_FLAGGED(i, PLR_trans4) && IS_saiyan(i))
+    sprintf(buf, "&14%s &15%s &16(&09SSJ4&16)&15", i->player.name, i->player.title);
   else if (PLR_FLAGGED(i, PLR_trans3) && (IS_saiyan(i) || IS_HALF_BREED(i)))
 //    sprintf(buf, "&14%s &15the %s %s %s &15with&10 emerald &15eyes, waist-length &11golden &15hair, and a &11golden&15 aura", i->player.name, build[(int) i->player.build], genders[(int) i->player.sex], class_abbrevs[(int) i->player.chclass] );
     sprintf(buf, "&14%s &15%s &16(&11SSJ3&16)&15", i->player.name, i->player.title);
@@ -1338,6 +1342,8 @@ ACMD(do_who)
 		strcat(buf, " &03(&11 Super Saiya-jin &12BLUE &03)&00 ");
 	else if (PLR_FLAGGED(tch, PLR_ssjg) && (IS_saiyan(tch) || IS_HALF_BREED(tch)))
         strcat(buf, " &03(&11 Super Saiya-jin &09GOD &03)&00 ");
+    else if (PLR_FLAGGED(tch, PLR_trans4) && IS_saiyan(tch))
+        strcat(buf, " &03(&11 Super Saiya-jin 4 &03)&00 ");
     else if (PLR_FLAGGED(tch, PLR_trans3) && !PLR_FLAGGED(tch, PLR_ssjg) && (IS_saiyan(tch) || IS_HALF_BREED(tch)))
         strcat(buf, " &03(&11 Super Saiya-jin 3 &03)&00 ");
     else if (PLR_FLAGGED(tch, PLR_trans2) && !PLR_FLAGGED(tch, PLR_trans3) && (IS_saiyan(tch) || IS_HALF_BREED(tch)))

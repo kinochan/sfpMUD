@@ -1024,8 +1024,8 @@ struct player_special_data_saved {
    int ssj3_milliseconds;
    int spare16;
    long	bdy;
-   long	spare18;
-   long	spare19;
+   long	ssj4_time_ms; /* Connected time in milliseconds */
+   long	ssj_blue_time_ms; /* Connected time in milliseconds */
    long	spare20;
    long	spare21;
 };
