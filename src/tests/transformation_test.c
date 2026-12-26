@@ -410,15 +410,12 @@ static void test_status_and_ssj_views(void)
   assert(strstr(output, "First 100,000"));
   assert(strstr(output, "Second 450,000"));
   assert(strstr(output, "Third 2,200,000"));
-  assert(strstr(output, "Fourth 300,000,000"));
+  assert(strstr(output, "Fourth 50,000,000"));
   assert(strstr(output, "God 14,150,000"));
   assert(strstr(output, "Blue 46,500,000"));
-  assert(strstr(output, "Below level 1,000: 5%"));
-  assert(strstr(output, "Level 1,000-9,999: 3%; level 10,000+: 1%"));
-  assert(strstr(output, "Exhaustion returns you to SSJ2."));
-  assert(strstr(output, "Reversion preserves health, even above the new maximum."));
-  assert(strstr(output, "SSJ1-4 time accumulates separately across connected sessions."));
-  assert(strstr(output, "Over 20 minutes in a form reduces its buildup to one tick."));
+  assert(!strstr(output, "SSJ3 UPKEEP"));
+  assert(!strstr(output, "SSJ1-4 time accumulates"));
+  assert(strstr(output, "HELP SSJ"));
   assert(strstr(output, "Rage is required"));
 
   SET_BIT(PLR_FLAGS(&ch), PLR_trans1 | PLR_trans2 | PLR_trans3 |
@@ -547,7 +544,7 @@ static void test_form_thresholds(void)
     {do_ssj, CLASS_saiyan, 0, PLR_trans1, "first", 100000},
     {do_ssj, CLASS_saiyan, PLR_trans1, PLR_trans2, "second", 450000},
     {do_ssj, CLASS_saiyan, PLR_trans2, PLR_trans3, "third", 2200000},
-    {do_ssj, CLASS_saiyan, PLR_trans3, PLR_trans4, "fourth", 300000000},
+    {do_ssj, CLASS_saiyan, PLR_trans3, PLR_trans4, "fourth", 50000000},
     {do_ssj, CLASS_saiyan, PLR_trans3, PLR_ssjg, "god", 14150000},
     {do_ssj, CLASS_saiyan, PLR_ssjg, PLR_ssjBlue, "blue", 46500000},
     {do_mystic, CLASS_Human, 0, PRF_MYSTIC, "powerup", 100000001},
@@ -876,7 +873,7 @@ static void test_ssj4_and_blue(void)
 
   init_ssj3(&ch, &specials, CLASS_saiyan, 4);
   ch.desc = &desc;
-  GET_MANA(&ch) = 300000000;
+  GET_MANA(&ch) = 50000000;
   GET_RAGE(&ch) = 79;
   do_ssj(&ch, "fourth", 0, 0);
   assert(!ch.char_specials.pending_ssj_transform);
@@ -923,18 +920,18 @@ static void test_ssj4_and_blue(void)
 
   init_ssj3(&ch, &specials, CLASS_HALF_BREED, 4);
   ch.desc = &desc;
-  GET_MANA(&ch) = 300000000;
+  GET_MANA(&ch) = 50000000;
   do_ssj(&ch, "fourth", 0, 0);
   assert(!ch.char_specials.pending_ssj_transform && PLR_FLAGGED(&ch, PLR_trans3));
 
   init_ssj3(&ch, &specials, CLASS_saiyan, 4);
   ch.desc = &desc;
-  GET_MANA(&ch) = 300000000;
+  GET_MANA(&ch) = 50000000;
   do_ssj(&ch, "fourth", 0, 0);
-  GET_MANA(&ch) = 0;
+  GET_MANA(&ch) = 49999980;
   finish_ssj_buildup(&ch);
   assert(PLR_FLAGGED(&ch, PLR_trans3) && !PLR_FLAGGED(&ch, PLR_trans4));
-  GET_MANA(&ch) = 300000000;
+  GET_MANA(&ch) = 50000000;
   do_ssj(&ch, "fourth", 0, 0);
   GET_RAGE(&ch) = 79;
   finish_ssj_buildup(&ch);

@@ -13073,16 +13073,8 @@ transformation known as Oozaru, a 30' ape-like creature of destruction.
 
 &05<SSJ (level of ssj)>
 
-&06The forms are First, Second, Third, Fourth, God and Blue. Fourth branches
-from Third; use &05<SSJ REVERT> &06to return from Fourth to Third before
-changing forms. Fourth, God and Blue are available only to full Saiyans.
-Other forms revert to base with &05<SSJ REVERT>&06.
-
-Time in SSJ1-4 is tracked separately while connected. After more than 20
-minutes in a form, its transformation buildup becomes faster. After 24
-cumulative connected hours in Blue, a Saiyan with at least 46,500,000
-current base-form power can use &05<SSJ BLUE> &06directly from base.
-Use &05<SSJ> &06to see the power requirements for each form.
+&06Use &05<SSJ> &06to see the power requirements for each form, and
+&05<HELP SSJ> &06for more details.
 
 
 
@@ -19954,17 +19946,26 @@ the Saiya-jin's heart is filled with &00&09anger&00&15.
 
 
 #0
-supersaiyan
-Super Saiyans are created by the anger of the Saiyan. When a saiyan feels
-intensive emotions that is unbarable, they will transform into super saiyans.
-If the saiyan does not have a tail, they will look like their own self but their
-hair will be blond and longer, and their eyes will be green. If they do have a
-tail, than they will be a Golden Oozaru. You have to become at a certain
-power level and anger to unleash the super saiyan within you. There are three
-forms of Super saiyan. Super saiyan 1, 2, and 3.  You have to be in SS1 to be
-in SS2, and SS2 to be in SS3. There is a Super Saiyan 4 but it is not really a Super
-Saiyan. Of coure saiyans can do this but it is for only Golden Oozarus. They
-have power that makes them godlike.
+supersaiyan ssj
+Use SSJ FIRST, SECOND, THIRD, FOURTH, GOD, or BLUE to transform.
+Use SSJ to see each form's power requirement. SSJ4 requires 50,000,000
+current power in SSJ3 and 80 rage.
+
+SSJ3 UPKEEP
+Ki and stamina drain every 10 seconds, based on their maximums:
+  Below level 1,000: 5%
+  Level 1,000-9,999: 3%; level 10,000+: 1%
+Exhaustion returns you to SSJ2. Reversion preserves health, even above
+the new maximum.
+
+SSJ1-4 time accumulates separately across connected sessions. More than
+20 minutes in a form reduces its transformation buildup to one tick.
+SSJ4 branches from SSJ3 and must revert to SSJ3 before changing forms.
+Use SSJ REVERT to revert; other forms revert to base.
+SSJ4, God, and Blue are available only to full Saiyans.
+
+After 24 cumulative connected hours in Blue, a Saiyan with at least
+46,500,000 current base-form power can use SSJ BLUE directly from base.
 
 
 

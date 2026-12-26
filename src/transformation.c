@@ -511,6 +511,7 @@ void perform_ssj3_tick(void) {
 }
 //------------------   Super Saiyan Transfomrations 
 #define SSJ_MASTERY_SECONDS (20 * 60)
+#define SSJ4_REQUIRED_POWER 50000000
 #define SSJ_BLUE_MASTERY_MS (24L * 60 * 60 * 1000)
 #define SSJ_BLUE_BASE_POWER 46500000
 
@@ -807,7 +808,7 @@ static const struct ssj_buildup_data {
   {&ssj1_attributes, 40, 100000},
   {&ssj2_attributes, 50, 450000},
   {&ssj3_attributes, 60, 2200000},
-  {&ssj4_attributes, 80, 300000000}
+  {&ssj4_attributes, 80, SSJ4_REQUIRED_POWER}
 };
 
 static void begin_ssj_transform(struct char_data *ch, int level)
@@ -1437,24 +1438,13 @@ else if (!*argument)
   ok &= info_box_line(output, sizeof(output), &used, "&10First        &14100,000&00");
   ok &= info_box_line(output, sizeof(output), &used, "&10Second       &14450,000&00");
   ok &= info_box_line(output, sizeof(output), &used, "&10Third        &142,200,000&00");
-  ok &= info_box_line(output, sizeof(output), &used, "&10Fourth       &14300,000,000&00");
+  ok &= info_box_line(output, sizeof(output), &used, "&10Fourth       &1450,000,000&00");
   ok &= info_box_line(output, sizeof(output), &used, "&10God          &1414,150,000&00");
   ok &= info_box_line(output, sizeof(output), &used, "&10Blue         &1446,500,000&00");
   ok &= info_box_line(output, sizeof(output), &used, NULL);
-  ok &= info_box_line(output, sizeof(output), &used, "&14SSJ3 UPKEEP&00");
-  ok &= info_box_line(output, sizeof(output), &used, "&15KI and stamina drain every 10 seconds, based on their maximums:&00");
-  ok &= info_box_line(output, sizeof(output), &used, "&15Below level 1,000: 5%%&00");
-  ok &= info_box_line(output, sizeof(output), &used, "&15Level 1,000-9,999: 3%%; level 10,000+: 1%%&00");
-  ok &= info_box_line(output, sizeof(output), &used, "&15Exhaustion returns you to SSJ2.&00");
-  ok &= info_box_line(output, sizeof(output), &used, "&15Reversion preserves health, even above the new maximum.&00");
-  ok &= info_box_line(output, sizeof(output), &used, NULL);
-  ok &= info_box_line(output, sizeof(output), &used, "&15SSJ1-4 time accumulates separately across connected sessions.&00");
-  ok &= info_box_line(output, sizeof(output), &used, "&15Over 20 minutes in a form reduces its buildup to one tick.&00");
-  ok &= info_box_line(output, sizeof(output), &used, "&15SSJ4 must revert to SSJ3 before changing forms.&00");
-  ok &= info_box_line(output, sizeof(output), &used, "&15After 24 hours in Blue, 46,500,000 base power allows direct Blue.&00");
-  ok &= info_box_line(output, sizeof(output), &used, "&15SSJ4, God, and Blue are Saiyan-only.&00");
   ok &= info_box_line(output, sizeof(output), &used, "&12Current Form: &15%s&00", form);
   ok &= info_box_line(output, sizeof(output), &used, "&09Rage is required to transform.&00");
+  ok &= info_box_line(output, sizeof(output), &used, "&15For more details, see HELP SSJ.&00");
   ok &= info_box_line(output, sizeof(output), &used, NULL);
   if (!ok) {
     log("SYSERR: Unable to format SSJ forms for %s.", GET_NAME(ch));
@@ -1585,7 +1575,7 @@ begin_ssj_transform(ch, 3);
 }
                 else if
 (!str_cmp(arg, "fourth")) {
-  if (power_level >= 300000000) {
+  if (power_level >= SSJ4_REQUIRED_POWER) {
     begin_ssj_transform(ch, 4);
   } else {
     send_to_char("\r\n&15You do not have the power to attain that form.&00\r\n", ch);
