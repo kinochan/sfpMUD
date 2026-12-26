@@ -550,6 +550,107 @@ static void test_other_form_views(void)
   assert(strstr(output, "1.0, 2.0, 3.0"));
 }
 
+static void test_status_mastery(void)
+{
+  static const struct {
+    int class_id, index;
+    const char *label;
+  } forms[] = {
+    {CLASS_Namek, 8, "Namek Ultimate"},
+    {CLASS_icer, 19, "Icer Gold"},
+    {CLASS_BIODROID, 23, "Bio Super"},
+    {CLASS_MAJIN, 28, "Majin Panks"}
+  };
+  struct char_data ch;
+  struct player_special_data specials;
+  struct descriptor_data desc = {0};
+  char output[MAX_STRING_LENGTH];
+  size_t i;
+
+  init_char(&ch, &specials, CLASS_saiyan);
+  specials.saved.ssj1_seconds = 599;
+  specials.saved.ssj1_milliseconds = 999;
+  specials.saved.ssj2_seconds = 1200;
+  specials.saved.ssj3_seconds = 1200;
+  specials.saved.ssj3_milliseconds = 1;
+  specials.saved.ssj4_time_ms = 1200001;
+  specials.saved.ssj_blue_time_ms = 86399000;
+  do_status(&ch, "", 0, 0);
+  check_box(output);
+  compact_spaces(output);
+  assert(strstr(output, "TRANSFORMATION MASTERY"));
+  assert(strstr(output, "SSJ 1 09:59 / >20:00"));
+  assert(strstr(output, "SSJ 2 20:00 / >20:00"));
+  assert(strstr(output, "SSJ 3 Mastered"));
+  assert(strstr(output, "SSJ 4 Mastered"));
+  assert(strstr(output, "Blue shortcut time 23:59:59 / 24:00:00"));
+  assert(strstr(output, "46,500,000 base power"));
+  assert(!strstr(output, "Mystic"));
+  specials.saved.ssj_blue_time_ms = 86400000;
+  do_status(&ch, "", 0, 0);
+  check_box(output);
+  compact_spaces(output);
+  assert(strstr(output, "Blue shortcut time 24 hours reached"));
+
+  init_char(&ch, &specials, CLASS_HALF_BREED);
+  specials.form_mastery_state = 1;
+  specials.form_mastery_ms[30] = 1200001;
+  do_status(&ch, "", 0, 0);
+  check_box(output);
+  compact_spaces(output);
+  assert(strstr(output, "SSJ 3 00:00 / >20:00"));
+  assert(strstr(output, "Mystic Mastered"));
+  assert(!strstr(output, "SSJ 4"));
+  assert(!strstr(output, "Blue shortcut"));
+
+  init_char(&ch, &specials, CLASS_demon);
+  specials.form_mastery_state = 1;
+  specials.form_mastery_ms[0] = 60000;
+  specials.form_mastery_ms[10] = 1200001;
+  do_status(&ch, "", 0, 0);
+  check_box(output);
+  compact_spaces(output);
+  assert(strstr(output, "Boost Powerup 01:00 / >20:00"));
+  assert(strstr(output, "Janemba First Mastered"));
+  assert(strstr(output, "Mystic 00:00 / >20:00"));
+  assert(!strstr(output, "Namek First"));
+
+  for (i = 0; i < sizeof(forms) / sizeof(forms[0]); i++) {
+    char expected[80];
+    init_char(&ch, &specials, forms[i].class_id);
+    specials.form_mastery_state = 1;
+    specials.form_mastery_ms[forms[i].index] = 1200001;
+    do_status(&ch, "", 0, 0);
+    check_box(output);
+    compact_spaces(output);
+    snprintf(expected, sizeof(expected), "%s Mastered", forms[i].label);
+    assert(strstr(output, expected));
+  }
+
+  init_char(&ch, &specials, CLASS_ANDROID);
+  specials.form_mastery_state = 1;
+  do_status(&ch, "", 0, 0);
+  check_box(output);
+  compact_spaces(output);
+  assert(strstr(output, "Mystic 00:00 / >20:00"));
+  assert(!strstr(output, "Boost Powerup"));
+  specials.form_mastery_state = -1;
+  do_status(&ch, "", 0, 0);
+  check_box(output);
+  assert(strstr(output, "mastery unavailable"));
+
+  init_char(&ch, &specials, CLASS_Human);
+  ch.desc = &desc;
+  SET_BIT(PLR_FLAGS(&ch), PLR_trans1);
+  specials.form_mastery_state = 1;
+  specials.form_last_update_ms = 1;
+  specials.form_tracked_index = 1;
+  do_status(&ch, "", 0, 0);
+  check_box(output);
+  compact_spaces(output);
+  assert(strstr(output, "Boost Powerup Mastered"));
+}
+
 static void test_form_thresholds(void)
 {
   struct char_data ch;
@@ -1224,6 +1325,9 @@ static void test_other_form_persistence(void)
   init_char(&loaded, &loaded_specials, CLASS_demon);
   loaded.desc = &desc;
   GET_IDNUM(&loaded) = 123;
+  do_status(&loaded, "", 0, 0);
+  assert(strstr(last_message, "Janemba First") && strstr(last_message, "Mastered"));
+  assert(loaded_specials.form_mastery_state == 1);
   SET_BIT(PLR_FLAGS(&loaded), PLR_trans1);
   update_ssj_time(&loaded, 1000);
   assert(loaded_specials.form_mastery_state == 1);
@@ -1435,6 +1539,7 @@ int main(void)
   test_power_and_revert();
   test_status_and_ssj_views();
   test_other_form_views();
+  test_status_mastery();
   test_form_thresholds();
   test_ssj1_death_cancels_buildup();
   test_ssj1_mastery();

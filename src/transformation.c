@@ -829,6 +829,92 @@ void sync_ssj_time(struct char_data *ch)
   update_ssj_time(ch, ssj_now_ms());
 }
 
+static int mastery_status_line(char *output, size_t size, size_t *used,
+                               const char *name, long long milliseconds,
+                               long long threshold, int inclusive)
+{
+  long long seconds;
+
+  if (milliseconds < 0) {
+    log("SYSERR: Invalid transformation mastery time for %s.", name);
+    return info_box_line(output, size, used, "&12%-19s &09Unavailable&00", name);
+  }
+  if (milliseconds > threshold || (inclusive && milliseconds == threshold))
+    return info_box_line(output, size, used, "&12%-19s &10%s&00", name,
+                         inclusive ? "24 hours reached" : "Mastered");
+  seconds = milliseconds / 1000;
+  if (inclusive)
+    return info_box_line(output, size, used, "&12%-19s &15%02lld:%02lld:%02lld / 24:00:00&00",
+                         name, seconds / 3600, seconds / 60 % 60, seconds % 60);
+  return info_box_line(output, size, used, "&12%-19s &15%02lld:%02lld / >20:00&00",
+                       name, seconds / 60, seconds % 60);
+}
+
+int append_transformation_mastery(struct char_data *ch, char *output,
+                                  size_t size, size_t *used)
+{
+  static const char *const names[][5] = {
+    {NULL},
+    {"Boost Powerup", "Boost Super", "Boost Ultimate", "Boost Final", NULL},
+    {"Namek First", "Namek Second", "Namek Third", "Namek Ultimate", NULL},
+    {"Janemba First", "Janemba Second", "Janemba Third", "Janemba Fourth", NULL},
+    {"Icer First", "Icer Second", "Icer Third", "Icer Fourth", "Icer Gold"},
+    {"Bio Hatch", "Bio Imperfect", "Bio Perfect", "Bio Super", NULL},
+    {"Majin Good", "Majin Evil", "Majin Super", "Majin Panks", NULL}
+  };
+  struct player_special_data *specials = ch->player_specials;
+  int ok = TRUE, family, stage, first, last;
+
+  if (!specials) {
+    log("SYSERR: Missing transformation mastery data for %s.", GET_NAME(ch));
+    return FALSE;
+  }
+  sync_ssj_time(ch);
+  ok &= info_box_line(output, size, used, "&14TRANSFORMATION MASTERY&00");
+  if (IS_saiyan(ch) || IS_HALF_BREED(ch)) {
+    ok &= mastery_status_line(output, size, used, "SSJ 1",
+                              (long long)specials->saved.ssj1_seconds * 1000 +
+                              specials->saved.ssj1_milliseconds, SSJ_MASTERY_SECONDS * 1000LL, FALSE);
+    ok &= mastery_status_line(output, size, used, "SSJ 2",
+                              (long long)specials->saved.ssj2_seconds * 1000 +
+                              specials->saved.ssj2_milliseconds, SSJ_MASTERY_SECONDS * 1000LL, FALSE);
+    ok &= mastery_status_line(output, size, used, "SSJ 3",
+                              (long long)specials->saved.ssj3_seconds * 1000 +
+                              specials->saved.ssj3_milliseconds, SSJ_MASTERY_SECONDS * 1000LL, FALSE);
+    if (IS_saiyan(ch)) {
+      ok &= mastery_status_line(output, size, used, "SSJ 4", specials->saved.ssj4_time_ms,
+                                SSJ_MASTERY_SECONDS * 1000LL, FALSE);
+      ok &= mastery_status_line(output, size, used, "Blue shortcut time",
+                                specials->saved.ssj_blue_time_ms, SSJ_BLUE_MASTERY_MS, TRUE);
+      ok &= info_box_line(output, size, used, "&15Blue shortcut also requires 46,500,000 base power.&00");
+    }
+  }
+  if (!IS_saiyan(ch)) {
+    if (!load_form_mastery(ch)) {
+      ok &= info_box_line(output, size, used, "&09Other form mastery unavailable; contact an administrator.&00");
+    } else {
+      first = last = default_form_family(ch);
+      if (IS_demon(ch)) {
+        first = FORM_BOOST;
+        last = FORM_DEMON;
+      }
+      for (family = first; family && family <= last; family++) {
+        if (IS_demon(ch) && family == FORM_NAMEK)
+          continue;
+        for (stage = 1; stage <= 5 && names[family][stage - 1]; stage++)
+          ok &= mastery_status_line(output, size, used, names[family][stage - 1],
+                                    specials->form_mastery_ms[form_index(family, stage)],
+                                    FORM_MASTERY_MS, FALSE);
+      }
+      ok &= mastery_status_line(output, size, used, "Mystic",
+                                specials->form_mastery_ms[form_index(FORM_MYSTIC, 1)],
+                                FORM_MASTERY_MS, FALSE);
+    }
+  }
+  ok &= info_box_line(output, size, used, NULL);
+  return ok;
+}
+
 void perform_ssj_time_update(void)
 {
   struct char_data *ch;

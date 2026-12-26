@@ -2840,6 +2840,8 @@ effects = TRUE;
 if (!effects)
   ok &= info_box_line(output, sizeof(output), &used, "&15None&00");
 ok &= info_box_line(output, sizeof(output), &used, NULL);
+if (!IS_NPC(ch))
+  ok &= append_transformation_mastery(ch, output, sizeof(output), &used);
 
 if (!ok) {
   log("SYSERR: Unable to format status for %s.", GET_NAME(ch));

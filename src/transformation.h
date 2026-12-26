@@ -77,6 +77,8 @@ void perform_ssj_transform_tick(void);
 void perform_ssj_transform_messages(void);
 void update_ssj_time(struct char_data *ch, long long now_ms);
 void sync_ssj_time(struct char_data *ch);
+int append_transformation_mastery(struct char_data *ch, char *output,
+                                  size_t size, size_t *used);
 void save_form_mastery(struct char_data *ch);
 void delete_form_mastery(const char *name, long id);
 void perform_ssj_time_update(void);

@@ -19960,6 +19960,7 @@ Reversion preserves health, even above the new maximum.
 
 SSJ1-4 time accumulates separately across connected sessions. More than
 20 minutes in a form reduces its transformation buildup to one tick.
+Use STATUS to see your progress for each form.
 SSJ4 branches from SSJ3 and must revert to SSJ3 before changing forms.
 Use SSJ REVERT to revert; other forms revert to base.
 SSJ4, God, and Blue are available only to full Saiyans.
@@ -51980,5 +51981,6 @@ more than 20 minutes in a form, its buildup takes one combat tick.
 Moving or dying interrupts a buildup. Requirements must still be met when
 it finishes. Android upgrades are permanent and do not use this system.
 Boost and Janemba mastery are separate for demons.
+Use STATUS to see your progress for each form.
 #0
 $~
