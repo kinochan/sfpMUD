@@ -1915,8 +1915,6 @@ static void show_upgrade_details(struct char_data *ch, const char *const *lines,
 
 ACMD(do_ssj)
 {
-int MAX_MANA = 0, MAX_HIT = 0, HITROLL = 0, DAMROLL = 0, DEX = 0, STR = 0, RAGE = 0;
-
     one_argument(argument, arg);
     if ((!IS_saiyan(ch)) && (!IS_HALF_BREED(ch)))
     {
@@ -2003,8 +2001,8 @@ struct ssj_revert_data {
 };
 
 const struct ssj_revert_data ssj_revert_table[] = {
-  { &ssjBlue_attributes, &ssjg_attributes },
-  { &ssjg_attributes, &ssj3_attributes },
+  { &ssjBlue_attributes, &ssjgod_attributes },
+  { &ssjgod_attributes, &ssj3_attributes },
   { &ssj3_attributes, &ssj2_attributes },
   { &ssj2_attributes, &ssj1_attributes },
   { &ssj1_attributes, NULL }
@@ -2166,8 +2164,6 @@ return;
 // Begin Human Transformation
 static ACMD(do_boost_impl)
 {
- int MAX_MANA = 0, MAX_HIT = 0, HITROLL = 0, DAMROLL = 0;
-    
     one_argument(argument, arg);
     if (IS_Namek(ch) || IS_saiyan(ch) || IS_HALF_BREED(ch) || IS_BIODROID(ch) || IS_ANDROID(ch) || IS_MAJIN(ch) || IS_icer(ch))
     {
@@ -2265,7 +2261,6 @@ transform_boost(ch, 4, 2, 2, 20, 2, 50000000);
 // Begin Super Namek Transfomration
 static ACMD(do_snamek_impl)
 {
-	int MAX_MANA = 0, MAX_HIT = 0, HITROLL = 0, DAMROLL = 0, DEX = 0;
 	one_argument(argument, arg);
 	if (!IS_Namek(ch))
 	{
@@ -2355,7 +2350,6 @@ else if (!str_cmp(arg, "ultimate")) {
 // Begin Janemba Transformation
 static ACMD(do_janemba_impl)
 {
- 	int MAX_MANA = 0, MAX_HIT = 0, HITROLL = 0, DAMROLL = 0, DEX = 0;
     one_argument(argument, arg);
     if ((!IS_demon(ch)))
     {
@@ -2446,8 +2440,6 @@ else if (!str_cmp(arg, "fourth")) {
 // Begin ICER Transformation
 static ACMD(do_transform_impl)
 {
- int MAX_MANA = 0, MAX_HIT = 0, HITROLL = 0, DAMROLL = 0;
-    
     one_argument(argument, arg);
     if (!IS_icer(ch))
     {
