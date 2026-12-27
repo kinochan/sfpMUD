@@ -213,6 +213,10 @@ static void test_ssj3_drain(void)
   assert(get_transformed(&ch) == PLR_trans2);
   assert(GET_HIT(&ch) == 4000 && GET_MAX_HIT(&ch) == 3000);
   do_ssj(&ch, revert, 0, 0);
+  assert(get_transformed(&ch) == PLR_trans1);
+  assert(GET_MAX_HIT(&ch) == 2000 && GET_MAX_MANA(&ch) == 2000);
+  assert(GET_HITROLL(&ch) == 8 && GET_DAMROLL(&ch) == 9);
+  do_ssj(&ch, revert, 0, 0);
   assert(!has_any_transformation_flag(&ch));
   assert(GET_MAX_HIT(&ch) == 1000 && GET_MAX_MANA(&ch) == 1000);
   assert(GET_HITROLL(&ch) == 3 && GET_DAMROLL(&ch) == 4);
@@ -1111,6 +1115,8 @@ static void test_ssj4_and_blue(void)
   assert(PLR_FLAGGED(&ch, PLR_ssjg));
   do_ssj(&ch, "blue", 0, 0);
   assert(PLR_FLAGGED(&ch, PLR_ssjBlue));
+  do_ssj(&ch, "revert", 0, 0);
+  assert(PLR_FLAGGED(&ch, PLR_ssjg) && !PLR_FLAGGED(&ch, PLR_ssjBlue));
 
   init_ssj3(&ch, &specials, CLASS_HALF_BREED, 4);
   ch.desc = &desc;
@@ -1675,12 +1681,20 @@ int main(void)
   transform_boost(&ch, 4, 2, 2, 20, 2, 50000000);
   assert(PLR_FLAGGED(&ch, PLR_trans2) && GET_MAX_HIT(&ch) == 300);
   do_boost(&ch, revert, 0, 0);
+  assert(PLR_FLAGGED(&ch, PLR_trans1) && !PLR_FLAGGED(&ch, PLR_trans2));
+  assert(GET_MAX_HIT(&ch) == 200 && GET_MAX_MANA(&ch) == 200);
+  assert(GET_HITROLL(&ch) == 5 && GET_DAMROLL(&ch) == 9);
+  do_boost(&ch, revert, 0, 0);
   check_base(&ch);
 
   init_char(&ch, &specials, CLASS_Namek);
   transform_namek(&ch, 1, 2, 2, 5, 2, 2, 1000000);
   transform_namek(&ch, 2, 3, 3, 10, 2, 2, 2000000);
   assert(GET_MAX_HIT(&ch) == 300 && GET_DEX(&ch) == 12);
+  do_snamek(&ch, revert, 0, 0);
+  assert(PLR_FLAGGED(&ch, PLR_trans1) && !PLR_FLAGGED(&ch, PLR_trans2));
+  assert(GET_MAX_HIT(&ch) == 200 && GET_MAX_MANA(&ch) == 200);
+  assert(GET_HITROLL(&ch) == 5 && GET_DAMROLL(&ch) == 9 && GET_DEX(&ch) == 12);
   do_snamek(&ch, revert, 0, 0);
   check_base(&ch);
 
@@ -1689,7 +1703,9 @@ int main(void)
   transform_janemba(&ch, 2, 15000, 15000, 10, 2, 2, 5000000);
   assert(GET_MAX_HIT(&ch) == 15100 && GET_DEX(&ch) == 12);
   do_janemba(&ch, revert, 0, 0);
-  check_base(&ch);
+  assert(PLR_FLAGGED(&ch, PLR_trans1) && !PLR_FLAGGED(&ch, PLR_trans2));
+  assert(GET_MAX_HIT(&ch) == 5100 && GET_MAX_MANA(&ch) == 5100);
+  assert(GET_HITROLL(&ch) == 5 && GET_DAMROLL(&ch) == 9 && GET_DEX(&ch) == 12);
   do_janemba(&ch, revert, 0, 0);
   check_base(&ch);
 
@@ -1701,6 +1717,70 @@ int main(void)
   transform_icer(&ch, 5, 2, 2, 20, 2, 1000000000);
   assert(PLR_FLAGGED(&ch, PLR_trans5) && GET_MAX_HIT(&ch) == 800);
   do_transform(&ch, revert, 0, 0);
+  assert(PLR_FLAGGED(&ch, PLR_trans4) && !PLR_FLAGGED(&ch, PLR_trans5));
+  assert(GET_MAX_HIT(&ch) == 400 && GET_DAMROLL(&ch) == 24);
+  do_transform(&ch, revert, 0, 0);
+  assert(PLR_FLAGGED(&ch, PLR_trans3) && !PLR_FLAGGED(&ch, PLR_trans4));
+  assert(GET_MAX_HIT(&ch) == 400 && GET_DAMROLL(&ch) == 19);
+  do_transform(&ch, revert, 0, 0);
+  assert(PLR_FLAGGED(&ch, PLR_trans2) && !PLR_FLAGGED(&ch, PLR_trans3));
+  assert(GET_MAX_HIT(&ch) == 300 && GET_DAMROLL(&ch) == 14);
+  do_transform(&ch, revert, 0, 0);
+  assert(PLR_FLAGGED(&ch, PLR_trans1) && !PLR_FLAGGED(&ch, PLR_trans2));
+  assert(GET_MAX_HIT(&ch) == 200 && GET_DAMROLL(&ch) == 9);
+  do_transform(&ch, revert, 0, 0);
+  check_base(&ch);
+
+  init_char(&ch, &specials, CLASS_ANDROID);
+  SET_BIT(PLR_FLAGS(&ch), PLR_trans1 | PLR_trans2 | PLR_trans3 |
+          PLR_trans4 | PLR_trans5 | PLR_trans6);
+  GET_MAX_HIT(&ch) = GET_MAX_MANA(&ch) = 247100;
+  do_upgrade(&ch, revert, 0, 0);
+  assert(PLR_FLAGGED(&ch, PLR_trans5) && !PLR_FLAGGED(&ch, PLR_trans6));
+  assert(GET_MAX_HIT(&ch) == 47100 && GET_MAX_MANA(&ch) == 47100);
+  do_upgrade(&ch, revert, 0, 0);
+  assert(PLR_FLAGGED(&ch, PLR_trans4) && !PLR_FLAGGED(&ch, PLR_trans5));
+  assert(GET_MAX_HIT(&ch) == 32100 && GET_MAX_MANA(&ch) == 32100);
+  do_upgrade(&ch, revert, 0, 0);
+  assert(PLR_FLAGGED(&ch, PLR_trans3) && !PLR_FLAGGED(&ch, PLR_trans4));
+  assert(GET_MAX_HIT(&ch) == 21100 && GET_MAX_MANA(&ch) == 21100);
+  do_upgrade(&ch, revert, 0, 0);
+  assert(PLR_FLAGGED(&ch, PLR_trans2) && !PLR_FLAGGED(&ch, PLR_trans3));
+  assert(GET_MAX_HIT(&ch) == 11600 && GET_MAX_MANA(&ch) == 11600);
+  do_upgrade(&ch, revert, 0, 0);
+  assert(PLR_FLAGGED(&ch, PLR_trans1) && !PLR_FLAGGED(&ch, PLR_trans2));
+  assert(GET_MAX_HIT(&ch) == 5100 && GET_MAX_MANA(&ch) == 5100);
+  do_upgrade(&ch, revert, 0, 0);
+  check_base(&ch);
+
+  init_char(&ch, &specials, CLASS_BIODROID);
+  SET_BIT(PLR_FLAGS(&ch), PLR_trans1 | PLR_trans2 | PLR_trans3 | PLR_trans4);
+  GET_MAX_HIT(&ch) = GET_MAX_MANA(&ch) = 80100;
+  do_perfection(&ch, revert, 0, 0);
+  assert(PLR_FLAGGED(&ch, PLR_trans3) && !PLR_FLAGGED(&ch, PLR_trans4));
+  assert(GET_MAX_HIT(&ch) == 35100 && GET_MAX_MANA(&ch) == 35100);
+  do_perfection(&ch, revert, 0, 0);
+  assert(PLR_FLAGGED(&ch, PLR_trans2) && !PLR_FLAGGED(&ch, PLR_trans3));
+  assert(GET_MAX_HIT(&ch) == 15100 && GET_MAX_MANA(&ch) == 15100);
+  do_perfection(&ch, revert, 0, 0);
+  assert(PLR_FLAGGED(&ch, PLR_trans1) && !PLR_FLAGGED(&ch, PLR_trans2));
+  assert(GET_MAX_HIT(&ch) == 5100 && GET_MAX_MANA(&ch) == 5100);
+  do_perfection(&ch, revert, 0, 0);
+  check_base(&ch);
+
+  init_char(&ch, &specials, CLASS_MAJIN);
+  SET_BIT(PLR_FLAGS(&ch), PLR_trans1 | PLR_trans2 | PLR_trans3 | PLR_trans4);
+  GET_MAX_HIT(&ch) = GET_MAX_MANA(&ch) = 80100;
+  do_majinmorph(&ch, revert, 0, 0);
+  assert(PLR_FLAGGED(&ch, PLR_trans3) && !PLR_FLAGGED(&ch, PLR_trans4));
+  assert(GET_MAX_HIT(&ch) == 35100 && GET_MAX_MANA(&ch) == 35100);
+  do_majinmorph(&ch, revert, 0, 0);
+  assert(PLR_FLAGGED(&ch, PLR_trans2) && !PLR_FLAGGED(&ch, PLR_trans3));
+  assert(GET_MAX_HIT(&ch) == 15100 && GET_MAX_MANA(&ch) == 15100);
+  do_majinmorph(&ch, revert, 0, 0);
+  assert(PLR_FLAGGED(&ch, PLR_trans1) && !PLR_FLAGGED(&ch, PLR_trans2));
+  assert(GET_MAX_HIT(&ch) == 5100 && GET_MAX_MANA(&ch) == 5100);
+  do_majinmorph(&ch, revert, 0, 0);
   check_base(&ch);
 
   init_char(&ch, &specials, CLASS_saiyan);

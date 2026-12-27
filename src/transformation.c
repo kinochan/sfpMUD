@@ -46,6 +46,55 @@ extern struct descriptor_data *descriptor_list;
 extern struct room_data *world;
 
 int MAX_HIT = 0, MAX_MANA = 0, HITROLL = 0, DAMROLL = 0, DEX = 0, STR = 0, RAGE = 0;
+
+struct transformation_revert_stats {
+  int flag;
+  int max_hit;
+  int max_mana;
+  int hitroll;
+  int damroll;
+  int dex;
+  int str;
+  int rage;
+};
+
+static void revert_form_stats(struct char_data *ch,
+                              const struct transformation_revert_stats *from,
+                              const struct transformation_revert_stats *to,
+                              int multiplicative)
+{
+  int to_max_hit = to ? to->max_hit : (multiplicative ? 1 : 0);
+  int to_max_mana = to ? to->max_mana : (multiplicative ? 1 : 0);
+
+  if (multiplicative) {
+    GET_MAX_HIT(ch) = GET_MAX_HIT(ch) / from->max_hit * to_max_hit;
+    GET_MAX_MANA(ch) = GET_MAX_MANA(ch) / from->max_mana * to_max_mana;
+  } else {
+    GET_MAX_HIT(ch) += to_max_hit - from->max_hit;
+    GET_MAX_MANA(ch) += to_max_mana - from->max_mana;
+  }
+  GET_HITROLL(ch) += (to ? to->hitroll : 0) - from->hitroll;
+  GET_DAMROLL(ch) += (to ? to->damroll : 0) - from->damroll;
+  GET_DEX(ch) += (to ? to->dex : 0) - from->dex;
+  GET_STR(ch) += (to ? to->str : 0) - from->str;
+  GET_RAGE(ch) += (to ? to->rage : 0) - from->rage;
+  REMOVE_BIT(PLR_FLAGS(ch), from->flag);
+  if (to)
+    SET_BIT(PLR_FLAGS(ch), to->flag);
+}
+
+static void send_form_revert_message(struct char_data *ch,
+                                     const struct transformation_revert_stats *to)
+{
+  if (to) {
+    act("&15You revert to your previous form.&00", FALSE, ch, 0, 0, TO_CHAR);
+    act("&09$n reverts to $s previous form.&00", TRUE, ch, 0, 0, TO_ROOM);
+  } else {
+    act("&15You return to your base form.&00", FALSE, ch, 0, 0, TO_CHAR);
+    act("&09$n returns to $s base form.&00", TRUE, ch, 0, 0, TO_ROOM);
+  }
+}
+
 // SSJ Transformations
 struct transformation_attributes ssj1_attributes = {
   .flag = PLR_trans1,
@@ -467,18 +516,22 @@ static void downgrade_ssj(struct char_data *ch,
                           const struct transformation_attributes *from,
                           const struct transformation_attributes *to)
 {
+  int to_max_hit = to ? to->max_hit : 1;
+  int to_max_mana = to ? to->max_mana : 1;
   int old_max_mana = GET_MAX_MANA(ch);
 
-  GET_MAX_HIT(ch) = ssj_form_maximum(ch, GET_MAX_HIT(ch), from->max_hit, to->max_hit, "hit");
-  GET_MAX_MANA(ch) = ssj_form_maximum(ch, GET_MAX_MANA(ch), from->max_mana, to->max_mana, "mana");
+  sync_ssj_time(ch);
+  GET_MAX_HIT(ch) = ssj_form_maximum(ch, GET_MAX_HIT(ch), from->max_hit, to_max_hit, "hit");
+  GET_MAX_MANA(ch) = ssj_form_maximum(ch, GET_MAX_MANA(ch), from->max_mana, to_max_mana, "mana");
   GET_MANA(ch) = scale_ssj_resource(ch, GET_MANA(ch), old_max_mana, GET_MAX_MANA(ch), "ki");
-  GET_HITROLL(ch) += to->hitroll - from->hitroll;
-  GET_DAMROLL(ch) += to->damroll - from->damroll;
-  GET_DEX(ch) += to->dex - from->dex;
-  GET_STR(ch) += to->str - from->str;
-  GET_RAGE(ch) += to->rage - from->rage;
+  GET_HITROLL(ch) += (to ? to->hitroll : 0) - from->hitroll;
+  GET_DAMROLL(ch) += (to ? to->damroll : 0) - from->damroll;
+  GET_DEX(ch) += (to ? to->dex : 0) - from->dex;
+  GET_STR(ch) += (to ? to->str : 0) - from->str;
+  GET_RAGE(ch) += (to ? to->rage : 0) - from->rage;
   REMOVE_BIT(PLR_FLAGS(ch), from->flag);
-  SET_BIT(PLR_FLAGS(ch), to->flag);
+  if (to)
+    SET_BIT(PLR_FLAGS(ch), to->flag);
   sync_ssj_time(ch);
 }
 
@@ -1945,49 +1998,25 @@ if (!str_cmp(arg,"blue") && !PLR_FLAGGED(ch, PLR_ssjg) &&
 
 // Reverting 2.0---------------------
 struct ssj_revert_data {
-  int flag;
-  int max_hit;
-  int max_mana;
-  int hitroll;
-  int damroll;
-  int dex;
-  int str;
-  int rage;
+  const struct transformation_attributes *from;
+  const struct transformation_attributes *to;
 };
 
 const struct ssj_revert_data ssj_revert_table[] = {
-  { PLR_ssjBlue, 4, 4, 25, 25, 0, 0, 0 },
-  { PLR_ssjg, 2, 2, 20, 20, 0, 0, 0 },
-  { PLR_trans3, 2, 2, 15, 15, 0, 0, 0 },
-  { PLR_trans2, 3, 3, 10, 10, 0, 0, 0 },
-  { PLR_trans1, 2, 2, 5, 5, 0, 0, 0 }
+  { &ssjBlue_attributes, &ssjg_attributes },
+  { &ssjg_attributes, &ssj3_attributes },
+  { &ssj3_attributes, &ssj2_attributes },
+  { &ssj2_attributes, &ssj1_attributes },
+  { &ssj1_attributes, NULL }
 };
   if (!str_cmp(arg,"revert")) {
-    // Revert from transformation
     for (int i = 0; i < sizeof(ssj_revert_table) / sizeof(ssj_revert_table[0]); i++) {
-      if (PLR_FLAGGED(ch, ssj_revert_table[i].flag)) {
-        int old_max_mana = GET_MAX_MANA(ch);
-        sync_ssj_time(ch);
-        REMOVE_BIT(PLR_FLAGS(ch), ssj_revert_table[i].flag);
-        sync_ssj_time(ch);
-        MAX_HIT = number(ssj_revert_table[i].max_hit, ssj_revert_table[i].max_hit);
-        MAX_MANA = number(ssj_revert_table[i].max_mana, ssj_revert_table[i].max_mana);
-        HITROLL = number(ssj_revert_table[i].hitroll, ssj_revert_table[i].hitroll);
-        DAMROLL = number(ssj_revert_table[i].damroll, ssj_revert_table[i].damroll);
-		DEX = number(ssj_revert_table[i].dex, ssj_revert_table[i].dex);
-        STR = number(ssj_revert_table[i].str, ssj_revert_table[i].str);
-       	RAGE = number(ssj_revert_table[i].rage, ssj_revert_table[i].rage);
-		GET_MAX_HIT(ch) = GET_MAX_HIT(ch) / MAX_HIT;
-        GET_MAX_MANA(ch) = GET_MAX_MANA(ch) / MAX_MANA;
-        GET_MANA(ch) = scale_ssj_resource(ch, GET_MANA(ch), old_max_mana, GET_MAX_MANA(ch), "ki");
-        GET_HITROLL(ch) = GET_HITROLL(ch) - HITROLL;
-        GET_DAMROLL(ch) = GET_DAMROLL(ch) - DAMROLL;
-		GET_DEX(ch) = GET_DEX(ch) - DEX;
-		GET_STR(ch) = GET_STR(ch) - STR;
-		GET_RAGE(ch) = GET_RAGE(ch) - RAGE;
-//sprintf(buf, "$15%s takes a deep breath and exhales slowly as they power down and some of their rage subsides as they drop back a transform\r\n");
-//act(buf, TRUE, ch, 0, 0, TO_ROOM);
-act("\r\n&15You take a deep breath and exhales slowly as you power down and some of your rage subsides as you revert to an eariler form&00\r\n", TRUE, ch, 0, 0, TO_CHAR);
+      if (PLR_FLAGGED(ch, ssj_revert_table[i].from->flag)) {
+downgrade_ssj(ch, ssj_revert_table[i].from, ssj_revert_table[i].to);
+if (ssj_revert_table[i].to)
+  act("\r\n&15You power down to your previous form.&00\r\n", TRUE, ch, 0, 0, TO_CHAR);
+else
+  act("\r\n&15You return to your base form.&00\r\n", TRUE, ch, 0, 0, TO_CHAR);
 return;
       }
     }
@@ -2174,36 +2203,21 @@ static ACMD(do_boost_impl)
 
 /*--------------------------------------------------------------------------------*/
 // Reverting Table
-struct boost_revert_data {
-	int flag;
-	int max_hit;
-	int max_mana;
-	int hitroll;
-	int damroll;
-};
-const struct boost_revert_data boost_revert_table[] = {
-	{ PLR_trans4, 4, 4, 2, 20 },
-	{ PLR_trans3, 4, 4, 2, 15 },
-	{ PLR_trans2, 3, 3, 2, 10 },
-	{ PLR_trans1, 2, 2, 2, 5 },
+const struct transformation_revert_stats boost_revert_table[] = {
+	{ PLR_trans4, 4, 4, 2, 20, 0, 0, 0 },
+	{ PLR_trans3, 4, 4, 2, 15, 0, 0, 0 },
+	{ PLR_trans2, 3, 3, 2, 10, 0, 0, 0 },
+	{ PLR_trans1, 2, 2, 2, 5, 0, 0, 0 },
 };
   if (!str_cmp(arg,"revert")) {
-    // Revert from transformation
     for (int i = 0; i < sizeof(boost_revert_table) / sizeof(boost_revert_table[0]); i++) {
       if (PLR_FLAGGED(ch, boost_revert_table[i].flag)) {
-        REMOVE_BIT(PLR_FLAGS(ch), boost_revert_table[i].flag);
-        MAX_HIT = number(boost_revert_table[i].max_hit, boost_revert_table[i].max_hit);
-        MAX_MANA = number(boost_revert_table[i].max_mana, boost_revert_table[i].max_mana);
-        HITROLL = number(boost_revert_table[i].hitroll, boost_revert_table[i].hitroll);
-        DAMROLL = number(boost_revert_table[i].damroll, boost_revert_table[i].damroll);
-//	GET_MAX_HIT(ch) = GET_BASE_MAX_HIT(ch);
-//	GET_MAX_MANA(ch) = GET_BASE_MAX_MANA(ch);
-		GET_MAX_HIT(ch) = GET_MAX_HIT(ch) / MAX_HIT;
-		GET_MAX_MANA(ch) = GET_MAX_MANA(ch) / MAX_MANA;
-        GET_HITROLL(ch) = GET_HITROLL(ch) - HITROLL;
-        GET_DAMROLL(ch) = GET_DAMROLL(ch) - DAMROLL;
-act("&15You feel yourself weakening as you return to the normal form.&00\r\n", TRUE, ch, 0, 0, TO_CHAR);
-  return;
+        const struct transformation_revert_stats *to =
+            i + 1 < sizeof(boost_revert_table) / sizeof(boost_revert_table[0])
+                ? &boost_revert_table[i + 1] : NULL;
+        revert_form_stats(ch, &boost_revert_table[i], to, TRUE);
+        send_form_revert_message(ch, to);
+        return;
   }
 } 
    act("You are not transformed!", TRUE, ch, 0, 0, TO_CHAR);
@@ -2282,40 +2296,21 @@ static ACMD(do_snamek_impl)
   return;
   }
 	// Reverting Table
-struct namek_revert_data {
-	int flag;
-	int max_hit;
-	int max_mana;
-	int hitroll;
-	int damroll;
-	int dex;
-};
-const struct namek_revert_data namek_revert_table[] = {
-	{ PLR_trans4, 4, 4, 2, 20, 2 },
-	{ PLR_trans3, 4, 4, 2, 15, 2 },
-	{ PLR_trans2, 3, 3, 2, 10, 2 },
-	{ PLR_trans1, 2, 2, 2, 5, 2 },
+const struct transformation_revert_stats namek_revert_table[] = {
+  { PLR_trans4, 4, 4, 2, 20, 2, 0, 0 },
+  { PLR_trans3, 4, 4, 2, 15, 2, 0, 0 },
+  { PLR_trans2, 3, 3, 2, 10, 2, 0, 0 },
+  { PLR_trans1, 2, 2, 2, 5, 2, 0, 0 },
 };
   if (!str_cmp(arg,"revert")) {
-    // Revert from transformation
     for (int i = 0; i < sizeof(namek_revert_table) / sizeof(namek_revert_table[0]); i++) {
       if (PLR_FLAGGED(ch, namek_revert_table[i].flag)) {
-        REMOVE_BIT(PLR_FLAGS(ch), namek_revert_table[i].flag);
-        MAX_HIT = number(namek_revert_table[i].max_hit, namek_revert_table[i].max_hit);
-        MAX_MANA = number(namek_revert_table[i].max_mana, namek_revert_table[i].max_mana);
-        HITROLL = number(namek_revert_table[i].hitroll, namek_revert_table[i].hitroll);
-        DAMROLL = number(namek_revert_table[i].damroll, namek_revert_table[i].damroll);
-		DEX = number(namek_revert_table[i].dex, namek_revert_table[i].dex);
-//	GET_MAX_HIT(ch) = GET_BASE_MAX_HIT(ch);
-//	GET_MAX_MANA(ch) = GET_BASE_MAX_MANA(ch);
-		GET_MAX_HIT(ch) = GET_MAX_HIT(ch) / MAX_HIT;
-		GET_MAX_MANA(ch) = GET_MAX_MANA(ch) / MAX_MANA;
-        GET_HITROLL(ch) = GET_HITROLL(ch) - HITROLL;
-        GET_DAMROLL(ch) = GET_DAMROLL(ch) - DAMROLL;
-		GET_DEX(ch) = GET_DEX(ch) - DEX;
-  act("&15You feel yourself weakening as you return to the normal form.&00", TRUE, ch, 0, 0, TO_CHAR);
-  act("&09$n&15 returns to their normal form.&00", TRUE, ch, 0, 0, TO_ROOM);
-  return;
+        const struct transformation_revert_stats *to =
+            i + 1 < sizeof(namek_revert_table) / sizeof(namek_revert_table[0])
+                ? &namek_revert_table[i + 1] : NULL;
+        revert_form_stats(ch, &namek_revert_table[i], to, TRUE);
+        send_form_revert_message(ch, to);
+        return;
   }
 } 
    act("You are not transformed!", TRUE, ch, 0, 0, TO_CHAR);
@@ -2391,39 +2386,22 @@ else if (!*argument)
   return;
   }
 	// Reverting Table
-struct janemba_revert_data {
-	int flag;
-	int max_hit;
-	int max_mana;
-	int hitroll;
-	int damroll;
-	int dex;
-};
 // flag, max_hit, max_mana, hitroll, damroll, dex
-const struct janemba_revert_data janemba_revert_table[] = {
-	{ PLR_trans4, 80000, 80000, 2, 20, 2 },
-	{ PLR_trans3, 35000, 35000, 2, 15, 2 },
-	{ PLR_trans2, 15000, 15000, 2, 10, 2 },
-	{ PLR_trans1, 5000, 5000, 2, 5, 2 },
+const struct transformation_revert_stats janemba_revert_table[] = {
+  { PLR_trans4, 80000, 80000, 2, 20, 2, 0, 0 },
+  { PLR_trans3, 35000, 35000, 2, 15, 2, 0, 0 },
+  { PLR_trans2, 15000, 15000, 2, 10, 2, 0, 0 },
+  { PLR_trans1, 5000, 5000, 2, 5, 2, 0, 0 },
 };
   if (!str_cmp(arg,"revert")) {
-    // Revert from transformation
     for (int i = 0; i < sizeof(janemba_revert_table) / sizeof(janemba_revert_table[0]); i++) {
       if (PLR_FLAGGED(ch, janemba_revert_table[i].flag)) {
-        REMOVE_BIT(PLR_FLAGS(ch), janemba_revert_table[i].flag);
-        MAX_HIT = number(janemba_revert_table[i].max_hit, janemba_revert_table[i].max_hit);
-        MAX_MANA = number(janemba_revert_table[i].max_mana, janemba_revert_table[i].max_mana);
-        HITROLL = number(janemba_revert_table[i].hitroll, janemba_revert_table[i].hitroll);
-        DAMROLL = number(janemba_revert_table[i].damroll, janemba_revert_table[i].damroll);
-		DEX = number(janemba_revert_table[i].dex, janemba_revert_table[i].dex);
-		GET_MAX_HIT(ch) = GET_MAX_HIT(ch) - MAX_HIT;
-		GET_MAX_MANA(ch) = GET_MAX_MANA(ch) - MAX_MANA;
-        GET_HITROLL(ch) = GET_HITROLL(ch) - HITROLL;
-        GET_DAMROLL(ch) = GET_DAMROLL(ch) - DAMROLL;
-		GET_DEX(ch) = GET_DEX(ch) - DEX;
-  act("\r\n&15You revert from your form of &09Darkness&15.&00\r\n", TRUE, ch, 0, 0, TO_CHAR);
-  act("\r\n&15$n reverts from $s form of &09Darkness&15.&00\r\n", TRUE, ch, 0, 0, TO_ROOM);
-  return;
+        const struct transformation_revert_stats *to =
+            i + 1 < sizeof(janemba_revert_table) / sizeof(janemba_revert_table[0])
+                ? &janemba_revert_table[i + 1] : NULL;
+        revert_form_stats(ch, &janemba_revert_table[i], to, FALSE);
+        send_form_revert_message(ch, to);
+        return;
   }
 } 
    act("You are not transformed!", TRUE, ch, 0, 0, TO_CHAR);
@@ -2509,37 +2487,22 @@ if (!str_cmp(arg,"gold") && !PLR_FLAGGED(ch, PLR_trans4)) {
 }
 /*--------------------------------------------------------------------------------*/
 // Reverting Table
-struct icer_revert_data {
-	int flag;
-	int max_hit;
-	int max_mana;
-	int hitroll;
-	int damroll;
-};
-const struct icer_revert_data icer_revert_table[] = {
-    { PLR_trans5, 8, 8, 2, 20 },
-    { PLR_trans4, 4, 4, 2, 20 },
-	{ PLR_trans3, 4, 4, 2, 15 },
-	{ PLR_trans2, 3, 3, 2, 10 },
-	{ PLR_trans1, 2, 2, 2, 5 },
+const struct transformation_revert_stats icer_revert_table[] = {
+    { PLR_trans5, 8, 8, 2, 20, 0, 0, 0 },
+    { PLR_trans4, 4, 4, 2, 20, 0, 0, 0 },
+	{ PLR_trans3, 4, 4, 2, 15, 0, 0, 0 },
+	{ PLR_trans2, 3, 3, 2, 10, 0, 0, 0 },
+	{ PLR_trans1, 2, 2, 2, 5, 0, 0, 0 },
 };
   if (!str_cmp(arg,"revert")) {
-    // Revert from transformation
     for (int i = 0; i < sizeof(icer_revert_table) / sizeof(icer_revert_table[0]); i++) {
       if (PLR_FLAGGED(ch, icer_revert_table[i].flag)) {
-        REMOVE_BIT(PLR_FLAGS(ch), icer_revert_table[i].flag);
-        MAX_HIT = number(icer_revert_table[i].max_hit, icer_revert_table[i].max_hit);
-        MAX_MANA = number(icer_revert_table[i].max_mana, icer_revert_table[i].max_mana);
-        HITROLL = number(icer_revert_table[i].hitroll, icer_revert_table[i].hitroll);
-        DAMROLL = number(icer_revert_table[i].damroll, icer_revert_table[i].damroll);
-//	GET_MAX_HIT(ch) = GET_BASE_MAX_HIT(ch);
-//	GET_MAX_MANA(ch) = GET_BASE_MAX_MANA(ch);
-		GET_MAX_HIT(ch) = GET_MAX_HIT(ch) / MAX_HIT;
-		GET_MAX_MANA(ch) = GET_MAX_MANA(ch) / MAX_MANA;
-        GET_HITROLL(ch) = GET_HITROLL(ch) - HITROLL;
-        GET_DAMROLL(ch) = GET_DAMROLL(ch) - DAMROLL;
-act("&15You feel yourself weakening as you return to the normal form.&00\r\n", TRUE, ch, 0, 0, TO_CHAR);
-  return;
+        const struct transformation_revert_stats *to =
+            i + 1 < sizeof(icer_revert_table) / sizeof(icer_revert_table[0])
+                ? &icer_revert_table[i + 1] : NULL;
+        revert_form_stats(ch, &icer_revert_table[i], to, TRUE);
+        send_form_revert_message(ch, to);
+        return;
   }
 } 
    act("You are not transformed!", TRUE, ch, 0, 0, TO_CHAR);
@@ -2619,6 +2582,37 @@ ACMD(do_upgrade)
                    "Highest Upgrade", NULL, "Use 'upgrade latest' for version information.", FALSE);
     return;
      }
+
+   if (!str_cmp(arg, "revert")) {
+     static const struct transformation_revert_stats upgrade_revert_table[] = {
+       { PLR_trans6, 247000, 247000, 0, 0, 0, 0, 0 },
+       { PLR_trans5, 47000, 47000, 0, 0, 0, 0, 0 },
+       { PLR_trans4, 32000, 32000, 0, 0, 0, 0, 0 },
+       { PLR_trans3, 21000, 21000, 0, 0, 0, 0, 0 },
+       { PLR_trans2, 11500, 11500, 0, 0, 0, 0, 0 },
+       { PLR_trans1, 5000, 5000, 0, 0, 0, 0, 0 }
+     };
+     int i;
+
+     for (i = 0; i < sizeof(upgrade_revert_table) / sizeof(upgrade_revert_table[0]); i++) {
+       if (PLR_FLAGGED(ch, upgrade_revert_table[i].flag)) {
+         const struct transformation_revert_stats *to =
+             i + 1 < sizeof(upgrade_revert_table) / sizeof(upgrade_revert_table[0])
+                 ? &upgrade_revert_table[i + 1] : NULL;
+         revert_form_stats(ch, &upgrade_revert_table[i], to, FALSE);
+         if (to) {
+           act("&15You revert to your previous upgrade level.&00", FALSE, ch, 0, 0, TO_CHAR);
+           act("&09$n reverts to $s previous upgrade level.&00", TRUE, ch, 0, 0, TO_ROOM);
+         } else {
+           act("&15You return to your base configuration.&00", FALSE, ch, 0, 0, TO_CHAR);
+           act("&09$n returns to $s base configuration.&00", TRUE, ch, 0, 0, TO_ROOM);
+         }
+         return;
+       }
+     }
+     send_to_char("You have no upgrades to revert.\r\n", ch);
+     return;
+   }
 
  if (!str_cmp(arg,"1.0") && PLR_FLAGGED(ch, PLR_trans1)) {
   act("&15You have already upgraded to version 1.0!&00", TRUE, ch, 0, 0, TO_CHAR);
@@ -2836,47 +2830,24 @@ static ACMD(do_perfection_impl)
  /*-------------------------------------------------------------------------------------*/
  /*----------------------------------  Reverting  --------------------------------------*/
 
- if (!str_cmp(arg,"revert") && PLR_FLAGGED(ch, PLR_trans4)) {
-     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans2);
-     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans3);
-     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans4);
-
-   MAX_HIT = number(75000, 75000);
-   MAX_MANA = number(75000, 75000);
-
-   GET_MAX_HIT(ch) = GET_MAX_HIT(ch) - MAX_HIT;
-   GET_MAX_MANA(ch) = GET_MAX_MANA(ch) - MAX_MANA;
-   act("&11$n&10's body &12shrinks &10$s muscles become &11smaller &10again as $s form turns more bug-like.&00", TRUE, ch, 0, 0, TO_ROOM);
-   act("&10Your body &14shrinks &10your muscles become &11smaller &10again as you turn more bug-like.&00", TRUE, ch, 0, 0, TO_CHAR);
-   return;
+ const struct transformation_revert_stats perfection_revert_table[] = {
+   { PLR_trans4, 80000, 80000, 0, 0, 0, 0, 0 },
+   { PLR_trans3, 35000, 35000, 0, 0, 0, 0, 0 },
+   { PLR_trans2, 15000, 15000, 0, 0, 0, 0, 0 },
+   { PLR_trans1, 5000, 5000, 0, 0, 0, 0, 0 }
+ };
+ if (!str_cmp(arg, "revert")) {
+   for (int i = 0; i < sizeof(perfection_revert_table) / sizeof(perfection_revert_table[0]); i++) {
+     if (PLR_FLAGGED(ch, perfection_revert_table[i].flag)) {
+       const struct transformation_revert_stats *to =
+           i + 1 < sizeof(perfection_revert_table) / sizeof(perfection_revert_table[0])
+               ? &perfection_revert_table[i + 1] : NULL;
+       revert_form_stats(ch, &perfection_revert_table[i], to, FALSE);
+       send_form_revert_message(ch, to);
+       return;
+     }
    }
-
- if (!str_cmp(arg,"revert") && PLR_FLAGGED(ch, PLR_trans3)) {
-     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans3);
-     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans2);
-
-   MAX_HIT = number(30000, 30000);
-   MAX_MANA = number(30000, 30000);
-
-   GET_MAX_HIT(ch) = GET_MAX_HIT(ch) - MAX_HIT;
-   GET_MAX_MANA(ch) = GET_MAX_MANA(ch) - MAX_MANA;
-   act("&11$n&10's body &12shrinks &10$s muscles become &11smaller &10again as $s form turns more bug-like.&00", TRUE, ch, 0, 0, TO_ROOM);
-   act("&10Your body &14shrinks &10your muscles become &11smaller &10again as you turn more bug-like.&00", TRUE, ch, 0, 0, TO_CHAR);
-   return;
-   }
-
- else if (!str_cmp(arg,"revert") && PLR_FLAGGED(ch, PLR_trans2)) {
-     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans2);
-
-   MAX_HIT = number(10000, 10000);
-   MAX_MANA = number(10000, 10000);
-
-   GET_MAX_HIT(ch) = GET_MAX_HIT(ch) - MAX_HIT;
-   GET_MAX_MANA(ch) = GET_MAX_MANA(ch) - MAX_MANA;
-   act("&11$n&10's body &12shrinks &10$s muscles become &11smaller &10again as $s form turns morebug-like.&00", TRUE, ch, 0, 0, TO_ROOM);
-   act("&10Your body &14shrinks &10your muscles become &11smaller &10again as you turn more bug-like.&00", TRUE, ch, 0, 0, TO_CHAR);
-   return;
-   }
+ }
 
  else if (!str_cmp(arg,"reshell") && PLR_FLAGGED(ch, PLR_trans1)) {
      REMOVE_BIT(PLR_FLAGS(ch), PLR_trans1);
@@ -3057,62 +3028,24 @@ if (!str_cmp(arg,"panks") && !PLR_FLAGGED(ch, PLR_trans3)) {
 /*-------------------------------------------------------------------------------------*/
 /*----------------------------------  Reverting  --------------------------------------*/
 
- if (!str_cmp(arg,"revert") && PLR_FLAGGED(ch, PLR_trans4)) {
-     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans1);
-     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans2);
-     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans3);
-     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans4);
-
-  MAX_HIT = number(80000, 80000);
-  MAX_MANA = number(80000, 80000);
-
-  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) - MAX_HIT;
-  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) - MAX_MANA;
-  act("&09$n&13 reverts from $s Panks state.&00", TRUE, ch, 0, 0, TO_ROOM);
-  act("&13You revert from your Panks state.&00", TRUE, ch, 0, 0, TO_CHAR);
-  return;
+const struct transformation_revert_stats majin_revert_table[] = {
+  { PLR_trans4, 80000, 80000, 0, 0, 0, 0, 0 },
+  { PLR_trans3, 35000, 35000, 0, 0, 0, 0, 0 },
+  { PLR_trans2, 15000, 15000, 0, 0, 0, 0, 0 },
+  { PLR_trans1, 5000, 5000, 0, 0, 0, 0, 0 }
+};
+if (!str_cmp(arg, "revert")) {
+  for (int i = 0; i < sizeof(majin_revert_table) / sizeof(majin_revert_table[0]); i++) {
+    if (PLR_FLAGGED(ch, majin_revert_table[i].flag)) {
+      const struct transformation_revert_stats *to =
+          i + 1 < sizeof(majin_revert_table) / sizeof(majin_revert_table[0])
+              ? &majin_revert_table[i + 1] : NULL;
+      revert_form_stats(ch, &majin_revert_table[i], to, FALSE);
+      send_form_revert_message(ch, to);
+      return;
+    }
   }
-
-else if (!str_cmp(arg,"revert") && PLR_FLAGGED(ch, PLR_trans3)) {
-     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans1);
-     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans2);
-     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans3);
-
-  MAX_HIT = number(35000, 35000);
-  MAX_MANA = number(35000, 35000);
-
-  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) - MAX_HIT;
-  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) - MAX_MANA;
-  act("&09$n&13 reverts from $s Super state.&00", TRUE, ch, 0, 0, TO_ROOM);
-  act("&13You revert from your Super state.&00", TRUE, ch, 0, 0, TO_CHAR);
-  return;
-  }
-
-else if (!str_cmp(arg,"revert") && PLR_FLAGGED(ch, PLR_trans2)) {
-     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans1);
-     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans2);
-
-  MAX_HIT = number(15000, 15000);
-  MAX_MANA = number(15000, 15000);
-
-  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) - MAX_HIT;
-  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) - MAX_MANA;
-  act("&09$n&13 reverts from $s Evil state.&00", TRUE, ch, 0, 0, TO_ROOM);
-  act("&13You revert from your Evil state.&00", TRUE, ch, 0, 0, TO_CHAR);
-  return;
 }
-else if (!str_cmp(arg,"revert") && PLR_FLAGGED(ch, PLR_trans1)) {
-     REMOVE_BIT(PLR_FLAGS(ch), PLR_trans1);
-
-  MAX_HIT = number(5000, 5000);
-  MAX_MANA = number(5000, 5000);
-
-  GET_MAX_HIT(ch) = GET_MAX_HIT(ch) - MAX_HIT;
-  GET_MAX_MANA(ch) = GET_MAX_MANA(ch) - MAX_MANA;
-  act("&09$n&13 reverts from $s Good state.&00", TRUE, ch, 0, 0, TO_ROOM);
-  act("&13You revert from your Good state.&00", TRUE, ch, 0, 0, TO_CHAR);
-  return;
-  }
 /*-------------------------------------------------------------------------------------*/
 /*--------------------------------------Good-------------------------------------------*/
 /*-------------------------------------------------------------------------------------*/
