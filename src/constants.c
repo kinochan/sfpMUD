@@ -346,8 +346,15 @@ const char *affected_bits[] =
   "HIDE",
   "UNUSED",
   "MAJIN",
-  "POWERUP",
   "MIND_FREEZE",
+  "SPAR",
+  "SFLY",
+  "SBLOCK",
+  "JOG",
+  "CHARGEL",
+  "CHARGEM",
+  "CHARGEH",
+  "HALTED",
   "\n"
 };
 

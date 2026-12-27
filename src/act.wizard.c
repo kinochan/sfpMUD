@@ -1010,8 +1010,7 @@ void do_stat_character(struct char_data * ch, struct char_data * k)
     for (aff = k->affected; aff; aff = aff->next) {
       *buf2 = '\0';
       sprintf(buf, "SPL: (%3dhr) %s%-21s%s ", aff->duration + 1,
-	      CCCYN(ch, C_NRM), (aff->type >= 0 && aff->type <= MAX_SPELLS) ?
-	      spells[aff->type].name : "TYPE UNDEFINED", CCNRM(ch, C_NRM));
+	      CCCYN(ch, C_NRM), skill_name(aff->type), CCNRM(ch, C_NRM));
       if (aff->modifier) {
 	sprintf(buf2, "%+d to %s", aff->modifier, apply_types[(int) aff->location]);
 	strcat(buf, buf2);

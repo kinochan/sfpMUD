@@ -278,16 +278,15 @@ void sprintbit(long bitvector, const char *names[], char *result)
     strcpy(result, "<INVALID BITVECTOR>");
     return;
   }
-  for (nr = 0; bitvector; bitvector >>= 1) {
-    if (IS_SET(bitvector, 1)) {
-      if (*names[nr] != '\n') {
-	strcat(result, names[nr]);
-	strcat(result, " ");
-      } else
-	strcat(result, "UNDEFINED ");
+  for (nr = 0; bitvector; bitvector >>= 1, nr++) {
+    if (*names[nr] == '\n') {
+      strcat(result, "UNDEFINED ");
+      break;
     }
-    if (*names[nr] != '\n')
-      nr++;
+    if (IS_SET(bitvector, 1)) {
+      strcat(result, names[nr]);
+      strcat(result, " ");
+    }
   }
 
   if (!*result)
