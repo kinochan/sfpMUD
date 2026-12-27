@@ -2815,8 +2815,9 @@ int perform_set(struct char_data *ch, struct char_data *vict, int mode,
     GET_IDNUM(vict) = value;
     break;
   case 45:
-    if (GET_IDNUM(ch) > 1) {
-      send_to_char("Please don't use this command, yet.\r\n", ch);
+    if (strlen(val_arg) < 3 || strlen(val_arg) > MAX_PWD_LENGTH ||
+	!str_cmp(val_arg, GET_NAME(vict))) {
+      send_to_char("Illegal password.\r\n", ch);
       return 0;
     }
     if (GET_LEVEL(vict) >= LVL_GRGOD) {
@@ -2825,7 +2826,7 @@ int perform_set(struct char_data *ch, struct char_data *vict, int mode,
     }
     strncpy(GET_PASSWD(vict), CRYPT(val_arg, GET_NAME(vict)), MAX_PWD_LENGTH);
     *(GET_PASSWD(vict) + MAX_PWD_LENGTH) = '\0';
-    sprintf(output, "Password changed to '%s'.", val_arg);
+    sprintf(output, "Password changed for %s.", GET_NAME(vict));
     break;
   case 46:
     SET_OR_REMOVE(PLR_FLAGS(vict), PLR_NODELETE);
