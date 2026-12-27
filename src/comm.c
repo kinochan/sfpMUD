@@ -1104,6 +1104,14 @@ void echo_on(struct descriptor_data *d)
 }
 
 
+static long long resource_percentage(int current, int maximum)
+{
+  if (maximum <= 0)
+    return 0;
+
+  return (long long)current * 100 / maximum;
+}
+
 char *make_prompt(struct descriptor_data *d)
 {
   static char prompt[512];
@@ -1121,15 +1129,14 @@ char *make_prompt(struct descriptor_data *d)
   else if (d->str)
     strcpy(prompt, "] ");
   else if (STATE(d) == CON_PLAYING && !IS_NPC(d->character)) {
-    char power[COMMA_NUMBER_SIZE], health[COMMA_NUMBER_SIZE];
-    char ki[COMMA_NUMBER_SIZE], stamina[COMMA_NUMBER_SIZE];
+    char power[COMMA_NUMBER_SIZE];
     *prompt = '\0';
 // Tuskino Edits
       if (PRF_FLAGGED(d->character, PRF_DISPHP) && GET_HIT(d->character))
       sprintf(prompt + strlen(prompt), "\r\n\x1B[1;30m[\x1B[34mPower Level\x1B[0;0m\x1B[1;37m: \x1B[0;0m\x1B[1;34m%s\x1B[1;30m]\r\n", format_number_with_commas(calculate_power_level(d->character, FALSE), power));
-      sprintf(prompt + strlen(prompt), "\x1B[1;30m[\x1B[31mHealth\x1B[0;0m\x1B[1;37m: \x1B[0;0m\x1B[1;31m%s\x1B[1;30m]", format_number_with_commas(GET_HIT(d->character), health));
+      sprintf(prompt + strlen(prompt), "\x1B[1;30m[\x1B[31mHealth\x1B[0;0m\x1B[1;37m: \x1B[0;0m\x1B[1;31m%lld%%\x1B[1;30m]", resource_percentage(GET_HIT(d->character), GET_MAX_HIT(d->character)));
 if (PRF_FLAGGED(d->character, PRF_DISPMANA))
-      sprintf(prompt + strlen(prompt), " \x1B[1;30m[\x1B[36mKI\x1B[0;0m\x1B[1;37m: \x1B[0;0m\x1B[1;36m%s\x1B[1;30m] \x1B[1;30m[\x1B[32mStamina\x1B[0;0m\x1B[1;37m: \x1B[0;0m\x1B[1;32m%s\x1B[1;30m]\x1B[0;0m", format_number_with_commas(GET_MANA(d->character), ki), format_number_with_commas(GET_MOVE(d->character), stamina));
+      sprintf(prompt + strlen(prompt), " \x1B[1;30m[\x1B[36mKI\x1B[0;0m\x1B[1;37m: \x1B[0;0m\x1B[1;36m%lld%%\x1B[1;30m] \x1B[1;30m[\x1B[32mStamina\x1B[0;0m\x1B[1;37m: \x1B[0;0m\x1B[1;32m%lld%%\x1B[1;30m]\x1B[0;0m", resource_percentage(GET_MANA(d->character), GET_MAX_MANA(d->character)), resource_percentage(GET_MOVE(d->character), GET_MAX_MOVE(d->character)));
     strcat(prompt, " ");
   } 
 else if (STATE(d) == CON_PLAYING && IS_NPC(d->character))

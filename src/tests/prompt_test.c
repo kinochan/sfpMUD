@@ -52,30 +52,39 @@ int main(void)
   GET_STR(&ch) = 15;
   GET_DAMROLL(&ch) = 65;
   GET_HIT(&ch) = 9949945;
+  GET_MAX_HIT(&ch) = 10000000;
   GET_MANA(&ch) = 1200606;
+  GET_MAX_MANA(&ch) = 2000000;
   GET_MOVE(&ch) = 50000000;
+  GET_MAX_MOVE(&ch) = 100000000;
   SET_BIT(PRF_FLAGS(&ch), PRF_DISPHP | PRF_DISPMANA);
 
   plain_prompt(prompt, sizeof(prompt), &desc);
   assert(!strcmp(prompt, "\r\n[Power Level: 3,004,811,756]\r\n"
-                         "[Health: 9,949,945] [KI: 1,200,606] [Stamina: 50,000,000] "));
+                         "[Health: 99%] [KI: 60%] [Stamina: 50%] "));
 
   REMOVE_BIT(PRF_FLAGS(&ch), PRF_DISPMANA);
   plain_prompt(prompt, sizeof(prompt), &desc);
-  assert(!strcmp(prompt, "\r\n[Power Level: 3,004,811,756]\r\n[Health: 9,949,945] "));
+  assert(!strcmp(prompt, "\r\n[Power Level: 3,004,811,756]\r\n[Health: 99%] "));
 
   REMOVE_BIT(PRF_FLAGS(&ch), PRF_DISPHP);
   plain_prompt(prompt, sizeof(prompt), &desc);
-  assert(!strcmp(prompt, "[Health: 9,949,945] "));
+  assert(!strcmp(prompt, "[Health: 99%] "));
 
   GET_LEVEL(&ch) = 1;
   GET_HIT(&ch) = INT_MIN;
   GET_MANA(&ch) = INT_MIN;
   GET_MOVE(&ch) = INT_MIN;
+  GET_MAX_HIT(&ch) = INT_MAX;
+  GET_MAX_MANA(&ch) = INT_MAX;
+  GET_MAX_MOVE(&ch) = INT_MAX;
   SET_BIT(PRF_FLAGS(&ch), PRF_DISPHP | PRF_DISPMANA);
   plain_prompt(prompt, sizeof(prompt), &desc);
-  assert(strstr(prompt, "[Health: -2,147,483,648] [KI: -2,147,483,648] "
-                        "[Stamina: -2,147,483,648] ") != NULL);
+  assert(strstr(prompt, "[Health: -100%] [KI: -100%] [Stamina: -100%] ") != NULL);
+
+  GET_MAX_HIT(&ch) = GET_MAX_MANA(&ch) = GET_MAX_MOVE(&ch) = 0;
+  plain_prompt(prompt, sizeof(prompt), &desc);
+  assert(strstr(prompt, "[Health: 0%] [KI: 0%] [Stamina: 0%] ") != NULL);
 
   desc.str = &editing;
   assert(!strcmp(make_prompt(&desc), "] "));
