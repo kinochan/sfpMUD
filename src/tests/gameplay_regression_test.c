@@ -13,6 +13,16 @@ char buf[MAX_STRING_LENGTH], arg[MAX_STRING_LENGTH];
 char *OK = "Okay.\r\n";
 static struct room_data room;
 struct room_data *world = &room;
+room_rnum top_of_world = 0;
+struct char_data *character_list;
+struct weather_data weather_info;
+const char *dirs[] = {"north", "east", "south", "west", "up", "down",
+                      "northeast", "northwest", "southeast", "southwest", "\n"};
+const char *abbr_dirs[] = {"n", "e", "s", "w", "u", "d",
+                           "ne", "nw", "se", "sw", "\n"};
+int MIN(int a, int b) { return a < b ? a : b; }
+int MAX(int a, int b) { return a > b ? a : b; }
+void send_to_room(const char *msg, int target_room) { (void)msg; (void)target_room; }
 static struct char_data *target;
 static int damage_result, damage_calls, requested_damage, requested_skill, act_calls, combat_mode;
 static int hit_calls, hit_type, kill_calls;
@@ -71,6 +81,17 @@ void speech_mtrigger(struct char_data *ch, char *text)
   snprintf(last_speech, sizeof(last_speech), "%s", text);
 }
 void speech_wtrigger(struct char_data *ch, char *text) { (void)ch; (void)text; }
+struct char_data *get_char_room(char *name, room_rnum target_room)
+{
+  (void)name; (void)target_room;
+  return target;
+}
+char *two_arguments(char *argument, char *first_arg, char *second_arg)
+{
+  *first_arg = *second_arg = '\0';
+  sscanf(argument, "%s %s", first_arg, second_arg);
+  return argument + strlen(argument);
+}
 struct char_data *get_char_room_vis(struct char_data *ch, char *name)
 {
   (void)ch; (void)name;
@@ -127,7 +148,8 @@ static int charged_attack_pulses(int skill)
   case SKILL_MAKANKO: return 1;
   case SKILL_KAMEHAME:
   case SKILL_BIGBANG: return 2;
-  case SKILL_CHOUKAME: return 3;
+  case SKILL_CHOUKAME:
+  case SKILL_FINALFLASH: return 3;
   default: return 0;
   }
 }
@@ -216,17 +238,24 @@ static void test_attacks(void)
   target = calloc(1, sizeof(*target));
   assert(target);
   target->player.name = "Target";
+  GET_POS(target) = POS_STANDING;
   damage_result = 7;
   act_calls = 0;
   do_finalflash(&ch, argument, 0, 0);
-  assert(damage_calls == 1 && GET_MANA(&ch) == 0 && act_calls == 0);
+  while (advance_charged_ki_attack(&ch))
+    ;
+  assert(damage_calls == 1 && GET_MANA(&ch) == 0 && act_calls == 1);
 
   GET_MANA(&ch) = 125;
   damage_result = 0;
   GET_SKILL(&ch, SKILL_FINALFLASH) = 1;
   act_calls = 0;
+  attack_roll = 101;
   do_finalflash(&ch, argument, 0, 0);
-  assert(GET_MANA(&ch) == 0 && act_calls == 0 && requested_damage == 0);
+  while (advance_charged_ki_attack(&ch))
+    ;
+  assert(GET_MANA(&ch) == 0 && act_calls == 1 && requested_damage == 0);
+  attack_roll = 1;
   free(target);
   target = NULL;
 
@@ -544,34 +573,38 @@ static void test_charge(void)
   assert(!AFF_FLAGGED(&ch, AFF_CHARGEL | AFF_CHARGEM | AFF_CHARGEH));
 }
 
-static void test_powerup_combat_delay(void)
+static void test_powerup_buildup(void)
 {
   struct char_data ch, opponent = {0};
   struct player_special_data specials;
-  struct descriptor_data desc = {0};
 
   init_player(&ch, &specials);
-  ch.desc = &desc;
-  FIGHTING(&ch) = &opponent;
+  character_list = &ch;
+  ch.next = NULL;
   SET_SKILL(&ch, SKILL_POWERUP, 100);
+  GET_POS(&ch) = POS_STANDING;
   GET_MAX_MANA(&ch) = 1000;
-  GET_MANA(&ch) = 500;
+  GET_MANA(&ch) = 0;
   do_powerup(&ch, "", 0, 0);
-  assert(GET_MANA(&ch) == GET_MAX_MANA(&ch));
-  assert(ch.char_specials.combat_wait == 2);
-  assert(desc.wait == PULSE_VIOLENCE * 2);
+  assert(GET_MANA(&ch) == 0 && ch.char_specials.powerup_ticks == 4);
+  assert(!ch.char_specials.powerup_in_combat);
+  perform_powerup_tick();
+  assert(GET_MANA(&ch) == 250);
+  do_powerup(&ch, "", 0, 0);
+  assert(ch.char_specials.powerup_ticks == 3);
 
-  ch.char_specials.combat_wait = 0;
-  desc.wait = 0;
-  GET_MANA(&ch) = GET_MAX_MANA(&ch);
-  do_powerup(&ch, "", 0, 0);
-  assert(ch.char_specials.combat_wait == 0 && desc.wait == 0);
+  interrupt_powerup(&ch);
+  perform_powerup_tick();
+  assert(GET_MANA(&ch) == 250 && ch.char_specials.powerup_ticks == 0);
 
-  FIGHTING(&ch) = NULL;
-  GET_MANA(&ch) = 500;
+  FIGHTING(&ch) = &opponent;
+  GET_MANA(&ch) = 900;
   do_powerup(&ch, "", 0, 0);
-  assert(GET_MANA(&ch) == GET_MAX_MANA(&ch));
-  assert(ch.char_specials.combat_wait == 0 && desc.wait == 0);
+  assert(ch.char_specials.powerup_ticks == 1);
+  assert(ch.char_specials.powerup_in_combat);
+  perform_powerup_tick();
+  assert(GET_MANA(&ch) == 1000 && ch.char_specials.powerup_ticks == 0);
+  character_list = NULL;
 }
 
 static void test_training(void)
@@ -729,6 +762,6 @@ int main(void)
   test_training();
   test_strength_training_growth();
   test_charge();
-  test_powerup_combat_delay();
+  test_powerup_buildup();
   return 0;
 }

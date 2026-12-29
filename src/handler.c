@@ -418,6 +418,7 @@ void char_from_room(struct char_data * ch)
   }
 
   cancel_ssj_transform(ch);
+  interrupt_powerup(ch);
 
   if (FIGHTING(ch) != NULL)
     stop_fighting(ch);

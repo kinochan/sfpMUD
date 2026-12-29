@@ -980,6 +980,8 @@ struct char_special_data {
    int pending_ssj_transform;
    int pending_ssj_transform_pulses;
    int pending_ssj_message_pulses;
+   int powerup_ticks;		/* Combat pulses left until powered up	*/
+   int powerup_in_combat;	/* Started mid-fight, so hits don't stop it */
    int pending_form_family;
    int pending_form_stage;
    int pending_form_class;

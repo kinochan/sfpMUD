@@ -433,6 +433,7 @@ void stop_fighting(struct char_data * ch)
     send_to_char("Your charged Ki attack dissipates as combat ends.\r\n", ch);
   cancel_charged_ki_attack(ch);
   ch->char_specials.combat_wait = 0;
+  ch->char_specials.powerup_in_combat = FALSE;
   GET_POS(ch) = POS_STANDING;
   update_pos(ch);
 }
@@ -1214,6 +1215,8 @@ int damage(struct char_data * ch, struct char_data * victim, int dam, int attack
     strength_training_action(ch, TRUE);
   }
   dam = apply_combat_damage(ch, victim, dam, attacktype);
+  if (dam > 0 && ch != victim && !victim->char_specials.powerup_in_combat)
+    interrupt_powerup(victim);
 
   /* Gain exp for the hit */
   if (ch != victim)
@@ -1491,7 +1494,8 @@ void perform_violence(void)
 
     if (!IS_NPC(ch) && advance_charged_ki_attack(ch))
       continue;
-    if (!IS_NPC(ch) && ch->char_specials.pending_ssj_transform) {
+    if (!IS_NPC(ch) && (ch->char_specials.pending_ssj_transform ||
+                        ch->char_specials.powerup_ticks)) {
       if (ch->char_specials.combat_wait > 0)
         ch->char_specials.combat_wait--;
       continue;

@@ -1597,6 +1597,55 @@ static void delay_combat_action(struct char_data *ch)
   }
 }
 
+static void finish_powerup(struct char_data *ch)
+{
+  ch->char_specials.powerup_ticks = 0;
+  if (number(0, 1) == 0) {
+    act("&15You scream aloud as your body reaches its maxamium power!&00\r\n", TRUE, ch, 0, 0, TO_CHAR);
+    act("&14$n&15 screams aloud as &14$s &15body reaches its maxamium power!&00\r\n", TRUE, ch, 0, 0, TO_ROOM);
+  } else {
+    act("&15You let out one last scream, &09flaming&15 with ki at your maximum!&00\r\n", TRUE, ch, 0, 0, TO_CHAR);
+    act("&12$n&15 lets out one last scream, &09flaming&15 with ki at $s maximum!&00", TRUE, ch, 0, 0, TO_ROOM);
+  }
+}
+
+void interrupt_powerup(struct char_data *ch)
+{
+  if (!ch->char_specials.powerup_ticks)
+    return;
+  ch->char_specials.powerup_ticks = 0;
+  send_to_char("&15Your power up is interrupted!&00\r\n", ch);
+}
+
+/* Called every combat pulse, whether or not anyone is fighting. */
+void perform_powerup_tick(void)
+{
+  struct char_data *ch;
+
+  for (ch = character_list; ch; ch = ch->next) {
+    int missing;
+
+    if (!ch->char_specials.powerup_ticks)
+      continue;
+    if (GET_POS(ch) <= POS_SLEEPING) {
+      interrupt_powerup(ch);
+      continue;
+    }
+
+    missing = GET_MAX_MANA(ch) - GET_MANA(ch);
+    if (missing > 0)
+      GET_MANA(ch) += missing / ch->char_specials.powerup_ticks;
+
+    if (--ch->char_specials.powerup_ticks == 0 ||
+        GET_MANA(ch) >= GET_MAX_MANA(ch)) {
+      finish_powerup(ch);
+    } else {
+      act("&15Your aura flares brighter as you keep powering up!&00", TRUE, ch, 0, 0, TO_CHAR);
+      act("&15$n's aura flares brighter as $e keeps powering up!&00", TRUE, ch, 0, 0, TO_ROOM);
+    }
+  }
+}
+
 ACMD(do_powerup)	
 {   
 
@@ -1622,21 +1671,21 @@ ACMD(do_powerup)
   }
   return;
     }
-    else if (GET_MANA(ch) < GET_MAX_MANA(ch))
-    {  
-   switch (number(0, 1)) {
-   case 0:
-	act("&15You scream aloud as your body reaches its maxamium power!&00\r\n", TRUE, ch, 0, 0, TO_CHAR);
-	act("&14$n&15 screams aloud as &14$s &15body reaches its maxamium power!&00\r\n", TRUE, ch, 0, 0, TO_ROOM);
-  break;
-  case 1:
-	act("&15You begin screaming, as you &09flame&15 with ki, powering up to your maximum!&00\r\n", TRUE, ch, 0, 0, TO_CHAR);
-	act("&12$n&15 begins screaming, as $e &09flames&15 with ki, powering up to $s maximum!&00", TRUE, ch, 0, 0, TO_ROOM);
-  break;
-  }
-  GET_MANA(ch) = GET_MAX_MANA(ch);
-  delay_combat_action(ch);
-/*  GET_MANA(ch) = GET_MAX_MANA(ch);*/
+    else if (ch->char_specials.powerup_ticks)
+    {
+  send_to_char("You are already powering up.\r\n", ch);
+  return;
+    }
+    else
+    {
+  /* One tick for each quarter of maximum Ki that is missing. */
+  long long max = GET_MAX_MANA(ch);
+  long long ticks = ((max - GET_MANA(ch)) * 4 + max - 1) / max;
+
+  ch->char_specials.powerup_ticks = MAX(1, MIN(4, ticks));
+  ch->char_specials.powerup_in_combat = FIGHTING(ch) != NULL;
+	act("&15You begin screaming, as you &09flame&15 with ki, powering up!&00\r\n", TRUE, ch, 0, 0, TO_CHAR);
+	act("&12$n&15 begins screaming, as $e &09flames&15 with ki, powering up!&00", TRUE, ch, 0, 0, TO_ROOM);
   return;
     }
 }
