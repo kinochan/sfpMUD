@@ -19522,6 +19522,14 @@ a hit also stops it, unless you started powering up during a fight. You do
 not make normal attacks while powering up.
 
 #0
+powerdown
+Usage: powerdown [0-99]
+Lowers your Ki, and your Power Level with it, to that percentage of your
+maximum. For example, "powerdown 30" leaves you with 30% Ki. With no number,
+your Ki drops to 0%. It cannot raise your Ki, and it stops a powerup in
+progress. Ki still recovers naturally afterwards.
+
+#0
 autosense
 Autosense alerts you when a player begins charging a Ki attack in a
 straight line from you, as far away as that attack can travel, and tells

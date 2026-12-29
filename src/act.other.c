@@ -1641,14 +1641,29 @@ static void act_with_aura(struct char_data *ch, const char *to_char,
 static void finish_powerup(struct char_data *ch)
 {
   ch->char_specials.powerup_ticks = 0;
-  if (number(0, 1) == 0) {
+  act_with_aura(ch,
+      "&15You let out one last scream, %sflaming %s&15 with ki at your maximum!&00",
+      "&12$n&15 lets out one last scream, %sflaming %s&15 with ki at $s maximum!&00");
+}
+
+/* Describes the build up by the nearest quarter of Ki reached. */
+static void powerup_progress(struct char_data *ch)
+{
+  long long max = GET_MAX_MANA(ch);
+  long long quarter = (GET_MANA(ch) * 4 + max / 2) / max;
+
+  if (quarter <= 1) {
     act_with_aura(ch,
-        "&15You scream aloud as your %s%s aura&15 erupts and your body reaches its maxamium power!&00\r\n",
-        "&14$n&15 screams aloud as $s %s%s aura&15 erupts and $s body reaches its maxamium power!&00\r\n");
+        "&15Your %s%s aura&15 flares brighter as you keep powering up!&00",
+        "&15$n's %s%s aura&15 flares brighter as $e keeps powering up!&00");
+  } else if (quarter == 2) {
+    act_with_aura(ch,
+        "&15Your %s%s aura&15 flares brighter as you keep powering up! Rocks begin floating up into the air as you keep concentrating on reaching your maximum power!&00",
+        "&15$n's %s%s aura&15 flares brighter as $e keeps powering up! Rocks begin floating up into the air around $m!&00");
   } else {
     act_with_aura(ch,
-        "&15You let out one last scream, %sflaming %s&15 with ki at your maximum!&00\r\n",
-        "&12$n&15 lets out one last scream, %sflaming %s&15 with ki at $s maximum!&00");
+        "&15Your %s%s aura&15 roars around you as the ground cracks beneath your feet!&00",
+        "&15$n's %s%s aura&15 roars around $m as the ground cracks beneath $s feet!&00");
   }
 }
 
@@ -1683,9 +1698,7 @@ void perform_powerup_tick(void)
         GET_MANA(ch) >= GET_MAX_MANA(ch)) {
       finish_powerup(ch);
     } else {
-      act_with_aura(ch,
-          "&15Your %s%s aura&15 flares brighter as you keep powering up!&00",
-          "&15$n's %s%s aura&15 flares brighter as $e keeps powering up!&00");
+      powerup_progress(ch);
     }
   }
 }
@@ -1729,8 +1742,8 @@ ACMD(do_powerup)
   ch->char_specials.powerup_ticks = MAX(1, MIN(4, ticks));
   ch->char_specials.powerup_in_combat = FIGHTING(ch) != NULL;
 	act_with_aura(ch,
-	    "&15You begin screaming, as a %s%s aura&15 flames around you, powering up!&00\r\n",
-	    "&12$n&15 begins screaming, as a %s%s aura&15 flames around $m, powering up!&00");
+	    "&15Your %s%s aura&15 flares bright as you begin powering up!&00",
+	    "&15$n's %s%s aura&15 flares bright as $e begins powering up!&00");
   return;
     }
 }
@@ -1789,29 +1802,46 @@ ACMD(do_ingest)
 
 ACMD(do_powerdown)	
 {   
-  
+    char *end;
+    long percent = 0;
+    int target;
 
     if (!GET_SKILL(ch, SKILL_POWERDOWN)) {
   send_to_char("You can't do that!\r\n", ch);
   return;
   }
-    if (GET_MANA(ch) <= GET_MAX_MANA(ch)-GET_MAX_MANA(ch))
-    {
-  	act("&15You dropped your power level as low as you can already.&00", TRUE, ch, 0, 0, TO_CHAR); 
-  return;
-    }
-    if (GET_MANA(ch) <= GET_MAX_MANA(ch)-1)
-    {
-  	act("&15You already used some energy theres no point.&00", TRUE, ch, 0, 0, TO_CHAR); 
-  return;
-    }
-    else if (GET_MANA(ch) >= GET_MAX_MANA(ch))
-    {  
-  send_to_char("&15You concentrate and compress all your energy.&00\r\n", ch);
 
-  GET_MANA(ch) = 0;
+    /* "powerdown 30" leaves 30% Ki; with no number, Ki drops to nothing. */
+    one_argument(argument, arg);
+    if (*arg) {
+  percent = strtol(arg, &end, 10);
+  if (end == arg || (*end && strcmp(end, "%")) || percent < 0 || percent > 99) {
+    send_to_char("Usage: powerdown [0-99]\r\n", ch);
+    return;
+  }
+    }
+
+    target = (long long)GET_MAX_MANA(ch) * percent / 100;
+    if (GET_MANA(ch) <= target)
+    {
+  if (percent)
+    send_to_char("&15Your Ki is already that low.&00\r\n", ch);
+  else
+    send_to_char("&15You dropped your power level as low as you can already.&00\r\n", ch);
   return;
     }
+
+    interrupt_powerup(ch);
+    GET_MANA(ch) = target;
+    if (percent) {
+  char message[MAX_INPUT_LENGTH];
+
+  snprintf(message, sizeof(message),
+      "&15You concentrate and compress your energy, powering down to %ld%%.&00\r\n",
+      percent);
+  send_to_char(message, ch);
+    } else
+  send_to_char("&15You concentrate and compress all your energy.&00\r\n", ch);
 }
 
 ACMD(do_selfdestruct)

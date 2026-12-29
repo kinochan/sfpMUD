@@ -129,6 +129,7 @@ ACMD(do_situp);
 ACMD(do_benchpress);
 ACMD(do_charge);
 ACMD(do_powerup);
+ACMD(do_powerdown);
 ACMD(do_kill);
 ACMD(do_knee);
 ACMD(do_elbow);
@@ -617,6 +618,36 @@ static void test_powerup_buildup(void)
   assert(ch.char_specials.powerup_in_combat);
   perform_powerup_tick();
   assert(GET_MANA(&ch) == 1000 && ch.char_specials.powerup_ticks == 0);
+
+  /* An uneven maximum must still reach each description in order. */
+  GET_MAX_MANA(&ch) = 1003;
+  GET_MANA(&ch) = 0;
+  do_powerup(&ch, "", 0, 0);
+  assert(strstr(last_act, "begins powering up") != NULL);
+  perform_powerup_tick();
+  assert(strstr(last_act, "keeps powering up!&00") != NULL);
+  perform_powerup_tick();
+  assert(strstr(last_act, "Rocks begin floating") != NULL);
+  perform_powerup_tick();
+  assert(strstr(last_act, "ground cracks") != NULL);
+  perform_powerup_tick();
+  assert(strstr(last_act, "one last scream") != NULL);
+
+  SET_SKILL(&ch, SKILL_POWERDOWN, 100);
+  GET_MAX_MANA(&ch) = 2000000000;
+  GET_MANA(&ch) = 2000000000;
+  do_powerdown(&ch, "50", 0, 0);
+  assert(GET_MANA(&ch) == 1000000000);
+  do_powerdown(&ch, "30%", 0, 0);
+  assert(GET_MANA(&ch) == 600000000);
+  do_powerdown(&ch, "80", 0, 0);
+  do_powerdown(&ch, "100", 0, 0);
+  do_powerdown(&ch, "-5", 0, 0);
+  do_powerdown(&ch, "junk", 0, 0);
+  assert(GET_MANA(&ch) == 600000000);
+  do_powerup(&ch, "", 0, 0);
+  do_powerdown(&ch, "", 0, 0);
+  assert(GET_MANA(&ch) == 0 && ch.char_specials.powerup_ticks == 0);
   character_list = NULL;
 }
 
