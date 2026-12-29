@@ -1597,15 +1597,58 @@ static void delay_combat_action(struct char_data *ch)
   }
 }
 
+/* The aura a character is showing now; some forms override their own color. */
+const struct aura_look *current_aura(struct char_data *ch)
+{
+  static const struct aura_look colors[] = {
+    [AURA_BLACK] = {"&16", "Black", "black"},
+    [AURA_WHITE] = {"&15", "White", "white"},
+    [AURA_BLUE] = {"&12", "Blue", "blue"},
+    [AURA_GREEN] = {"&10", "Green", "green"},
+    [AURA_PURPLE] = {"&13", "Purple", "purple"},
+    [AURA_RED] = {"&09", "Red", "red"},
+    [AURA_YELLOW] = {"&11", "Yellow", "yellow"}
+  };
+  static const struct aura_look silver = {"&00&07", "Silver", "silver"};
+
+  if (!IS_NPC(ch) && (IS_saiyan(ch) || IS_HALF_BREED(ch))) {
+    if (PLR_FLAGGED(ch, PLR_ssjBlue))
+      return &colors[AURA_BLUE];
+    if (PLR_FLAGGED(ch, PLR_ssjg))
+      return &colors[AURA_RED];
+    if (PLR_FLAGGED(ch, PLR_trans1 | PLR_trans2 | PLR_trans3 | PLR_trans4))
+      return &colors[AURA_YELLOW];
+  }
+  if (!IS_NPC(ch) && PRF_FLAGGED(ch, PRF_MYSTIC))
+    return &silver;
+  if (GET_AURA(ch) < AURA_BLACK || GET_AURA(ch) > AURA_YELLOW)
+    return &colors[AURA_WHITE];
+  return &colors[(int)GET_AURA(ch)];
+}
+
+static void act_with_aura(struct char_data *ch, const char *to_char,
+                          const char *to_room)
+{
+  const struct aura_look *aura_now = current_aura(ch);
+  char message[MAX_INPUT_LENGTH];
+
+  snprintf(message, sizeof(message), to_char, aura_now->code, aura_now->word);
+  act(message, TRUE, ch, 0, 0, TO_CHAR);
+  snprintf(message, sizeof(message), to_room, aura_now->code, aura_now->word);
+  act(message, TRUE, ch, 0, 0, TO_ROOM);
+}
+
 static void finish_powerup(struct char_data *ch)
 {
   ch->char_specials.powerup_ticks = 0;
   if (number(0, 1) == 0) {
-    act("&15You scream aloud as your body reaches its maxamium power!&00\r\n", TRUE, ch, 0, 0, TO_CHAR);
-    act("&14$n&15 screams aloud as &14$s &15body reaches its maxamium power!&00\r\n", TRUE, ch, 0, 0, TO_ROOM);
+    act_with_aura(ch,
+        "&15You scream aloud as your %s%s aura&15 erupts and your body reaches its maxamium power!&00\r\n",
+        "&14$n&15 screams aloud as $s %s%s aura&15 erupts and $s body reaches its maxamium power!&00\r\n");
   } else {
-    act("&15You let out one last scream, &09flaming&15 with ki at your maximum!&00\r\n", TRUE, ch, 0, 0, TO_CHAR);
-    act("&12$n&15 lets out one last scream, &09flaming&15 with ki at $s maximum!&00", TRUE, ch, 0, 0, TO_ROOM);
+    act_with_aura(ch,
+        "&15You let out one last scream, %sflaming %s&15 with ki at your maximum!&00\r\n",
+        "&12$n&15 lets out one last scream, %sflaming %s&15 with ki at $s maximum!&00");
   }
 }
 
@@ -1640,8 +1683,9 @@ void perform_powerup_tick(void)
         GET_MANA(ch) >= GET_MAX_MANA(ch)) {
       finish_powerup(ch);
     } else {
-      act("&15Your aura flares brighter as you keep powering up!&00", TRUE, ch, 0, 0, TO_CHAR);
-      act("&15$n's aura flares brighter as $e keeps powering up!&00", TRUE, ch, 0, 0, TO_ROOM);
+      act_with_aura(ch,
+          "&15Your %s%s aura&15 flares brighter as you keep powering up!&00",
+          "&15$n's %s%s aura&15 flares brighter as $e keeps powering up!&00");
     }
   }
 }
@@ -1684,8 +1728,9 @@ ACMD(do_powerup)
 
   ch->char_specials.powerup_ticks = MAX(1, MIN(4, ticks));
   ch->char_specials.powerup_in_combat = FIGHTING(ch) != NULL;
-	act("&15You begin screaming, as you &09flame&15 with ki, powering up!&00\r\n", TRUE, ch, 0, 0, TO_CHAR);
-	act("&12$n&15 begins screaming, as $e &09flames&15 with ki, powering up!&00", TRUE, ch, 0, 0, TO_ROOM);
+	act_with_aura(ch,
+	    "&15You begin screaming, as a %s%s aura&15 flames around you, powering up!&00\r\n",
+	    "&12$n&15 begins screaming, as a %s%s aura&15 flames around $m, powering up!&00");
   return;
     }
 }
@@ -2653,42 +2698,8 @@ ok &= info_box_line(output, sizeof(output), &used, "&12Eye Color:   &15&11Yellow
 }
 /* End Eye Color */
 /* Aura Color */
-if (PLR_FLAGGED(ch, PLR_ssjBlue) && (IS_saiyan(ch))) {
-ok &= info_box_line(output, sizeof(output), &used, "&12Aura Color:  &15&12Blue&00");
-}
-else if (PLR_FLAGGED(ch, PLR_ssjg) && (IS_saiyan(ch))) {
-ok &= info_box_line(output, sizeof(output), &used, "&12Aura Color:  &15&09Red&00");
-}
-else if (PLR_FLAGGED(ch, PLR_trans4) && IS_saiyan(ch)) {
-ok &= info_box_line(output, sizeof(output), &used, "&12Aura Color:  &15&09Red&00");
-}
-else if (PLR_FLAGGED(ch, PLR_trans1) && (IS_saiyan(ch) || IS_HALF_BREED(ch))) {
-ok &= info_box_line(output, sizeof(output), &used, "&12Aura Color:  &15&11Golden&00");
-}
-else if (PRF_FLAGGED(ch, PRF_MYSTIC)) {
-ok &= info_box_line(output, sizeof(output), &used, "&12Aura Color:  &15Silver&00");
-}
-else if (GET_AURA(ch) == AURA_BLACK) {
-ok &= info_box_line(output, sizeof(output), &used, "&12Aura Color:  &15Black&00");
-}
-else if (GET_AURA(ch) == AURA_WHITE) {
-ok &= info_box_line(output, sizeof(output), &used, "&12Aura Color:  &15White&00");
-}
-else if (GET_AURA(ch) == AURA_BLUE) {
-ok &= info_box_line(output, sizeof(output), &used, "&12Aura Color:  &15&12Blue&00");
-}
-else if (GET_AURA(ch) == AURA_GREEN) {
-ok &= info_box_line(output, sizeof(output), &used, "&12Aura Color:  &15&11Green&00");
-}
-else if (GET_AURA(ch) == AURA_PURPLE) {
-ok &= info_box_line(output, sizeof(output), &used, "&12Aura Color:  &15&13Purple&00");
-}
-else if (GET_AURA(ch) == AURA_RED) {
-ok &= info_box_line(output, sizeof(output), &used, "&12Aura Color:  &15&09Red&00");
-}
-else if (GET_AURA(ch) == AURA_YELLOW) {
-ok &= info_box_line(output, sizeof(output), &used, "&12Aura Color:  &15&11Yellow&00");
-}
+ok &= info_box_line(output, sizeof(output), &used, "&12Aura Color:  %s%s&00",
+                    current_aura(ch)->code, current_aura(ch)->label);
 /* Hair Length */
 //
 if (PLR_FLAGGED(ch, PLR_ssjBlue) && IS_saiyan(ch)) {

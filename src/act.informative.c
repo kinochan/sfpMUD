@@ -906,6 +906,8 @@ ACMD(do_score)
   ok &= info_box_line(buf, sizeof(buf), &used, "&12Race:   &15%s&00", CLASS_ABBR(ch));
   ok &= info_box_line(buf, sizeof(buf), &used, "&12Sex:    &15%s&00", sex);
   ok &= info_box_line(buf, sizeof(buf), &used, "&12Transformation:   &15%s&00", form);
+  ok &= info_box_line(buf, sizeof(buf), &used, "&12Aura Color:       %s%s&00",
+                      current_aura(ch)->code, current_aura(ch)->label);
   ok &= info_box_line(buf, sizeof(buf), &used, NULL);
   ok &= info_box_line(buf, sizeof(buf), &used, "&14POWER LEVELS&00");
   ok &= info_box_line(buf, sizeof(buf), &used, "&09Health:   &15%s / %s&00",

@@ -588,6 +588,19 @@ static void test_powerup_buildup(void)
   do_powerup(&ch, "", 0, 0);
   assert(GET_MANA(&ch) == 0 && ch.char_specials.powerup_ticks == 4);
   assert(!ch.char_specials.powerup_in_combat);
+  assert(strstr(last_act, "&16black aura") != NULL);
+  assert(!strcmp(current_aura(&ch)->label, "Black"));
+  GET_AURA(&ch) = AURA_GREEN;
+  assert(!strcmp(current_aura(&ch)->code, "&10"));
+  SET_BIT(PLR_FLAGS(&ch), PLR_trans1);
+  assert(!strcmp(current_aura(&ch)->label, "Yellow"));
+  SET_BIT(PLR_FLAGS(&ch), PLR_ssjg);
+  assert(!strcmp(current_aura(&ch)->label, "Red"));
+  SET_BIT(PLR_FLAGS(&ch), PLR_ssjBlue);
+  assert(!strcmp(current_aura(&ch)->label, "Blue"));
+  /* The same flags mean other forms for non-Saiyans. */
+  ch.player.chclass = CLASS_Human;
+  assert(!strcmp(current_aura(&ch)->label, "Green"));
   perform_powerup_tick();
   assert(GET_MANA(&ch) == 250);
   do_powerup(&ch, "", 0, 0);

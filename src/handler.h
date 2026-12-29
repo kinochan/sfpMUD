@@ -110,6 +110,13 @@ void	stop_fighting(struct char_data *ch);
 void	cancel_charged_ki_attack(struct char_data *ch);
 void	interrupt_powerup(struct char_data *ch);
 void	perform_powerup_tick(void);
+
+struct aura_look {
+  const char *code;	/* &NN color code */
+  const char *label;	/* "Yellow" */
+  const char *word;	/* "yellow" */
+};
+const struct aura_look *current_aura(struct char_data *ch);
 int	advance_charged_ki_attack(struct char_data *ch);
 void	stop_follower(struct char_data *ch);
 void	hit(struct char_data *ch, struct char_data *victim, int type);
