@@ -1196,8 +1196,7 @@ ACMD(do_who)
       continue;
     if (!CAN_SEE(ch, tch) || GET_LEVEL(tch) < low || GET_LEVEL(tch) > high)
       continue;
-    if (outlaws && !PLR_FLAGGED(tch, PLR_KILLER) &&
-	!PLR_FLAGGED(tch, PLR_icer))
+    if (outlaws && !PLR_FLAGGED(tch, PLR_KILLER) &&	!PLR_FLAGGED(tch, PLR_icer))
       continue;
     if (questwho && !PRF_FLAGGED(tch, PRF_QUEST))
       continue;
@@ -1219,94 +1218,88 @@ ACMD(do_who)
       sprintf(buf, "&05-&03(&00%s&03)&05-&00 &03%s&00 %s",
 	      CLASS_ABBR2(tch), GET_NAME(tch), GET_TITLE(tch));
       if (GET_SEX(tch) == SEX_MALE)
-        sprintf(buf, "[%s] &15{&12M&15}&00   &06%s&00 %s&00 &16[&09%Ld&16]&00", 
+        sprintf(buf, "[%s] &15[&12M&15]&00   &06%s&00 %s&00 &16[&09%Ld&16]&00", 
  	      CLASS_ABBR2(tch), GET_NAME(tch), GET_TITLE(tch), GET_LEVEL(tch));
       if (GET_SEX(tch) == SEX_FEMALE)
-        sprintf(buf, "[%s] &15{&13F&15}&00   &06%s&00 %s&00 &16[&09%Ld&16]&00",
- 	      CLASS_ABBR2(tch), GET_NAME(tch), GET_TITLE(tch), GET_LEVEL(tch));
-      
+        sprintf(buf, "[%s] &15[&13F&15]&00   &06%s&00 %s&00 &16[&09%Ld&16]&00",
+ 	      CLASS_ABBR2(tch), GET_NAME(tch), GET_TITLE(tch), GET_LEVEL(tch));      
       /* Imms */
       if ((GET_LEVEL(tch) == LVL_IMMORT && GET_SEX(tch) == SEX_MALE))
-      	sprintf(buf, "&00[&12Immortal&00     ] &15{&12M&15}   &14%s&00&11 %s&00 ",
+      	sprintf(buf, "&00[&12Immortal&00     ] &15[&12M&15]   &14%s&00&11 %s&00 ",
               GET_NAME(tch), GET_TITLE(tch));
       else if ((GET_LEVEL(tch) == LVL_IMMORT && GET_SEX(tch) == SEX_FEMALE))
-      	sprintf(buf, "&00[&12Immortal&00     ] &15{&13F&15}   &14%s&00&11 %s&00 ",
+      	sprintf(buf, "&00[&12Immortal&00     ] &15[&13F&15]   &14%s&00&11 %s&00 ",
               GET_NAME(tch), GET_TITLE(tch));
 
       else if ((GET_LEVEL(tch) == LVL_LSSRGOD && GET_SEX(tch) == SEX_MALE))
-      	sprintf(buf, "&00[&12Lesser God   &00] &15{&12M&15}   &14%s&00&11 %s&00 ",
+      	sprintf(buf, "&00[&12Lesser God   &00] &15[&12M&15]   &14%s&00&11 %s&00 ",
               GET_NAME(tch), GET_TITLE(tch));
       else if ((GET_LEVEL(tch) == LVL_LSSRGOD && GET_SEX(tch) == SEX_FEMALE))
-      	sprintf(buf, "&00[&12Lesser Goddess&00] &15{&13F&15}  &14%s&00&11 %s&00 ",
+      	sprintf(buf, "&00[&12Lesser Goddess&00] &15[&13F&15]  &14%s&00&11 %s&00 ",
               GET_NAME(tch), GET_TITLE(tch));
 
       else if ((GET_LEVEL(tch) == LVL_GOD && GET_SEX(tch) == SEX_MALE))
-      	sprintf(buf, "&00[&15God&00          ] &15{&12M&15}   &14%s&00&11 %s&00 ",
+      	sprintf(buf, "&00[&15God&00          ] &15[&12M&15]   &14%s&00&11 %s&00 ",
               GET_NAME(tch), GET_TITLE(tch));
       else if ((GET_LEVEL(tch) == LVL_GOD && GET_SEX(tch) == SEX_FEMALE))
-        sprintf(buf, "&00[&15Godess&00       ] &15{&13F&15}   &14%s&00&11 %s&00 ",
+        sprintf(buf, "&00[&15Godess&00       ] &15[&13F&15]   &14%s&00&11 %s&00 ",
               GET_NAME(tch), GET_TITLE(tch));
 
       else if ((GET_LEVEL(tch) == LVL_ARCANE && GET_SEX(tch) == SEX_MALE))
-      	sprintf(buf, "&00[&10Arcane&00       ] &15{&12M&15}   &14%s&00&11 %s&00 ",
+      	sprintf(buf, "&00[&10Arcane&00       ] &15[&12M&15]   &14%s&00&11 %s&00 ",
               GET_NAME(tch), GET_TITLE(tch));
       else if ((GET_LEVEL(tch) == LVL_ARCANE && GET_SEX(tch) == SEX_FEMALE))
-        sprintf(buf, "&00[&10Arcane&00       ] &15{&13F&15}   &14%s&00&11 %s&00 ",
+        sprintf(buf, "&00[&10Arcane&00       ] &15[&13F&15]   &14%s&00&11 %s&00 ",
               GET_NAME(tch), GET_TITLE(tch));
 
       else if ((GET_LEVEL(tch) == LVL_GRGOD && GET_SEX(tch) == SEX_MALE))
-      	sprintf(buf, "&00[&14Greater God&00  ] &15{&12M&15}   &14%s&00&11 %s&00 ",
+      	sprintf(buf, "&00[&14Greater God&00  ] &15[&12M&15]   &14%s&00&11 %s&00 ",
               GET_NAME(tch), GET_TITLE(tch));
       else if ((GET_LEVEL(tch) == LVL_GRGOD && GET_SEX(tch) == SEX_FEMALE))
-        sprintf(buf, "&00[&14Gr. Goddess&00  ] &15{&13F&15}   &14%s&00&11 %s&00 ",
+        sprintf(buf, "&00[&14Gr. Goddess&00  ] &15[&13F&15]   &14%s&00&11 %s&00 ",
               GET_NAME(tch), GET_TITLE(tch));
 
       else if ((GET_LEVEL(tch) == LVL_COIMP && GET_SEX(tch) == SEX_MALE))
-      	sprintf(buf, "&00[&11Co-Imp&00       ] &15{&12M&15}   &14%s&00&11 %s&00 ",
+      	sprintf(buf, "&00[&11Co-Imp&00       ] &15[&12M&15]   &14%s&00&11 %s&00 ",
               GET_NAME(tch), GET_TITLE(tch));
       else if ((GET_LEVEL(tch) == LVL_COIMP && GET_SEX(tch) == SEX_FEMALE))
-        sprintf(buf, "&00[&11Co-Imp&00       ] &15{&13F&15}   &14%s&00&11 %s&00 ",
+        sprintf(buf, "&00[&11Co-Imp&00       ] &15[&13F&15]   &14%s&00&11 %s&00 ",
               GET_NAME(tch), GET_TITLE(tch));
 
       else if ((GET_LEVEL(tch) == LVL_IMPLL && GET_SEX(tch) == SEX_MALE))
-      	sprintf(buf, "&00[&09Implementer&00  ] &15{&12M&15}   &15%s&00&11 %s&00 ",
+      	sprintf(buf, "&00[&09Implementer&00  ] &15[&12M&15]   &15%s&00&11 %s&00 ",
               GET_NAME(tch), GET_TITLE(tch));
       else if ((GET_LEVEL(tch) == LVL_IMPLL && GET_SEX(tch) == SEX_FEMALE))
-        sprintf(buf, "&00[&09Implementress&00] &15{&13F&15}   &15%s&00&11 %s&00 ",
+        sprintf(buf, "&00[&09Implementress&00] &15[&13F&15]   &15%s&00&11 %s&00 ",
               GET_NAME(tch), GET_TITLE(tch)); 
 
       else if ((GET_LEVEL(tch) == LVL_IMPL && GET_SEX(tch) == SEX_MALE))
-        sprintf(buf, "&00[&16Super &09Imp    &00] &15{&12M&15}   &15%s&00&11 %s&00 ",
+        sprintf(buf, "&00[&16Super &09Imp    &00] &15[&12M&15]   &15%s&00&11 %s&00 ",
               GET_NAME(tch), GET_TITLE(tch));
       else if ((GET_LEVEL(tch) == LVL_IMPL && GET_SEX(tch) == SEX_FEMALE))
-        sprintf(buf, "&00[&16Super &09Imp    &00] &15{&13F&15}   &15%s&00&11 %s&00 ",
+        sprintf(buf, "&00[&16Super &09Imp    &00] &15[&13F&15]   &15%s&00&11 %s&00 ",
               GET_NAME(tch), GET_TITLE(tch));
 
       else if ((GET_LEVEL(tch) == LVL_1000012 && GET_SEX(tch) == SEX_MALE))
-        sprintf(buf, "&00[&16Head &09Imp    &00 ] &15{&12M&15}   &15%s&00&11 %s&00 ",
+        sprintf(buf, "&00[&16Head &09Imp    &00 ] &15[&12M&15]   &15%s&00&11 %s&00 ",
               GET_NAME(tch), GET_TITLE(tch));
       else if ((GET_LEVEL(tch) == LVL_1000012 && GET_SEX(tch) == SEX_FEMALE))
-        sprintf(buf, "&00[&16Head &09Imp    &00 ] &15{&13F&15}   &15%s&00&11 %s&00 ",
+        sprintf(buf, "&00[&16Head &09Imp    &00 ] &15[&13F&15]   &15%s&00&11 %s&00 ",
               GET_NAME(tch), GET_TITLE(tch)); 
 
       else if ((GET_LEVEL(tch) == LVL_1000013 && GET_SEX(tch) == SEX_MALE))
-        sprintf(buf, "&00[&16Owner       &00 ] &15{&12M&15}   &15%s&00&11 %s&00 ",
+        sprintf(buf, "&00[&16Owner       &00 ] &15[&12M&15]   &15%s&00&11 %s&00 ",
               GET_NAME(tch), GET_TITLE(tch));
       else if ((GET_LEVEL(tch) == LVL_1000013 && GET_SEX(tch) == SEX_FEMALE))
-        sprintf(buf, "&00[&16Owner       &00 ] &15{&13F&15}   &15%s&00&11 %s&00 ",
+        sprintf(buf, "&00[&16Owner       &00 ] &15[&13F&15]   &15%s&00&11 %s&00 ",
               GET_NAME(tch), GET_TITLE(tch));
-
 /* Owner */
        if (!str_cmp(tch->player.name, "Tuskino"))
-        sprintf(buf, "&00[&09O&16w&09n&16e&09r&00/&16C&09r&16e&09a&16t&09o&16r&00] &15{&12M&15}   &16T&09u&16s&09k&16i&09n&16o &09K&16a&09m&16n&09i&00"
+        sprintf(buf, "&00[&09O&16w&09n&16e&09r&00/&16C&09r&16e&09a&16t&09o&16r&00] &15[&12M&15]   &16T&09u&16s&09k&16i&09n&16o &09K&16a&09m&16n&09i&00"
               );
        if (!str_cmp(tch->player.name, "Xylam"))
-        sprintf(buf, "&00[&09O&16w&09n&16e&09r        &00] &15{&12M&15}   &16X&09y&16l&09a&16m &09K&16a&09m&16u&09i&00"
+        sprintf(buf, "&00[&09O&16w&09n&16e&09r        &00] &15[&12M&15]   &16X&09y&16l&09a&16m &09K&16a&09m&16u&09i&00"
               );
-//       if (!str_cmp(tch->player.name, "Erdrick"))
-//        sprintf(buf, "&00[&16Trusted      &00] &15{&12M&15}   &09E&14r&09d&14r&09i&14c&09k&00&11 %s&00 ",  GET_TITLE(tch)
-//              );
-
       if (GET_INVIS_LEV(tch))
 	sprintf(buf + strlen(buf), " &09( %Ld )&00 ", GET_INVIS_LEV(tch));
       else if (AFF_FLAGGED(tch, AFF_INVISIBLE))
@@ -1411,8 +1404,6 @@ ACMD(do_who)
 
   send_to_char(buf, ch);
 }
-
-
 
 
 #define USERS_FORMAT \
