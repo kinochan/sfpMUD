@@ -363,16 +363,16 @@ void list_one_char(struct char_data * i, struct char_data * ch)
 struct player_special_data;
 
   const char *positions[] = {
-    " is lying here, dead.",
-    " is lying here, mortally wounded.",
-    " is lying here, incapacitated.",
-    " is lying here, stunned.",
-    " is sleeping here.",
-    " is resting here.",
-    " is sitting here.",
-    "!FIGHTING!",
-    " is standing here.",
-    " is floating here."
+    " is lying here, dead.&00",
+    " is lying here, mortally wounded.&00",
+    " is lying here, incapacitated.&00",
+    " is lying here, stunned.&00",
+    " is sleeping here.&00",
+    " is resting here.&00",
+    " is sitting here.&00",
+    "!FIGHTING!&00",
+    " is standing here.&00",
+    " is floating here.&00"
   };
 
   if (IS_NPC(i) && i->player.long_descr && GET_POS(i) == GET_DEFAULT_POS(i)) {
