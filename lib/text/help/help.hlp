@@ -20718,6 +20718,12 @@ Usage: kamehameha [direction] [target]
 The optional direction may be north, east, south, west, up, down,
 or a diagonal direction. The attack can travel up to 5 rooms.
 
+#0
+autosense
+Autosense alerts you when a player in an adjacent room begins charging
+a Ki attack. Learn the Autosense skill, then use "autosense" to toggle
+the alert on or off.
+
 
 
 

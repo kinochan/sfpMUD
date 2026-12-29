@@ -933,7 +933,8 @@ int append_transformation_mastery(struct char_data *ch, char *output,
     {"Majin Good", "Majin Evil", "Majin Super", "Majin Panks", NULL}
   };
   struct player_special_data *specials = ch->player_specials;
-  int ok = TRUE, family, stage, first, last;
+  int ok = TRUE, family = 0, stage;
+  int has_mystic = IS_Human(ch) || IS_Namek(ch) || IS_HALF_BREED(ch);
 
   if (!specials) {
     log("SYSERR: Missing transformation mastery data for %s.", GET_NAME(ch));
@@ -966,25 +967,26 @@ int append_transformation_mastery(struct char_data *ch, char *output,
     }
   }
   if (!IS_saiyan(ch)) {
-    if (!load_form_mastery(ch)) {
+    if (IS_Human(ch)) family = FORM_BOOST;
+    else if (IS_demon(ch)) family = FORM_DEMON;
+    else if (IS_Namek(ch) || IS_icer(ch) || IS_BIODROID(ch) || IS_MAJIN(ch))
+      family = default_form_family(ch);
+
+    if (!family && !has_mystic) {
+      ok &= info_box_line(output, size, used, "&09No transformation mastery available.&00");
+    } else if (!load_form_mastery(ch)) {
       ok &= info_box_line(output, size, used, "&09Other form mastery unavailable; contact an administrator.&00");
     } else {
-      first = last = default_form_family(ch);
-      if (IS_demon(ch)) {
-        first = FORM_BOOST;
-        last = FORM_DEMON;
-      }
-      for (family = first; family && family <= last; family++) {
-        if (IS_demon(ch) && family == FORM_NAMEK)
-          continue;
+      if (family) {
         for (stage = 1; stage <= 5 && names[family][stage - 1]; stage++)
           ok &= mastery_status_line(output, size, used, names[family][stage - 1],
                                     specials->form_mastery_ms[form_index(family, stage)],
                                     form_mastery_threshold_ms(stage), FALSE);
       }
-      ok &= mastery_status_line(output, size, used, "Mystic",
-                                specials->form_mastery_ms[form_index(FORM_MYSTIC, 1)],
-                                form_mastery_threshold_ms(1), FALSE);
+      if (has_mystic)
+        ok &= mastery_status_line(output, size, used, "Mystic",
+                                  specials->form_mastery_ms[form_index(FORM_MYSTIC, 1)],
+                                  form_mastery_threshold_ms(1), FALSE);
     }
   }
   ok &= info_box_line(output, size, used, NULL);

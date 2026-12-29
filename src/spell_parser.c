@@ -225,6 +225,7 @@ const spell_entry spells[] =
   {"hellsflash", CLASS_ANDROID_B, 75, 0},
   {"lifesense", CLASS_HUMAN_B | CLASS_SAIYAN_B, 50, 0},
   {"kiblast", CLASS_ALL_B, 750, 0},
+  {"autosense", CLASS_ALL_B, 50, 3},
   {"!UNUSED!", 0, 0, 0},
   {"!UNUSED!", 0, 0, 0},
   {"!UNUSED!", 0, 0, 0},/* 170 */
@@ -1160,5 +1161,6 @@ void mag_assign_spells(void)
   skillo(SKILL_STEALTH);
   skillo(SKILL_LIFESENSE);
   skillo(SKILL_KIBLAST);
+  skillo(SKILL_AUTOSENSE);
 
 }

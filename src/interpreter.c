@@ -171,6 +171,7 @@ ACMD(do_enter);
 ACMD(do_equipment);
 ACMD(do_examine);
 ACMD(do_powersense);
+ACMD(do_autosense);
 ACMD(do_exit);
 ACMD(do_exits);
 ACMD(do_jog);
@@ -406,6 +407,7 @@ cpp_extern const struct command_info cmd_info[] = {
   { "auction"	, "auc"  	, POS_SLEEPING	, do_auction  	, 0, 0 },
   { "ooc"	, "oo"		, POS_SLEEPING	, do_gen_comm 	, 0, SCMD_ooc },
   { "autoexit"	, "autoe"	, POS_DEAD    	, do_gen_tog  	, 0, SCMD_AUTOEXIT },
+  { "autosense" , "autos" , POS_STANDING , do_autosense  , 0, 0 },
   { "music"	, "mus"  	, POS_SLEEPING	, do_gen_comm 	, 0, SCMD_MUSIC },
 
   { "backstab" , "bac"		, POS_STANDING	, do_backstab 	, 1, 0 },

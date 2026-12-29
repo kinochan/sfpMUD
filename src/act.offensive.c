@@ -167,6 +167,43 @@ static struct char_data *resolve_ki_target(struct char_data *ch, char *argument,
   return NULL;
 }
 
+static void alert_nearby_autosense(struct char_data *ch, int skill)
+{
+  int dir;
+  const char *attack_name;
+
+  if (skill == SKILL_KAMEHAME)
+    attack_name = "Kamehameha";
+  else if (skill == SKILL_CHOUKAME)
+    attack_name = "Chou Kamehameha";
+  else if (skill == SKILL_BIGBANG)
+    attack_name = "Big Bang Attack";
+  else if (skill == SKILL_FINALFLASH)
+    attack_name = "Final Flash";
+  else
+    attack_name = "Ki Blast";
+
+  for (dir = 0; dir < NUM_OF_DIRS; dir++) {
+    struct room_direction_data *exit_data;
+    room_rnum room;
+    struct char_data *observer;
+
+    if (!CAN_GO(ch, dir))
+      continue;
+    exit_data = world[ch->in_room].dir_option[dir];
+    room = exit_data->to_room;
+    for (observer = world[room].people; observer; observer = observer->next_in_room) {
+      if (!IS_NPC(observer) &&
+          GET_SKILL(observer, SKILL_AUTOSENSE) &&
+          PRF_FLAGGED(observer, PRF_AUTOSENSE)) {
+        sprintf(buf, "&15You sense %s gathering Ki for a &11%s&15 to the &09%s&00.\r\n",
+                GET_NAME(ch), attack_name, dirs[dir]);
+        send_to_char(buf, observer);
+      }
+    }
+  }
+}
+
 static void begin_charged_ki_attack(struct char_data *ch,
                                     struct char_data *vict, int skill,
                                     int cost, int pulses, int direction,
@@ -199,6 +236,7 @@ static void begin_charged_ki_attack(struct char_data *ch,
   else
     send_to_char("You begin gathering Ki for a Ki Blast.\r\n", ch);
   act("$n begins gathering Ki for an attack.", TRUE, ch, 0, 0, TO_ROOM);
+  alert_nearby_autosense(ch, skill);
 }
 
 void cancel_charged_ki_attack(struct char_data *ch)

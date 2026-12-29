@@ -4276,6 +4276,7 @@ void init_spell_levels(void)
 {
   /* Human */
   spell_level(SKILL_SENSE, CLASS_Human, 1);
+  spell_level(SKILL_AUTOSENSE, CLASS_Human, 20);
   spell_level(SKILL_SWIFTNESS, CLASS_Human, 1);
   spell_level(SKILL_RESCUE, CLASS_Human, 1);
   spell_level(SPELL_SOLAR_FLARE, CLASS_Human, 10);
@@ -4316,6 +4317,7 @@ void init_spell_levels(void)
   spell_level(SKILL_POWERDOWN, CLASS_Namek, 25);
   spell_level(SPELL_REPRODUCE, CLASS_Namek, 20);
   spell_level(SKILL_POWERSENSE, CLASS_Namek, 10);
+  spell_level(SKILL_AUTOSENSE, CLASS_Namek, 10);
   spell_level(SKILL_REGENERATE, CLASS_Namek, 15);
   spell_level(SPELL_KYODAIKA, CLASS_Namek, 10);
   spell_level(SPELL_WORD_OF_RECALL, CLASS_Namek, 1); 
@@ -4364,6 +4366,7 @@ void init_spell_levels(void)
   spell_level(SKILL_KAIOKEN, CLASS_saiyan, 15);
   spell_level(SKILL_SENSE, CLASS_saiyan, 10);
   spell_level(SKILL_POWERSENSE, CLASS_saiyan, 15);
+  spell_level(SKILL_AUTOSENSE, CLASS_saiyan, 10);
   spell_level(SKILL_POWERDOWN, CLASS_saiyan, 10);
   spell_level(SPELL_WORD_OF_RECALL, CLASS_saiyan, 1);
   spell_level(SKILL_FINALFLASH, CLASS_saiyan, 25);
@@ -4593,6 +4596,7 @@ void init_spell_levels(void)
   spell_level(SKILL_POWERDOWN, CLASS_HALF_BREED, 10);
   spell_level(SPELL_HASSHUKEN, CLASS_HALF_BREED, 1);
   spell_level(SKILL_POWERSENSE, CLASS_HALF_BREED, 5);
+  spell_level(SKILL_AUTOSENSE, CLASS_HALF_BREED, 5);
   spell_level(SPELL_WORD_OF_RECALL, CLASS_HALF_BREED, 1);
   spell_level(SKILL_FINALFLASH, CLASS_HALF_BREED, 50);
   spell_level(SKILL_MASENKO, CLASS_HALF_BREED, 10);

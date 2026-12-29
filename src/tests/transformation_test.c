@@ -665,11 +665,10 @@ static void test_status_mastery(void)
   do_status(&ch, "", 0, 0);
   check_box(output);
   compact_spaces(output);
-  assert(strstr(output, "Boost Powerup 01:00 / >20:00"));
-  assert(strstr(output, "Boost Super 00:00 / >40:00"));
-  assert(strstr(output, "Boost Final 00:00 / >80:00"));
+  assert(!strstr(output, "Boost"));
   assert(strstr(output, "Janemba First Mastered"));
-  assert(strstr(output, "Mystic 00:00 / >20:00"));
+  assert(strstr(output, "Janemba Fourth 00:00 / >80:00"));
+  assert(!strstr(output, "Mystic"));
   assert(!strstr(output, "Namek First"));
 
   init_char(&ch, &specials, CLASS_icer);
@@ -690,6 +689,11 @@ static void test_status_mastery(void)
     compact_spaces(output);
     snprintf(expected, sizeof(expected), "%s Mastered", forms[i].label);
     assert(strstr(output, expected));
+    assert(!strstr(output, "Boost"));
+    if (forms[i].class_id == CLASS_Namek)
+      assert(strstr(output, "Mystic 00:00 / >20:00"));
+    else
+      assert(!strstr(output, "Mystic"));
   }
 
   init_char(&ch, &specials, CLASS_ANDROID);
@@ -697,8 +701,10 @@ static void test_status_mastery(void)
   do_status(&ch, "", 0, 0);
   check_box(output);
   compact_spaces(output);
-  assert(strstr(output, "Mystic 00:00 / >20:00"));
+  assert(!strstr(output, "Mystic"));
   assert(!strstr(output, "Boost Powerup"));
+  assert(strstr(output, "No transformation mastery available"));
+  init_char(&ch, &specials, CLASS_demon);
   specials.form_mastery_state = -1;
   do_status(&ch, "", 0, 0);
   check_box(output);
@@ -714,6 +720,15 @@ static void test_status_mastery(void)
   check_box(output);
   compact_spaces(output);
   assert(strstr(output, "Boost Powerup Mastered"));
+  assert(strstr(output, "Mystic 00:00 / >20:00"));
+
+  init_char(&ch, &specials, CLASS_TRUFFLE);
+  specials.form_mastery_state = 1;
+  do_status(&ch, "", 0, 0);
+  check_box(output);
+  assert(!strstr(output, "Boost"));
+  assert(!strstr(output, "Mystic"));
+  assert(strstr(output, "No transformation mastery available"));
 }
 
 static void test_form_thresholds(void)

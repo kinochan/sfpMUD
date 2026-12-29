@@ -136,6 +136,7 @@
 #define SKILL_KOUSEN                170
 #define SKILL_LIFESENSE             171
 #define SKILL_KIBLAST               172
+#define SKILL_AUTOSENSE             173
 /* Define new Skills here, up to 200 */
 
 
