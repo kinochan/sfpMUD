@@ -27,6 +27,7 @@
 extern struct room_data *world;
 extern struct descriptor_data *descriptor_list;
 extern int pk_allowed;
+extern int top_of_world;
 
 /* extern functions */
 void raw_kill(struct char_data * ch, struct char_data * killer);
@@ -138,7 +139,7 @@ static struct char_data *resolve_ki_target(struct char_data *ch, char *argument,
   for (distance = 1; distance <= max_range; distance++) {
     struct room_direction_data *exit_data;
 
-    if (room < 0 || room >= top_of_world)
+    if (room < 0 || room > top_of_world)
       break;
     exit_data = world[room].dir_option[dir];
     if (!exit_data || exit_data->to_room == NOWHERE ||
