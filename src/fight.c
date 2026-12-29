@@ -1468,7 +1468,9 @@ void perform_violence(void)
 
 
 
-    if (FIGHTING(ch) == NULL || ch->in_room != FIGHTING(ch)->in_room) {
+    if (FIGHTING(ch) == NULL ||
+        (ch->in_room != FIGHTING(ch)->in_room &&
+         !ch->char_specials.pending_ki_skill)) {
       stop_fighting(ch);
       continue;
     }
