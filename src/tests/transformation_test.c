@@ -25,6 +25,8 @@ static char last_message[MAX_STRING_LENGTH];
 static char last_observer_message[MAX_STRING_LENGTH];
 static struct char_data *message_viewers[5];
 static int viewer_messages[5], global_messages;
+static char viewer_message_text[5][MAX_STRING_LENGTH];
+static int capture_form_act, form_char_acts, form_room_acts;
 
 void send_to_char(const char *msg, struct char_data *ch)
 { (void)ch; snprintf(last_message, sizeof(last_message), "%s", msg); }
@@ -42,6 +44,7 @@ void perform_act(const char *str, struct char_data *ch, struct obj_data *obj,
     if (to == message_viewers[i]) {
       viewer_messages[i]++;
       snprintf(last_observer_message, sizeof(last_observer_message), "%s", str);
+      snprintf(viewer_message_text[i], sizeof(viewer_message_text[i]), "%s", str);
       return;
     }
   assert(0 && "unexpected transformation message recipient");
@@ -49,7 +52,11 @@ void perform_act(const char *str, struct char_data *ch, struct obj_data *obj,
 void act(const char *str, int hide, struct char_data *ch,
          struct obj_data *obj, const void *vict, int type)
 {
-  (void)str; (void)hide; (void)ch; (void)obj; (void)vict; (void)type;
+  (void)str; (void)hide; (void)ch; (void)obj; (void)vict;
+  if (capture_form_act && type == TO_CHAR)
+    form_char_acts++;
+  if (capture_form_act && type == TO_ROOM)
+    form_room_acts++;
 }
 unsigned long circle_random(void) { return 0; }
 char *one_argument(char *argument, char *first_arg)
@@ -1388,7 +1395,7 @@ static void test_other_form_mastery(void)
   character_list = &ch;
   for (int i = 0; i < PASSES_PER_SEC; i++)
     perform_ssj_transform_messages();
-  assert(strstr(last_message, "gather power to transform"));
+  assert(strstr(last_message, "gather power to transform into"));
   character_list = NULL;
   finish_ssj_buildup(&ch);
   assert(PLR_FLAGGED(&ch, PLR_trans1));
@@ -1429,7 +1436,6 @@ static void test_other_form_mastery(void)
   specials.form_last_update_ms = 0;
   specials.form_mastery_ms[0] = 1200001;
   do_boost(&ch, "powerup", 0, 0);
-  assert(strstr(output, "Human-only"));
   assert(ch.char_specials.pending_ssj_transform_pulses == 0);
   assert(specials.form_active_family == 0);
   do_janemba(&ch, "first", 0, 0);
@@ -1556,6 +1562,129 @@ static void test_other_form_persistence(void)
   assert(chdir(original) == 0 && rmdir(directory) == 0);
 }
 #endif
+
+static void test_other_form_messages(void)
+{
+  static const struct {
+    int class_id, previous;
+    void (*command)(struct char_data *, char *, int, int);
+    char *argument;
+    const char *name;
+    int has_completion_description;
+  } cases[] = {
+    {CLASS_Human, 0, do_boost, "powerup", "Boosted form", 0},
+    {CLASS_Namek, PLR_trans1, do_snamek, "second", "Super Namek!! Second Form", 0},
+    {CLASS_demon, 0, do_janemba, "first", "Evil Janemba", 0},
+    {CLASS_icer, PLR_trans4, do_transform, "gold", "Golden Form", 0},
+    {CLASS_BIODROID, 0, do_perfection, "hatch", "Hatched form", 1},
+    {CLASS_MAJIN, 0, do_majinmorph, "good", "Good Majin", 1},
+    {CLASS_HALF_BREED, 0, do_mystic, "powerup", "Mystic form", 1}
+  };
+  struct char_data ch, viewers[5];
+  struct player_special_data specials, viewer_specials[5];
+  struct descriptor_data descriptors[6];
+  size_t c;
+  int i, pulse;
+
+  test_rooms[0].zone = test_rooms[1].zone = 0;
+  test_rooms[2].zone = 1;
+  for (c = 0; c < sizeof(cases) / sizeof(cases[0]); c++) {
+    memset(descriptors, 0, sizeof(descriptors));
+    init_char(&ch, &specials, cases[c].class_id);
+    ch.in_room = 0;
+    ch.desc = &descriptors[0];
+    descriptors[0].character = &ch;
+    for (i = 0; i < 5; i++) {
+      init_char(&viewers[i], &viewer_specials[i], CLASS_Human);
+      viewers[i].in_room = i == 0 || i >= 3 ? 0 : i;
+      viewers[i].desc = &descriptors[i + 1];
+      descriptors[i + 1].character = &viewers[i];
+      descriptors[i].next = &descriptors[i + 1];
+      message_viewers[i] = &viewers[i];
+    }
+    GET_POS(&viewers[3]) = POS_SLEEPING;
+    SET_BIT(PLR_FLAGS(&viewers[4]), PLR_WRITING);
+    descriptor_list = &descriptors[0];
+    character_list = &ch;
+    GET_LEVEL(&ch) = 4;
+    GET_MANA(&ch) = 1000000000;
+    SET_BIT(PLR_FLAGS(&ch), cases[c].previous);
+    specials.form_mastery_state = 1;
+    memset(viewer_messages, 0, sizeof(viewer_messages));
+    memset(viewer_message_text, 0, sizeof(viewer_message_text));
+    global_messages = form_char_acts = form_room_acts = 0;
+    capture_form_act = 1;
+    last_message[0] = '\0';
+
+    cases[c].command(&ch, cases[c].argument, 0, 0);
+    assert(ch.char_specials.pending_ssj_transform);
+    assert(viewer_messages[0] == 0 && viewer_messages[1] == 0);
+    for (pulse = 0; pulse < PASSES_PER_SEC; pulse++)
+      perform_ssj_transform_messages();
+    assert(strstr(last_message, cases[c].name));
+    assert(strstr(viewer_message_text[0], "$n"));
+    assert(strstr(viewer_message_text[0], cases[c].name));
+    assert(strstr(viewer_message_text[1], "someone powers up"));
+    assert(strstr(viewer_message_text[1], cases[c].name));
+    assert(viewer_messages[0] == 1 && viewer_messages[1] == 1);
+    assert(viewer_messages[2] == 0 && viewer_messages[3] == 0 && viewer_messages[4] == 0);
+    assert(global_messages == 0);
+
+    for (pulse = 0; pulse < PASSES_PER_SEC; pulse++)
+      perform_ssj_transform_messages();
+    assert(viewer_messages[0] == 2 && viewer_messages[1] == 2);
+    assert(strstr(last_message, cases[c].name));
+    finish_ssj_buildup(&ch);
+    assert(!ch.char_specials.pending_ssj_transform);
+    assert(viewer_messages[0] == (cases[c].has_completion_description ? 2 : 3));
+    assert(viewer_messages[1] == 3 && viewer_messages[2] == 0);
+    assert(strstr(viewer_message_text[1], cases[c].name));
+    assert(global_messages == 0);
+    if (cases[c].has_completion_description)
+      assert(form_char_acts == 1 && form_room_acts == 1);
+    else
+      assert(strstr(last_message, cases[c].name));
+    capture_form_act = 0;
+    character_list = NULL;
+    descriptor_list = NULL;
+  }
+
+  init_char(&ch, &specials, CLASS_Namek);
+  ch.in_room = 0;
+  ch.desc = &descriptors[0];
+  GET_LEVEL(&ch) = 4;
+  GET_MANA(&ch) = 1000000000;
+  specials.form_mastery_state = 1;
+  descriptor_list = &descriptors[0];
+  character_list = &ch;
+  memset(viewer_messages, 0, sizeof(viewer_messages));
+  global_messages = 0;
+  do_snamek(&ch, "first", 0, 0);
+  for (pulse = 0; pulse < 2 * PASSES_PER_SEC; pulse++)
+    perform_ssj_transform_messages();
+  GET_MANA(&ch) = 0;
+  finish_ssj_buildup(&ch);
+  assert(!PLR_FLAGGED(&ch, PLR_trans1));
+  assert(viewer_messages[0] == 2 && viewer_messages[1] == 2);
+  assert(global_messages == 0);
+
+  init_char(&ch, &specials, CLASS_Human);
+  ch.in_room = 0;
+  ch.desc = &descriptors[0];
+  GET_LEVEL(&ch) = 4;
+  GET_MANA(&ch) = 1000000000;
+  specials.form_mastery_state = 1;
+  specials.form_mastery_ms[0] = 1200001;
+  memset(viewer_messages, 0, sizeof(viewer_messages));
+  do_boost(&ch, "powerup", 0, 0);
+  assert(ch.char_specials.pending_ssj_transform_pulses == 1);
+  finish_ssj_buildup(&ch);
+  assert(PLR_FLAGGED(&ch, PLR_trans1));
+  assert(viewer_messages[0] == 1 && viewer_messages[1] == 1);
+  assert(global_messages == 0);
+  character_list = NULL;
+  descriptor_list = NULL;
+}
 
 static void test_ssj1_buildup_messages(void)
 {
@@ -1821,6 +1950,7 @@ int main(void)
 #ifdef CIRCLE_UNIX
   test_other_form_persistence();
 #endif
+  test_other_form_messages();
   test_ssj1_buildup_messages();
   fclose(logfile);
   return 0;

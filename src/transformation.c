@@ -1188,17 +1188,24 @@ static const struct ssj_buildup_data {
 struct form_buildup_data {
   void (*command)(struct char_data *, char *, int, int);
   const char *arguments[5];
+  const char *names[5];
 };
 
 static const struct form_buildup_data form_buildups[] = {
-  {NULL, {NULL}},
-  {do_boost, {"powerup", "super", "ultimate", "final", NULL}},
-  {do_snamek, {"first", "second", "third", "ultimate", NULL}},
-  {do_janemba, {"first", "second", "third", "fourth", NULL}},
-  {do_transform, {"first", "second", "third", "fourth", "gold"}},
-  {do_perfection, {"hatch", "imperfect", "perfect", "super", NULL}},
-  {do_majinmorph, {"good", "evil", "super", "panks", NULL}},
-  {do_mystic, {"powerup", NULL}}
+  {NULL, {NULL}, {NULL}},
+  {do_boost, {"powerup", "super", "ultimate", "final", NULL},
+   {"Boosted form", "Super Power Boost", "Ultimate Power Boost", "Final Power Boost", NULL}},
+  {do_snamek, {"first", "second", "third", "ultimate", NULL},
+   {"Super Namek", "Super Namek!! Second Form", "Super Namek!! Third Form", "Ultimate Super Namek", NULL}},
+  {do_janemba, {"first", "second", "third", "fourth", NULL},
+   {"Evil Janemba", "Super Evil Janemba!! First Form", "Super Evil Janemba!! Second Form", "Super Evil Janemba!! Final Form", NULL}},
+  {do_transform, {"first", "second", "third", "fourth", "gold"},
+   {"Icer First Form", "Icer Second Form", "Icer Third Form", "Icer Fourth Form", "Golden Form"}},
+  {do_perfection, {"hatch", "imperfect", "perfect", "super", NULL},
+   {"Hatched form", "Imperfect form", "Perfect form", "Super Perfect form", NULL}},
+  {do_majinmorph, {"good", "evil", "super", "panks", NULL},
+   {"Good Majin", "Evil Majin", "Super Majin", "Panks", NULL}},
+  {do_mystic, {"powerup", NULL}, {"Mystic form", NULL}}
 };
 
 static int form_stage_flag(int stage)
@@ -1221,7 +1228,8 @@ static int begin_form_transform(struct char_data *ch, int family, int stage)
     return FALSE;
   if (ch->char_specials.completing_form)
     return FALSE;
-  if (index < 0 || !form_buildups[family].arguments[stage - 1]) {
+  if (index < 0 || !form_buildups[family].arguments[stage - 1] ||
+      !form_buildups[family].names[stage - 1]) {
     log("SYSERR: Invalid transformation buildup %d/%d.", family, stage);
     send_to_char("Unable to start your transformation; please contact an administrator.\r\n", ch);
     return TRUE;
@@ -1307,25 +1315,64 @@ static void begin_ssj_transform(struct char_data *ch, int level)
   WAIT_STATE(ch, PULSE_VIOLENCE * pulses);
 }
 
-static void send_ssj_message(struct char_data *ch, const char *personal,
-                             const char *observers)
+static void send_transformation_message(struct char_data *ch, const char *personal,
+                                        const char *local, const char *distant)
 {
   struct descriptor_data *d;
 
-  send_to_char(personal, ch);
+  if (personal)
+    send_to_char(personal, ch);
   if (IN_ROOM(ch) == NOWHERE)
     return;
 
   for (d = descriptor_list; d; d = d->next) {
     struct char_data *viewer = d->character;
+    const char *message;
 
     if (STATE(d) != CON_PLAYING || !viewer || d == ch->desc || viewer == ch ||
         IN_ROOM(viewer) == NOWHERE || !AWAKE(viewer) ||
         PLR_FLAGGED(viewer, PLR_WRITING) ||
         world[IN_ROOM(viewer)].zone != world[IN_ROOM(ch)].zone)
       continue;
-    perform_act(observers, ch, NULL, NULL, viewer);
+    message = IN_ROOM(viewer) == IN_ROOM(ch) ? local : distant;
+    if (message)
+      perform_act(message, ch, NULL, NULL, viewer);
   }
+}
+
+static void send_ssj_message(struct char_data *ch, const char *personal,
+                             const char *observers)
+{
+  send_transformation_message(ch, personal, observers, observers);
+}
+
+static void send_form_message(struct char_data *ch, int family, int stage, int phase)
+{
+  char personal[256], local[256], distant[256];
+  const char *name = form_buildups[family].names[stage - 1];
+  int has_completion_description = phase == 3 && family >= FORM_BIODROID;
+
+  if (phase == 1) {
+    snprintf(personal, sizeof(personal),
+             "&15You stand and feel a new &09rage &15fill your body as you concentrate and gather power to transform into &11%s&15!&00\r\n", name);
+    snprintf(local, sizeof(local),
+             "&09$n &15stands as a new &09rage &15fills $s body, gathering power to transform into &11%s&15!&00", name);
+    snprintf(distant, sizeof(distant),
+             "&15The &10earth &12trembles &15and &12shakes &15as someone powers up into their &11%s&15!&00", name);
+  } else if (phase == 2) {
+    snprintf(personal, sizeof(personal),
+             "&15Your power rises as you approach &11%s&15!&00\r\n", name);
+    snprintf(local, sizeof(local),
+             "&09$n's &15power rises as $e approaches &11%s&15!&00", name);
+    snprintf(distant, sizeof(distant),
+             "&15The ground continues to shake as someone approaches &11%s&15!&00", name);
+  } else {
+    snprintf(personal, sizeof(personal), "&15You achieve &11%s&15!&00\r\n", name);
+    snprintf(local, sizeof(local), "&09$n &15achieves &11%s&15!&00", name);
+    snprintf(distant, sizeof(distant), "&15A surge of power marks the arrival of &11%s&15!&00", name);
+  }
+  send_transformation_message(ch, has_completion_description ? NULL : personal,
+                              has_completion_description ? NULL : local, distant);
 }
 
 static void send_higher_ssj_message(struct char_data *ch, int level, int phase)
@@ -1387,12 +1434,18 @@ void perform_ssj_transform_messages(void)
       continue;
     ch->char_specials.pending_ssj_message_pulses++;
     if (ch->char_specials.pending_ssj_transform == FORM_PENDING) {
+      int family = ch->char_specials.pending_form_family;
+      int stage = ch->char_specials.pending_form_stage;
+
+      if (form_index(family, stage) < 0 || !form_buildups[family].names[stage - 1]) {
+        log("SYSERR: Invalid transformation buildup %d/%d.", family, stage);
+        cancel_ssj_transform(ch);
+        continue;
+      }
       if (ch->char_specials.pending_ssj_message_pulses == PASSES_PER_SEC)
-        send_ssj_message(ch, "&15Your aura surges as you gather power to transform!&00\r\n",
-                         "&15$n's aura surges as $e gathers power to transform!&00");
+        send_form_message(ch, family, stage, 1);
       else if (ch->char_specials.pending_ssj_message_pulses == 2 * PASSES_PER_SEC)
-        send_ssj_message(ch, "&15Your power rises as you approach your new form!&00\r\n",
-                         "&15$n's power rises as $e approaches a new form!&00");
+        send_form_message(ch, family, stage, 2);
       continue;
     }
     if (ch->char_specials.pending_ssj_transform != 1) {
@@ -1440,7 +1493,8 @@ void perform_ssj_transform_tick(void)
         char argument[MAX_INPUT_LENGTH];
 
         if (!ch->desc || GET_CLASS(ch) != ch->char_specials.pending_form_class ||
-            form_index(family, stage) < 0 || !form_buildups[family].arguments[stage - 1]) {
+            form_index(family, stage) < 0 || !form_buildups[family].arguments[stage - 1] ||
+            !form_buildups[family].names[stage - 1]) {
           cancel_ssj_transform(ch);
           continue;
         }
@@ -1560,12 +1614,14 @@ if (power_level < max_powerlevel) {
 	GET_HITROLL(ch) += hitroll;
 	GET_DAMROLL(ch) += damroll;
   
+if (!ch->char_specials.completing_form) {
 sprintf(buf, "&09%s&15 begins to burst with powerup as they boost into %s!&00\r\n", GET_NAME(ch), name);
         send_to_room(buf, ch->in_room);
 sprintf(buf, "&15You begin to burts with poower as you boost into %s!&00\r\n", name);
         send_to_char(buf, ch);
 sprintf(buf, "&15The &10earth &12trembles &15and &12shakes&15 as someone powers up into their %s!&00\r\n", name);
         send_to_all(buf);
+}
 // Debug Code
 /*sprintf(buf, "Calculated power level: %u, Required power level: %d", power_level, max_powerlevel);
 send_to_char(buf, ch);*/
@@ -1652,12 +1708,14 @@ if (power_level < max_powerlevel) {
 	GET_DAMROLL(ch) += damroll;
 	GET_DEX(ch) += dex;
   
+if (!ch->char_specials.completing_form) {
 sprintf(buf, "\r\n&09%s&15 stands and begins to feel a new &09rage &15fill their body, as they concentrates and build up their power begins to transform and become even more &11powerful!&00\r\n", GET_NAME(ch));
         send_to_room(buf, ch->in_room);
 sprintf(buf, "\r\n&15You stand and begin to feel a new &09rage &15fill your body, as you concentrate and build up on your power you begin to transform and become even more &11powerful!&00\r\n");
         send_to_char(buf, ch);
 sprintf(buf, "\r\n&15The &10earth &12trembles &15and &12shakes&15 as someone powers up into their %s!&00\r\n", name);
         send_to_all(buf);
+}
 // Debug Code
 /*sprintf(buf, "Calculated power level: %u, Required power level: %d", power_level, max_powerlevel);
 send_to_char(buf, ch);*/
@@ -1739,12 +1797,14 @@ if (power_level < max_powerlevel) {
 	GET_DAMROLL(ch) += damroll;
 	GET_DEX(ch) += dex;
   
+if (!ch->char_specials.completing_form) {
 sprintf(buf, "\r\n&09%s&15 stands and begins to feel a new &09rage &15fill their body, as they concentrates and build up their power begins to transform and become even more &11powerful!&00\r\n", GET_NAME(ch));
         send_to_room(buf, ch->in_room);
 sprintf(buf, "\r\n&15You stand and begin to feel a new &09rage &15fill your body, as you concentrate and build up on your power you begin to transform and become even more &11powerful!&00\r\n");
         send_to_char(buf, ch);
 sprintf(buf, "\r\n&15The &10earth &12trembles &15and &12shakes&15 as someone powers up into their %s!&00\r\n", name);
         send_to_all(buf);
+}
 // Debug Code
 /*sprintf(buf, "Calculated power level: %u, Required power level: %d", power_level, max_powerlevel);
 send_to_char(buf, ch);*/
@@ -1838,12 +1898,14 @@ if (power_level < max_powerlevel) {
 	GET_HITROLL(ch) += hitroll;
 	GET_DAMROLL(ch) += damroll;
   
+if (!ch->char_specials.completing_form) {
 sprintf(buf, "&09%s&15 begins to burst with powerup as they transform into %s!&00\r\n", GET_NAME(ch), name);
         send_to_room(buf, ch->in_room);
 sprintf(buf, "&15You begin to burts with poower as you transform into %s!&00\r\n", name);
         send_to_char(buf, ch);
 sprintf(buf, "&15The &10earth &12trembles &15and &12shakes&15 as someone powers up into their %s!&00\r\n", name);
         send_to_all(buf);
+}
 // Debug Code
 /*sprintf(buf, "Calculated power level: %u, Required power level: %d", power_level, max_powerlevel);
 send_to_char(buf, ch);*/
@@ -3190,11 +3252,15 @@ static void run_form_command(struct char_data *ch, char *argument, int cmd, int 
   }
   sync_ssj_time(ch);
   command(ch, argument, cmd, subcmd);
-  if (completing && family != FORM_MYSTIC && !was_active && flag &&
-      PLR_FLAGGED(ch, flag)) {
-    ch->player_specials->form_active_family = family;
-    ch->player_specials->form_active_class = GET_CLASS(ch);
-    ch->player_specials->form_mastery_dirty = 1;
+  if (completing && !was_active &&
+      (family == FORM_MYSTIC ? PRF_FLAGGED(ch, PRF_MYSTIC) :
+       flag && PLR_FLAGGED(ch, flag))) {
+    if (family != FORM_MYSTIC) {
+      ch->player_specials->form_active_family = family;
+      ch->player_specials->form_active_class = GET_CLASS(ch);
+      ch->player_specials->form_mastery_dirty = 1;
+    }
+    send_form_message(ch, family, stage, 3);
   }
   sync_ssj_time(ch);
 }

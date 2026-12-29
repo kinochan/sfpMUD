@@ -180,6 +180,8 @@ static void alert_nearby_autosense(struct char_data *ch, int skill)
     attack_name = "Big Bang Attack";
   else if (skill == SKILL_FINALFLASH)
     attack_name = "Final Flash";
+  else if (skill == SKILL_MAKANKO)
+    attack_name = "Makankosappo";
   else
     attack_name = "Ki Blast";
 
@@ -233,6 +235,8 @@ static void begin_charged_ki_attack(struct char_data *ch,
     send_to_char("You begin gathering Ki for a Big Bang Attack.\r\n", ch);
   else if (skill == SKILL_FINALFLASH)
     send_to_char("You begin gathering Ki for a Final Flash.\r\n", ch);
+  else if (skill == SKILL_MAKANKO)
+    send_to_char("You begin gathering Ki for a Makankosappo.\r\n", ch);
   else
     send_to_char("You begin gathering Ki for a Ki Blast.\r\n", ch);
   act("$n begins gathering Ki for an attack.", TRUE, ch, 0, 0, TO_ROOM);
@@ -288,6 +292,7 @@ static void release_charged_ki_attack(struct char_data *ch)
   divisor = skill == SKILL_KAMEHAME ? 10 :
             skill == SKILL_BIGBANG ? 32 :
             skill == SKILL_FINALFLASH ? 28 :
+            skill == SKILL_MAKANKO ? 25 :
             skill == SKILL_CHOUKAME ? 1 : 5;
   percent = ((10 - (GET_AC(vict) / 10)) * 2) + number(1, 101);
   prob = GET_SKILL(ch, skill);
@@ -1261,7 +1266,8 @@ GET_MANA(ch) = GET_MANA(ch) - 50;
 ACMD(do_makanko)
 {
   struct char_data *vict;
-  int percent, prob;
+  room_rnum target_room;
+  int direction;
   if (!PLR_FLAGGED(ch, PLR_LARM) && !PLR_FLAGGED(ch, PLR_LARM)) {
      send_to_char("You have no arms!\r\n", ch);
      return;
@@ -1276,34 +1282,19 @@ ACMD(do_makanko)
      return;
   }
 
-  one_argument(argument, arg);
-
-  if (!(vict = get_char_room_vis(ch, arg))) {
-    if (FIGHTING(ch) && IN_ROOM(ch) == IN_ROOM(FIGHTING(ch))) {
-      vict = FIGHTING(ch);
-    } else {
-      send_to_char("Makankosappo who?\r\n", ch);
-      return;
-    }
+  vict = resolve_ki_target(ch, argument, 5, &direction, &target_room);
+  if (!vict && FIGHTING(ch) && IN_ROOM(ch) == IN_ROOM(FIGHTING(ch)))
+    vict = FIGHTING(ch);
+  if (!vict) {
+    send_to_char("Makankosappo who?\r\n", ch);
+    return;
   }
   if (vict == ch) {
     send_to_char("Aren't we funny today...\r\n", ch);
     return;
   }
-  percent = ((10 - (GET_AC(vict) / 10)) * 2) + number(1, 101);  
-/* 
-* 101% 
-* is a complete                                                                 
-* failure
-*/
-  prob = GET_SKILL(ch, SKILL_MAKANKO);
-
-  if (percent > prob && GET_MANA(ch) >= 150) {
-    damage(ch, vict, 0, SKILL_MAKANKO);
-  } else
-    damage(ch, vict, technique_hit(ch, GET_UBS(ch), 25), SKILL_MAKANKO);
-  WAIT_STATE(ch, PULSE_VIOLENCE * 1);
-GET_MANA(ch) = GET_MANA(ch) - 150;
+  begin_charged_ki_attack(ch, vict, SKILL_MAKANKO, 150, 1,
+                          direction, target_room, 5);
 }
 ACMD(do_kishot)
 {

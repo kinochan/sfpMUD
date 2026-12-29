@@ -123,7 +123,8 @@ ACMD(do_punch);
 static int charged_attack_pulses(int skill)
 {
   switch (skill) {
-  case SKILL_KIBLAST: return 1;
+  case SKILL_KIBLAST:
+  case SKILL_MAKANKO: return 1;
   case SKILL_KAMEHAME:
   case SKILL_BIGBANG: return 2;
   case SKILL_CHOUKAME: return 3;
