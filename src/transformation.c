@@ -2114,6 +2114,13 @@ if (!str_cmp(arg,"powerup") && PRF_FLAGGED(ch, PRF_OOZARU)) {
   return;
   }
 
+if (!str_cmp(arg,"powerup") &&
+    !IS_HALF_BREED(ch) && !IS_Human(ch) && !IS_Namek(ch)) {
+  act("&15Only half-breeds, humans, and Nameks can attain &14Mystic&15 form!&00",
+      TRUE, ch, 0, 0, TO_CHAR);
+  return;
+  }
+
 /*-------------------------------------------------------------------------------------*/
 /*------------------------------------ Mystic -----------------------------------------*/
 /*-------------------------------------------------------------------------------------*/
@@ -2165,7 +2172,12 @@ return;
 static ACMD(do_boost_impl)
 {
     one_argument(argument, arg);
-    if (IS_Namek(ch) || IS_saiyan(ch) || IS_HALF_BREED(ch) || IS_BIODROID(ch) || IS_ANDROID(ch) || IS_MAJIN(ch) || IS_icer(ch))
+    if (!IS_Human(ch))
+    {
+      act("Boost is a Human-only transformation.", TRUE, ch, 0, 0, TO_CHAR);
+      return;
+    }
+    else if (IS_Namek(ch) || IS_saiyan(ch) || IS_HALF_BREED(ch) || IS_BIODROID(ch) || IS_ANDROID(ch) || IS_MAJIN(ch) || IS_icer(ch))
     {
       act("You cannot achieve a boost as you have a transformation!", TRUE, ch, 0, 0, TO_CHAR);
       return;

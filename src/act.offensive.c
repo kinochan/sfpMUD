@@ -20,6 +20,7 @@
 #include "db.h"
 #include "spells.h"
 #include "transformation.h"
+#include "constants.h"
 #include <limits.h>
 
 /* extern variables */
@@ -102,9 +103,73 @@ static int technique_hit(const struct char_data *ch, int stat, int divisor)
   return amount <= 0 ? 0 : (int)amount;
 }
 
+static int parse_ki_direction(char *arg)
+{
+  int i;
+
+  if (!arg || !*arg)
+    return -1;
+  for (i = 0; i < NUM_OF_DIRS; i++) {
+    if (!str_cmp(arg, dirs[i]) || !str_cmp(arg, abbr_dirs[i]))
+      return i;
+  }
+  return -1;
+}
+
+static struct char_data *resolve_ki_target(struct char_data *ch, char *argument,
+                                           int max_range, int *direction,
+                                           room_rnum *target_room)
+{
+  char dir_arg[MAX_INPUT_LENGTH], target_arg[MAX_INPUT_LENGTH];
+  struct char_data *vict = NULL;
+  room_rnum room;
+  int dir, distance;
+
+  *direction = -1;
+  *target_room = ch->in_room;
+  two_arguments(argument, dir_arg, target_arg);
+  dir = parse_ki_direction(dir_arg);
+
+  if (dir < 0)
+    return get_char_room_vis(ch, dir_arg);
+
+  *direction = dir;
+  room = ch->in_room;
+  for (distance = 1; distance <= max_range; distance++) {
+    struct room_direction_data *exit_data;
+
+    if (room < 0 || room >= top_of_world)
+      break;
+    exit_data = world[room].dir_option[dir];
+    if (!exit_data || exit_data->to_room == NOWHERE ||
+        EXIT_FLAGGED(exit_data, EX_CLOSED))
+      break;
+    room = exit_data->to_room;
+    *target_room = room;
+
+    if (*target_arg) {
+      vict = get_char_room(target_arg, room);
+      if (vict && !CAN_SEE(ch, vict))
+        vict = NULL;
+    } else {
+      for (vict = world[room].people; vict; vict = vict->next_in_room) {
+        if (vict != ch && CAN_SEE(ch, vict) && GET_POS(vict) != POS_DEAD)
+          break;
+      }
+    }
+    if (vict)
+      return vict;
+  }
+
+  *target_room = ch->in_room;
+  *direction = -1;
+  return NULL;
+}
+
 static void begin_charged_ki_attack(struct char_data *ch,
                                     struct char_data *vict, int skill,
-                                    int cost, int pulses)
+                                    int cost, int pulses, int direction,
+                                    room_rnum target_room, int range)
 {
   if (ch->char_specials.pending_ki_skill) {
     send_to_char("You are already charging a Ki attack.\r\n", ch);
@@ -113,6 +178,10 @@ static void begin_charged_ki_attack(struct char_data *ch,
 
   ch->char_specials.pending_ki_target = vict;
   ch->char_specials.pending_ki_skill = skill;
+  ch->char_specials.pending_ki_source_room = ch->in_room;
+  ch->char_specials.pending_ki_target_room = target_room;
+  ch->char_specials.pending_ki_direction = direction;
+  ch->char_specials.pending_ki_range = range;
   ch->char_specials.combat_wait = pulses;
   GET_MANA(ch) -= cost;
   if (!FIGHTING(ch))
@@ -124,6 +193,8 @@ static void begin_charged_ki_attack(struct char_data *ch,
     send_to_char("You begin gathering Ki for a Chou Kamehameha.\r\n", ch);
   else if (skill == SKILL_BIGBANG)
     send_to_char("You begin gathering Ki for a Big Bang Attack.\r\n", ch);
+  else if (skill == SKILL_FINALFLASH)
+    send_to_char("You begin gathering Ki for a Final Flash.\r\n", ch);
   else
     send_to_char("You begin gathering Ki for a Ki Blast.\r\n", ch);
   act("$n begins gathering Ki for an attack.", TRUE, ch, 0, 0, TO_ROOM);
@@ -136,6 +207,10 @@ void cancel_charged_ki_attack(struct char_data *ch)
 
   ch->char_specials.pending_ki_target = NULL;
   ch->char_specials.pending_ki_skill = 0;
+  ch->char_specials.pending_ki_source_room = NOWHERE;
+  ch->char_specials.pending_ki_target_room = NOWHERE;
+  ch->char_specials.pending_ki_direction = -1;
+  ch->char_specials.pending_ki_range = 0;
   ch->char_specials.combat_wait = 0;
 }
 
@@ -143,17 +218,37 @@ static void release_charged_ki_attack(struct char_data *ch)
 {
   struct char_data *vict = ch->char_specials.pending_ki_target;
   int skill = ch->char_specials.pending_ki_skill;
+  room_rnum source_room = ch->char_specials.pending_ki_source_room;
+  room_rnum target_room = ch->char_specials.pending_ki_target_room;
+  int direction = ch->char_specials.pending_ki_direction;
+  int range = ch->char_specials.pending_ki_range;
   int divisor, percent, prob;
 
   cancel_charged_ki_attack(ch);
-  if (!vict || vict->in_room != ch->in_room || GET_POS(vict) == POS_DEAD) {
+  if (!vict || ch->in_room != source_room ||
+      vict->in_room != target_room || GET_POS(vict) == POS_DEAD) {
     send_to_char("Your target is no longer here; your Ki attack dissipates.\r\n",
                  ch);
     return;
   }
 
+  if (direction >= 0) {
+    room_rnum room = source_room;
+    int distance;
+    for (distance = 1; distance <= range && room != target_room; distance++) {
+      struct room_direction_data *exit_data = world[room].dir_option[direction];
+      if (!exit_data || exit_data->to_room == NOWHERE ||
+          EXIT_FLAGGED(exit_data, EX_CLOSED))
+        break;
+      room = exit_data->to_room;
+      send_to_room("&15A &11raging Ki beam&15 streaks through the room.&00\r\n",
+                   room);
+    }
+  }
+
   divisor = skill == SKILL_KAMEHAME ? 10 :
             skill == SKILL_BIGBANG ? 32 :
+            skill == SKILL_FINALFLASH ? 28 :
             skill == SKILL_CHOUKAME ? 1 : 5;
   percent = ((10 - (GET_AC(vict) / 10)) * 2) + number(1, 101);
   prob = GET_SKILL(ch, skill);
@@ -810,7 +905,9 @@ ACMD(do_roundhouse)
 ACMD(do_kamehame)
 {
   struct char_data *vict;
-  if (!PLR_FLAGGED(ch, PLR_LARM) && !PLR_FLAGGED(ch, PLR_LARM)) {
+  room_rnum target_room;
+  int direction;
+  if (!PLR_FLAGGED(ch, PLR_LARM) || !PLR_FLAGGED(ch, PLR_RARM)) {
      send_to_char("You have no arms!\r\n", ch);
      return;
 }
@@ -824,21 +921,19 @@ ACMD(do_kamehame)
      return;
   }
 
-  one_argument(argument, arg);
-
-  if (!(vict = get_char_room_vis(ch, arg))) {
-    if (FIGHTING(ch) && IN_ROOM(ch) == IN_ROOM(FIGHTING(ch))) {
-      vict = FIGHTING(ch);
-    } else {
-      send_to_char("Kamehameha who?\r\n", ch);
-      return;
-    }
+  vict = resolve_ki_target(ch, argument, 5, &direction, &target_room);
+  if (!vict && FIGHTING(ch) && IN_ROOM(ch) == IN_ROOM(FIGHTING(ch)))
+    vict = FIGHTING(ch);
+  if (!vict) {
+    send_to_char("Kamehameha who?\r\n", ch);
+    return;
   }
   if (vict == ch) {
     send_to_char("Aren't we funny today...\r\n", ch);
     return;
   }
-  begin_charged_ki_attack(ch, vict, SKILL_KAMEHAME, 100, 2);
+  begin_charged_ki_attack(ch, vict, SKILL_KAMEHAME, 100, 2,
+                          direction, target_room, 5);
 }
 
 /*  if (percent > prob && GET_MANA(ch) >= 100) {
@@ -857,7 +952,9 @@ GET_MANA(ch) = GET_MANA(ch) - 100;
 ACMD(do_bigbang)
 {
   struct char_data *vict;
-  if (!PLR_FLAGGED(ch, PLR_LARM) && !PLR_FLAGGED(ch, PLR_LARM)) {
+  room_rnum target_room;
+  int direction;
+  if (!PLR_FLAGGED(ch, PLR_LARM) || !PLR_FLAGGED(ch, PLR_RARM)) {
      send_to_char("You have no arms!\r\n", ch);
      return;
 }
@@ -871,21 +968,19 @@ ACMD(do_bigbang)
      return;
   }
 
-  one_argument(argument, arg);
-
-  if (!(vict = get_char_room_vis(ch, arg))) {
-    if (FIGHTING(ch) && IN_ROOM(ch) == IN_ROOM(FIGHTING(ch))) {
-      vict = FIGHTING(ch);
-    } else {
-      send_to_char("Big Bang who?\r\n", ch);
-      return;
-    }
+  vict = resolve_ki_target(ch, argument, 6, &direction, &target_room);
+  if (!vict && FIGHTING(ch) && IN_ROOM(ch) == IN_ROOM(FIGHTING(ch)))
+    vict = FIGHTING(ch);
+  if (!vict) {
+    send_to_char("Big Bang who?\r\n", ch);
+    return;
   }
   if (vict == ch) {
     send_to_char("Aren't we funny today...\r\n", ch);
     return;
   }
-  begin_charged_ki_attack(ch, vict, SKILL_BIGBANG, 75, 2);
+  begin_charged_ki_attack(ch, vict, SKILL_BIGBANG, 75, 2,
+                          direction, target_room, 6);
 }
 /*
   if (percent > prob && GET_MANA(ch) >= 75) {
@@ -904,8 +999,9 @@ GET_MANA(ch) = GET_MANA(ch) - 75;
 ACMD(do_finalflash)
 {
   struct char_data *vict;
-  int percent, prob;
-if (!PLR_FLAGGED(ch, PLR_LARM) && !PLR_FLAGGED(ch, PLR_LARM)) {
+  room_rnum target_room;
+  int direction;
+if (!PLR_FLAGGED(ch, PLR_LARM) || !PLR_FLAGGED(ch, PLR_RARM)) {
      send_to_char("You have no arms!\r\n", ch);
      return;
 }
@@ -919,28 +1015,19 @@ if (!PLR_FLAGGED(ch, PLR_LARM) && !PLR_FLAGGED(ch, PLR_LARM)) {
      return;
   }
 
-  one_argument(argument, arg);
-
-  if (!(vict = get_char_room_vis(ch, arg))) {
-    if (FIGHTING(ch) && IN_ROOM(ch) == IN_ROOM(FIGHTING(ch))) {
-      vict = FIGHTING(ch);
-    } else {
-      send_to_char("Final Flash who?\r\n", ch);
-      return;
-    }
+  vict = resolve_ki_target(ch, argument, 10, &direction, &target_room);
+  if (!vict && FIGHTING(ch) && IN_ROOM(ch) == IN_ROOM(FIGHTING(ch)))
+    vict = FIGHTING(ch);
+  if (!vict) {
+    send_to_char("Final Flash who?\r\n", ch);
+    return;
   }
   if (vict == ch) {
     send_to_char("Aren't we funny today...\r\n", ch);
     return;
   }
-  percent = ((10 - (GET_AC(vict) / 10)) * 2) + number(1, 101);  /* 101% is a complete
-                                                                 * failure */
-  prob = GET_SKILL(ch, SKILL_FINALFLASH);
-
-  damage(ch, vict, percent > prob ? 0 : technique_hit(ch, GET_UBS(ch), 28),
-         SKILL_FINALFLASH);
-  WAIT_STATE(ch, PULSE_VIOLENCE * 1);
-  GET_MANA(ch) -= 125;
+  begin_charged_ki_attack(ch, vict, SKILL_FINALFLASH, 125, 3,
+                          direction, target_room, 10);
 }
 
 /*  if (percent > prob && GET_MANA(ch) >= 125) {
@@ -957,7 +1044,9 @@ GET_MANA(ch) = GET_MANA(ch) - 125;
 ACMD(do_choukame)
 {
   struct char_data *vict;
-  if (!PLR_FLAGGED(ch, PLR_LARM) && !PLR_FLAGGED(ch, PLR_LARM)) {
+  room_rnum target_room;
+  int direction;
+  if (!PLR_FLAGGED(ch, PLR_LARM) || !PLR_FLAGGED(ch, PLR_RARM)) {
      send_to_char("You have no arms!\r\n", ch);
      return;
 }
@@ -971,21 +1060,19 @@ ACMD(do_choukame)
 	 return;
   }
 
-  one_argument(argument, arg);
-
-  if (!(vict = get_char_room_vis(ch, arg))) {
-    if (FIGHTING(ch) && IN_ROOM(ch) == IN_ROOM(FIGHTING(ch))) {
-      vict = FIGHTING(ch);
-    } else {
-      send_to_char("Chou Kamehameha who?\r\n", ch);
-      return;
-    }
+  vict = resolve_ki_target(ch, argument, 8, &direction, &target_room);
+  if (!vict && FIGHTING(ch) && IN_ROOM(ch) == IN_ROOM(FIGHTING(ch)))
+    vict = FIGHTING(ch);
+  if (!vict) {
+    send_to_char("Chou Kamehameha who?\r\n", ch);
+    return;
   }
   if (vict == ch) {
     send_to_char("Aren't we funny today...\r\n", ch);
     return;
   }
-  begin_charged_ki_attack(ch, vict, SKILL_CHOUKAME, 150, 3);
+  begin_charged_ki_attack(ch, vict, SKILL_CHOUKAME, 150, 3,
+                          direction, target_room, 8);
 }
 
 
@@ -1440,7 +1527,9 @@ ACMD(do_hellf)
 ACMD(do_kiblast)
 {
   struct char_data *vict;
-  if (!PLR_FLAGGED(ch, PLR_LARM) && !PLR_FLAGGED(ch, PLR_LARM)) {
+  room_rnum target_room;
+  int direction;
+  if (!PLR_FLAGGED(ch, PLR_LARM) || !PLR_FLAGGED(ch, PLR_RARM)) {
      send_to_char("You have no arms!\r\n", ch);
      return;
 }
@@ -1454,21 +1543,19 @@ ACMD(do_kiblast)
      return;
   }
 
-  one_argument(argument, arg);
-
-  if (!(vict = get_char_room_vis(ch, arg))) {
-    if (FIGHTING(ch) && IN_ROOM(ch) == IN_ROOM(FIGHTING(ch))) {
-      vict = FIGHTING(ch);
-    } else {
-      send_to_char("Ki Blast who?\r\n", ch);
-      return;
-    }
+  vict = resolve_ki_target(ch, argument, 3, &direction, &target_room);
+  if (!vict && FIGHTING(ch) && IN_ROOM(ch) == IN_ROOM(FIGHTING(ch)))
+    vict = FIGHTING(ch);
+  if (!vict) {
+    send_to_char("Ki Blast who?\r\n", ch);
+    return;
   }
   if (vict == ch) {
     send_to_char("Aren't we funny today...\r\n", ch);
     return;
   }
-  begin_charged_ki_attack(ch, vict, SKILL_KIBLAST, 300, 1);
+  begin_charged_ki_attack(ch, vict, SKILL_KIBLAST, 300, 1,
+                          direction, target_room, 3);
 }
 
 /*

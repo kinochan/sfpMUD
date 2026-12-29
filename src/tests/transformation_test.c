@@ -1414,10 +1414,9 @@ static void test_other_form_mastery(void)
   specials.form_last_update_ms = 0;
   specials.form_mastery_ms[0] = 1200001;
   do_boost(&ch, "powerup", 0, 0);
-  assert(ch.char_specials.pending_ssj_transform_pulses == 1);
-  finish_ssj_buildup(&ch);
-  assert(specials.form_active_family == 1);
-  do_boost(&ch, "revert", 0, 0);
+  assert(strstr(output, "Human-only"));
+  assert(ch.char_specials.pending_ssj_transform_pulses == 0);
+  assert(specials.form_active_family == 0);
   do_janemba(&ch, "first", 0, 0);
   assert(ch.char_specials.pending_ssj_transform_pulses == 3);
   finish_ssj_buildup(&ch);

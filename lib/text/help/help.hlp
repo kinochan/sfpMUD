@@ -17786,6 +17786,10 @@ user stretches out their arm, charges
 for a few moments, then fires the blast
 and when it hits, it leaves a &00&09big&00&12 bang&00&15.&00
 
+Usage: bigbang [direction] [target]
+The optional direction may be north, east, south, west, up, down,
+or a diagonal direction. The attack can travel up to 6 rooms.
+
 
 
 
@@ -20709,6 +20713,10 @@ between the palms of their hands and then releases it.
 This technique was invented by Kamme Sennin, and it took
 him over 50 years to perfect it. Goku was able to do it
 after seeing the move done once.
+
+Usage: kamehameha [direction] [target]
+The optional direction may be north, east, south, west, up, down,
+or a diagonal direction. The attack can travel up to 5 rooms.
 
 
 

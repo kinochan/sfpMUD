@@ -971,6 +971,10 @@ struct char_special_data {
    int combat_wait;		/* Combat pulses to skip after an action	*/
    struct char_data *pending_ki_target;
    int pending_ki_skill;
+   room_rnum pending_ki_source_room;
+   room_rnum pending_ki_target_room;
+   int pending_ki_direction;
+   int pending_ki_range;
    int pending_ssj_transform;
    int pending_ssj_transform_pulses;
    int pending_ssj_message_pulses;
