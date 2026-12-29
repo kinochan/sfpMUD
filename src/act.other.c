@@ -1793,11 +1793,11 @@ ACMD(do_autosense)
     return;
   }
 
-  TOGGLE_BIT(PRF_FLAGS(ch), PRF_AUTOSENSE);
-  if (PRF_FLAGGED(ch, PRF_AUTOSENSE))
-    send_to_char("&15Autosense enabled. You will sense nearby Ki attacks.&00\r\n", ch);
-  else
+  TOGGLE_BIT(PRF_FLAGS(ch), PRF_NOAUTOSENSE);
+  if (PRF_FLAGGED(ch, PRF_NOAUTOSENSE))
     send_to_char("&15Autosense disabled.&00\r\n", ch);
+  else
+    send_to_char("&15Autosense enabled. You will sense nearby Ki attacks.&00\r\n", ch);
 }
 
 ACMD(do_powersense)

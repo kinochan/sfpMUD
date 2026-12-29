@@ -317,6 +317,10 @@ const char *preference_bits[] = {
   "CAMP",
   "OOZARU",
   "MYSTIC",
+  "!AUCT",
+  "!MUSIC",
+  "AUTOSENSE-OLD",
+  "!AUTOSENSE",
   "\n"
 };
 

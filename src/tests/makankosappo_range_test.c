@@ -1,4 +1,4 @@
-/* From src/: gcc -std=gnu17 -ffunction-sections -fdata-sections -I. tests/makankosappo_range_test.c act.offensive.c -Wl,--gc-sections -o /tmp/makankosappo_range_test && /tmp/makankosappo_range_test */
+/* From src/: gcc -std=gnu17 -ffunction-sections -fdata-sections -I. tests/makankosappo_range_test.c act.offensive.c act.other.c -Wl,--gc-sections -o /tmp/makankosappo_range_test && /tmp/makankosappo_range_test */
 #include "conf.h"
 #include "sysdep.h"
 #include "structs.h"
@@ -15,6 +15,7 @@ ACMD(do_choukame);
 ACMD(do_bigbang);
 ACMD(do_finalflash);
 ACMD(do_kiblast);
+ACMD(do_autosense);
 
 static struct room_data rooms[7];
 static struct room_direction_data exits[6];
@@ -31,6 +32,7 @@ static struct player_special_data attacker_specials, victim_specials, observer_s
 static struct descriptor_data descriptor;
 static int damage_calls, damage_amount, damage_skill, rooms_seen, sensed;
 static char room_messages[7][128];
+static char observer_message[256];
 
 int str_cmp(const char *a, const char *b) { return strcasecmp(a, b); }
 char *two_arguments(char *argument, char *first, char *second)
@@ -62,8 +64,11 @@ int damage(struct char_data *ch, struct char_data *target, int amount, int skill
 }
 void send_to_char(const char *message, struct char_data *ch)
 {
-  if (ch == &observer && strstr(message, "Makankosappo"))
-    sensed++;
+  if (ch == &observer) {
+    snprintf(observer_message, sizeof(observer_message), "%s", message);
+    if (strstr(message, "gathering Ki for") && strstr(message, "Makankosappo"))
+      sensed++;
+  }
 }
 void send_to_room(const char *message, int room)
 {
@@ -90,6 +95,7 @@ static void setup(int target_room)
   memset(&observer_specials, 0, sizeof(observer_specials));
   memset(&descriptor, 0, sizeof(descriptor));
   memset(room_messages, 0, sizeof(room_messages));
+  observer_message[0] = '\0';
   for (i = 0; i < 6; i++) {
     exits[i].to_room = i + 1;
     rooms[i].dir_option[NORTH] = &exits[i];
@@ -107,9 +113,66 @@ static void setup(int target_room)
   GET_POS(&victim) = POS_STANDING;
   observer.player_specials = &observer_specials;
   GET_SKILL(&observer, SKILL_AUTOSENSE) = 100;
-  SET_BIT(PRF_FLAGS(&observer), PRF_AUTOSENSE);
   rooms[1].people = &observer;
   damage_calls = damage_amount = damage_skill = rooms_seen = sensed = 0;
+}
+
+static void fire_makankosappo(void)
+{
+  GET_MANA(&attacker) = 150;
+  FIGHTING(&attacker) = NULL;
+  do_makanko(&attacker, "north target", 0, 0);
+  assert(advance_charged_ki_attack(&attacker));
+}
+
+static void test_autosense_default_and_toggle(void)
+{
+  setup(2);
+  GET_SKILL(&observer, SKILL_AUTOSENSE) = 0;
+  do_autosense(&observer, "", 0, 0);
+  assert(strstr(observer_message, "don't know") != NULL);
+  fire_makankosappo();
+  assert(sensed == 0);
+
+  GET_SKILL(&observer, SKILL_AUTOSENSE) = 100;
+  fire_makankosappo();
+  assert(sensed == 1);
+  do_autosense(&observer, "", 0, 0);
+  assert(strstr(observer_message, "disabled") != NULL);
+  fire_makankosappo();
+  assert(sensed == 1);
+  do_autosense(&observer, "", 0, 0);
+  assert(strstr(observer_message, "enabled") != NULL);
+  fire_makankosappo();
+  assert(sensed == 2);
+
+  SET_BIT(PRF_FLAGS(&observer), PRF_AUTOSENSE);
+  fire_makankosappo();
+  assert(sensed == 3);
+}
+
+static void test_autosense_range(void)
+{
+  /* Makankosappo reaches five rooms. */
+  setup(2);
+  rooms[1].people = NULL;
+  rooms[5].people = &observer;
+  fire_makankosappo();
+  assert(sensed == 1);
+  assert(strstr(observer_message, "5 rooms to the &09south") != NULL);
+
+  setup(2);
+  rooms[1].people = NULL;
+  rooms[6].people = &observer;
+  fire_makankosappo();
+  assert(sensed == 0);
+
+  setup(2);
+  rooms[1].people = NULL;
+  rooms[5].people = &observer;
+  SET_BIT(exits[3].exit_info, EX_CLOSED);
+  fire_makankosappo();
+  assert(sensed == 0);
 }
 
 static void test_attack_room_messages(void)
@@ -149,6 +212,8 @@ static void test_attack_room_messages(void)
 
 int main(void)
 {
+  test_autosense_default_and_toggle();
+  test_autosense_range();
   test_attack_room_messages();
   setup(5);
   do_makanko(&attacker, "north target", 0, 0);

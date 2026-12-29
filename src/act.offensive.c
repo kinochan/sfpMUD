@@ -180,27 +180,47 @@ static const char *charged_ki_attack_name(int skill)
   }
 }
 
-static void alert_nearby_autosense(struct char_data *ch, int skill)
+static void alert_nearby_autosense(struct char_data *ch, int skill, int range)
 {
-  int dir;
+  /* Where the attacker is, as seen by someone found in each direction. */
+  static const char *source_dirs[NUM_OF_DIRS] = {
+    "south", "west", "north", "east", "down", "up",
+    "southwest", "southeast", "northwest", "northeast"
+  };
+  room_rnum line[NUM_OF_DIRS];
+  int dir, distance;
   const char *attack_name = charged_ki_attack_name(skill);
 
-  for (dir = 0; dir < NUM_OF_DIRS; dir++) {
-    struct room_direction_data *exit_data;
-    room_rnum room;
-    struct char_data *observer;
+  for (dir = 0; dir < NUM_OF_DIRS; dir++)
+    line[dir] = ch->in_room;
 
-    if (!CAN_GO(ch, dir))
-      continue;
-    exit_data = world[ch->in_room].dir_option[dir];
-    room = exit_data->to_room;
-    for (observer = world[room].people; observer; observer = observer->next_in_room) {
-      if (!IS_NPC(observer) &&
-          GET_SKILL(observer, SKILL_AUTOSENSE) &&
-          PRF_FLAGGED(observer, PRF_AUTOSENSE)) {
-        sprintf(buf, "&15You sense %s gathering Ki for a &11%s&15 to the &09%s&00.\r\n",
-                GET_NAME(ch), attack_name, dirs[dir]);
-        send_to_char(buf, observer);
+  for (distance = 1; distance <= range; distance++) {
+    for (dir = 0; dir < NUM_OF_DIRS; dir++) {
+      struct room_direction_data *exit_data;
+      struct char_data *observer;
+      room_rnum room;
+
+      if (line[dir] == NOWHERE)
+        continue;
+      exit_data = world[line[dir]].dir_option[dir];
+      if (!exit_data || exit_data->to_room == NOWHERE ||
+          EXIT_FLAGGED(exit_data, EX_CLOSED) ||
+          exit_data->to_room == line[dir] ||
+          exit_data->to_room == ch->in_room) {
+        line[dir] = NOWHERE;
+        continue;
+      }
+      room = line[dir] = exit_data->to_room;
+
+      for (observer = world[room].people; observer; observer = observer->next_in_room) {
+        if (!IS_NPC(observer) &&
+            GET_SKILL(observer, SKILL_AUTOSENSE) &&
+            !PRF_FLAGGED(observer, PRF_NOAUTOSENSE)) {
+          sprintf(buf, "&15You sense %s gathering Ki for a &11%s&15, %d room%s to the &09%s&00.\r\n",
+                  GET_NAME(ch), attack_name, distance, distance == 1 ? "" : "s",
+                  source_dirs[dir]);
+          send_to_char(buf, observer);
+        }
       }
     }
   }
@@ -240,7 +260,7 @@ static void begin_charged_ki_attack(struct char_data *ch,
   else
     send_to_char("You begin gathering Ki for a Ki Blast.\r\n", ch);
   act("$n begins gathering Ki for an attack.", TRUE, ch, 0, 0, TO_ROOM);
-  alert_nearby_autosense(ch, skill);
+  alert_nearby_autosense(ch, skill, range);
 }
 
 void cancel_charged_ki_attack(struct char_data *ch)

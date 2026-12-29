@@ -20726,9 +20726,11 @@ or a diagonal direction. The attack can travel up to 5 rooms.
 
 #0
 autosense
-Autosense alerts you when a player in an adjacent room begins charging
-a Ki attack. Learn the Autosense skill, then use "autosense" to toggle
-the alert on or off.
+Autosense alerts you when a player begins charging a Ki attack in a
+straight line from you, as far away as that attack can travel, and tells
+you how far away they are and in which direction.
+It is enabled automatically when you learn the skill.
+Use "autosense" to toggle the alert off or back on.
 
 
 

@@ -334,7 +334,8 @@
 #define PRF_MYSTIC      (1 << 25)
 #define PRF_NOAUCT      (1 << 26)
 #define PRF_NOMUSIC     (1 << 27)
-#define PRF_AUTOSENSE   (1 << 28)
+#define PRF_AUTOSENSE   (1 << 28) /* Legacy Autosense opt-in flag. */
+#define PRF_NOAUTOSENSE (1 << 29)
 
 /* Affect bits: used in char_data.char_specials.saved.affected_by */
 /* WARNING: In the world files, NEVER set the bits marked "R" ("Reserved") */
