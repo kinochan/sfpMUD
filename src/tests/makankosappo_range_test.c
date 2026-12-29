@@ -122,7 +122,8 @@ static void fire_makankosappo(void)
   GET_MANA(&attacker) = 150;
   FIGHTING(&attacker) = NULL;
   do_makanko(&attacker, "north target", 0, 0);
-  assert(advance_charged_ki_attack(&attacker));
+  while (advance_charged_ki_attack(&attacker))
+    ;
 }
 
 static void test_autosense_default_and_toggle(void)
@@ -198,8 +199,11 @@ static void test_attack_room_messages(void)
     GET_MANA(&attacker) = 1000;
     GET_SKILL(&attacker, attacks[i].skill) = 100;
     attacks[i].command(&attacker, "north target", 0, 0);
-    for (pulse = 0; pulse < attacks[i].pulses; pulse++)
+    /* The target is two rooms away, which adds one tick. */
+    for (pulse = 0; pulse < attacks[i].pulses + 1; pulse++) {
+      assert(damage_calls == 0);
       assert(advance_charged_ki_attack(&attacker));
+    }
     snprintf(expected, sizeof(expected),
              "&15A &11%s&15 streaks through the room.&00\r\n",
              attacks[i].name);
@@ -219,8 +223,11 @@ int main(void)
   do_makanko(&attacker, "north target", 0, 0);
   assert(GET_MANA(&attacker) == 0 && damage_calls == 0);
   assert(attacker.char_specials.pending_ki_skill == SKILL_MAKANKO);
-  assert(descriptor.wait == PULSE_VIOLENCE && sensed == 1);
-  assert(advance_charged_ki_attack(&attacker));
+  assert(descriptor.wait == 5 * PULSE_VIOLENCE && sensed == 1);
+  for (int tick = 0; tick < 5; tick++) {
+    assert(damage_calls == 0);
+    assert(advance_charged_ki_attack(&attacker));
+  }
   assert(damage_calls == 1 && damage_amount > 0 && damage_skill == SKILL_MAKANKO);
   assert(rooms_seen == ((1 << 1) | (1 << 2) | (1 << 3) | (1 << 4) | (1 << 5)));
 
@@ -237,7 +244,8 @@ int main(void)
   setup(3);
   do_makanko(&attacker, "north target", 0, 0);
   victim.in_room = 4;
-  assert(advance_charged_ki_attack(&attacker));
+  while (advance_charged_ki_attack(&attacker))
+    ;
   assert(damage_calls == 0);
 
   setup(0);

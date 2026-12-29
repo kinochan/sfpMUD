@@ -236,6 +236,18 @@ static void begin_charged_ki_attack(struct char_data *ch,
     return;
   }
 
+  /* One extra tick for every room beyond the first. */
+  if (direction >= 0) {
+    room_rnum room = ch->in_room;
+    int distance;
+
+    for (distance = 1; distance <= range && room != target_room; distance++) {
+      room = world[room].dir_option[direction]->to_room;
+      if (distance > 1)
+        pulses++;
+    }
+  }
+
   ch->char_specials.pending_ki_target = vict;
   ch->char_specials.pending_ki_skill = skill;
   ch->char_specials.pending_ki_source_room = ch->in_room;

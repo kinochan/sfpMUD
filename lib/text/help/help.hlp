@@ -17789,6 +17789,7 @@ and when it hits, it leaves a &00&09big&00&12 bang&00&15.&00
 Usage: bigbang [direction] [target]
 The optional direction may be north, east, south, west, up, down,
 or a diagonal direction. The attack can travel up to 6 rooms.
+Charging takes about 3 seconds longer for each room beyond the first.
 
 
 
@@ -20717,12 +20718,14 @@ after seeing the move done once.
 Usage: kamehameha [direction] [target]
 The optional direction may be north, east, south, west, up, down,
 or a diagonal direction. The attack can travel up to 5 rooms.
+Charging takes about 3 seconds longer for each room beyond the first.
 
 #0
 makankosappo
 Usage: makankosappo [direction] [target]
 The optional direction may be north, east, south, west, up, down,
 or a diagonal direction. The attack can travel up to 5 rooms.
+Charging takes about 3 seconds longer for each room beyond the first.
 
 #0
 autosense
