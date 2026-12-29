@@ -1,4 +1,4 @@
-/* From src/: gcc -ffunction-sections -fdata-sections -I. tests/makankosappo_range_test.c act.offensive.c -Wl,--gc-sections -o /tmp/makankosappo_range_test && /tmp/makankosappo_range_test */
+/* From src/: gcc -std=gnu17 -ffunction-sections -fdata-sections -I. tests/makankosappo_range_test.c act.offensive.c -Wl,--gc-sections -o /tmp/makankosappo_range_test && /tmp/makankosappo_range_test */
 #include "conf.h"
 #include "sysdep.h"
 #include "structs.h"
@@ -10,6 +10,11 @@
 #include <assert.h>
 
 ACMD(do_makanko);
+ACMD(do_kamehame);
+ACMD(do_choukame);
+ACMD(do_bigbang);
+ACMD(do_finalflash);
+ACMD(do_kiblast);
 
 static struct room_data rooms[7];
 static struct room_direction_data exits[6];
@@ -25,6 +30,7 @@ static struct char_data attacker, victim, observer;
 static struct player_special_data attacker_specials, victim_specials, observer_specials;
 static struct descriptor_data descriptor;
 static int damage_calls, damage_amount, damage_skill, rooms_seen, sensed;
+static char room_messages[7][128];
 
 int str_cmp(const char *a, const char *b) { return strcasecmp(a, b); }
 char *two_arguments(char *argument, char *first, char *second)
@@ -61,7 +67,7 @@ void send_to_char(const char *message, struct char_data *ch)
 }
 void send_to_room(const char *message, int room)
 {
-  (void)message;
+  snprintf(room_messages[room], sizeof(room_messages[room]), "%s", message);
   rooms_seen |= 1 << room;
 }
 void act(const char *message, int hide, struct char_data *ch,
@@ -83,6 +89,7 @@ static void setup(int target_room)
   memset(&victim_specials, 0, sizeof(victim_specials));
   memset(&observer_specials, 0, sizeof(observer_specials));
   memset(&descriptor, 0, sizeof(descriptor));
+  memset(room_messages, 0, sizeof(room_messages));
   for (i = 0; i < 6; i++) {
     exits[i].to_room = i + 1;
     rooms[i].dir_option[NORTH] = &exits[i];
@@ -105,8 +112,44 @@ static void setup(int target_room)
   damage_calls = damage_amount = damage_skill = rooms_seen = sensed = 0;
 }
 
+static void test_attack_room_messages(void)
+{
+  struct attack {
+    void (*command)(struct char_data *, char *, int, int);
+    int skill, pulses;
+    const char *name;
+  } attacks[] = {
+    {do_kamehame, SKILL_KAMEHAME, 2, "Kamehameha"},
+    {do_choukame, SKILL_CHOUKAME, 3, "Chou Kamehameha"},
+    {do_bigbang, SKILL_BIGBANG, 2, "Big Bang Attack"},
+    {do_finalflash, SKILL_FINALFLASH, 3, "Final Flash"},
+    {do_makanko, SKILL_MAKANKO, 1, "Makankosappo"},
+    {do_kiblast, SKILL_KIBLAST, 1, "Ki Blast"}
+  };
+  size_t i;
+  int pulse;
+  char expected[128];
+
+  for (i = 0; i < sizeof(attacks) / sizeof(attacks[0]); i++) {
+    setup(2);
+    GET_MANA(&attacker) = 1000;
+    GET_SKILL(&attacker, attacks[i].skill) = 100;
+    attacks[i].command(&attacker, "north target", 0, 0);
+    for (pulse = 0; pulse < attacks[i].pulses; pulse++)
+      assert(advance_charged_ki_attack(&attacker));
+    snprintf(expected, sizeof(expected),
+             "&15A &11%s&15 streaks through the room.&00\r\n",
+             attacks[i].name);
+    assert(damage_calls == 1 && damage_skill == attacks[i].skill);
+    assert(rooms_seen == ((1 << 1) | (1 << 2)));
+    assert(!strcmp(room_messages[1], expected));
+    assert(!strcmp(room_messages[2], expected));
+  }
+}
+
 int main(void)
 {
+  test_attack_room_messages();
   setup(5);
   do_makanko(&attacker, "north target", 0, 0);
   assert(GET_MANA(&attacker) == 0 && damage_calls == 0);

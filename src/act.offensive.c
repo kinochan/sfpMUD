@@ -167,23 +167,23 @@ static struct char_data *resolve_ki_target(struct char_data *ch, char *argument,
   return NULL;
 }
 
+static const char *charged_ki_attack_name(int skill)
+{
+  switch (skill) {
+  case SKILL_KAMEHAME: return "Kamehameha";
+  case SKILL_CHOUKAME: return "Chou Kamehameha";
+  case SKILL_BIGBANG: return "Big Bang Attack";
+  case SKILL_FINALFLASH: return "Final Flash";
+  case SKILL_MAKANKO: return "Makankosappo";
+  case SKILL_KIBLAST: return "Ki Blast";
+  default: return "Ki attack";
+  }
+}
+
 static void alert_nearby_autosense(struct char_data *ch, int skill)
 {
   int dir;
-  const char *attack_name;
-
-  if (skill == SKILL_KAMEHAME)
-    attack_name = "Kamehameha";
-  else if (skill == SKILL_CHOUKAME)
-    attack_name = "Chou Kamehameha";
-  else if (skill == SKILL_BIGBANG)
-    attack_name = "Big Bang Attack";
-  else if (skill == SKILL_FINALFLASH)
-    attack_name = "Final Flash";
-  else if (skill == SKILL_MAKANKO)
-    attack_name = "Makankosappo";
-  else
-    attack_name = "Ki Blast";
+  const char *attack_name = charged_ki_attack_name(skill);
 
   for (dir = 0; dir < NUM_OF_DIRS; dir++) {
     struct room_direction_data *exit_data;
@@ -278,14 +278,18 @@ static void release_charged_ki_attack(struct char_data *ch)
   if (direction >= 0) {
     room_rnum room = source_room;
     int distance;
+    char message[128];
+
+    snprintf(message, sizeof(message),
+             "&15A &11%s&15 streaks through the room.&00\r\n",
+             charged_ki_attack_name(skill));
     for (distance = 1; distance <= range && room != target_room; distance++) {
       struct room_direction_data *exit_data = world[room].dir_option[direction];
       if (!exit_data || exit_data->to_room == NOWHERE ||
           EXIT_FLAGGED(exit_data, EX_CLOSED))
         break;
       room = exit_data->to_room;
-      send_to_room("&15A &11raging Ki beam&15 streaks through the room.&00\r\n",
-                   room);
+      send_to_room(message, room);
     }
   }
 
