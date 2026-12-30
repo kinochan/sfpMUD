@@ -1126,7 +1126,8 @@ static const struct who_rank {
   const char *name_color;
 } who_ranks[] = {
   {LVL_1000015, "&16Owner        ", "&16Owner        ", "&15"},
-  {LVL_1000013, "&16Owner        ", "&16Owner        ", "&15"},
+  {LVL_1000014, "&16Owner        ", "&16Owner        ", "&15"},
+  {LVL_1000013, "&16Head Coder   ", "&16Head Coder   ", "&15"},
   {LVL_1000012, "&16Head &09Imp     ", "&16Head &09Imp     ", "&15"},
   {LVL_IMPL,    "&16Super &09Imp    ", "&16Super &09Imp    ", "&15"},
   {LVL_IMPLL,   "&09Implementer  ", "&09Implementress", "&15"},
@@ -1416,7 +1417,7 @@ ACMD(do_who)
         send_to_char("\r\n", ch);
       column = 0;
       send_to_char(list[i].staff ?
-          "\r\n&16-------------------------&15[ &11Staff &15]&16--------------------------&00\r\n" :
+          "\r\n&16------------------------&15[ &11Staff &15]&16---------------------------&00\r\n" :
           "\r\n&16-----------------------&15[ &10Warriors &15]&16-------------------------&00\r\n", ch);
     }
     if (short_list) {
@@ -2489,4 +2490,3 @@ for(; i < 50; ++i)
 
   send_to_char(buf, ch);
 }
-
