@@ -1118,6 +1118,191 @@ int show_on_who_list(struct descriptor_data *d)
 #define WHO_FORMAT \
 "format: who [minlev[-maxlev]] [-n name] [-c classlist] [-s] [-o] [-q] [-r] [-z]\r\n"
 
+/* Highest first.  Labels are padded to line up with the 13-wide race names. */
+static const struct who_rank {
+  long long level;
+  const char *male;
+  const char *female;
+  const char *name_color;
+} who_ranks[] = {
+  {LVL_1000015, "&16Owner        ", "&16Owner        ", "&15"},
+  {LVL_1000013, "&16Owner        ", "&16Owner        ", "&15"},
+  {LVL_1000012, "&16Head &09Imp     ", "&16Head &09Imp     ", "&15"},
+  {LVL_IMPL,    "&16Super &09Imp    ", "&16Super &09Imp    ", "&15"},
+  {LVL_IMPLL,   "&09Implementer  ", "&09Implementress", "&15"},
+  {LVL_COIMP,   "&11Co-Imp       ", "&11Co-Imp       ", "&14"},
+  {LVL_GRGOD,   "&14Greater God  ", "&14Gr. Goddess  ", "&14"},
+  {LVL_CODER,   "&10Coder        ", "&10Coder        ", "&14"},
+  {LVL_AVATAR,  "&10Avatar       ", "&10Avatar       ", "&14"},
+  {LVL_ARCANE,  "&10Arcane       ", "&10Arcane       ", "&14"},
+  {LVL_GOD,     "&15God          ", "&15Goddess      ", "&14"},
+  {LVL_LSSRGOD, "&12Lesser God   ", "&12Lssr Goddess ", "&14"},
+  {LVL_DEMIGOD, "&12Demigod      ", "&12Demigoddess  ", "&14"},
+  {LVL_IMMORT,  "&12Immortal     ", "&12Immortal     ", "&14"}
+};
+
+/* Characters with their own hand-colored entry. */
+static const struct who_owner {
+  const char *name;
+  const char *label;
+  const char *display;
+} who_owners[] = {
+  {"Tuskino",
+   "&09O&16w&09n&16e&09r&00/&16C&09r&16e&09a&16t&09o&16r",
+   "&16T&09u&16s&09k&16i&09n&16o &09K&16a&09m&16n&09i"},
+  {"Xylam",
+   "&09O&16w&09n&16e&09r        ",
+   "&16X&09y&16l&09a&16m &09K&16a&09m&16u&09i"}
+};
+
+struct who_entry {
+  struct descriptor_data *d;
+  struct char_data *tch;
+  int staff;
+};
+
+static const struct who_owner *who_find_owner(struct char_data *tch)
+{
+  size_t i;
+
+  for (i = 0; i < sizeof(who_owners) / sizeof(who_owners[0]); i++)
+    if (!str_cmp(GET_NAME(tch), who_owners[i].name))
+      return &who_owners[i];
+  return NULL;
+}
+
+/* Staff first, then highest level, then name. */
+static int who_compare(const void *a, const void *b)
+{
+  const struct who_entry *x = a, *y = b;
+
+  if (x->staff != y->staff)
+    return y->staff - x->staff;
+  if (GET_LEVEL(x->tch) != GET_LEVEL(y->tch))
+    return GET_LEVEL(x->tch) < GET_LEVEL(y->tch) ? 1 : -1;
+  return str_cmp(GET_NAME(x->tch), GET_NAME(y->tch));
+}
+
+/* The transformation tag shown after a name, or "" if none. */
+static const char *who_form(struct char_data *tch)
+{
+  static const char *const biodroid[] = {
+    NULL, NULL, " &20(&02 Imperfect &20)&00", " &10( Perfect )&00",
+    " &10( Super Perfect )&00"};
+  static const char *const saiyan[] = {
+    NULL, " &03(&11 Super Saiya-jin &03)&00",
+    " &03(&11 Super Saiya-jin 2 &03)&00", " &03(&11 Super Saiya-jin 3 &03)&00",
+    " &03(&11 Super Saiya-jin 4 &03)&00"};
+  static const char *const icer[] = {
+    NULL, " &11(&12 Icer 1 &11)&00", " &11(&12 Icer 2 &11)&00",
+    " &11(&12 Icer 3 &11)&00", " &11(&12 Icer 4 &11)&00"};
+  static const char *const majin[] = {
+    NULL, " &14(&13 Good &14)&00", " &14(&13 Evil &14)&00",
+    " &14(&13 Super &14)&00", " &14(&13 Panks &14)&00"};
+  static const char *const human[] = {
+    NULL, " &11(&04 Boosted &11)&00", " &11(&04 Super Boosted &11)&00",
+    " &11(&09 Ultimate &04Boost &11)&00", " &11(&16 Final &04Boost &11)&00"};
+  static const char *const namek[] = {
+    NULL, " &11(&10 Super Namekein &11)&00",
+    " &11(&10 Super Namekein 2 &11)&00", " &11(&10 Super Namekein 3 &11)&00",
+    " &11(&10 Super Namekein &09Ultimate &11)&00"};
+  static const char *const demon[] = {
+    NULL, " &11(&09 EVIL &11)&00", " &11(&09 EVIL2 &11)&00",
+    " &11(&09 EVIL3 &11)&00", " &11(&09 EVIL FINAL &11)&00"};
+  int tier = PLR_FLAGGED(tch, PLR_trans4) ? 4 :
+             PLR_FLAGGED(tch, PLR_trans3) ? 3 :
+             PLR_FLAGGED(tch, PLR_trans2) ? 2 :
+             PLR_FLAGGED(tch, PLR_trans1) ? 1 : 0;
+  const char *const *forms = NULL;
+
+  if (IS_BIODROID(tch) && biodroid[tier])
+    return biodroid[tier];
+  if (IS_saiyan(tch) || IS_HALF_BREED(tch)) {
+    if (PLR_FLAGGED(tch, PLR_ssjBlue))
+      return " &03(&11 Super Saiya-jin &12BLUE &03)&00";
+    if (PLR_FLAGGED(tch, PLR_ssjg))
+      return " &03(&11 Super Saiya-jin &09GOD &03)&00";
+    /* Half-breeds have no fourth form. */
+    if (tier == 4 && !IS_saiyan(tch))
+      tier = PLR_FLAGGED(tch, PLR_trans3) ? 3 : 0;
+    forms = saiyan;
+  } else if (IS_icer(tch))
+    forms = icer;
+  else if (IS_MAJIN(tch))
+    forms = majin;
+
+  if (forms && tier)
+    return forms[tier];
+  if (PRF_FLAGGED(tch, PRF_MYSTIC))
+    return " &15(&14 Mystic &15)&00";
+
+  forms = IS_Human(tch) ? human : IS_Namek(tch) ? namek :
+          IS_demon(tch) ? demon : NULL;
+  return forms && tier ? forms[tier] : "";
+}
+
+static void who_add_flags(char *line, struct descriptor_data *d,
+                          struct char_data *tch)
+{
+  if (GET_INVIS_LEV(tch))
+    sprintf(line + strlen(line), " &09( %lld )&00", GET_INVIS_LEV(tch));
+  else if (AFF_FLAGGED(tch, AFF_INVISIBLE))
+    strcat(line, " &09( Invis )&00");
+
+  if (PLR_FLAGGED(tch, PLR_MAILING))
+    strcat(line, " &15( Mailing )&00");
+  else if (STATE(d) >= CON_OEDIT && STATE(d) <= CON_TEXTED)
+    strcat(line, " &12( BUILDING )&00");
+  else if (PLR_FLAGGED(tch, PLR_WRITING))
+    strcat(line, " &15( Writing )&00");
+
+  if (PRF_FLAGGED(tch, PRF_NOTELL))
+    strcat(line, " &11( No Tell )&00");
+  if (PRF_FLAGGED(tch, PRF_QUEST))
+    strcat(line, " &15(&14 RP &15)&00");
+  if (PLR_FLAGGED(tch, PLR_KILLER))
+    strcat(line, " &11(&09 PK &11)&00");
+  if (PRF_FLAGGED(tch, PRF_AFK))
+    strcat(line, " &15(&09 Away &15)&00");
+  if (PRF_FLAGGED(tch, PRF_OOZARU))
+    strcat(line, " &09( Oozaru )&00");
+  if (PRF_FLAGGED(tch, PRF_NOGOSS))
+    strcat(line, " &12( No Roleplay )&00");
+  if (PRF_FLAGGED(tch, PRF_NOooc))
+    strcat(line, " &12( No OOC )&00");
+
+  strcat(line, who_form(tch));
+}
+
+static void who_send_line(struct char_data *ch, const struct who_entry *entry)
+{
+  struct char_data *tch = entry->tch;
+  const struct who_owner *owner = who_find_owner(tch);
+  const char *sex = GET_SEX(tch) == SEX_MALE ? "&12M" :
+                    GET_SEX(tch) == SEX_FEMALE ? "&13F" : "&16-";
+  char line[MAX_STRING_LENGTH];
+  size_t i;
+
+  if (owner) {
+    snprintf(line, sizeof(line), "&00[%s&00] &15[%s&15]          %s&00",
+             owner->label, sex, owner->display);
+  } else if (entry->staff) {
+    for (i = 0; GET_LEVEL(tch) < who_ranks[i].level; i++)
+      ;
+    snprintf(line, sizeof(line), "&00[%s&00] &15[%s&15]          %s%s&00 &11%s&00",
+             GET_SEX(tch) == SEX_FEMALE ? who_ranks[i].female : who_ranks[i].male,
+             sex, who_ranks[i].name_color, GET_NAME(tch), GET_TITLE(tch));
+  } else {
+    snprintf(line, sizeof(line), "&00[%s] &15[%s&15] &16[&09%6lld&16] &06%s&00 %s&00",
+             CLASS_ABBR2(tch), sex, GET_LEVEL(tch), GET_NAME(tch),
+             GET_TITLE(tch));
+  }
+
+  who_add_flags(line, entry->d, tch);
+  strcat(line, "\r\n");
+  send_to_char(line, ch);
+}
+
 ACMD(do_who)
 {
   struct descriptor_data *d;
@@ -1127,7 +1312,8 @@ ACMD(do_who)
   size_t i;
   int low = 0, high = LVL_1000015, localwho = 0, questwho = 0;
   int showclass = 0, short_list = 0, outlaws = 0, num_can_see = 0;
-  int who_room = 0;
+  int who_room = 0, total = 0, column = 0;
+  struct who_entry *list;
 
   skip_spaces(&argument);
   strcpy(buf, argument);
@@ -1165,6 +1351,10 @@ ACMD(do_who)
 	who_room = 1;
 	strcpy(buf, buf1);
 	break;
+      case 's':
+	short_list = 1;
+	strcpy(buf, buf1);
+	break;
       case 'c':
 	half_chop(buf1, arg, buf);
 	for (i = 0; i < strlen(arg); i++)
@@ -1181,7 +1371,11 @@ ACMD(do_who)
     }
   }				/* end while (parser) */
 
-  send_to_char("\r\n\r\n	 	&16[&15Warriors on &11Drag&12(&09*&12)&11nball - &10Struggle &15for &09Power&16]&00\n\r\r\n", ch);
+  send_to_char("\r\n      &16[&15Warriors on &11Drag&12(&09*&12)&11nball - &10Struggle &15for &09Power&16]&00\r\n", ch);
+
+  for (d = descriptor_list; d; d = d->next)
+    total++;
+  CREATE(list, struct who_entry, total + 1);
 
   for (d = descriptor_list; d; d = d->next) {
     if (d->original)
@@ -1206,201 +1400,45 @@ ACMD(do_who)
       continue;
     if (showclass && !(showclass & (1 << GET_CLASS(tch))))
       continue;
+    list[num_can_see].d = d;
+    list[num_can_see].tch = tch;
+    list[num_can_see].staff =
+        GET_LEVEL(tch) >= LVL_IMMORT || who_find_owner(tch);
+    num_can_see++;
+  }
+
+  qsort(list, num_can_see, sizeof(*list), who_compare);
+
+  for (i = 0; i < (size_t)num_can_see; i++) {
+    tch = list[i].tch;
+    if (!i || list[i].staff != list[i - 1].staff) {
+      if (short_list && (column % 4))
+        send_to_char("\r\n", ch);
+      column = 0;
+      send_to_char(list[i].staff ?
+          "\r\n&16-------------------------&15[ &11Staff &15]&16--------------------------&00\r\n" :
+          "\r\n&16-----------------------&15[ &10Warriors &15]&16-------------------------&00\r\n", ch);
+    }
     if (short_list) {
-      sprintf(buf, "%s[%2Ld %s] %-12.12s%s%s",
-	      (GET_LEVEL(tch) >= LVL_IMMORT ? CCYEL(ch, C_SPR) : ""),
+      sprintf(buf, "%s[%2lld %s] %-12.12s%s%s",
+	      (list[i].staff ? CCYEL(ch, C_SPR) : ""),
 	      GET_LEVEL(tch), CLASS_ABBR(tch), GET_NAME(tch),
-	      (GET_LEVEL(tch) >= LVL_IMMORT ? CCNRM(ch, C_SPR) : ""),
-	      ((!(++num_can_see % 4)) ? "\r\n" : ""));
+	      (list[i].staff ? CCNRM(ch, C_SPR) : ""),
+	      ((!(++column % 4)) ? "\r\n" : ""));
       send_to_char(buf, ch);
-    } else {
-      num_can_see++;
-      sprintf(buf, "&05-&03(&00%s&03)&05-&00 &03%s&00 %s",
-	      CLASS_ABBR2(tch), GET_NAME(tch), GET_TITLE(tch));
-      if (GET_SEX(tch) == SEX_MALE)
-        sprintf(buf, "[%s] &15[&12M&15]&00   &06%s&00 %s&00 &16[&09%Ld&16]&00", 
- 	      CLASS_ABBR2(tch), GET_NAME(tch), GET_TITLE(tch), GET_LEVEL(tch));
-      if (GET_SEX(tch) == SEX_FEMALE)
-        sprintf(buf, "[%s] &15[&13F&15]&00   &06%s&00 %s&00 &16[&09%Ld&16]&00",
- 	      CLASS_ABBR2(tch), GET_NAME(tch), GET_TITLE(tch), GET_LEVEL(tch));      
-      /* Imms */
-      if ((GET_LEVEL(tch) == LVL_IMMORT && GET_SEX(tch) == SEX_MALE))
-      	sprintf(buf, "&00[&12Immortal&00     ] &15[&12M&15]   &14%s&00&11 %s&00 ",
-              GET_NAME(tch), GET_TITLE(tch));
-      else if ((GET_LEVEL(tch) == LVL_IMMORT && GET_SEX(tch) == SEX_FEMALE))
-      	sprintf(buf, "&00[&12Immortal&00     ] &15[&13F&15]   &14%s&00&11 %s&00 ",
-              GET_NAME(tch), GET_TITLE(tch));
+    } else
+      who_send_line(ch, &list[i]);
+  }
+  free(list);
 
-      else if ((GET_LEVEL(tch) == LVL_LSSRGOD && GET_SEX(tch) == SEX_MALE))
-      	sprintf(buf, "&00[&12Lesser God   &00] &15[&12M&15]   &14%s&00&11 %s&00 ",
-              GET_NAME(tch), GET_TITLE(tch));
-      else if ((GET_LEVEL(tch) == LVL_LSSRGOD && GET_SEX(tch) == SEX_FEMALE))
-      	sprintf(buf, "&00[&12Lesser Goddess&00] &15[&13F&15]  &14%s&00&11 %s&00 ",
-              GET_NAME(tch), GET_TITLE(tch));
-
-      else if ((GET_LEVEL(tch) == LVL_GOD && GET_SEX(tch) == SEX_MALE))
-      	sprintf(buf, "&00[&15God&00          ] &15[&12M&15]   &14%s&00&11 %s&00 ",
-              GET_NAME(tch), GET_TITLE(tch));
-      else if ((GET_LEVEL(tch) == LVL_GOD && GET_SEX(tch) == SEX_FEMALE))
-        sprintf(buf, "&00[&15Godess&00       ] &15[&13F&15]   &14%s&00&11 %s&00 ",
-              GET_NAME(tch), GET_TITLE(tch));
-
-      else if ((GET_LEVEL(tch) == LVL_ARCANE && GET_SEX(tch) == SEX_MALE))
-      	sprintf(buf, "&00[&10Arcane&00       ] &15[&12M&15]   &14%s&00&11 %s&00 ",
-              GET_NAME(tch), GET_TITLE(tch));
-      else if ((GET_LEVEL(tch) == LVL_ARCANE && GET_SEX(tch) == SEX_FEMALE))
-        sprintf(buf, "&00[&10Arcane&00       ] &15[&13F&15]   &14%s&00&11 %s&00 ",
-              GET_NAME(tch), GET_TITLE(tch));
-
-      else if ((GET_LEVEL(tch) == LVL_GRGOD && GET_SEX(tch) == SEX_MALE))
-      	sprintf(buf, "&00[&14Greater God&00  ] &15[&12M&15]   &14%s&00&11 %s&00 ",
-              GET_NAME(tch), GET_TITLE(tch));
-      else if ((GET_LEVEL(tch) == LVL_GRGOD && GET_SEX(tch) == SEX_FEMALE))
-        sprintf(buf, "&00[&14Gr. Goddess&00  ] &15[&13F&15]   &14%s&00&11 %s&00 ",
-              GET_NAME(tch), GET_TITLE(tch));
-
-      else if ((GET_LEVEL(tch) == LVL_COIMP && GET_SEX(tch) == SEX_MALE))
-      	sprintf(buf, "&00[&11Co-Imp&00       ] &15[&12M&15]   &14%s&00&11 %s&00 ",
-              GET_NAME(tch), GET_TITLE(tch));
-      else if ((GET_LEVEL(tch) == LVL_COIMP && GET_SEX(tch) == SEX_FEMALE))
-        sprintf(buf, "&00[&11Co-Imp&00       ] &15[&13F&15]   &14%s&00&11 %s&00 ",
-              GET_NAME(tch), GET_TITLE(tch));
-
-      else if ((GET_LEVEL(tch) == LVL_IMPLL && GET_SEX(tch) == SEX_MALE))
-      	sprintf(buf, "&00[&09Implementer&00  ] &15[&12M&15]   &15%s&00&11 %s&00 ",
-              GET_NAME(tch), GET_TITLE(tch));
-      else if ((GET_LEVEL(tch) == LVL_IMPLL && GET_SEX(tch) == SEX_FEMALE))
-        sprintf(buf, "&00[&09Implementress&00] &15[&13F&15]   &15%s&00&11 %s&00 ",
-              GET_NAME(tch), GET_TITLE(tch)); 
-
-      else if ((GET_LEVEL(tch) == LVL_IMPL && GET_SEX(tch) == SEX_MALE))
-        sprintf(buf, "&00[&16Super &09Imp    &00] &15[&12M&15]   &15%s&00&11 %s&00 ",
-              GET_NAME(tch), GET_TITLE(tch));
-      else if ((GET_LEVEL(tch) == LVL_IMPL && GET_SEX(tch) == SEX_FEMALE))
-        sprintf(buf, "&00[&16Super &09Imp    &00] &15[&13F&15]   &15%s&00&11 %s&00 ",
-              GET_NAME(tch), GET_TITLE(tch));
-
-      else if ((GET_LEVEL(tch) == LVL_1000012 && GET_SEX(tch) == SEX_MALE))
-        sprintf(buf, "&00[&16Head &09Imp    &00 ] &15[&12M&15]   &15%s&00&11 %s&00 ",
-              GET_NAME(tch), GET_TITLE(tch));
-      else if ((GET_LEVEL(tch) == LVL_1000012 && GET_SEX(tch) == SEX_FEMALE))
-        sprintf(buf, "&00[&16Head &09Imp    &00 ] &15[&13F&15]   &15%s&00&11 %s&00 ",
-              GET_NAME(tch), GET_TITLE(tch)); 
-
-      else if ((GET_LEVEL(tch) == LVL_1000013 && GET_SEX(tch) == SEX_MALE))
-        sprintf(buf, "&00[&16Owner       &00 ] &15[&12M&15]   &15%s&00&11 %s&00 ",
-              GET_NAME(tch), GET_TITLE(tch));
-      else if ((GET_LEVEL(tch) == LVL_1000013 && GET_SEX(tch) == SEX_FEMALE))
-        sprintf(buf, "&00[&16Owner       &00 ] &15[&13F&15]   &15%s&00&11 %s&00 ",
-              GET_NAME(tch), GET_TITLE(tch));
-/* Owner */
-       if (!str_cmp(tch->player.name, "Tuskino"))
-        sprintf(buf, "&00[&09O&16w&09n&16e&09r&00/&16C&09r&16e&09a&16t&09o&16r&00] &15[&12M&15]   &16T&09u&16s&09k&16i&09n&16o &09K&16a&09m&16n&09i&00"
-              );
-       if (!str_cmp(tch->player.name, "Xylam"))
-        sprintf(buf, "&00[&09O&16w&09n&16e&09r        &00] &15[&12M&15]   &16X&09y&16l&09a&16m &09K&16a&09m&16u&09i&00"
-              );
-      if (GET_INVIS_LEV(tch))
-	sprintf(buf + strlen(buf), " &09( %Ld )&00 ", GET_INVIS_LEV(tch));
-      else if (AFF_FLAGGED(tch, AFF_INVISIBLE))
-	strcat(buf, " &09( Invis )&00 ");
-
-      if (PLR_FLAGGED(tch, PLR_MAILING))
-	strcat(buf, " &15( Mailing )&00 ");
-      else if ((STATE(d) >= CON_OEDIT) && (STATE(d) <= CON_TEXTED))
-        strcat(buf, " &12( BUILDING )&00 ");
-      else if (PLR_FLAGGED(tch, PLR_WRITING))
-	strcat(buf, " &15( Writing )&00 ");
-
-      if (PRF_FLAGGED(tch, PRF_NOTELL))
-	strcat(buf, " &11( No Tell )&00 ");
-      if (PRF_FLAGGED(tch, PRF_QUEST))
-	strcat(buf, " &15(&14 RP &15)&00 ");
-      if (PLR_FLAGGED(tch, PLR_KILLER))
-	strcat(buf, " &11(&09 PK &11)&00 ");
-	if (PRF_FLAGGED(tch, PRF_AFK))
-        strcat(buf, " &15(&09 Away &15)&00 ");
-      if (PRF_FLAGGED(tch, PRF_OOZARU))
-        strcat(buf, " &09( Oozaru )&00 ");
-      if (PRF_FLAGGED(tch, PRF_NOGOSS))
-        strcat(buf, " &12( No Roleplay )&00 ");
-      if (PRF_FLAGGED(tch, PRF_NOooc))
-        strcat(buf, " &12( No OOC )&00 ");
-      if (PLR_FLAGGED(tch, PLR_trans4) && IS_BIODROID(tch))
-        strcat(buf, " &10( Super Perfect )&00 ");
-      else if (PLR_FLAGGED(tch, PLR_trans3) && !PLR_FLAGGED(tch, PLR_trans4) && IS_BIODROID(tch))
-        strcat(buf, " &10( Perfect )&00");
-      else if (PLR_FLAGGED(tch, PLR_trans2) && !PLR_FLAGGED(tch, PLR_trans3) && IS_BIODROID(tch))
-        strcat(buf, " &20(&02 Imperfect &20)&00 ");
-// Tuskino - Class Flags
-	else if (PLR_FLAGGED(tch, PLR_ssjBlue) && (IS_saiyan(tch)))
-		strcat(buf, " &03(&11 Super Saiya-jin &12BLUE &03)&00 ");
-	else if (PLR_FLAGGED(tch, PLR_ssjg) && (IS_saiyan(tch) || IS_HALF_BREED(tch)))
-        strcat(buf, " &03(&11 Super Saiya-jin &09GOD &03)&00 ");
-    else if (PLR_FLAGGED(tch, PLR_trans4) && IS_saiyan(tch))
-        strcat(buf, " &03(&11 Super Saiya-jin 4 &03)&00 ");
-    else if (PLR_FLAGGED(tch, PLR_trans3) && !PLR_FLAGGED(tch, PLR_ssjg) && (IS_saiyan(tch) || IS_HALF_BREED(tch)))
-        strcat(buf, " &03(&11 Super Saiya-jin 3 &03)&00 ");
-    else if (PLR_FLAGGED(tch, PLR_trans2) && !PLR_FLAGGED(tch, PLR_trans3) && (IS_saiyan(tch) || IS_HALF_BREED(tch)))
-        strcat(buf, " &03(&11 Super Saiya-jin 2 &03)&00 ");
-    else if (PLR_FLAGGED(tch, PLR_trans1) && !PLR_FLAGGED(tch, PLR_trans2) && (IS_saiyan(tch) || IS_HALF_BREED(tch)))
-        strcat(buf, " &03(&11 Super Saiya-jin &03)&00 ");
-    else if (PLR_FLAGGED(tch, PLR_trans4) && IS_icer(tch))
-        strcat(buf, " &11(&12 Icer 4 &11)&00 ");
-    else if (PLR_FLAGGED(tch, PLR_trans3) && !PLR_FLAGGED(tch, PLR_trans4) && IS_icer(tch))
-        strcat(buf, " &11(&12 Icer 3 &11)&00 ");
-    else if (PLR_FLAGGED(tch, PLR_trans2) && !PLR_FLAGGED(tch, PLR_trans3) && IS_icer(tch))
-        strcat(buf, " &11(&12 Icer 2 &11)&00 ");
-    else if (PLR_FLAGGED(tch, PLR_trans1) && !PLR_FLAGGED(tch, PLR_trans2) && IS_icer(tch))
-        strcat(buf, " &11(&12 Icer 1 &11)&00 ");
-    else if (PLR_FLAGGED(tch, PLR_trans1) && !PLR_FLAGGED(tch, PLR_trans2) && IS_MAJIN(tch))
-        strcat(buf, " &14(&13 Good &14)&00 ");
-    else if (PLR_FLAGGED(tch, PLR_trans2) && !PLR_FLAGGED(tch, PLR_trans3) && IS_MAJIN(tch))
-        strcat(buf, " &14(&13 Evil &14)&00 ");
-    else if (PLR_FLAGGED(tch, PLR_trans3) && !PLR_FLAGGED(tch, PLR_trans4) && IS_MAJIN(tch))
-        strcat(buf, " &14(&13 Super &14)&00 ");
-    else if (PLR_FLAGGED(tch, PLR_trans4) && IS_MAJIN(tch))
-        strcat(buf, " &14(&13 Panks &14)&00 ");
-    else if (PRF_FLAGGED(tch, PRF_MYSTIC))
-        strcat(buf, " &15(&14 Mystic &15)&00 ");
-	else if (PLR_FLAGGED(tch, PLR_trans1) && !PLR_FLAGGED(tch, PLR_trans2) && IS_Human(tch))
-        strcat(buf, " &11(&04 Boosted &11)&00 ");
-	else if (PLR_FLAGGED(tch, PLR_trans2) && !PLR_FLAGGED(tch, PLR_trans3) && IS_Human(tch))
-        strcat(buf, " &11(&04 Super Boosted &11)&00 ");
-	else if (PLR_FLAGGED(tch, PLR_trans3) && !PLR_FLAGGED(tch, PLR_trans4) && IS_Human(tch))
-        strcat(buf, " &11(&09 Ultimate &04Boost &11)&00 ");
-	else if (PLR_FLAGGED(tch, PLR_trans4) && IS_Human(tch))
-        strcat(buf, " &11(&16 Final &04Boost &11)&00 ");
-	else if (PLR_FLAGGED(tch, PLR_trans1) && !PLR_FLAGGED(tch, PLR_trans2) && IS_Namek(tch))
-		strcat(buf, " &11(&10 Super Namekein &11)&00 ");
-	else if (PLR_FLAGGED(tch, PLR_trans2) && !PLR_FLAGGED(tch, PLR_trans3) && IS_Namek(tch))
-		strcat(buf, " &11(&10 Super Namekein 2 &11)&00 ");
-	else if (PLR_FLAGGED(tch, PLR_trans3) && !PLR_FLAGGED(tch, PLR_trans4) && IS_Namek(tch))
-		strcat(buf, " &11(&10 Super Namekein 3 &11)&00 ");
-	else if (PLR_FLAGGED(tch, PLR_trans4) && IS_Namek(tch))
-		strcat(buf, " &11(&10 Super Namekein &09Ultimate &11)&00 ");
-		else if (PLR_FLAGGED(tch, PLR_trans1) && !PLR_FLAGGED(tch, PLR_trans2) && IS_demon(tch))
-		strcat(buf, " &11(&09 EVIL &11)&00 ");
-	else if (PLR_FLAGGED(tch, PLR_trans2) && !PLR_FLAGGED(tch, PLR_trans3) && IS_demon(tch))
-		strcat(buf, " &11(&09 EVIL2 &11)&00 ");
-	else if (PLR_FLAGGED(tch, PLR_trans3) && !PLR_FLAGGED(tch, PLR_trans4) && IS_demon(tch))
-		strcat(buf, " &11(&09 EVIL3 &11)&00 ");
-	else if (PLR_FLAGGED(tch, PLR_trans4) && IS_demon(tch))
-		strcat(buf, " &11(&09 EVIL FINAL &11)&00 ");
-      if (GET_LEVEL(tch) >= LVL_IMMORT)
-	strcat(buf, CCNRM(ch, C_SPR));
-      strcat(buf, "\r\n");
-      send_to_char(buf, ch);
-    }				/* endif shortlist */
-  }				/* end of for */
-  if (short_list && (num_can_see % 4))
+  if (short_list && (column % 4))
     send_to_char("\r\n", ch);
   if (num_can_see == 0)
     sprintf(buf, "\r\n&15No-one at all!&00\r\n");
   else if (num_can_see == 1)
-    sprintf(buf, "\r\n    &13One &15lonely warrior in the &10Struggle&15.&00\r\n");
+    sprintf(buf, "\r\n             &13One &15lonely warrior in the &10Struggle&15.&00\r\n");
   else
-    sprintf(buf, "\r\n		    	 &16[&14%d&00 &15warriors in the &10Struggle&16]&00\r\n\r\n", num_can_see);
+    sprintf(buf, "\r\n               &16[&14%d&00 &15warriors in the &10Struggle&16]&00\r\n\r\n", num_can_see);
 
   send_to_char(buf, ch);
 }

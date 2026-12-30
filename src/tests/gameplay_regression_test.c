@@ -32,13 +32,24 @@ static int strength_training_roll = 100, strength_combat_roll = 10000;
 int pk_allowed = 1;
 static char last_act[MAX_STRING_LENGTH], last_speech[MAX_INPUT_LENGTH];
 static char last_message[MAX_STRING_LENGTH];
+static char transcript[MAX_STRING_LENGTH];
+struct descriptor_data *descriptor_list;
+char *class_abbrevs2[] = {"Human", "Namek", "Icer", "Saiyan"};
+const char *class_abbrevs[] = {"Hu", "Na", "Ic", "Sa"};
 
 void basic_mud_log(const char *format, ...) { (void)format; }
 void send_to_char(const char *msg, struct char_data *ch)
 {
   (void)ch;
   snprintf(last_message, sizeof(last_message), "%s", msg);
+  strncat(transcript, msg, sizeof(transcript) - strlen(transcript) - 1);
 }
+void half_chop(char *string, char *first, char *rest)
+{
+  *first = *rest = '\0';
+  sscanf(string, "%s %[^\n]", first, rest);
+}
+long find_class_bitvector(char arg_char) { (void)arg_char; return 0; }
 void hit(struct char_data *ch, struct char_data *victim, int type)
 { (void)ch; hit_victim = victim; hit_type = type; hit_calls++; }
 void raw_kill(struct char_data *victim, struct char_data *ch)
@@ -130,6 +141,7 @@ ACMD(do_benchpress);
 ACMD(do_charge);
 ACMD(do_powerup);
 ACMD(do_powerdown);
+ACMD(do_who);
 ACMD(do_kill);
 ACMD(do_knee);
 ACMD(do_elbow);
@@ -574,6 +586,49 @@ static void test_charge(void)
   assert(!AFF_FLAGGED(&ch, AFF_CHARGEL | AFF_CHARGEM | AFF_CHARGEH));
 }
 
+static void test_who_order(void)
+{
+  struct char_data chars[4];
+  struct player_special_data specials[4];
+  struct descriptor_data descs[4] = {0};
+  char *names[] = {"Lowbie", "Wizard", "Veteran", "Tuskino"};
+  long long levels[] = {5, LVL_IMMORT, 500, LVL_1000013};
+  char *low, *wizard, *veteran, *owner, *staff, *warriors;
+  int i;
+
+  for (i = 0; i < 4; i++) {
+    init_player(&chars[i], &specials[i]);
+    chars[i].player.name = names[i];
+    chars[i].player.title = "";
+    chars[i].player.level = levels[i];
+    chars[i].desc = &descs[i];
+    descs[i].character = &chars[i];
+    descs[i].connected = CON_PLAYING;
+    descs[i].next = i < 3 ? &descs[i + 1] : NULL;
+  }
+  descriptor_list = descs;
+
+  transcript[0] = '\0';
+  do_who(&chars[0], "", 0, 0);
+  staff = strstr(transcript, "Staff");
+  owner = strstr(transcript, "&16T&09u");
+  wizard = strstr(transcript, "Wizard");
+  warriors = strstr(transcript, "Warriors &15]");
+  veteran = strstr(transcript, "Veteran");
+  low = strstr(transcript, "Lowbie");
+  assert(staff && owner && wizard && warriors && veteran && low);
+  assert(staff < owner && owner < wizard && wizard < warriors);
+  assert(warriors < veteran && veteran < low);
+  assert(strstr(transcript, "4 &15warriors") == NULL);
+  assert(strstr(transcript, "&144&00 &15warriors") != NULL);
+
+  transcript[0] = '\0';
+  do_who(&chars[0], "-s", 0, 0);
+  assert(strstr(transcript, "format:") == NULL);
+  assert(strstr(transcript, "Wizard") < strstr(transcript, "Veteran"));
+  descriptor_list = NULL;
+}
+
 static void test_powerup_buildup(void)
 {
   struct char_data ch, opponent = {0};
@@ -806,6 +861,7 @@ int main(void)
   test_training();
   test_strength_training_growth();
   test_charge();
+  test_who_order();
   test_powerup_buildup();
   return 0;
 }
